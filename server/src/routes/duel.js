@@ -6,6 +6,7 @@ const verifyToken = require('../middleware/auth');
 const Duel = require('../models/Duel');
 const User = require('../models/User');
 const Rivalry = require('../models/Rivalry');
+const { publicMatchState } = require('../services/matchPayload');
 
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
@@ -144,7 +145,7 @@ router.get('/active/mine', verifyToken, async (req, res) => {
   }
 });
 
-// GET /api/duel/:code/match-payload — Fetch full matchData for a live duel (for notification/reconnect entry)
+// GET /api/duel/:code/match-payload — Fetch playable state for a participant returning to a duel
 router.get('/:code/match-payload', verifyToken, async (req, res) => {
   try {
     const rawCode = req.params.code ? req.params.code.trim().toUpperCase() : '';
@@ -171,7 +172,12 @@ router.get('/:code/match-payload', verifyToken, async (req, res) => {
 
     if (!match) {
       // Auto-expire/complete stale duel in MongoDB so frontend doesn't loop endlessly
-      await Duel.updateOne({ _id: duel._id }, { status: 'completed' });
+      if (duel.status === 'live' && duel.roomId) {
+        await Duel.updateOne({ _id: duel._id, roomId: duel.roomId, status: 'live' }, { status: 'completed' });
+      }
+      return res.status(404).json({ ok: false, error: 'Match session is no longer active or has ended.' });
+    }
+    if (match.status !== 'active' || !match.players[userId]) {
       return res.status(404).json({ ok: false, error: 'Match session is no longer active or has ended.' });
     }
 
@@ -192,16 +198,12 @@ router.get('/:code/match-payload', verifyToken, async (req, res) => {
     };
 
     const matchData = {
+      ...publicMatchState(match, userId),
       roomId: duel.roomId,
-      subject: match.subject || duel.config.subject,
-      questions: match.questions,
-      isBotMatch: false,
       mode: 'duel',
       isDuel: true,
       duelCode: duel.code,
       ratingMode: 'friendly',
-      secondsPerQ: match.secondsPerQ || duel.config.secondsPerQ || 20,
-      waitingForHost: Boolean(match.waitingForHost),
       player: isHost ? p1Data : p2Data,
       opponent: isHost ? p2Data : p1Data,
       rivalry: {

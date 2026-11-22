@@ -1,8 +1,10 @@
+const { randomUUID } = require('node:crypto');
 const Duel = require('../models/Duel');
 const User = require('../models/User');
 const Question = require('../models/Question');
 const Rivalry = require('../models/Rivalry');
-const { initializeMatch, startQuestionTimer } = require('./gameplay');
+const { activeMatches, initializeMatch, startQuestionTimer } = require('./gameplay');
+const { publicQuestions } = require('../services/matchPayload');
 const pushService = require('../services/pushService');
 
 function setupDuelSockets(io, socket) {
@@ -122,7 +124,11 @@ function setupDuelSockets(io, socket) {
         return;
       }
 
-      const roomId = `room_duel_${Date.now()}`;
+      const [hostUser, rivalry] = await Promise.all([
+        User.findById(duel.hostId),
+        Rivalry.getOrCreateRivalry(duel.hostId, fullUser._id),
+      ]);
+      const roomId = `room_duel_${randomUUID()}`;
       duel.roomId = roomId;
       duel.status = 'live';
       await duel.save();
@@ -143,13 +149,43 @@ function setupDuelSockets(io, socket) {
         hostSocket.activeRoomId = roomId;
       }
 
-      // Fetch rivalry record for VS splash
-      const rivalry = await Rivalry.getOrCreateRivalry(duel.hostId, fullUser._id);
+      // Populate gameplay state before notifying either client so an immediate sync can find the match.
+      initializeMatch(
+        roomId,
+        subject,
+        questions,
+        {
+          socketId: isHostActiveInLobby ? hostSocketId : '',
+          username: duel.hostUsername,
+          userId: duel.hostId.toString(),
+          avatarSeed: duel.hostAvatar,
+          title: duel.hostTitle,
+          eloRating: hostUser?.eloRating || 1200,
+        },
+        {
+          socketId: guestSocketId,
+          username: fullUser.username,
+          userId: fullUser._id.toString(),
+          avatarSeed: guestAvatar,
+          title: guestTitle,
+          eloRating: fullUser.eloRating || 1200,
+        },
+        false,
+        {
+          secondsPerQ: duel.config.secondsPerQ || 20,
+          questionCount: count,
+          roundNumber: 1,
+          waitingForHost: !isHostActiveInLobby,
+          mode: category,
+          isDuel: true,
+          duelCode: code,
+        }
+      );
 
       const basePayload = {
         roomId,
         subject: duel.config.subject,
-        questions,
+        questions: publicQuestions(questions),
         isBotMatch: false,
         mode: category,
         isDuel: true,
@@ -210,27 +246,11 @@ function setupDuelSockets(io, socket) {
         },
       }).catch(pErr => console.error('[PushService] Challenge push error:', pErr));
 
-      const hostUser = await User.findById(duel.hostId);
-      const hostElo = hostUser?.eloRating || 1200;
-      const guestElo = fullUser?.eloRating || 1200;
-
-      // Initialize match in gameplay state
-      initializeMatch(
-        roomId,
-        subject,
-        questions,
-        { socketId: isHostActiveInLobby ? hostSocketId : '', username: duel.hostUsername, userId: duel.hostId.toString(), avatarSeed: duel.hostAvatar, eloRating: hostElo },
-        { socketId: guestSocketId, username: fullUser.username, userId: fullUser._id.toString(), avatarSeed: guestAvatar, eloRating: guestElo },
-        false,
-        { secondsPerQ: duel.config.secondsPerQ || 20, questionCount: count, roundNumber: 1, waitingForHost: !isHostActiveInLobby, mode: category }
-      );
-
       if (isHostActiveInLobby) {
         // Start the countdown / first question timer immediately after 3.5s intro
         setTimeout(() => startQuestionTimer(io, roomId), 3500);
       } else {
         // Standby window: wait up to 150s (2.5 minutes) for host to receive push notification and join
-        const { activeMatches } = require('./gameplay');
         const match = activeMatches[roomId];
         if (match) {
           match.standbyTimeout = setTimeout(() => {
@@ -247,7 +267,7 @@ function setupDuelSockets(io, socket) {
       }
 
       if (typeof callback === 'function') {
-        callback({ ok: true, roomId, waitingForHost: !isHostOnline });
+        callback({ ok: true, roomId, waitingForHost: !isHostActiveInLobby });
       }
     } catch (err) {
       console.error('Error accepting duel in socket:', err);
@@ -272,11 +292,22 @@ function setupDuelSockets(io, socket) {
         return;
       }
 
-      const targetRoomId = roomId || duel.roomId;
-      const { activeMatches, startQuestionTimer } = require('./gameplay');
-      const match = activeMatches[targetRoomId];
+      const isParticipant = userId === String(duel.hostId) || userId === String(duel.guestId);
+      if (!isParticipant) {
+        if (typeof ack === 'function') ack({ ok: false, error: 'You are not a participant in this duel.' });
+        return;
+      }
 
-      if (!match || match.status !== 'active') {
+      const targetRoomId = duel.roomId;
+      if (!targetRoomId || (roomId && roomId !== targetRoomId)) {
+        if (typeof ack === 'function') ack({ ok: false, error: 'Match session is no longer active' });
+        return;
+      }
+
+      const match = activeMatches[targetRoomId];
+      const player = match?.players[userId];
+
+      if (!player || match.status !== 'active') {
         if (typeof ack === 'function') ack({ ok: false, error: 'Match session is no longer active' });
         return;
       }
@@ -285,10 +316,8 @@ function setupDuelSockets(io, socket) {
       socket.join(targetRoomId);
       socket.activeRoomId = targetRoomId;
 
-      if (match.players[userId]) {
-        match.players[userId].socketId = socket.id;
-        match.players[userId].connected = true;
-      }
+      player.socketId = socket.id;
+      player.connected = true;
 
       // If match was waiting for host, only transition to live when HOST connects:
       if (match.waitingForHost) {
@@ -335,6 +364,11 @@ function setupDuelSockets(io, socket) {
         { $set: { status: 'cancelled' } },
         { returnDocument: 'after' }
       );
+
+      if (!duel) {
+        if (typeof callback === 'function') callback({ ok: false, error: 'Could not cancel this challenge.' });
+        return;
+      }
 
       io.to(`duel:${code}`).emit('duel:cancelled', { code, reason: 'Host cancelled the challenge' });
       if (typeof callback === 'function') callback({ ok: true });

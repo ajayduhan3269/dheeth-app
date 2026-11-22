@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useContext, useRef, useCallback } from 'react';
 import api, { getAvatarUrl } from '../api';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { socket } from '../socket';
 import Leaderboard from './Leaderboard';
@@ -10,7 +10,9 @@ import Confetti from './Confetti';
 import CreateDuelModal from './CreateDuelModal';
 import JoinDuelModal from './JoinDuelModal';
 import { useAppMode } from '../context/AppModeContext';
+import { useQuickMatch } from '../context/QuickMatchContext';
 import { sounds } from '../utils/sound';
+import { getNextJourneyLevel, journeyPath } from '../utils/journey';
 
 /* ─── Compact Top-Bar Target Mini-Ring ────────────────────── */
 const TargetMiniRing = ({ current = 0, goal = 50, size = 34, strokeWidth = 3.5, onClick }) => {
@@ -52,30 +54,6 @@ const TargetMiniRing = ({ current = 0, goal = 50, size = 34, strokeWidth = 3.5, 
     </button>
   );
 };
-
-/* ─── War alert banner ─────────────────────────────────────── */
-const WarAlert = ({ onGoToMap }) => (
-  <button
-    onClick={onGoToMap}
-    className="w-full flex items-center gap-3.5 bg-gradient-to-r from-red-950/50 via-dh-card to-red-950/40 border-2 border-b-4 border-dh-red/60 rounded-2xl px-4 py-3.5 text-left hover:border-dh-red active:translate-y-[2px] transition-all group shadow-lg"
-  >
-    <div className="w-10 h-10 rounded-xl bg-dh-red/20 border border-dh-red/40 flex items-center justify-center text-xl flex-shrink-0 animate-bounce-subtle">
-      ⚔️
-    </div>
-    <div className="flex-1 min-w-0">
-      <div className="flex items-center gap-2">
-        <p className="font-heading font-black text-dh-red text-sm">War Map Under Attack!</p>
-        <span className="text-[9px] font-heading font-black px-1.5 py-0.2 rounded bg-dh-red/20 text-dh-red border border-dh-red/40 uppercase animate-pulse">
-          Alert
-        </span>
-      </div>
-      <p className="text-dh-text-muted text-xs truncate mt-0.5">Defend and reinforce your state castles now →</p>
-    </div>
-    <span className="text-dh-red font-heading font-bold text-xs group-hover:translate-x-1 transition-transform pr-1">
-      Defend →
-    </span>
-  </button>
-);
 
 /* ─── Active 1v1 Duel Challenge Banner ────────────────────────── */
 const ActiveDuelBanner = ({ duel, onRefresh, onNavigate }) => {
@@ -207,15 +185,16 @@ const ActiveDuelBanner = ({ duel, onRefresh, onNavigate }) => {
 };
 
 /* ─── "Continue Journey" Hero Card ─────────────────────────── */
-const JourneyHeroCard = ({ journeyNext, onNavigate }) => {
+const JourneyHeroCard = ({ journeyNext }) => {
   if (!journeyNext) return null;
-  const { subjectName, nodeTitle, nodesDone, nodesTotal, subjectEmoji } = journeyNext;
+  const { category, subjectName, node, nodesDone, nodesTotal, subjectEmoji } = journeyNext;
   const pct = nodesTotal > 0 ? Math.round((nodesDone / nodesTotal) * 100) : 0;
 
   return (
-    <div
-      onClick={() => { sounds.click(); onNavigate('/journey'); }}
-      className="w-full bg-gradient-to-br from-dh-card via-dh-surface to-dh-card border-2 border-b-4 border-dh-accent/40 hover:border-dh-accent/70 rounded-3xl p-5 text-left active:translate-y-[2px] transition-all group relative overflow-hidden shadow-xl cursor-pointer"
+    <Link
+      to={journeyPath(category, subjectName, node.nodeId)}
+      onClick={() => sounds.click()}
+      className="block w-full bg-gradient-to-br from-dh-card via-dh-surface to-dh-card border-2 border-b-4 border-dh-accent/40 hover:border-dh-accent/70 rounded-3xl p-5 text-left active:translate-y-[2px] transition-all group relative overflow-hidden shadow-xl"
     >
       {/* Ambient background glow */}
       <div className="absolute -top-12 -right-12 w-44 h-44 bg-dh-accent/10 rounded-full blur-3xl pointer-events-none group-hover:bg-dh-accent/20 transition-all duration-500" />
@@ -239,8 +218,8 @@ const JourneyHeroCard = ({ journeyNext, onNavigate }) => {
             <h2 className="font-heading font-black text-white text-lg leading-tight truncate">
               {subjectName}
             </h2>
-            <p className="text-dh-accent-light text-xs font-semibold truncate mt-0.5">
-              Next: <span className="text-white font-bold">{nodeTitle}</span>
+            <p className="text-dh-accent-light text-xs font-semibold mt-0.5">
+              Next: <span className="text-white font-bold">{node.chapterName ? `${node.chapterName} · ${node.title}` : node.title}</span>
             </p>
 
             {/* Progress bar */}
@@ -258,20 +237,14 @@ const JourneyHeroCard = ({ journeyNext, onNavigate }) => {
           </div>
         </div>
 
-        {/* Action Button */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            sounds.click();
-            onNavigate('/journey');
-          }}
+        <span
           className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-dh-accent text-black font-heading font-black text-xs uppercase tracking-wider hover:brightness-110 shadow-lg shadow-dh-accent/20 flex items-center justify-center gap-2 flex-shrink-0 group-hover:scale-105 active:scale-95 transition-all"
         >
           <span>Resume Level</span>
           <span className="text-sm">▶</span>
-        </button>
+        </span>
       </div>
-    </div>
+    </Link>
   );
 };
 
@@ -335,38 +308,41 @@ const SubjectCard = ({ subject, index, onClick, disabled }) => {
   );
 };
 
-/* ─── Searching Overlay Card ────────────────────────────────── */
-const SearchingCard = ({ failed, onCancel, onRetry, lastSubject }) => (
-  <div className={`mt-6 flex flex-col items-center gap-3 bg-dh-accent/10 text-dh-accent-light font-heading font-bold text-base px-8 py-6 rounded-2xl border ${failed ? 'border-dh-red/50' : 'border-dh-accent/30 animate-pulse'}`}>
-    {failed ? (
-      <>
-        <div className="flex items-center gap-2 text-dh-red">
-          <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clipRule="evenodd" />
-          </svg>
-          Connection timed out
+const SEARCH_LABELS = {
+  preparing: 'Starting search…',
+  searching: 'Looking for an opponent…',
+  starting_match: 'Opponent found. Starting match…',
+  starting_bot: 'Starting a bot match…',
+  failed: 'Could not start the match',
+};
+
+const SearchingCard = ({ search, onCancel, onRetry }) => {
+  const failed = search.phase === 'failed';
+  return (
+    <section aria-label="Matchmaking" className="fixed inset-x-4 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-[45] mx-auto max-w-md rounded-2xl border border-dh-border bg-dh-card px-4 py-3.5 shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div role="status" aria-atomic="true" className="min-w-0 flex-1">
+          <p className={`font-heading font-bold ${failed ? 'text-dh-red' : 'text-dh-accent-light'}`}>
+            {SEARCH_LABELS[search.phase]}
+          </p>
+          {search.subject && <p className="text-sm text-dh-text">{search.subject}</p>}
+          {search.phase === 'searching' && <p className="mt-0.5 text-xs text-dh-text-muted">A bot joins if nobody matches within 5 seconds.</p>}
+          {failed && <p className="mt-0.5 text-xs text-dh-text-muted">{search.message}</p>}
         </div>
-        <p className="text-xs text-dh-text-muted font-body">Server may be busy. Please retry.</p>
-        <div className="flex gap-3 mt-1">
-          <button onClick={onCancel} className="text-sm text-dh-text-muted hover:text-dh-red font-body border border-dh-border px-4 py-1.5 rounded-lg">Cancel</button>
-          <button onClick={() => onRetry(lastSubject)} className="text-sm text-white bg-dh-accent hover:bg-dh-accent/80 font-body px-4 py-1.5 rounded-lg">Retry</button>
+        <div className="flex gap-2">
+          <button type="button" onClick={onCancel} className="min-h-11 rounded-lg border border-dh-border px-3 text-sm font-bold text-dh-text hover:border-dh-accent">
+            {failed ? 'Dismiss' : 'Cancel'}
+          </button>
+          {failed && (
+            <button type="button" onClick={onRetry} className="min-h-11 rounded-lg bg-dh-accent px-3 text-sm font-bold text-dh-black">
+              Retry
+            </button>
+          )}
         </div>
-      </>
-    ) : (
-      <>
-        <div className="flex items-center gap-3">
-          <svg className="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-          </svg>
-          Searching for Opponent…
-        </div>
-        <p className="text-dh-text-muted text-xs font-body">A bot joins in ~5 s if no one's online</p>
-        <button onClick={onCancel} className="text-sm text-dh-text-muted hover:text-dh-red font-body mt-1">Cancel</button>
-      </>
-    )}
-  </div>
-);
+      </div>
+    </section>
+  );
+};
 
 /* ═══════════════════════════════════════════════════════════ */
 /*  Main Dashboard                                             */
@@ -374,6 +350,8 @@ const SearchingCard = ({ failed, onCancel, onRetry, lastSubject }) => (
 export default function Dashboard() {
   const { currentUser, logout } = useContext(AuthContext);
   const { mode } = useAppMode();
+  const { search, startSearch, cancelSearch } = useQuickMatch();
+  const isSearching = Boolean(search && search.phase !== 'failed');
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -381,33 +359,31 @@ export default function Dashboard() {
   const [subjects, setSubjects] = useState([]);
   const [journeyNext, setJourneyNext] = useState(null);
   const [daily, setDaily] = useState(null);
-  const [mapOwned, setMapOwned] = useState(0);
   const [coins, setCoins] = useState(0);
   const [activeDuel, setActiveDuel] = useState(null);
 
-  const [isSearching, setIsSearching] = useState(false);
-  const [searchFailed, setSearchFailed] = useState(false);
-  const [lastSubject, setLastSubject] = useState('');
   const [showConfetti, setShowConfetti] = useState(false);
   const [showCreateDuel, setShowCreateDuel] = useState(false);
   const [showJoinDuel, setShowJoinDuel] = useState(false);
   const [showTargetPopover, setShowTargetPopover] = useState(false);
 
-  const searchTimeoutRef = useRef(null);
   const popoverRef = useRef(null);
+  const fetchVersion = useRef(0);
 
   /* ── Data fetching ─────────────────────────────────────── */
   const fetchAll = useCallback(async () => {
+    const version = ++fetchVersion.current;
     try {
-      const [userRes, dailyRes, subjectsRes, journeySubjectsRes, journeyProgressRes, mapRes, duelRes] = await Promise.allSettled([
+      const [userRes, dailyRes, subjectsRes, journeySubjectsRes, journeyProgressRes, duelRes] = await Promise.allSettled([
         api.get('/api/user/me'),
         api.get('/api/daily'),
         api.get(`/api/questions/subjects?category=${mode}`),
         api.get(`/api/journey/subjects?category=${mode}`),
         api.get('/api/journey/progress'),
-        api.get('/api/map/states'),
         api.get('/api/duel/active/mine'),
       ]);
+
+      if (version !== fetchVersion.current) return;
 
       if (userRes.status === 'fulfilled') {
         setStats(userRes.value.data);
@@ -429,27 +405,8 @@ export default function Dashboard() {
       if (journeySubjectsRes.status === 'fulfilled' && journeyProgressRes.status === 'fulfilled') {
         const journeySubjects = journeySubjectsRes.value.data.data || [];
         const progress = journeyProgressRes.value.data.data?.progress || {};
-        let next = null;
-        for (const subj of journeySubjects) {
-          const nodes = subj.nodes || [];
-          const doneCount = nodes.filter((n) => progress[n.nodeId]?.status === 'completed').length;
-          const nextNode = nodes.find((n) => progress[n.nodeId]?.status !== 'completed');
-          if (nextNode) {
-            next = {
-              subjectName: subj.subject,
-              nodeTitle: nextNode.title,
-              nodesDone: doneCount,
-              nodesTotal: nodes.length,
-              subjectEmoji: subj.icon || '📚',
-            };
-            break;
-          }
-        }
-        setJourneyNext(next);
-      }
-
-      if (mapRes.status === 'fulfilled') {
-        setMapOwned(mapRes.value.data.conqueredCount || 0);
+        const next = getNextJourneyLevel(journeySubjects, progress);
+        setJourneyNext(next ? { ...next, category: mode } : null);
       }
     } catch (err) {
       console.error('Dashboard fetch error:', err);
@@ -481,23 +438,18 @@ export default function Dashboard() {
     const checkOngoingMatch = () => {
       socket.emit('match:sync', (response) => {
         if (response && response.ok) {
-          const { matchId, currentQuestionIndex, questionEndsAt, players, subject, questions } = response;
+          const { matchId, players } = response;
 
           const playerIds = Object.keys(players);
           const myId = currentUser?.id || currentUser?._id;
-          const opponentId = playerIds.find((id) => id !== String(myId)) || playerIds[0];
+          const opponentId = playerIds.find(id => id !== String(myId));
+          if (!players[myId] || !opponentId) return;
 
           const payload = {
+            ...response,
             roomId: matchId,
-            subject,
-            questions,
-            currentQuestionIndex,
-            questionEndsAt,
-            players,
-            waitingForHost: Boolean(response.waitingForHost),
-            matchPhase: response.waitingForHost ? 'waiting_host' : (response.matchPhase || 'intro'),
-            player: { id: myId, username: players[myId]?.username, avatarSeed: players[myId]?.avatarSeed },
-            opponent: { id: opponentId, username: players[opponentId]?.username, avatarSeed: players[opponentId]?.avatarSeed },
+            player: { ...players[myId], id: myId },
+            opponent: { ...players[opponentId], id: opponentId },
           };
           navigate('/match', { state: { matchData: payload, remountKey: matchId + '_' + Date.now() } });
         }
@@ -509,59 +461,23 @@ export default function Dashboard() {
       checkOngoingMatch();
     }
 
-    socket.on('match_found', (payload) => {
-      setIsSearching(false);
-      setSearchFailed(false);
-      if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
-      navigate('/match', { state: { matchData: payload } });
-    });
-    socket.on('disconnect', () => setIsSearching(false));
-    socket.on('error', () => {
-      setIsSearching(false);
-      setSearchFailed(true);
-    });
-
-    return () => {
-      socket.off('connect', checkOngoingMatch);
-      socket.off('match_found');
-      socket.off('disconnect');
-      socket.off('error');
-      if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
-    };
+    return () => socket.off('connect', checkOngoingMatch);
   }, [navigate, currentUser]);
 
-  /* ── Auto-queue from map redirect ─────────────────────── */
+  /* ── Open existing Quick Match links ─────────────────────── */
   const autoQueuedRef = useRef(false);
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const quickMatch = params.get('quickMatch');
-    const targetState = params.get('targetState');
     if (!quickMatch) {
       autoQueuedRef.current = false;
       return;
     }
     if (autoQueuedRef.current) return;
     autoQueuedRef.current = true;
-    joinQueue(quickMatch, targetState);
+    startSearch({ subject: quickMatch, mode });
     navigate('/dashboard', { replace: true });
-  }, [location.search]);
-
-  /* ── Queue logic ───────────────────────────────────────── */
-  const joinQueue = (subject, targetState = null) => {
-    sounds.click();
-    setSearchFailed(false);
-    setIsSearching(true);
-    setLastSubject(subject);
-    searchTimeoutRef.current = setTimeout(() => setSearchFailed(true), 10000);
-    socket.emit('join_queue', { subject, mode, targetState }, () => {});
-  };
-
-  const cancelSearch = () => {
-    setIsSearching(false);
-    setSearchFailed(false);
-    if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
-    socket.emit('cancel_search');
-  };
+  }, [location.search, mode, navigate, startSearch]);
 
   /* ── Streak milestone confetti ─────────────────────────── */
   useEffect(() => {
@@ -757,16 +673,11 @@ export default function Dashboard() {
         {/* Mode Toggle (Civil Eng vs General Studies) */}
         <ModeToggle />
 
-        {/* Dynamic High-Priority Alert or Hero */}
-        {mapOwned > 0 ? (
-          <WarAlert onGoToMap={() => { sounds.click(); navigate('/map'); }} />
-        ) : null}
-
         {/* ⚔️ Persistent Active Duel Challenge Banner */}
         <ActiveDuelBanner duel={activeDuel} onRefresh={fetchAll} onNavigate={navigate} />
 
         {/* Primary Hero: Continue Journey */}
-        <JourneyHeroCard journeyNext={journeyNext} onNavigate={navigate} />
+        <JourneyHeroCard journeyNext={journeyNext?.category === mode ? journeyNext : null} />
 
         {/* ═════════════════════════════════════════════════════ */}
         {/* 3. QUICK ACTIONS 2-COLUMN HUB                        */}
@@ -845,22 +756,12 @@ export default function Dashboard() {
                 key={subj}
                 subject={subj}
                 index={i}
-                onClick={(s) => joinQueue(s)}
+                onClick={subject => startSearch({ subject, mode })}
                 disabled={isSearching}
               />
             ))}
           </div>
         </div>
-
-        {/* Searching Card Overlay */}
-        {isSearching && (
-          <SearchingCard
-            failed={searchFailed}
-            onCancel={cancelSearch}
-            onRetry={joinQueue}
-            lastSubject={lastSubject}
-          />
-        )}
 
         {/* ═════════════════════════════════════════════════════ */}
         {/* 5. LEADERBOARD SECTION                               */}
@@ -876,6 +777,8 @@ export default function Dashboard() {
           <Leaderboard />
         </div>
       </div>
+
+      {search && <SearchingCard search={search} onCancel={cancelSearch} onRetry={() => startSearch(search.intent)} />}
 
       {/* ── Modals ────────────────────────────────────────── */}
       <CreateDuelModal 

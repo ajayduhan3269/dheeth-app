@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Dashboard from './components/Dashboard';
 import AuthPage from './pages/AuthPage';
 import MatchScreen from './components/MatchScreen';
@@ -8,7 +8,6 @@ import Profile from './pages/Profile';
 import Journey from './pages/Journey';
 import Shop from './pages/Shop';
 import GroupRoom from './pages/GroupRoom';
-import MapOfIndiaPage from './pages/MapOfIndia';
 import AdminUpload from './pages/AdminUpload';
 import DuelLobbyPage from './pages/DuelLobbyPage';
 import MistakeNotebookPage from './pages/MistakeNotebookPage';
@@ -18,14 +17,20 @@ import PWAInstallPrompt from './components/PWAInstallPrompt';
 import BottomNav from './components/BottomNav';
 import { AuthProvider, AuthContext } from './context/AuthContext';
 import { AppModeProvider } from './context/AppModeContext';
+import { QuickMatchProvider } from './context/QuickMatchContext';
 import { ServerHealthProvider, useServerHealth } from './context/ServerHealthContext';
 import ServerWarmupSplash from './components/ServerWarmupSplash';
 import { socket } from './socket';
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, preserveDestination = false }) => {
   const { currentUser, loading } = useContext(AuthContext);
+  const { pathname, search } = useLocation();
   if (loading) return <div className="min-h-screen bg-dh-bg flex items-center justify-center text-dh-text font-heading font-bold text-xl animate-pulse">Loading...</div>;
-  return currentUser ? children : <Navigate to="/auth" />;
+  if (currentUser) return children;
+  const authPath = preserveDestination && search
+    ? '/auth?' + new URLSearchParams({ redirect: pathname + search }).toString()
+    : '/auth';
+  return <Navigate to={authPath} />;
 };
 
 const MatchWrapper = () => {
@@ -38,25 +43,18 @@ const MatchWrapper = () => {
 
 const MatchRequestOverlay = () => {
   const [matchRequest, setMatchRequest] = React.useState(null);
-  const navigate = useNavigate();
 
   React.useEffect(() => {
     const handleMatchRequestReceived = (data) => {
       setMatchRequest(data);
     };
 
-    const handleMatchFound = (payload) => {
-      navigate('/match', { state: { matchData: payload } });
-    };
-
     socket.on('match_request_received', handleMatchRequestReceived);
-    socket.on('match_found', handleMatchFound);
 
     return () => {
       socket.off('match_request_received', handleMatchRequestReceived);
-      socket.off('match_found', handleMatchFound);
     };
-  }, [navigate]);
+  }, []);
 
   const handleAccept = () => {
     if (!matchRequest) return;
@@ -138,7 +136,7 @@ const AppLayout = () => {
             </ProtectedRoute>
           } />
           <Route path="/journey" element={
-            <ProtectedRoute>
+            <ProtectedRoute preserveDestination>
               <Journey />
             </ProtectedRoute>
           } />
@@ -157,11 +155,7 @@ const AppLayout = () => {
               <GroupRoom />
             </ProtectedRoute>
           } />
-          <Route path="/map" element={
-            <ProtectedRoute>
-              <MapOfIndiaPage />
-            </ProtectedRoute>
-          } />
+          <Route path="/map" element={<Navigate to="/notebook" replace />} />
           <Route path="/admin" element={
             <ProtectedRoute>
               <AdminUpload />
@@ -200,7 +194,9 @@ function App() {
       <AuthProvider>
         <AppModeProvider>
           <Router>
-            <AppLayout />
+            <QuickMatchProvider>
+              <AppLayout />
+            </QuickMatchProvider>
           </Router>
         </AppModeProvider>
       </AuthProvider>

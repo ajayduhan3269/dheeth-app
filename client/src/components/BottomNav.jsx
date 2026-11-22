@@ -1,7 +1,8 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { socket } from '../socket';
 import { useAppMode } from '../context/AppModeContext';
+import { useQuickMatch } from '../context/QuickMatchContext';
+import { sounds } from '../utils/sound';
 
 const navItems = [
     {
@@ -42,12 +43,14 @@ const navItems = [
       ),
     },
     {
-      id: 'map',
-      label: 'MAP',
-      path: '/map',
+      id: 'notebook',
+      label: 'NOTEBOOK',
+      accessibleLabel: 'Mistake Notebook',
+      path: '/notebook',
       icon: (active) => (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill={active ? '#00e676' : '#4a4a5a'} className="w-5 h-5">
-          <path fillRule="evenodd" d="M8.161 2.58a1.875 1.875 0 011.678 0l4.993 2.498c.106.052.23.052.337 0l3.011-1.506a1.215 1.215 0 011.563.754 1.202 1.202 0 01-.065 1.27l-4.036 5.74a.75.75 0 01-1.06.19l-4.5-3.75a.75.75 0 00-.95 0l-4.5 3.75a.75.75 0 01-1.06-.19L2.754 4.597a1.202 1.202 0 01-.065-1.27 1.215 1.215 0 011.563-.754l3.01 1.506c.106.052.23.052.337 0L8.16 2.58zm-.903 5.831a.75.75 0 01.95 0l1.52 1.267a.75.75 0 01-.164 1.294l-.99.396a.75.75 0 01-.542 0l-.99-.396a.75.75 0 01-.163-1.294l1.22-1.017.18-.18zM5.75 12.5a.75.75 0 01.75.75v3.25c0 .414.336.75.75.75h1.5a.75.75 0 01.75.75v1.5a.75.75 0 01-.75.75h-4.5A.75.75 0 014 19v-5.75a.75.75 0 01.75-.75h1zm7.5 0a.75.75 0 01.75.75v2.5a.75.75 0 01-.75.75H12a.75.75 0 01-.75-.75v-2.5a.75.75 0 01.75-.75h1.25z" clipRule="evenodd" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke={active ? '#00e676' : '#94a3b8'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-5 h-5">
+          <rect x="5" y="3" width="14" height="18" rx="2" />
+          <path d="M5 7H3m2 5H3m2 5H3m6-9h6m-6 4h4" />
         </svg>
       ),
     },
@@ -57,10 +60,12 @@ const BottomNav = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { mode } = useAppMode();
+  const { search, startSearch } = useQuickMatch();
+  const searching = Boolean(search && search.phase !== 'failed');
 
   const isActive = (item) => {
     if (item.id === 'play') return false;
-    return location.pathname === item.path;
+    return location.pathname === item.path || location.pathname.startsWith(item.path + '/');
   };
 
   const handleClick = (item) => {
@@ -68,19 +73,10 @@ const BottomNav = () => {
   };
 
   const handleQuickMatch = () => {
-    const isOnJourney = location.pathname === '/journey';
-    if (isOnJourney) {
-      // On Journey page — emit a subject search (frontend will pick)
-      const journeySubject = window.__journeySubject;
-      if (journeySubject) {
-        socket.emit('join_queue', { subject: journeySubject, mode });
-      } else {
-        socket.emit('quick_match', { mode });
-      }
-    } else {
-      socket.emit('quick_match', { mode });
-    }
-    navigate('/dashboard');
+    const subject = location.pathname === '/journey' ? window.__journeySubject : undefined;
+    sounds.click();
+    if (location.pathname !== '/dashboard') navigate('/dashboard');
+    startSearch({ subject, mode });
   };
 
   return (
@@ -94,8 +90,11 @@ const BottomNav = () => {
               <button
                 key={item.id}
                 id="nav-play-btn"
+                type="button"
+                aria-label="Quick Match"
                 onClick={handleQuickMatch}
-                className="relative -translate-y-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-dh-red to-dh-red-dark shadow-lg shadow-dh-red/40 transition-all duration-300 hover:scale-110 hover:shadow-dh-red/60 active:scale-95 lightning-btn"
+                disabled={searching}
+                className="relative -translate-y-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-dh-red to-dh-red-dark shadow-lg shadow-dh-red/40 transition-all duration-300 hover:scale-110 hover:shadow-dh-red/60 active:scale-95 disabled:opacity-60 lightning-btn"
               >
                 <span className="text-2xl drop-shadow-lg text-white">⚡</span>
               </button>
@@ -106,7 +105,10 @@ const BottomNav = () => {
             <button
               key={item.id}
               id={`nav-${item.id}-btn`}
+              type="button"
               onClick={() => handleClick(item)}
+              aria-label={item.accessibleLabel}
+              aria-current={active ? 'page' : undefined}
               className="flex flex-col items-center justify-center gap-0.5 py-2 px-3 transition-all duration-200 group min-w-[52px]"
             >
               <div className={`transition-transform duration-200 ${active ? 'scale-110' : 'group-hover:scale-105'}`}>

@@ -98,8 +98,6 @@ mongoose.connect(MONGO_URI, {
   .then(() => console.log('MongoDB Connected successfully'))
   .catch((err) => console.error('MongoDB connection error:', err));
 
-const { startDecayCron } = require('./cron/castleDecayCron');
-
 // Socket.io Connection Handler
 io.on('connection', (socket) => {
   console.log(`User Connected: ${socket.id}`);
@@ -126,9 +124,6 @@ io.on('connection', (socket) => {
     }
   });
 });
-
-// Start Cron Jobs
-startDecayCron();
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {

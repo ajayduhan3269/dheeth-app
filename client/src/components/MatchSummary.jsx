@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LatexRenderer from './LatexRenderer';
 import { socket } from '../socket';
@@ -24,24 +24,31 @@ const Particles = ({ color = '#fbbf24', count = 12 }) => (
   </div>
 );
 
+const getOption = value => {
+  const option = typeof value === 'object' ? value?.selectedOption : value;
+  return typeof option === 'string' ? option.trim().toUpperCase() : '';
+};
+
 const MatchSummary = ({ summaryData, subject, matchPayload }) => {
   const navigate = useNavigate();
   const [savedQuestions, setSavedQuestions] = useState(new Set());
   const [rematchStatus, setRematchStatus] = useState('none');
   const [acceptedCount, setAcceptedCount] = useState(0);
   const [opponentRequestedRematch, setOpponentRequestedRematch] = useState(false);
+  const [rematchError, setRematchError] = useState(null);
   const [friendStatus, setFriendStatus] = useState('none');
   const [showConfetti, setShowConfetti] = useState(false);
+  const [showMissedOnly, setShowMissedOnly] = useState(false);
+  const reviewHeading = useRef(null);
+
+  useEffect(() => {
+    if (showMissedOnly) reviewHeading.current?.focus();
+  }, [showMissedOnly]);
 
   useEffect(() => {
     if (summaryData.winner === 'user') {
       setShowConfetti(true);
-      const c = summaryData.conquest;
-      if (c && typeof c === 'object' && c.type === 'captured') {
-        sounds.capture();
-      } else {
-        sounds.win();
-      }
+      sounds.win();
     } else if (summaryData.winner === 'opponent') {
       sounds.damage();
     }
@@ -76,16 +83,26 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
       }, 1500);
     };
 
+    const handleRematchFailed = (data) => {
+      setRematchStatus('none');
+      setAcceptedCount(0);
+      setOpponentRequestedRematch(false);
+      setRematchError(data?.message || 'Could not start the rematch. Try again.');
+    };
+
     socket.on('rematch_status', handleRematchStatus);
     socket.on('rematch_accepted', handleRematchAccepted);
+    socket.on('rematch_failed', handleRematchFailed);
 
     return () => {
       socket.off('rematch_status', handleRematchStatus);
       socket.off('rematch_accepted', handleRematchAccepted);
+      socket.off('rematch_failed', handleRematchFailed);
     };
   }, [navigate, matchPayload]);
 
   const handleRematch = () => {
+    setRematchError(null);
     setRematchStatus('waiting');
     socket.emit('request_rematch', { roomId: matchPayload.roomId });
   };
@@ -116,7 +133,19 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
     }
   };
 
-  const { winner, userStats, botStats, questionsReview, conquest } = summaryData;
+  const { winner, userStats, botStats, questionsReview = [] } = summaryData;
+  const reviewQuestions = questionsReview.map((question, index) => {
+    const correctOpt = getOption(question.correctOption);
+    const userOpt = getOption(question.userSelectedOption);
+    const oppOpt = getOption(question.opponentSelectedOption);
+    return {
+      question, index, correctOpt, userOpt, oppOpt,
+      isUserCorrect: Boolean(correctOpt && correctOpt === userOpt),
+      isOppCorrect: Boolean(correctOpt && correctOpt === oppOpt),
+    };
+  });
+  const missedQuestions = reviewQuestions.filter(item => !item.isUserCorrect);
+  const visibleQuestions = showMissedOnly ? missedQuestions : reviewQuestions;
 
   let bannerConfig = { gradient: 'from-dh-card to-dh-surface', text: 'Draw', textColor: 'text-dh-text', emoji: '🤝' };
   if (winner === 'user') {
@@ -258,23 +287,6 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
         </div>
       )}
 
-      {/* Conquest notification */}
-      {conquest && (() => {
-        const c = typeof conquest === 'string' ? { type: 'captured', stateName: conquest } : conquest;
-        const cfg = {
-          captured: { emoji: '🗺️', text: `You captured ${c.stateName}! 🏆`, cls: 'from-dh-green/20 to-dh-accent/20 border-dh-green/40', txt: 'text-dh-green' },
-          damaged: { emoji: '💥', text: `Siege successful! ${c.stateName}'s castle dropped to Lv${c.castleLevel}. Win again to capture it!`, cls: 'from-dh-yellow/20 to-dh-secondary/20 border-dh-yellow/40', txt: 'text-dh-yellow' },
-          shielded: { emoji: '🛡️', text: `${c.stateName} is under shield protection. Attack again once it expires!`, cls: 'from-dh-blue/20 to-dh-purple/20 border-dh-blue/40', txt: 'text-dh-blue' },
-        }[c.type];
-        if (!cfg) return null;
-        return (
-          <div className={`w-full mb-6 py-4 px-5 rounded-2xl bg-gradient-to-r ${cfg.cls} border text-center animate-pulse`}>
-            <span className="text-2xl mr-2">{cfg.emoji}</span>
-            <span className={`font-heading font-bold ${cfg.txt} text-lg`}>{cfg.text}</span>
-          </div>
-        );
-      })()}
-
       {/* Score Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div className="bg-dh-card/90 p-5 rounded-2xl border border-emerald-500/30 flex flex-col items-center backdrop-blur-md">
@@ -367,6 +379,22 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
           </span>
         </button>
 
+        {rematchError && <p role="status" className="text-center text-sm text-dh-red">{rematchError}</p>}
+
+        {missedQuestions.length > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              if (showMissedOnly) reviewHeading.current?.focus();
+              else setShowMissedOnly(true);
+            }}
+            aria-controls="match-review"
+            className="w-full rounded-2xl border border-dh-accent/40 bg-dh-accent/10 py-3 text-sm font-heading font-bold text-dh-accent-light transition-colors hover:bg-dh-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dh-accent active:scale-[0.98]"
+          >
+            Review missed ({missedQuestions.length})
+          </button>
+        )}
+
         <div className="flex gap-2.5">
           <button
             onClick={handleDashboard}
@@ -413,33 +441,35 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
       )}
 
       {/* Match Review Section */}
-      <div className="border-t border-dh-border pt-8">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg md:text-xl font-heading font-bold text-dh-text">Match Review</h3>
-          <span className="text-xs font-heading font-bold text-dh-text-muted">
-            {userStats.correctAnswers}/{questionsReview.length} Correct
-          </span>
+      <div id="match-review" className="border-t border-dh-border pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h3 ref={reviewHeading} tabIndex={-1} className="scroll-mt-4 text-lg md:text-xl font-heading font-bold text-dh-text">
+            {showMissedOnly ? 'Missed questions' : 'Match Review'}
+          </h3>
+          {showMissedOnly ? (
+            <button
+              type="button"
+              onClick={() => {
+                setShowMissedOnly(false);
+                reviewHeading.current?.focus();
+              }}
+              className="min-h-11 rounded-xl border border-slate-700 bg-dh-card/90 px-3 text-sm font-heading font-bold text-dh-text hover:border-dh-accent"
+            >
+              Show all questions
+            </button>
+          ) : (
+            <span className="text-xs font-heading font-bold text-dh-text-muted">
+              {userStats.correctAnswers}/{questionsReview.length} Correct
+            </span>
+          )}
         </div>
         <div className="space-y-4">
-          {questionsReview.map((q, idx) => {
-            const toOptionStr = (val) => {
-              if (!val) return '';
-              if (typeof val === 'string') return val;
-              if (typeof val === 'object' && val.selectedOption) return String(val.selectedOption);
-              return String(val);
-            };
-
-            const userOpt = toOptionStr(q.userSelectedOption);
-            const oppOpt = toOptionStr(q.opponentSelectedOption);
-            const correctOpt = toOptionStr(q.correctOption);
-
-            const isUserCorrect = Boolean(userOpt && correctOpt && userOpt.toLowerCase() === correctOpt.toLowerCase());
-            const isOppCorrect = Boolean(oppOpt && correctOpt && oppOpt.toLowerCase() === correctOpt.toLowerCase());
+          {visibleQuestions.map(({ question: q, index, correctOpt, userOpt, oppOpt, isUserCorrect, isOppCorrect }) => {
             const isSaved = savedQuestions.has(q.questionId || q.questionText);
 
             return (
               <div 
-                key={idx} 
+                key={index}
                 className={`rounded-2xl p-4 md:p-5 border transition-all backdrop-blur-md ${
                   q.isSwingQuestion 
                     ? 'bg-amber-950/20 border-amber-500/60 shadow-[0_0_20px_rgba(251,191,36,0.15)] relative' 
@@ -453,7 +483,7 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
                 )}
                 <div className="flex justify-between items-start gap-4 mb-3">
                   <div className="flex-1 min-w-0 text-sm md:text-base font-semibold text-dh-text">
-                    <span className="text-dh-text-muted mr-2 font-bold">{idx + 1}.</span>
+                    <span className="text-dh-text-muted mr-2 font-bold">{index + 1}.</span>
                     <LatexRenderer text={q.questionText} />
                   </div>
                   <button 
@@ -477,15 +507,15 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
                     const optLetter = key.toUpperCase();
                     let optClass = "bg-dh-surface/80 border-slate-700 text-dh-text-muted";
                     
-                    if (correctOpt && optLetter.toLowerCase() === correctOpt.toLowerCase()) {
+                    if (optLetter === correctOpt) {
                       optClass = "bg-emerald-500/10 border-emerald-500/50 text-emerald-300 font-heading font-bold";
-                    } else if (userOpt && optLetter.toLowerCase() === userOpt.toLowerCase() && !isUserCorrect) {
+                    } else if (optLetter === userOpt && !isUserCorrect) {
                       optClass = "bg-rose-500/10 border-rose-500/50 text-rose-300";
                     }
 
                     return (
                       <div key={key} className={`p-2.5 rounded-xl border flex items-center gap-2.5 text-xs ${optClass}`}>
-                        <div className={`w-6 h-6 rounded-lg flex items-center justify-center font-mono font-bold text-xs ${correctOpt && optLetter.toLowerCase() === correctOpt.toLowerCase() ? 'bg-emerald-400 text-slate-950' : 'bg-slate-700 text-dh-text-muted'}`}>
+                        <div className={`w-6 h-6 rounded-lg flex items-center justify-center font-mono font-bold text-xs ${optLetter === correctOpt ? 'bg-emerald-400 text-slate-950' : 'bg-slate-700 text-dh-text-muted'}`}>
                           {key}
                         </div>
                         <span className="flex-1 leading-snug"><LatexRenderer text={opt} /></span>

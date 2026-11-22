@@ -1,269 +1,217 @@
+const { randomUUID } = require('node:crypto');
 const Question = require('../models/Question');
 const User = require('../models/User');
-const { initializeMatch, startQuestionTimer } = require('./gameplay');
+const { initializeMatch, startQuestionTimer, hasActiveMatch } = require('./gameplay');
 const { botEngine } = require('../services/botEngine');
+const { publicQuestions } = require('../services/matchPayload');
 
-const queues = {};
+const BOT_WAIT_MS = 5000;
+const QUESTIONS_PER_MATCH = 5;
+const queues = new Map();
+const searchesByUser = new Map();
+const userIdOf = user => user.userId || user.id;
 
-const getQueueKey = (subject, mode) => `${subject}::${mode}`;
+function isCurrent(search) {
+  return search.socket.connected && searchesByUser.get(search.userId) === search;
+}
 
-async function startHumanMatch(io, p1, p2, subject, category) {
-  const roomId = `room_${Date.now()}`;
-  p1.socket.join(roomId);
-  p2.socket.join(roomId);
-  
-  p1.socket.activeRoomId = roomId;
-  p2.socket.activeRoomId = roomId;
+function leaveQueue(search) {
+  clearTimeout(search.botTimeout);
+  if (queues.get(search.queueKey) === search) queues.delete(search.queueKey);
+}
 
-  const mergedSeenIds = [...new Set([...(p1.user.seenIds || []), ...(p2.user.seenIds || [])])];
-  let questions = [];
+function clearSearch(search) {
+  if (!search) return;
+  leaveQueue(search);
+  if (searchesByUser.get(search.userId) === search) searchesByUser.delete(search.userId);
+}
 
-  // Stage 1: Try to fetch up to 5 unseen questions (subject + category + unseen filter)
-  let matchFilter = { subject, category };
-  if (mergedSeenIds.length > 0) {
-    matchFilter._id = { $nin: mergedSeenIds };
-  }
-  questions = await Question.aggregate([{ $match: matchFilter }, { $sample: { size: 5 } }]);
-
-  // Stage 2: Fill remaining slots with general pool questions (subject + category), excluding already selected
-  if (questions.length < 5) {
-    const selectedIds = questions.map(q => q._id);
-    const remainingCount = 5 - questions.length;
-    const additionalFilter = {
-      subject,
-      category,
-      _id: { $nin: selectedIds }
-    };
-    const additional = await Question.aggregate([
-      { $match: additionalFilter },
-      { $sample: { size: remainingCount } }
-    ]);
-    questions = [...questions, ...additional];
-  }
-
-  // Stage 3: Fill remaining slots with subject-only questions, excluding already selected
-  if (questions.length < 5) {
-    const selectedIds = questions.map(q => q._id);
-    const remainingCount = 5 - questions.length;
-    const additionalFilter = {
-      subject,
-      _id: { $nin: selectedIds }
-    };
-    const additional = await Question.aggregate([
-      { $match: additionalFilter },
-      { $sample: { size: remainingCount } }
-    ]);
-    questions = [...questions, ...additional];
-  }
-
-  if (questions.length === 0) {
-    io.to(p1.socketId).emit('error', { message: `Not enough questions found for ${subject}.` });
-    io.to(p2.socketId).emit('error', { message: `Not enough questions found for ${subject}.` });
-    return;
-  }
-
-  const basePayload = { roomId, subject, questions, isBotMatch: false, mode: category };
-  const p1Id = p1.user.userId || p1.user.id;
-  const p2Id = p2.user.userId || p2.user.id;
-
-  io.to(p1.socketId).emit('match_found', { 
-    ...basePayload, 
-    targetState: p1.targetState,
-    player: { id: p1Id, username: p1.user.username, avatarSeed: p1.user.avatarSeed, title: p1.user.title },
-    opponent: { id: p2Id, username: p2.user.username, avatarSeed: p2.user.avatarSeed, title: p2.user.title } 
+function notify(search, phase, message) {
+  search.socket.emit('matchmaking_status', {
+    requestId: search.requestId, phase, subject: search.subject, message
   });
+}
 
-  io.to(p2.socketId).emit('match_found', { 
-    ...basePayload, 
-    targetState: p2.targetState,
-    player: { id: p2Id, username: p2.user.username, avatarSeed: p2.user.avatarSeed, title: p2.user.title },
-    opponent: { id: p1Id, username: p1.user.username, avatarSeed: p1.user.avatarSeed, title: p1.user.title } 
-  });
+function failSearch(search, message) {
+  if (!isCurrent(search)) return;
+  clearSearch(search);
+  notify(search, 'failed', message);
+  if (search.requestId === undefined) search.socket.emit('error', { message });
+}
 
-  console.log(`[Match] Human vs Human started in ${roomId} (${category})`);
-  
-  initializeMatch(roomId, subject, questions, 
-    { socketId: p1.socketId, username: p1.user.username, userId: p1Id, avatarSeed: p1.user.avatarSeed, targetState: p1.targetState, eloRating: p1.user.eloRating || 1200 }, 
-    { socketId: p2.socketId, username: p2.user.username, userId: p2Id, avatarSeed: p2.user.avatarSeed, targetState: p2.targetState, eloRating: p2.user.eloRating || 1200 }, 
-    false);
+async function selectQuestions(subject, category, seenIds) {
+  const questions = await Question.aggregate([
+    { $match: { subject, category, _id: { $nin: seenIds } } },
+    { $sample: { size: QUESTIONS_PER_MATCH } }
+  ]);
+
+  // Repeat relevant questions if needed, using the existing subject-only fallback last.
+  for (const scope of [{ subject, category }, { subject }]) {
+    if (questions.length >= QUESTIONS_PER_MATCH) break;
+    const more = await Question.aggregate([
+      { $match: { ...scope, _id: { $nin: questions.map(question => question._id) } } },
+      { $sample: { size: QUESTIONS_PER_MATCH - questions.length } }
+    ]);
+    questions.push(...more);
+  }
+
+  return questions;
+}
+
+function profile(player) {
+  const { username, avatarSeed, title } = player.user;
+  return { id: userIdOf(player.user), username, avatarSeed, title };
+}
+
+function commitMatch(io, p1, p2, subject, category, questions) {
+  const isBotMatch = !p2.socket;
+  const roomId = (isBotMatch ? 'room_bot_' : 'room_') + randomUUID();
+
+  function enter(player) {
+    const { id, ...playerProfile } = profile(player);
+    if (player.socket) {
+      clearSearch(searchesByUser.get(String(id)));
+      player.socket.join(roomId);
+      player.socket.activeRoomId = roomId;
+    }
+    return {
+      ...playerProfile, userId: id, socketId: player.socketId,
+      targetState: player.targetState, eloRating: player.user.eloRating || 1200, archetype: player.user.archetype
+    };
+  }
+
+  initializeMatch(roomId, subject, questions, enter(p1), enter(p2), isBotMatch);
+  const base = { roomId, subject, questions: publicQuestions(questions), isBotMatch, mode: category };
+  for (const [player, opponent] of [[p1, p2], [p2, p1]]) {
+    player.socket?.emit('match_found', {
+      ...base, targetState: player.targetState, player: profile(player),
+      opponent: opponent.socket ? profile(opponent) : { ...opponent.user, isBot: true }
+    });
+  }
   setTimeout(() => startQuestionTimer(io, roomId), 3500);
 }
 
-async function processJoinQueue(io, socket, subject, category, targetState) {
-  console.log(`\n--- DEBUG: join_queue triggered for subject: ${subject}, mode: ${category}, targetState: ${targetState} ---`);
-  
-  const queueKey = getQueueKey(subject, category);
-  
-  if (!queues[queueKey]) queues[queueKey] = [];
+async function startHumanMatch(io, p1, p2, subject, category) {
+  const searches = [p1.search, p2.search].filter(Boolean);
+  const players = [p1, p2];
+  const error = message => {
+    if (searches.length) searches.forEach(search => failSearch(search, message));
+    else players.forEach(player => player.socket.emit('error', { message }));
+  };
 
-  const isAlreadyInQueue = queues[queueKey].some(p => p.socketId === socket.id);
-  if (isAlreadyInQueue) {
-    console.log(`[Queue] ${socket.user?.username} already in queue for ${queueKey}`);
-    return;
+  try {
+    const seenIds = [...(p1.user.seenIds || []), ...(p2.user.seenIds || [])];
+    const questions = await selectQuestions(subject, category, seenIds);
+
+    if (searches.some(search => !isCurrent(search)) || players.some(player => !player.socket.connected)) {
+      return error('The other player left the search. Try again.');
+    }
+    if (players.some(player => hasActiveMatch(userIdOf(player.user)))) {
+      return error('A player is already in a match. Try again.');
+    }
+    if (!questions.length) return error(`No questions found for ${subject}. Choose another subject or retry.`);
+    commitMatch(io, p1, p2, subject, category, questions);
+  } catch (err) {
+    console.error('Could not prepare human match:', err);
+    error('Could not start the match. Try again.');
   }
+}
 
-  const userId = socket.user.id || socket.user.userId;
-  const dbUser = await User.findById(userId);
-  const avatarSeed = dbUser?.equippedAvatar || dbUser?.avatarSeed || 'default-seed';
-  const title = dbUser?.title || 'Novice';
-  const eloRating = dbUser?.eloRating || 1200;
-  const seenIds = dbUser?.seenQuestions || [];
+async function startBotMatch(io, search, player) {
+  leaveQueue(search);
+  notify(search, 'starting_bot');
+  try {
+    const questions = await selectQuestions(search.subject, search.category, player.user.seenIds);
+    if (!isCurrent(search)) return;
+    if (hasActiveMatch(search.userId)) return failSearch(search, 'You already have an active match.');
+    if (!questions.length) return failSearch(search, `No questions found for ${search.subject}. Choose another subject or retry.`);
+    const bot = botEngine.generateBotProfile(player.user, search.subject, search.category);
+    commitMatch(io, player, { socketId: 'bot_socket_id', user: { ...bot, id: 'bot' } }, search.subject, search.category, questions);
+  } catch (err) {
+    console.error('Could not prepare bot match:', err);
+    failSearch(search, 'Could not start the bot match. Try again.');
+  }
+}
+
+async function queuePlayer(io, search, randomSubject) {
+  const { socket, userId, category } = search;
+  const user = await User.findById(userId);
+  if (!isCurrent(search)) return;
+
+  if (randomSubject) {
+    let subjects = await Question.distinct('subject', { category });
+    if (!isCurrent(search)) return;
+    if (!subjects.length) subjects = await Question.distinct('subject');
+    if (!isCurrent(search)) return;
+    if (!subjects.length) return failSearch(search, 'No subjects are ready for Quick Match.');
+    search.subject = subjects[Math.floor(Math.random() * subjects.length)];
+    socket.emit('quick_match_redirect', { subject: search.subject, mode: category });
+  }
 
   const player = {
     socketId: socket.id,
-    socket: socket,
-    targetState: targetState,
-    user: { ...socket.user, avatarSeed, title, eloRating, seenIds }
+    socket,
+    search,
+    targetState: search.targetState,
+    user: {
+      ...socket.user,
+      avatarSeed: user?.equippedAvatar || user?.avatarSeed || 'default-seed',
+      title: user?.title || 'Novice',
+      eloRating: user?.eloRating || 1200,
+      seenIds: user?.seenQuestions || []
+    }
   };
 
-  // Re-check AFTER the awaits above: two rapid join_queue emits (e.g. React
-  // StrictMode double-effect) can both pass the early check before either has
-  // pushed. Remove any stale entry for this socket OR this user so the queue
-  // can never contain the same person twice - which previously caused the
-  // server to match a player against themselves.
-  queues[queueKey] = queues[queueKey].filter(p => {
-    const pUid = p.user.userId || p.user.id;
-    const duplicate = p.socketId === socket.id || String(pUid) === String(userId);
-    if (duplicate && p.botTimeout) clearTimeout(p.botTimeout);
-    return !duplicate;
-  });
-
-  queues[queueKey].push(player);
-  console.log(`[Queue] ${socket.user?.username} joined ${queueKey}. Queue size: ${queues[queueKey].length}`);
-
-  // 1. CHECK FOR HUMAN VS HUMAN MATCH
-  if (queues[queueKey].length >= 2) {
-    const p1 = queues[queueKey].shift();
-    const p2 = queues[queueKey].shift();
-
-    if (p1.botTimeout) clearTimeout(p1.botTimeout);
-    if (p2.botTimeout) clearTimeout(p2.botTimeout);
-
-    await startHumanMatch(io, p1, p2, subject, category);
+  if (hasActiveMatch(userId)) return failSearch(search, 'You already have an active match.');
+  search.queueKey = JSON.stringify([category, search.subject]);
+  const waiting = queues.get(search.queueKey);
+  if (waiting && isCurrent(waiting)) {
+    leaveQueue(waiting);
+    notify(waiting, 'starting_match');
+    notify(search, 'starting_match');
+    await startHumanMatch(io, waiting.player, player, search.subject, category);
     return;
   }
 
-  // 2. SET UP BOT FALLBACK (5 Seconds)
-  player.botTimeout = setTimeout(async () => {
-    // If this exact entry was already removed (matched, cancelled, or replaced
-    // by a newer join), don't start a duplicate bot match.
-    if (!queues[queueKey].includes(player)) return;
-    queues[queueKey] = queues[queueKey].filter(p => p.socketId !== socket.id);
-    
-    const roomId = `room_bot_${Date.now()}`;
-    socket.join(roomId);
-    socket.activeRoomId = roomId;
-
-    // Try 3 levels of fallback for question fetching incrementally
-    let questions = [];
-
-    // Stage 1: Try to fetch up to 5 unseen questions (subject + category + unseen filter)
-    let matchFilter = { subject, category };
-    const seenIds = player.user.seenIds || [];
-    if (seenIds.length > 0) {
-      matchFilter._id = { $nin: seenIds };
-    }
-    questions = await Question.aggregate([{ $match: matchFilter }, { $sample: { size: 5 } }]);
-
-    // Stage 2: Fill remaining slots with general pool questions (subject + category), excluding already selected
-    if (questions.length < 5) {
-      const selectedIds = questions.map(q => q._id);
-      const remainingCount = 5 - questions.length;
-      const additionalFilter = {
-        subject,
-        category,
-        _id: { $nin: selectedIds }
-      };
-      const additional = await Question.aggregate([
-        { $match: additionalFilter },
-        { $sample: { size: remainingCount } }
-      ]);
-      questions = [...questions, ...additional];
-    }
-
-    // Stage 3: Fill remaining slots with subject-only questions, excluding already selected
-    if (questions.length < 5) {
-      const selectedIds = questions.map(q => q._id);
-      const remainingCount = 5 - questions.length;
-      const additionalFilter = {
-        subject,
-        _id: { $nin: selectedIds }
-      };
-      const additional = await Question.aggregate([
-        { $match: additionalFilter },
-        { $sample: { size: remainingCount } }
-      ]);
-      questions = [...questions, ...additional];
-    }
-
-    if (questions.length === 0) {
-      return socket.emit('error', { message: `Not enough questions found for ${subject}.` });
-    }
-
-    const pId = socket.user.userId || socket.user.id;
-    const botProfile = botEngine.generateBotProfile(player.user, subject, category);
-
-    const matchPayload = {
-      roomId,
-      subject,
-      questions,
-      isBotMatch: true,
-      mode: category,
-      targetState: player.targetState,
-      player: { id: pId, username: socket.user.username, avatarSeed: player.user.avatarSeed, title: player.user.title },
-      opponent: { 
-        id: "bot", 
-        username: botProfile.username, 
-        avatarSeed: botProfile.avatarSeed, 
-        title: botProfile.title,
-        eloRating: botProfile.eloRating,
-        archetype: botProfile.archetype,
-        isBot: true 
-      } 
-    };
-
-    io.to(roomId).emit('match_found', matchPayload);
-    console.log(`[Match] Human vs Bot started for ${socket.user.username} vs ${botProfile.username} (${category}, ELO: ${botProfile.eloRating}, Archetype: ${botProfile.archetype})`);
-    
-    initializeMatch(roomId, subject, questions, 
-      { socketId: socket.id, username: socket.user.username, userId: pId, avatarSeed: player.user.avatarSeed, targetState: player.targetState, eloRating: player.user.eloRating || 1200 }, 
-      { socketId: "bot_socket_id", username: botProfile.username, userId: "bot", avatarSeed: botProfile.avatarSeed, title: botProfile.title, eloRating: botProfile.eloRating, archetype: botProfile.archetype }, 
-      true);
-    setTimeout(() => startQuestionTimer(io, roomId), 3500);
-  }, 10000);
+  if (waiting) clearSearch(waiting);
+  search.player = player;
+  queues.set(search.queueKey, search);
+  notify(search, 'searching');
+  search.botTimeout = setTimeout(() => {
+    if (isCurrent(search)) void startBotMatch(io, search, player);
+  }, BOT_WAIT_MS);
 }
 
 const handleMatchmaking = (io, socket) => {
-  socket.on('join_queue', async ({ subject, mode, targetState }, ack) => {
-    console.log(`[Matchmaking] join_queue received: subject=${subject}, mode=${mode}, targetState=${targetState}, socket.id=${socket.id}`);
-    try {
-      await processJoinQueue(io, socket, subject, mode || 'tech', targetState);
-      if (typeof ack === 'function') ack({ ok: true });
-    } catch (err) {
-      console.error('Matchmaking error:', err);
-      socket.emit('error', { message: 'Matchmaking failed. Please try again.' });
-      if (typeof ack === 'function') ack({ ok: false, error: err.message });
-    }
-  });
+  const userId = String(userIdOf(socket.user));
 
-  socket.on('quick_match', async ({ mode }) => {
-    try {
-      const category = mode || 'tech';
-      let subjects = await Question.distinct('subject', { category });
-      if (subjects.length === 0) {
-        subjects = await Question.distinct('subject');
-      }
-      if (subjects.length === 0) {
-        return socket.emit('error', { message: 'No subjects found.' });
-      }
-      const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
-      socket.emit('quick_match_redirect', { subject: randomSubject, mode: category });
-      await processJoinQueue(io, socket, randomSubject, category);
-    } catch (err) {
-      console.error('Quick match error:', err);
-      socket.emit('error', { message: 'Quick match failed. Please try again.' });
+  function start({ subject, mode = 'tech', targetState, requestId } = {}, ack, randomSubject) {
+    const reply = typeof ack === 'function' ? ack : () => {};
+    if (!['tech', 'gs'].includes(mode) || (!randomSubject && (typeof subject !== 'string' || !subject.trim()))) {
+      const message = 'Select a subject from Civil Engineering or General Studies.';
+      reply({ ok: false, message });
+      if (requestId === undefined) socket.emit('error', { message });
+      return;
     }
-  });
+
+    const previous = searchesByUser.get(userId);
+    if (previous?.socket === socket && requestId !== undefined && previous.requestId === requestId) {
+      reply({ ok: true });
+      return;
+    }
+    if (previous && previous.socket !== socket) failSearch(previous, 'Search continued in another tab.');
+    clearSearch(previous);
+    const search = { socket, userId, requestId, subject, targetState, category: mode };
+    searchesByUser.set(userId, search);
+    reply({ ok: true });
+    queuePlayer(io, search, randomSubject).catch(err => {
+      console.error('Matchmaking search failed:', err);
+      failSearch(search, 'Could not search for a match. Try again.');
+    });
+  }
+
+  socket.on('join_queue', (options, ack) => start(options, ack, false));
+  socket.on('quick_match', (options, ack) => start(options, ack, true));
 
   socket.on('send_match_request', ({ friendId, subject, mode }) => {
     const friendSocketId = global.connectedUsers?.get(friendId);
@@ -322,26 +270,13 @@ const handleMatchmaking = (io, socket) => {
     }
   });
 
-  socket.on('cancel_search', () => {
-    console.log(`[Queue] ${socket.user?.username} cancelled search`);
-    for (const key in queues) {
-      const before = queues[key].length;
-      queues[key] = queues[key].filter(p => p.socketId !== socket.id);
-      if (before !== queues[key].length) {
-        console.log(`[Queue] ${socket.user?.username} removed from ${key}`);
-      }
-    }
-  });
+  function cancel({ requestId } = {}) {
+    const search = searchesByUser.get(userId);
+    if (search?.socket === socket && (requestId === undefined || search.requestId === requestId)) clearSearch(search);
+  }
 
-  socket.on('disconnect', () => {
-    for (const key in queues) {
-      const before = queues[key].length;
-      queues[key] = queues[key].filter(p => p.socketId !== socket.id);
-      if (before !== queues[key].length) {
-        console.log(`[Queue] ${socket.user?.username} removed from ${key}`);
-      }
-    }
-  });
+  socket.on('cancel_search', cancel);
+  socket.on('disconnect', () => cancel());
 };
 
 module.exports = { handleMatchmaking };

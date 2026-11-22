@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
 import { sounds } from '../utils/sound';
-import BottomNav from '../components/BottomNav';
 
 const CircularMasteryDial = ({ percentage, size = 110, strokeWidth = 9 }) => {
   const pct = Math.min(Math.max(percentage, 0), 100);
@@ -75,7 +74,7 @@ const MistakeNotebookPage = () => {
   });
 
   return (
-    <div className="min-h-screen bg-dh-bg text-dh-text flex flex-col pb-24">
+    <div className="min-h-screen bg-dh-bg text-dh-text flex flex-col">
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 pt-6 space-y-6">
         {/* Page Title & Intro */}
         <div className="flex items-center justify-between">
@@ -252,8 +251,6 @@ const MistakeNotebookPage = () => {
           )}
         </div>
       </main>
-
-      <BottomNav />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { socket } from '../socket';
 import LatexRenderer from './LatexRenderer';
@@ -9,53 +9,45 @@ import api, { getAvatarUrl } from '../api';
 import { sounds } from '../utils/sound';
 import { playReactionSound, getSoundTypeForEmoji } from '../utils/audioFx';
 
+const getOptionLetter = value => typeof value === 'string' ? value.trim().toUpperCase() || null : null;
+
+function getMatchState(payload, pId, oId) {
+  const currentIndex = payload.currentQuestionIndex ?? 0;
+  const player = payload.players?.[pId];
+  const opponent = payload.players?.[oId];
+  const roundReveal = payload.roundReveal?.questionIndex === currentIndex ? payload.roundReveal : null;
+  const selectedOption = getOptionLetter(payload.myAnswer?.selectedOption ?? roundReveal?.answers?.[pId]);
+
+  return {
+    currentIndex,
+    phase: payload.waitingForHost ? 'waiting_host' : payload.matchPhase || 'intro',
+    questionEndsAt: payload.questionEndsAt || 0,
+    playerScore: player?.score || 0,
+    playerCorrectCount: player?.correctAnswers || 0,
+    playerStreak: player?.currentStreak || 0,
+    opponentScore: opponent?.score || 0,
+    opponentCorrectCount: opponent?.correctAnswers || 0,
+    opponentConnected: opponent?.connected ?? true,
+    selectedOption,
+    feedbackState: payload.myAnswer ? (payload.myAnswer.isCorrect ? 'correct' : 'wrong') : null,
+    roundReveal,
+  };
+}
+
 const MatchScreen = ({ matchPayload }) => {
   const navigate = useNavigate();
   const pId = matchPayload.player.id;
   const oId = matchPayload.opponent.id;
+  const roomId = matchPayload.roomId;
+  const initial = getMatchState(matchPayload, pId, oId);
 
-  const getOptionLetter = (ans) => {
-    if (!ans) return null;
-    if (typeof ans === 'string') return ans.toUpperCase();
-    if (typeof ans === 'object' && ans.selectedOption) return String(ans.selectedOption).toUpperCase();
-    return null;
-  };
-
-  const extractInitial = (payload) => {
-    const qIndex = payload.currentQuestionIndex || 0;
-    const pData = payload.players?.[pId];
-    const oData = payload.players?.[oId];
-    const myAnswer = pData?.hasAnswered ? getOptionLetter(pData?.answers?.[qIndex]) : null;
-    const oppAnswer = oData?.hasAnswered ? getOptionLetter(oData?.answers?.[qIndex]) : null;
-    const timeUp = payload.questionEndsAt && Date.now() >= payload.questionEndsAt;
-    const bothAnswered = Boolean(pData?.hasAnswered && oData?.hasAnswered);
-    const isRevealed = Boolean((timeUp && pData?.hasAnswered) || bothAnswered);
-    const correctOpt = payload.questions?.[qIndex]?.correctOption?.toUpperCase();
-    
-    return {
-      currentIndex: qIndex,
-      questionEndsAt: payload.questionEndsAt || 0,
-      playerScore: pData?.score || 0,
-      playerCorrectCount: pData?.correctAnswers || 0,
-      playerStreak: pData?.currentStreak || 0,
-      opponentScore: oData?.score || 0,
-      opponentCorrectCount: oData?.correctAnswers || 0,
-      opponentConnected: oData?.connected ?? true,
-      selectedOption: myAnswer,
-      feedbackState: isRevealed ? (myAnswer === correctOpt ? 'correct' : 'wrong') : null,
-      correctOption: isRevealed ? correctOpt : null,
-      opponentSelected: isRevealed ? oppAnswer : null
-    };
-  };
-
-  const initial = extractInitial(matchPayload);
-
-  const [matchPhase, setMatchPhase] = useState(matchPayload.waitingForHost ? 'waiting_host' : (matchPayload.matchPhase || 'intro'));
+  const [matchPhase, setMatchPhase] = useState(initial.phase);
   const [standbySecondsLeft, setStandbySecondsLeft] = useState(150);
   const [secondsPerQ, setSecondsPerQ] = useState(Number(matchPayload.secondsPerQ) || 20);
-  const [timeLeft, setTimeLeft] = useState(Number(matchPayload.secondsPerQ) || 20);
+  const [timeLeft, setTimeLeft] = useState(initial.phase === 'revealed' ? 0 : Number(matchPayload.secondsPerQ) || 20);
   const [questionEndsAt, setQuestionEndsAt] = useState(initial.questionEndsAt);
   const [currentIndex, setCurrentIndex] = useState(initial.currentIndex);
+  const currentRoundRef = useRef(initial.currentIndex);
   
   const [playerScore, setPlayerScore] = useState(initial.playerScore);
   const [playerCorrectCount, setPlayerCorrectCount] = useState(initial.playerCorrectCount);
@@ -64,6 +56,8 @@ const MatchScreen = ({ matchPayload }) => {
   const [opponentConnected, setOpponentConnected] = useState(initial.opponentConnected);
 
   const [selectedOption, setSelectedOption] = useState(initial.selectedOption);
+  const pendingAnswerRef = useRef(null);
+  const [answerError, setAnswerError] = useState(null);
   const [isMatchOver, setIsMatchOver] = useState(false);
   const [summaryData, setSummaryData] = useState(null);
   const [activeReactions, setActiveReactions] = useState([]);
@@ -77,12 +71,10 @@ const MatchScreen = ({ matchPayload }) => {
   const lastReactionTimeRef = useRef(0);
   const [playerStreak, setPlayerStreak] = useState(initial.playerStreak);
   const [feedbackState, setFeedbackState] = useState(initial.feedbackState);
-  const [correctOption, setCorrectOption] = useState(initial.correctOption);
-  const [opponentSelected, setOpponentSelected] = useState(initial.opponentSelected);
+  const [roundReveal, setRoundReveal] = useState(initial.roundReveal);
   const [showLightning, setShowLightning] = useState(false);
   const [vibrate, setVibrate] = useState(false);
   const [scoreDiff, setScoreDiff] = useState(null);
-  const prevScoreRef = useRef(initial.playerScore);
   const [savedMatchQuestions, setSavedMatchQuestions] = useState(new Set());
 
   // EMP Disruptor Power-Up States
@@ -90,25 +82,39 @@ const MatchScreen = ({ matchPayload }) => {
   const [isActivatingPowerup, setIsActivatingPowerup] = useState(false);
   const [eliminatedOptions, setEliminatedOptions] = useState([]);
 
-  useEffect(() => {
-    socket.emit('match:sync', (response) => {
-      if (response && response.ok) {
-        const updated = extractInitial(response);
-        setCurrentIndex(updated.currentIndex);
-        if (updated.questionEndsAt) setQuestionEndsAt(updated.questionEndsAt);
-        setPlayerScore(updated.playerScore);
-        setPlayerCorrectCount(updated.playerCorrectCount);
-        setPlayerStreak(updated.playerStreak);
-        setOpponentScore(updated.opponentScore);
-        setOpponentCorrectCount(updated.opponentCorrectCount);
-        setOpponentConnected(updated.opponentConnected);
-        setSelectedOption(updated.selectedOption);
-        setFeedbackState(updated.feedbackState);
-        setCorrectOption(updated.correctOption);
-        setOpponentSelected(updated.opponentSelected);
+  const syncMatch = useCallback(() => {
+    socket.timeout(5000).emit('match:sync', (error, response) => {
+      if (error || !response?.ok || response.matchId !== roomId) return;
+      const updated = getMatchState(response, pId, oId);
+      if (updated.currentIndex < currentRoundRef.current) return;
+
+      if (updated.currentIndex > currentRoundRef.current) {
+        setEliminatedOptions([]);
       }
+      const awaitingAnswer = pendingAnswerRef.current?.questionIndex === updated.currentIndex
+        && updated.phase === 'active' && !updated.selectedOption;
+      currentRoundRef.current = updated.currentIndex;
+      if (!awaitingAnswer) {
+        pendingAnswerRef.current = null;
+        setSelectedOption(updated.selectedOption);
+      }
+      setCurrentIndex(updated.currentIndex);
+      setQuestionEndsAt(updated.questionEndsAt);
+      setMatchPhase(updated.phase);
+      if (response.secondsPerQ) setSecondsPerQ(Number(response.secondsPerQ));
+      if (updated.phase === 'revealed') setTimeLeft(0);
+      setPlayerScore(updated.playerScore);
+      setPlayerCorrectCount(updated.playerCorrectCount);
+      setPlayerStreak(updated.playerStreak);
+      setOpponentScore(updated.opponentScore);
+      setOpponentCorrectCount(updated.opponentCorrectCount);
+      setOpponentConnected(updated.opponentConnected);
+      setFeedbackState(updated.feedbackState);
+      setRoundReveal(updated.roundReveal);
+      setPowerupSlot(response.myPowerupSlot || null);
+      if (updated.selectedOption || updated.roundReveal) setAnswerError(null);
     });
-  }, [matchPayload.roomId]);
+  }, [roomId, pId, oId]);
 
   useEffect(() => {
     if (matchPhase === 'waiting_host') {
@@ -119,22 +125,13 @@ const MatchScreen = ({ matchPayload }) => {
     }
   }, [matchPhase]);
 
-  useEffect(() => {
-    if (matchPhase === 'intro') {
-      const introTimer = setTimeout(() => {
-        setMatchPhase('active');
-      }, 2500);
-      return () => clearTimeout(introTimer);
-    }
-  }, [matchPhase]);
-
   // Local timer based on absolute end time
   useEffect(() => {
     if (matchPhase !== 'active' || !questionEndsAt) return;
     
     const tick = () => {
       const now = Date.now();
-      const remaining = Math.max(0, Math.round((questionEndsAt - now) / 1000));
+      const remaining = Math.max(0, Math.ceil((questionEndsAt - now) / 1000));
       setTimeLeft(prev => {
         if (prev > 5 && remaining <= 5 && remaining > 0) sounds.tick();
         return remaining;
@@ -147,127 +144,118 @@ const MatchScreen = ({ matchPayload }) => {
   }, [questionEndsAt, matchPhase]);
 
   useEffect(() => {
-    socket.on('timer_sync', (data) => {
-      if (data.secondsPerQ) setSecondsPerQ(Number(data.secondsPerQ));
-      setQuestionEndsAt(data.questionEndsAt);
-      setCurrentIndex((prevIdx) => {
-        if (prevIdx === 0) {
-          setSelectedOption(null);
-          setFeedbackState(null);
-          setCorrectOption(null);
-          setOpponentSelected(null);
-          setEliminatedOptions([]);
-        }
-        return prevIdx;
-      });
-    });
-
-    socket.on('player:connection', (data) => {
-      if (data.userId === matchPayload.opponent.id || data.userId === 'bot') {
-        setOpponentConnected(data.connected);
-      }
-    });
-
-    socket.on('score_update', (data) => {
-      const me = data.players[matchPayload.player.id];
-      const opp = data.players[matchPayload.opponent.id] || Object.values(data.players).find(p => p.userId !== matchPayload.player.id);
-      if (me) {
-        setPlayerScore(me.score);
-        setPlayerCorrectCount(me.correctAnswers || 0);
-        prevScoreRef.current = me.score;
-      }
-      if (opp) {
-        setOpponentScore(opp.score);
-        setOpponentCorrectCount(opp.correctAnswers || 0);
-      }
-    });
-
-    socket.on('answer_result', (data) => {
-      setFeedbackState(data.isCorrect ? 'correct' : 'wrong');
-      setCorrectOption(data.correctOption?.toUpperCase());
-      setPlayerStreak(prev => (data.isCorrect ? prev + 1 : 0));
-      if (data.isCorrect) {
-        sounds.correct();
-        const newKey = Date.now();
-        const scoreVal = data.scoreGained || (data.breakdown ? data.breakdown.total : 100);
-        setScoreDiff({ value: scoreVal, breakdown: data.breakdown, key: newKey });
-        setTimeout(() => {
-          setScoreDiff(prev => (prev && prev.key === newKey ? null : prev));
-        }, 2200);
-      } else {
-        sounds.wrong();
-        setVibrate(true);
-        setTimeout(() => setVibrate(false), 500);
-      }
-    });
-
-    socket.on('reveal_answers', (data) => {
-      setCorrectOption(data.correctOption?.toUpperCase() || null);
-      const opponentData = Object.values(data.players).find(p => p.userId === matchPayload.opponent.id);
-      setOpponentSelected(getOptionLetter(opponentData?.answers?.[data.questionIndex]));
-    });
-
-    socket.on('match_over', (data) => {
-      setIsMatchOver(true);
-      setSummaryData(data);
-    });
-
-    socket.on('next_question', (data) => {
-      setCurrentIndex(data.questionIndex);
-      if (data.questionEndsAt) setQuestionEndsAt(data.questionEndsAt);
+    function openRound(questionIndex) {
+      if (questionIndex <= currentRoundRef.current) return;
+      currentRoundRef.current = questionIndex;
+      pendingAnswerRef.current = null;
+      setCurrentIndex(questionIndex);
       setSelectedOption(null);
       setFeedbackState(null);
-      setCorrectOption(null);
-      setOpponentSelected(null);
+      setRoundReveal(null);
+      setAnswerError(null);
       setEliminatedOptions([]);
-    });
+    }
 
-    socket.on('receive_reaction', (data) => {
-      if (mutedReactions || !data?.emoji) return;
-      const id = Date.now() + Math.random();
-      setActiveReactions(prev => [...prev.slice(-4), { emoji: data.emoji, id, isSelf: false }]);
-      playReactionSound(getSoundTypeForEmoji(data.emoji));
-      setTimeout(() => setActiveReactions(prev => prev.filter(r => r.id !== id)), 2200);
-    });
-
-    // EMP Power-up socket events
-    socket.on('powerup:charge_update', (data) => {
-      setPowerupSlot(data.slot || null);
-      if (data.slot) sounds.streak?.();
-    });
-
-    socket.on('powerup:effect_applied', (data) => {
-      if (data.type === 'EMP' && data.eliminatedOptionIds) {
-        setEliminatedOptions(data.eliminatedOptionIds.map(x => x.toUpperCase()));
-        sounds.capture?.();
+    function updateScores(players) {
+      const player = players?.[pId];
+      const opponent = players?.[oId];
+      if (player) {
+        setPlayerScore(player.score);
+        setPlayerCorrectCount(player.correctAnswers || 0);
       }
-    });
+      if (opponent) {
+        setOpponentScore(opponent.score);
+        setOpponentCorrectCount(opponent.correctAnswers || 0);
+      }
+    }
 
-    socket.on('duel:both_connected', () => {
-      sounds.success?.();
-      setMatchPhase('intro');
-    });
-
-    socket.on('duel:host_timeout', (data) => {
-      alert(data?.message || 'Challenge standby expired.');
-      navigate('/dashboard');
-    });
-
-    return () => {
-      socket.off('timer_sync');
-      socket.off('player:connection');
-      socket.off('score_update');
-      socket.off('answer_result');
-      socket.off('reveal_answers');
-      socket.off('match_over');
-      socket.off('next_question');
-      socket.off('receive_reaction');
-      socket.off('powerup:charge_update');
-      socket.off('powerup:effect_applied');
-      socket.off('duel:both_connected');
-      socket.off('duel:host_timeout');
+    const handlers = {
+      timer_sync(data) {
+        if (data.questionIndex < currentRoundRef.current) return;
+        openRound(data.questionIndex);
+        if (data.secondsPerQ) setSecondsPerQ(Number(data.secondsPerQ));
+        setQuestionEndsAt(data.questionEndsAt);
+        setMatchPhase('active');
+      },
+      'player:connection'(data) {
+        if (data.userId === oId || data.userId === 'bot') setOpponentConnected(data.connected);
+      },
+      score_update(data) {
+        if (data.questionIndex === currentRoundRef.current) updateScores(data.players);
+      },
+      answer_result(data) {
+        if (data.questionIndex !== currentRoundRef.current) return;
+        pendingAnswerRef.current = null;
+        setSelectedOption(getOptionLetter(data.selectedOption));
+        setAnswerError(null);
+        setFeedbackState(data.isCorrect ? 'correct' : 'wrong');
+        setPlayerStreak(prev => (data.isCorrect ? prev + 1 : 0));
+        if (data.isCorrect) {
+          sounds.correct();
+          const key = Date.now();
+          const value = data.scoreGained || data.breakdown?.total || 100;
+          setScoreDiff({ value, breakdown: data.breakdown, key });
+          setTimeout(() => setScoreDiff(prev => (prev?.key === key ? null : prev)), 2200);
+        } else {
+          sounds.wrong();
+          setVibrate(true);
+          setTimeout(() => setVibrate(false), 500);
+        }
+      },
+      reveal_answers(data) {
+        if (data.questionIndex !== currentRoundRef.current) return;
+        pendingAnswerRef.current = null;
+        setAnswerError(null);
+        setSelectedOption(getOptionLetter(data.answers?.[pId]));
+        setRoundReveal(data);
+        setMatchPhase('revealed');
+        setTimeLeft(0);
+        updateScores(data.players);
+      },
+      match_over(data) {
+        setIsMatchOver(true);
+        setSummaryData(data);
+      },
+      next_question(data) {
+        if (data.questionIndex <= currentRoundRef.current) return;
+        openRound(data.questionIndex);
+        setQuestionEndsAt(0);
+      },
+      receive_reaction(data) {
+        if (mutedReactions || !data?.emoji) return;
+        const id = Date.now() + Math.random();
+        setActiveReactions(prev => [...prev.slice(-4), { emoji: data.emoji, id, isSelf: false }]);
+        playReactionSound(getSoundTypeForEmoji(data.emoji));
+        setTimeout(() => setActiveReactions(prev => prev.filter(r => r.id !== id)), 2200);
+      },
+      'powerup:charge_update'(data) {
+        setPowerupSlot(data.slot || null);
+        if (data.slot) sounds.streak?.();
+      },
+      'powerup:effect_applied'(data) {
+        if (data.type === 'EMP' && data.eliminatedOptionIds) {
+          setEliminatedOptions(data.eliminatedOptionIds.map(x => x.toUpperCase()));
+          sounds.capture?.();
+        }
+      },
+      'duel:both_connected'() {
+        sounds.success?.();
+        setMatchPhase('intro');
+      },
+      'duel:host_timeout'(data) {
+        alert(data?.message || 'Challenge standby expired.');
+        navigate('/dashboard');
+      },
     };
-  }, [matchPayload, pId]);
+
+    const listeners = Object.entries(handlers);
+    listeners.forEach(([event, handler]) => socket.on(event, handler));
+    return () => listeners.forEach(([event, handler]) => socket.off(event, handler));
+  }, [mutedReactions, navigate, pId, oId]);
+
+  useEffect(() => {
+    syncMatch();
+  }, [syncMatch]);
 
   useEffect(() => {
     // Lightning strike on every 3-answer streak (3, 6, 9...)
@@ -280,9 +268,23 @@ const MatchScreen = ({ matchPayload }) => {
   }, [playerStreak]);
 
   const handleAnswer = (option) => {
-    if (selectedOption) return;
+    if (selectedOption || pendingAnswerRef.current || matchPhase !== 'active' || !questionEndsAt || currentIndex !== currentRoundRef.current) return;
+    if (!socket.connected) {
+      setAnswerError('Connection lost. Try again when you’re connected.');
+      return;
+    }
+    const pendingAnswer = { roomId, selectedOption: option, questionIndex: currentIndex };
+    pendingAnswerRef.current = pendingAnswer;
+    setAnswerError(null);
     setSelectedOption(option);
-    socket.emit('submit_answer', { roomId: matchPayload.roomId, selectedOption: option });
+    socket.timeout(5000).emit('submit_answer', pendingAnswer, (error, reply) => {
+      if (pendingAnswerRef.current !== pendingAnswer) return;
+      pendingAnswerRef.current = null;
+      if (!error && reply?.ok) return;
+      setSelectedOption(null);
+      setAnswerError(reply?.message || 'Could not confirm your answer. Try again.');
+      syncMatch();
+    });
   };
 
   const sendReaction = (emoji) => {
@@ -320,14 +322,14 @@ const MatchScreen = ({ matchPayload }) => {
 
   const handleSaveMatchQuestion = async (q) => {
     const key = q._id || q.questionId || q.questionText;
-    if (savedMatchQuestions.has(key)) return;
+    if (!roundReveal?.correctOption || savedMatchQuestions.has(key)) return;
     try {
       await api.post('/api/bookmarks', {
         questionId: q._id || q.questionId,
         questionText: q.questionText,
         options: q.options,
-        correctOption: q.correctOption,
-        explanation: q.explanation || q.solution || '',
+        correctOption: roundReveal.correctOption,
+        explanation: roundReveal.explanation || '',
         subject: matchPayload.subject || ''
       });
       setSavedMatchQuestions(prev => {
@@ -344,8 +346,12 @@ const MatchScreen = ({ matchPayload }) => {
     return <MatchSummary summaryData={summaryData} subject={matchPayload.subject} matchPayload={matchPayload} />;
   }
 
-  const totalQuestions = matchPayload.questions.length;
-  const currentQ = matchPayload.questions[currentIndex];
+  const totalQuestions = matchPayload.questions?.length || 0;
+  const currentQ = matchPayload.questions?.[currentIndex];
+  const showRound = Boolean(currentQ && (matchPhase === 'active' || matchPhase === 'revealed'));
+  const correctOption = getOptionLetter(roundReveal?.correctOption);
+  const opponentSelected = getOptionLetter(roundReveal?.answers?.[oId]);
+  const answerLocked = Boolean(selectedOption || matchPhase !== 'active' || !questionEndsAt || roundReveal);
   const timerPercent = (timeLeft / (secondsPerQ || 20)) * 100;
   const playerAvatar = getAvatarUrl(matchPayload.player.avatarSeed || matchPayload.player.username);
   const opponentAvatar = getAvatarUrl(matchPayload.opponent.avatarSeed || matchPayload.opponent.username);
@@ -451,14 +457,14 @@ const MatchScreen = ({ matchPayload }) => {
               </div>
             </div>
             <div className="text-dh-accent text-lg font-heading font-bold animate-pulse">
-              {matchPayload.isDuel ? '⚔️ DUEL COMMENCING!' : 'MATCH FOUND!'}
+              {matchPayload.isDuel ? '⚔️ DUEL COMMENCING!' : matchPayload.isBotMatch ? 'BOT MATCH FOUND!' : 'MATCH FOUND!'}
             </div>
           </div>
         </div>
       )}
 
       {/* Active Match - QuizUp Style */}
-      {matchPhase === 'active' && (
+      {showRound && (
         <div className="min-h-screen w-full bg-dh-black flex flex-col font-sans text-white relative overflow-hidden">
           
           {/* Vertical Score Progress Bars (Left and Right edges) */}
@@ -658,7 +664,7 @@ const MatchScreen = ({ matchPayload }) => {
                     </div>
 
                     {/* Bookmark button — appears after answer reveal */}
-                    {feedbackState && (
+                    {roundReveal && correctOption && (
                       <button
                         onClick={() => handleSaveMatchQuestion(currentQ)}
                         disabled={savedMatchQuestions.has(currentQ._id || currentQ.questionId || currentQ.questionText)}
@@ -687,7 +693,7 @@ const MatchScreen = ({ matchPayload }) => {
                       OPTIONS GRID (QuizUp Tactile 2x2 Layout)
                       ========================================= */}
                   <div className="relative w-full max-w-3xl md:max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-4.5 pb-3">
-                    {Object.entries(currentQ.options).map(([key, value]) => {
+                    {Object.entries(currentQ.options || {}).map(([key, value]) => {
                       const keyUpper = key.toUpperCase();
                       const isCorrect = keyUpper === correctOption;
                       const isPlayerSelected = keyUpper === selectedOption;
@@ -696,7 +702,7 @@ const MatchScreen = ({ matchPayload }) => {
 
                       let styleClasses = "bg-white text-slate-950 border-b-[5px] border-slate-300 hover:border-slate-400 hover:bg-slate-50";
                       
-                      if (feedbackState) { // Revealed
+                      if (roundReveal) {
                         if (isCorrect) {
                            styleClasses = "bg-dh-accent text-slate-950 border-b-[5px] border-emerald-700 font-black shadow-[0_0_30px_rgba(0,230,118,0.7)] animate-pop-in";
                         } else if (isPlayerSelected) {
@@ -708,7 +714,11 @@ const MatchScreen = ({ matchPayload }) => {
                         }
                       } else { // Not revealed
                         if (isPlayerSelected) {
-                          styleClasses = "bg-dh-accent text-slate-950 border-b-[5px] border-emerald-700 font-black shadow-[0_0_25px_rgba(0,230,118,0.5)]";
+                          styleClasses = feedbackState === 'correct'
+                            ? "bg-dh-accent text-slate-950 border-b-[5px] border-emerald-700 font-black shadow-[0_0_25px_rgba(0,230,118,0.5)]"
+                            : feedbackState === 'wrong'
+                            ? "bg-dh-red text-white border-b-[5px] border-rose-800 font-black"
+                            : "bg-sky-100 text-slate-950 border-b-[5px] border-sky-500 font-black";
                         } else if (isEliminated) {
                           styleClasses = "bg-slate-900/60 text-slate-500 line-through border-2 border-dashed border-cyan-500/40 cursor-not-allowed opacity-30";
                         }
@@ -717,19 +727,19 @@ const MatchScreen = ({ matchPayload }) => {
                       return (
                         <button
                           key={key}
-                          onClick={() => !feedbackState && !isEliminated && handleAnswer(keyUpper)}
-                          disabled={!!feedbackState || !!selectedOption || isEliminated}
+                          onClick={() => handleAnswer(keyUpper)}
+                          disabled={answerLocked || isEliminated}
                           className={`relative w-full min-h-[64px] sm:min-h-[72px] md:min-h-[82px] p-3.5 sm:p-5 flex items-center justify-center text-center font-heading font-bold text-base sm:text-lg md:text-xl rounded-2xl transition-all duration-150 active:translate-y-1 active:border-b-[2px] overflow-hidden shadow-md select-none ${styleClasses}`}
                         >
                           {/* Player Avatar Indicator (Left) */}
-                          {(isPlayerSelected || (feedbackState && isPlayerSelected)) && (
+                          {isPlayerSelected && (
                             <div className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-full border-2 border-white bg-dh-accent shadow-lg z-20">
                                <img src={playerAvatar} alt="You" className="w-full h-full rounded-full" />
                             </div>
                           )}
                           
                           {/* Opponent Avatar Indicator (Right) - ONLY SHOW AFTER REVEAL */}
-                          {(feedbackState && isOpponentSelected) && (
+                          {roundReveal && isOpponentSelected && (
                             <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-full border-2 border-white bg-dh-red shadow-lg z-20">
                                <img src={opponentAvatar} alt="Opp" className="w-full h-full rounded-full" />
                             </div>
@@ -740,6 +750,7 @@ const MatchScreen = ({ matchPayload }) => {
                       );
                     })}
                   </div>
+                  {answerError && <p role="status" className="mb-2 text-sm font-semibold text-dh-red">{answerError}</p>}
                 </>
               );
             })()}
@@ -748,7 +759,7 @@ const MatchScreen = ({ matchPayload }) => {
             <PowerUpDock
               powerupSlot={powerupSlot}
               onActivate={handleActivatePowerup}
-              disabled={!!selectedOption || !!feedbackState}
+              disabled={answerLocked}
               isActivating={isActivatingPowerup}
             />
 
@@ -757,7 +768,7 @@ const MatchScreen = ({ matchPayload }) => {
       )}
 
       {/* Floating Action Button Emote Menu */}
-      {matchPhase === 'active' && (
+      {showRound && (
         <FloatingEmoteMenu
           onSendReaction={sendReaction}
           mutedOpponent={mutedReactions}

@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useContext, useMemo } from 'react';
+import React, { useEffect, useState, useContext, useMemo, useRef } from 'react';
 import api, { getAvatarUrl } from '../api';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Latex from 'react-latex-next';
 import LatexRenderer from '../components/LatexRenderer';
 import { useAppMode } from '../context/AppModeContext';
@@ -11,6 +11,7 @@ import AnimatedNumber from '../components/AnimatedNumber';
 import PageSkeleton from '../components/PageSkeleton';
 import { sounds } from '../utils/sound';
 import { formatLatex } from '../utils/latex';
+import { getJourneyNodes, getJourneyNodeStatus, journeyPath } from '../utils/journey';
 
 const SUBJECT_META = {
   'Fluid Mechanics': { icon: '🌊', gradient: 'from-cyan-500 to-blue-700' },
@@ -68,11 +69,13 @@ const JourneyNode = ({
   bestScore,
   isCurrentActive,
   avatarUrl,
+  focusTarget,
   onClick,
 }) => {
   const isMilestone = node.isMilestone || (node.nodeIndex !== undefined ? (node.nodeIndex + 1) % 5 === 0 : (index + 1) % 5 === 0);
   const stars = getStarCount(bestScore);
   const offset = PATH_OFFSETS[index % PATH_OFFSETS.length];
+  const levelLabel = node.chapterName ? `${node.chapterName} · ${node.title}` : node.title;
 
   // ─────────────────────────────────────────────────────────────
   // 1. MILESTONE CHEST NODES (Every 5th Node)
@@ -80,6 +83,7 @@ const JourneyNode = ({
   if (isMilestone) {
     return (
       <div
+        ref={focusTarget}
         style={{ transform: `translateX(${offset}px)` }}
         className="flex flex-col items-center relative my-3 group"
       >
@@ -109,7 +113,7 @@ const JourneyNode = ({
               <button
                 onClick={onClick}
                 className="w-[84px] h-[84px] rounded-3xl bg-gradient-to-br from-amber-400/30 via-yellow-500/20 to-amber-950/60 border-4 border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.5),0_6px_0_0_#b45309] flex flex-col items-center justify-center text-3xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer relative overflow-hidden group-hover:border-amber-300"
-                aria-label={`Milestone Chest Level ${node.title}`}
+                aria-label={`Milestone Chest · ${levelLabel}`}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-amber-500/20 to-transparent pointer-events-none" />
                 <span className="animate-bounce-subtle drop-shadow-lg">🎁</span>
@@ -125,7 +129,7 @@ const JourneyNode = ({
               <button
                 onClick={onClick}
                 className="w-[80px] h-[80px] rounded-3xl bg-gradient-to-br from-amber-500 via-yellow-500 to-orange-600 border-4 border-amber-300 ring-4 ring-cyan-400/90 shadow-[0_0_25px_rgba(6,182,212,0.8),0_0_35px_rgba(251,191,36,0.8),0_6px_0_0_#9a3412] flex items-center justify-center text-3xl font-black text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer animate-chest-glow relative overflow-hidden"
-                aria-label={`Milestone Chest Level ${node.title}`}
+                aria-label={`Milestone Chest · ${levelLabel}`}
               >
                 <span className="animate-pulse drop-shadow-xl">🎁</span>
               </button>
@@ -135,7 +139,7 @@ const JourneyNode = ({
             <button
               disabled
               className="w-[80px] h-[80px] rounded-3xl backdrop-blur-md bg-white/[0.05] border-2 border-white/15 shadow-[inset_0_1px_2px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center text-2xl text-slate-400 opacity-70 cursor-not-allowed select-none transition-all relative overflow-hidden"
-              aria-label={`Locked Milestone Chest ${node.title}`}
+              aria-label={`Locked Milestone Chest · ${levelLabel}`}
             >
               <span className="grayscale opacity-60">🧰</span>
               <span className="absolute bottom-1.5 text-[10px] text-slate-400 font-black flex items-center gap-0.5">
@@ -181,6 +185,7 @@ const JourneyNode = ({
   if (status === 'available') {
     return (
       <div
+        ref={focusTarget}
         style={{ transform: `translateX(${offset}px)` }}
         className="flex flex-col items-center relative my-2 group"
       >
@@ -204,7 +209,7 @@ const JourneyNode = ({
           <button
             onClick={onClick}
             className="w-[80px] h-[80px] rounded-full bg-gradient-to-br from-cyan-500 via-teal-500 to-blue-600 border-4 border-amber-300 ring-4 ring-cyan-400/90 shadow-[0_0_20px_rgba(6,182,212,0.8),0_0_35px_rgba(251,191,36,0.6),0_6px_0_0_#0e7490] flex items-center justify-center text-3xl font-black text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer animate-dual-ring relative overflow-hidden"
-            aria-label={node.title}
+            aria-label={levelLabel}
           >
             <span className="ml-1 text-white drop-shadow-md">▶</span>
           </button>
@@ -223,6 +228,7 @@ const JourneyNode = ({
   if (status === 'completed') {
     return (
       <div
+        ref={focusTarget}
         style={{ transform: `translateX(${offset}px)` }}
         className="flex flex-col items-center relative my-2 group"
       >
@@ -235,7 +241,7 @@ const JourneyNode = ({
           <button
             onClick={onClick}
             className="w-[76px] h-[76px] rounded-full border-4 border-amber-400 bg-gradient-to-b from-amber-400/25 via-amber-500/15 to-amber-950/50 shadow-[0_4px_0_0_#d97706,0_0_16px_rgba(245,158,11,0.4)] text-amber-300 font-extrabold cursor-pointer hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center relative overflow-hidden group-hover:border-amber-300"
-            aria-label={node.title}
+            aria-label={levelLabel}
           >
             <div className="absolute inset-0 bg-gradient-to-t from-amber-500/10 to-transparent pointer-events-none" />
             <span className="text-2xl drop-shadow-md">👑</span>
@@ -273,7 +279,7 @@ const JourneyNode = ({
         <button
           disabled
           className="w-[76px] h-[76px] rounded-full backdrop-blur-md bg-white/[0.04] border-2 border-white/10 shadow-[inset_0_1px_2px_rgba(255,255,255,0.12)] text-slate-400 flex items-center justify-center text-2xl cursor-not-allowed opacity-60 transition-all"
-          aria-label={`Locked ${node.title}`}
+          aria-label={`Locked ${levelLabel}`}
         >
           <span>🔒</span>
         </button>
@@ -287,17 +293,21 @@ const JourneyNode = ({
 
 const Journey = () => {
   const navigate = useNavigate();
-  const { mode } = useAppMode();
+  const [params] = useSearchParams();
+  const { mode, toggleMode } = useAppMode();
   const { currentUser, refreshUser } = useContext(AuthContext);
+  const requestedSubject = params.get('subject');
+  const requestedNode = params.get('node');
+  const linkCategory = params.get('category');
+  const category = linkCategory === 'tech' || linkCategory === 'gs' ? linkCategory : mode;
 
-  const [selectedSubject, setSelectedSubject] = useState(null);
-  const [subjects, setSubjects] = useState([]);
-  const [nodes, setNodes] = useState([]);
+  const [loaded, setLoaded] = useState(null);
+  const [retryCount, setRetryCount] = useState(0);
+  const [unavailableSubject, setUnavailableSubject] = useState(false);
   const [progress, setProgress] = useState({});
   const [coins, setCoins] = useState(0);
   const [streakFreeze, setStreakFreeze] = useState(0);
   const [activeNode, setActiveNode] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [quizActive, setQuizActive] = useState(false);
   const [quizQuestions, setQuizQuestions] = useState([]);
   const [qIndex, setQIndex] = useState(0);
@@ -311,6 +321,16 @@ const Journey = () => {
   const [celebrate, setCelebrate] = useState(false);
   const [savedInSession, setSavedInSession] = useState(new Set());
   const [milestoneRewardClaimed, setMilestoneRewardClaimed] = useState(null);
+  const targetRef = useRef(null);
+  const practiceRequest = useRef(null);
+
+  const loading = loaded?.category !== category || loaded?.retryCount !== retryCount;
+  const subjects = loading ? [] : loaded.subjects;
+  const selectedSubject = subjects.find(subject => subject.subject === requestedSubject);
+  const subjectName = selectedSubject?.subject;
+  const nodes = useMemo(() => getJourneyNodes(selectedSubject), [selectedSubject]);
+  const targetIndex = requestedNode ? nodes.findIndex(node => node.nodeId === requestedNode) : -1;
+  const targetNodeId = getJourneyNodeStatus(nodes, targetIndex, progress) !== 'locked' ? requestedNode : null;
 
   // Avatar URL for active node pin
   const userAvatarUrl = useMemo(() => {
@@ -320,47 +340,77 @@ const Journey = () => {
   }, [currentUser]);
 
   useEffect(() => {
-    fetchData();
-    setSelectedSubject(null);
-  }, [mode]);
+    if (category !== mode) toggleMode(category);
+  }, [category, mode, toggleMode]);
 
-  const fetchData = async () => {
-    try {
-      const [subRes, progRes] = await Promise.all([
-        api.get(`/api/journey/subjects?category=${mode}`),
-        api.get('/api/journey/progress'),
-      ]);
-      if (subRes.data.success) setSubjects(subRes.data.data);
-      if (progRes.data.success) {
-        setProgress(progRes.data.data.progress || {});
-        setCoins(progRes.data.data.coins || 0);
-        setStreakFreeze(progRes.data.data.streakFreeze || 0);
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    async function loadJourney() {
+      try {
+        const [subRes, progRes] = await Promise.all([
+          api.get('/api/journey/subjects', { params: { category }, signal }),
+          api.get('/api/journey/progress', { signal }),
+        ]);
+        if (signal.aborted) return;
+        if (!subRes.data.success || !progRes.data.success) throw new Error('Journey data is unavailable');
+        const userProgress = progRes.data.data;
+        setProgress(userProgress.progress || {});
+        setCoins(userProgress.coins || 0);
+        setStreakFreeze(userProgress.streakFreeze || 0);
+        setLoaded({ category, retryCount, subjects: subRes.data.data });
+      } catch (err) {
+        if (signal.aborted) return;
+        console.error('Failed to fetch journey data:', err);
+        setLoaded({ category, retryCount, subjects: [], error: true });
       }
-    } catch (err) {
-      console.error('Failed to fetch journey data:', err);
-    } finally {
-      setLoading(false);
     }
-  };
+    void loadJourney();
+    return () => controller.abort();
+  }, [category, retryCount]);
+
+  useEffect(() => {
+    if (!loading && !loaded.error && requestedSubject && !subjectName) {
+      setUnavailableSubject(true);
+      navigate('/journey', { replace: true });
+    }
+  }, [loading, loaded, requestedSubject, subjectName, navigate]);
+
+  useEffect(() => {
+    window.__journeySubject = subjectName || null;
+    setQuizActive(false);
+    setQuizDone(false);
+    setActiveNode(null);
+    return () => {
+      window.__journeySubject = null;
+      practiceRequest.current?.abort();
+    };
+  }, [category, subjectName]);
+
+  useEffect(() => {
+    if (!targetNodeId || quizActive) return;
+    targetRef.current?.scrollIntoView({ block: 'center' });
+    targetRef.current?.querySelector('button:not([disabled])')?.focus({ preventScroll: true });
+  }, [targetNodeId, quizActive]);
 
   const handleSubjectSelect = (subjectObj) => {
-    setSelectedSubject(subjectObj);
-    if (subjectObj.category === 'gs' && subjectObj.chapters) {
-      const flatNodes = subjectObj.chapters.flatMap((c) => c.nodes);
-      setNodes(flatNodes);
-    } else {
-      setNodes(subjectObj.nodes || []);
-    }
-    window.__journeySubject = subjectObj.subject;
+    setUnavailableSubject(false);
+    navigate(journeyPath(category, subjectObj.subject), { replace: true });
+    window.scrollTo(0, 0);
   };
 
   const handleNodeClick = async (node) => {
+    practiceRequest.current?.abort();
+    const controller = new AbortController();
+    practiceRequest.current = controller;
     try {
       let url = `/api/questions/solo-practice?subject=${encodeURIComponent(selectedSubject.subject)}&nodeIndex=${node.nodeIndex}`;
       if (node.chapterName) {
         url += `&topic=${encodeURIComponent(node.chapterName)}`;
       }
-      const res = await api.get(url);
+      const res = await api.get(url, { signal: controller.signal });
+      if (controller.signal.aborted) return;
       if (res.data.success && res.data.data.length > 0) {
         setActiveNode(node);
         setQuizQuestions(res.data.data);
@@ -375,7 +425,9 @@ const Journey = () => {
         setMilestoneRewardClaimed(null);
       }
     } catch (err) {
-      console.error('Failed to load practice questions:', err);
+      if (!controller.signal.aborted) console.error('Failed to load practice questions:', err);
+    } finally {
+      if (practiceRequest.current === controller) practiceRequest.current = null;
     }
   };
 
@@ -487,36 +539,35 @@ const Journey = () => {
       return;
     }
     if (selectedSubject) {
-      setSelectedSubject(null);
-      window.__journeySubject = null;
+      navigate('/journey', { replace: true });
+      window.scrollTo(0, 0);
       return;
     }
     navigate('/dashboard');
   };
 
-  const getNodeStatus = (node, index) => {
-    const entry = progress[node.nodeId];
-    if (entry?.status) return entry.status;
-    if (index === 0) return 'available';
-    const prev = nodes[index - 1];
-    if (prev && progress[prev.nodeId]?.status === 'completed') return 'available';
-    return 'locked';
-  };
+  const getNodeStatus = index => getJourneyNodeStatus(nodes, index, progress);
 
   // Find the primary current active node (the first available node)
-  const currentActiveNodeId = useMemo(() => {
-    const active = nodes.find((n, idx) => getNodeStatus(n, idx) === 'available');
-    return active?.nodeId || null;
-  }, [nodes, progress]);
+  const currentActiveNodeId = getNodeStatus(targetIndex) === 'available'
+    ? targetNodeId
+    : nodes.find((_, index) => getNodeStatus(index) === 'available')?.nodeId;
 
   if (loading) {
     return <PageSkeleton blocks={4} />;
   }
 
+  if (loaded.error) {
+    return <div className="max-w-lg mx-auto px-4 py-8" role="alert">
+      <p className="text-dh-text">Could not load your Journey.</p>
+      <button type="button" onClick={() => setRetryCount(count => count + 1)} className="mt-3 text-dh-accent font-heading font-bold underline">Retry</button>
+    </div>;
+  }
+
   // ─────────────────────────────────────────────────────────────
   // QUIZ MODE (Active Question View)
   // ─────────────────────────────────────────────────────────────
-  if (quizActive && quizQuestions.length > 0 && !quizDone) {
+  if (selectedSubject && quizActive && quizQuestions.length > 0 && !quizDone) {
     const q = quizQuestions[qIndex];
     const correctLetter = (q.correctOption || '').toUpperCase();
     return (
@@ -591,7 +642,7 @@ const Journey = () => {
   // ─────────────────────────────────────────────────────────────
   // QUIZ RESULTS & LEVEL OUTCOME REVIEW
   // ─────────────────────────────────────────────────────────────
-  if (quizDone) {
+  if (selectedSubject && quizDone) {
     const passScore = Math.ceil(quizQuestions.length * 0.7);
     const passed = quizScore >= passScore;
     const accuracyPct = Math.round((quizScore / quizQuestions.length) * 100);
@@ -796,10 +847,12 @@ const Journey = () => {
             <ModeToggle />
           </div>
 
+          {unavailableSubject && <p role="status" className="mb-4 text-sm text-dh-text-muted">That subject is unavailable. Choose a subject below.</p>}
+
           <div className="grid grid-cols-1 gap-4">
             {subjects.map((sub, idx) => {
               const meta = SUBJECT_META[sub.subject] || { icon: '📖', gradient: 'from-zinc-600 to-zinc-800' };
-              const subNodes = sub.category === 'gs' && sub.chapters ? sub.chapters.flatMap((c) => c.nodes) : (sub.nodes || []);
+              const subNodes = getJourneyNodes(sub);
               const total = subNodes.length;
               const completed = subNodes.filter((n) => progress[n.nodeId]?.status === 'completed').length;
               const pct = total > 0 ? (completed / total) * 100 : 0;
@@ -881,6 +934,9 @@ const Journey = () => {
       </header>
 
       <div className="flex-1 w-full max-w-md mx-auto px-4">
+        {requestedNode && !targetNodeId && (
+          <p role="status" className="mt-4 text-sm text-dh-text-muted">That level is locked or unavailable. Choose an unlocked level below.</p>
+        )}
         {/* Subject Header Banner */}
         <div className={`mt-4 rounded-2xl bg-gradient-to-r ${meta.gradient} border-b-4 border-black/40 p-5 flex items-center justify-between shadow-lg`}>
           <div>
@@ -897,7 +953,7 @@ const Journey = () => {
             {selectedSubject.chapters.map((chapter, chapIdx) => {
               const firstNodeOfChap = chapter.nodes[0];
               const flatIndex = nodes.findIndex((n) => n.nodeId === firstNodeOfChap?.nodeId);
-              const status = firstNodeOfChap ? getNodeStatus(firstNodeOfChap, flatIndex) : 'locked';
+              const status = getNodeStatus(flatIndex);
               const isLocked = status === 'locked';
 
               const chapCompleted = chapter.nodes.filter((n) => progress[n.nodeId]?.status === 'completed').length;
@@ -918,7 +974,7 @@ const Journey = () => {
                   <div className="flex flex-col items-center gap-7">
                     {chapter.nodes.map((node, nodeIdx) => {
                       const overallIdx = nodes.findIndex((n) => n.nodeId === node.nodeId);
-                      const nodeStatus = getNodeStatus(node, overallIdx);
+                      const nodeStatus = getNodeStatus(overallIdx);
                       const best = progress[node.nodeId]?.bestScore || 0;
                       const isCurrentActive = node.nodeId === currentActiveNodeId;
 
@@ -931,6 +987,7 @@ const Journey = () => {
                           bestScore={best}
                           isCurrentActive={isCurrentActive}
                           avatarUrl={userAvatarUrl}
+                          focusTarget={node.nodeId === targetNodeId ? targetRef : undefined}
                           onClick={() => nodeStatus !== 'locked' && handleNodeClick(node)}
                         />
                       );
@@ -954,7 +1011,7 @@ const Journey = () => {
           /* ── Standard Subject Winding Path ── */
           <div className="flex flex-col items-center gap-7 pt-12 pb-32">
             {nodes.map((node, index) => {
-              const nodeStatus = getNodeStatus(node, index);
+              const nodeStatus = getNodeStatus(index);
               const best = progress[node.nodeId]?.bestScore || 0;
               const isCurrentActive = node.nodeId === currentActiveNodeId;
 
@@ -967,6 +1024,7 @@ const Journey = () => {
                   bestScore={best}
                   isCurrentActive={isCurrentActive}
                   avatarUrl={userAvatarUrl}
+                  focusTarget={node.nodeId === targetNodeId ? targetRef : undefined}
                   onClick={() => nodeStatus !== 'locked' && handleNodeClick(node)}
                 />
               );
