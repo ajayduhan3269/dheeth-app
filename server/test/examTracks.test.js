@@ -81,6 +81,16 @@ test('POST /register returns examTrack=null and needsOnboarding=true for new use
   assert.equal(res.statusCode, 201);
   assert.equal(res.body.user.examTrack, null);
   assert.equal(res.body.user.needsOnboarding, true);
+
+  const trackRes = createMockRes();
+  await register(
+    { body: { username: 'aspirant2', password: 'secret', examTrack: 'ssc_allied', targetExam: 'SSC CGL' } },
+    trackRes
+  );
+  assert.equal(trackRes.statusCode, 201);
+  assert.equal(trackRes.body.user.examTrack, 'ssc_allied');
+  assert.equal(trackRes.body.user.targetExam, 'SSC CGL');
+  assert.equal(trackRes.body.user.needsOnboarding, false);
 });
 
 test('PATCH /api/user/exam-track updates track, sets defaultMode, and swaps default bio only', async (t) => {

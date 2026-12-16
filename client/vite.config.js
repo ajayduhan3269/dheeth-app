@@ -14,7 +14,7 @@ export default defineConfig({
       manifest: {
         name: 'DHEETH — Exam Prep Arena',
         short_name: 'DHEETH',
-        description: 'Real-time 1v1 competitive quiz battles in Civil Engineering & General Studies.',
+        description: 'Real-time 1v1 competitive quiz battles for Civil Engineering, SSC CGL & General Studies.',
         theme_color: '#0f0f1a',
         background_color: '#0f0f1a',
         display: 'standalone',
@@ -31,6 +31,9 @@ export default defineConfig({
       },
       workbox: {
         importScripts: ['/push-worker.js'],
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
         navigateFallbackDenylist: [/^\/api\//, /^\/share\//, /^\/d\//, /^\/socket.io\//],
         runtimeCaching: [
           {

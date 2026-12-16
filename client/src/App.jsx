@@ -140,6 +140,7 @@ const AppLayout = () => {
   const hideNav =
     needsOnboarding ||
     location.pathname === '/auth' ||
+    location.pathname === '/register' ||
     location.pathname === '/onboarding' ||
     location.pathname === '/match' ||
     location.pathname === '/admin' ||
@@ -158,7 +159,10 @@ const AppLayout = () => {
       <div style={hideNav ? undefined : { paddingBottom: 'calc(96px + env(safe-area-inset-bottom))' }}>
         <Routes>
           <Route path="/auth" element={
-            <AuthPage />
+            <AuthPage key="auth" defaultIsLogin />
+          } />
+          <Route path="/register" element={
+            <AuthPage key="register" defaultIsLogin={false} />
           } />
           <Route path="/onboarding" element={
             <ProtectedRoute allowWithoutTrack>
