@@ -6,6 +6,7 @@ const Rivalry = require('../models/Rivalry');
 const { activeMatches, initializeMatch, startQuestionTimer } = require('./gameplay');
 const { publicQuestions } = require('../services/matchPayload');
 const pushService = require('../services/pushService');
+const { resolveCategoryForSubject } = require('../config/examsConfig');
 
 function setupDuelSockets(io, socket) {
   // 1. Clock synchronization for fair timers
@@ -98,9 +99,8 @@ function setupDuelSockets(io, socket) {
       }
 
       // Fetch questions based on subject & configured question count & category
-      const GS_SUBJECTS = ['Ancient History', 'Medieval History', 'Modern History', 'Polity', 'Biology', 'Indian Geography & Resources', 'World Core & Climate'];
       const subject = duel.config.subject;
-      const category = duel.config.category || (GS_SUBJECTS.includes(subject) ? 'gs' : 'tech');
+      const category = resolveCategoryForSubject(subject, duel.config.category);
       const count = duel.config.questionCount || 5;
 
       let questions = await Question.aggregate([

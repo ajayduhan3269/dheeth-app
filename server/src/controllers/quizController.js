@@ -1,16 +1,22 @@
 const Question = require('../models/Question');
 const User = require('../models/User');
+const {
+  VALID_CATEGORIES,
+  buildQuestionFilter,
+  getCategoriesForTrack,
+  normalizeExamTrack,
+} = require('../config/examsConfig');
 
 exports.getRandomQuestions = async (req, res) => {
   try {
-    const { topic, category } = req.query;
-    
-    const matchStage = {};
+    const { topic, category, examTrack } = req.query;
+    if (category && !VALID_CATEGORIES.includes(category)) {
+      return res.status(400).json({ success: false, message: 'Invalid category.' });
+    }
+
+    const matchStage = buildQuestionFilter({ category, examTrack });
     if (topic) {
       matchStage.topic = { $regex: new RegExp(`^${topic}$`, 'i') };
-    }
-    if (category) {
-      matchStage.category = category;
     }
 
     const selectedQuestions = await Question.aggregate([
@@ -35,8 +41,20 @@ exports.getRandomQuestions = async (req, res) => {
 
 exports.getSubjects = async (req, res) => {
   try {
-    const { category } = req.query;
-    const filter = category ? { category } : {};
+    const { category, examTrack } = req.query;
+    if (category && !VALID_CATEGORIES.includes(category)) {
+      return res.status(400).json({ success: false, message: 'Invalid category.' });
+    }
+
+    let filter = buildQuestionFilter({ category, examTrack });
+    const normalizedTrack = normalizeExamTrack(examTrack);
+    if (!category && normalizedTrack) {
+      filter = {
+        ...filter,
+        category: { $in: getCategoriesForTrack(normalizedTrack) },
+      };
+    }
+
     const subjects = await Question.distinct('subject', filter);
     res.status(200).json({
       success: true,
@@ -54,10 +72,13 @@ exports.getSubjects = async (req, res) => {
 
 exports.getSoloPracticeQuestions = async (req, res) => {
   try {
-    const { topic, category, subject, nodeIndex } = req.query;
+    const { topic, category, subject, nodeIndex, examTrack } = req.query;
     const userId = req.user?.id;
     if (!userId) {
       return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
+    if (category && !VALID_CATEGORIES.includes(category)) {
+      return res.status(400).json({ success: false, message: 'Invalid category.' });
     }
 
     const user = await User.findById(userId);
@@ -65,15 +86,21 @@ exports.getSoloPracticeQuestions = async (req, res) => {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
+    const resolvedTrack = normalizeExamTrack(examTrack) || user.examTrack || null;
+
     // ── Journey mode: deterministic batch by subject + nodeIndex ──
     if (subject && nodeIndex !== undefined) {
       const batchSize = 10;
       const idx = parseInt(nodeIndex, 10);
       const skip = idx * batchSize;
 
-      const query = { subject };
-      if (req.query.topic) {
-        query.topic = req.query.topic;
+      const query = buildQuestionFilter({
+        category,
+        subject,
+        examTrack: category === 'gs' ? resolvedTrack : null,
+      });
+      if (topic) {
+        query.topic = topic;
       }
 
       // Fetch a deterministic, ordered batch so each node always serves the same questions
@@ -91,9 +118,8 @@ exports.getSoloPracticeQuestions = async (req, res) => {
     }
 
     // ── Legacy topic-based random mode (for non-journey callers) ──
-    const matchStage = {};
+    const matchStage = buildQuestionFilter({ category, examTrack: resolvedTrack });
     if (topic) matchStage.topic = { $regex: new RegExp(`^${topic}$`, 'i') };
-    if (category) matchStage.category = category;
 
     const wrongIds = user.wrongQuestions || [];
 

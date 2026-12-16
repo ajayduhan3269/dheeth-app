@@ -3,7 +3,7 @@
   "provider": {
     "openai": {
       "options": {
-        "apiKey": "sk-nry-EHkWT7HsC9yDKTZ2lsgGyy5zss8Yy4_t8Y29RxD0JBg",
+        "apiKey": "{env:NEURALROUTER_API_KEY}",
         "baseURL": "https://api.neuralrouter.ai/v1",
         "useCompletionUrls": true
       }

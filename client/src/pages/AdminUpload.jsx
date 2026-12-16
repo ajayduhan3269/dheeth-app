@@ -42,11 +42,13 @@ const AdminUpload = () => {
 
       // Detect subjects in the file
       const subjects = [...new Set(data.map(q => q.subject).filter(Boolean))];
+      const categories = [...new Set(data.map(q => q.category).filter(Boolean))];
 
       setFile({ name: selected.name, data });
       setPreview({
         totalQuestions: data.length,
         subjects,
+        categories,
         sampleQuestion: data[0],
       });
     } catch (err) {
@@ -294,7 +296,10 @@ const AdminUpload = () => {
           <div className="bg-dh-surface rounded-xl p-4 border border-dh-border">
             <pre className="text-xs text-dh-text-muted font-mono whitespace-pre-wrap">{`[
   {
-    "subject": "Your Subject Name",
+    "subject": "Quantitative Aptitude",
+    "topic": "Percentage",
+    "category": "aptitude_core",
+    "paperTag": "SSC CGL 2024",
     "question_text": "What is ...?",
     "options": {
       "a": "Option A",
@@ -305,13 +310,12 @@ const AdminUpload = () => {
     "correct_answer": "b",
     "solution": "Explanation here...",
     "has_diagram": false
-  },
-  ...
+  }
 ]`}</pre>
           </div>
           <p className="text-xs text-dh-text-muted mt-2">
             Both <code className="text-dh-accent">question_text</code> (seed format) and <code className="text-dh-accent">questionText</code> (DB format) are accepted.
-            The subject will auto-appear in Journey once uploaded.
+            Use <code className="text-dh-accent">category</code>: <code className="text-dh-text">tech</code>, <code className="text-dh-text">aptitude_core</code>, or <code className="text-dh-text">gs</code> (known subjects auto-detect automatically).
           </p>
         </div>
       </div>

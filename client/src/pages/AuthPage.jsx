@@ -27,8 +27,13 @@ export default function AuthPage() {
       const savedRedirect = sessionStorage.getItem('auth_redirect');
       const target = searchRedirect || savedRedirect || '/dashboard';
       sessionStorage.removeItem('auth_redirect');
-      
-      navigate(target, { replace: true });
+
+      const isUrgentDuel = target.startsWith('/duel/') || target.startsWith('/d/');
+      if (!res.data.user?.examTrack && !isUrgentDuel) {
+        navigate('/onboarding', { replace: true, state: { redirectTo: target } });
+      } else {
+        navigate(target, { replace: true });
+      }
     } catch (err) {
       setError(err.response?.data?.message || 'Something went wrong. Try again.');
     } finally {

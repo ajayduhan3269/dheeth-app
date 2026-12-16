@@ -1,4 +1,8 @@
 const Question = require('../models/Question');
+const {
+  resolveCategoryForSubject,
+  getDefaultExamTags,
+} = require('../config/examsConfig');
 
 /**
  * Transforms a raw seed-format question into the DB schema format.
@@ -9,13 +13,20 @@ const Question = require('../models/Question');
  * sends is what renders. Malformed input (raw backslashes without $) will simply
  * not render as math; correctness is the uploader's responsibility.
  */
-function transformQuestion(q, fallbackSubject) {
+function transformQuestion(q, fallbackSubject, fallbackCategory) {
   const subject = q.subject || fallbackSubject || 'Unknown';
+  const category = resolveCategoryForSubject(subject, q.category || fallbackCategory);
+  const rawTags = q.examTags || q.exam_tags;
+  const examTags = Array.isArray(rawTags) && rawTags.length > 0
+    ? rawTags
+    : getDefaultExamTags(category);
 
   return {
     subject,
-    topic: q.topic || 'General',
-    category: q.category || 'tech',
+    topic: q.topic || q.chapter_name || 'General',
+    category,
+    examTags,
+    paperTag: q.paperTag || q.paper_tag || null,
     questionNumber: q.question_number || q.questionNumber || '',
     questionText: q.question_text || q.questionText || 'No question text',
     options: {
@@ -60,13 +71,15 @@ exports.bulkUploadQuestions = async (req, res) => {
     }
 
     const subjectOverride = req.query.subject || null;
+    const categoryOverride = req.query.category || null;
     const replaceExisting = req.query.replace === 'true';
 
     // Transform all questions from seed format to DB format
-    const transformed = questionsData.map(q => transformQuestion(q, subjectOverride));
+    const transformed = questionsData.map(q => transformQuestion(q, subjectOverride, categoryOverride));
 
-    // Detect the subject(s) in the payload
+    // Detect the subject(s) and categories in the payload
     const detectedSubjects = [...new Set(transformed.map(q => q.subject))];
+    const detectedCategories = [...new Set(transformed.map(q => q.category))];
 
     // Validate each question against the Mongoose schema
     const errors = [];
@@ -112,6 +125,7 @@ exports.bulkUploadQuestions = async (req, res) => {
       success: true,
       message: `Successfully uploaded ${result.length} questions.`,
       detectedSubjects,
+      detectedCategories,
       insertedCount: result.length,
       deletedCount,
     });

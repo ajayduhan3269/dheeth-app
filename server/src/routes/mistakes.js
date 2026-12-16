@@ -6,6 +6,11 @@ const QuestionAttempt = require('../models/QuestionAttempt');
 const Question = require('../models/Question');
 const RedeemChallenge = require('../models/RedeemChallenge');
 const User = require('../models/User');
+const {
+  getCategoriesForTrack,
+  normalizeExamTrack,
+  resolveCategoryForSubject,
+} = require('../config/examsConfig');
 
 const verifyToken = require('../middleware/auth');
 
@@ -25,11 +30,22 @@ router.get('/summary', requireAuth, async (req, res) => {
   try {
     const userId = new mongoose.Types.ObjectId(req.userId);
     const now = new Date();
+    const rawTrack = req.query?.examTrack;
+    const requestedTrack = rawTrack && rawTrack !== 'all' ? normalizeExamTrack(rawTrack) : null;
+    const allowedCategories = requestedTrack ? getCategoriesForTrack(requestedTrack) : null;
 
-    const [notebookItems, attempts] = await Promise.all([
+    const [rawNotebookItems, rawAttempts] = await Promise.all([
       MistakeNotebook.find({ userId }).lean(),
       QuestionAttempt.find({ userId }).lean()
     ]);
+
+    const notebookItems = allowedCategories
+      ? rawNotebookItems.filter(item => allowedCategories.includes(resolveCategoryForSubject(item.subject, item.category)))
+      : rawNotebookItems;
+
+    const attempts = allowedCategories
+      ? rawAttempts.filter(att => allowedCategories.includes(resolveCategoryForSubject(att.subject, att.category)))
+      : rawAttempts;
 
     let uniqueMistakes = notebookItems.length;
     let active = 0;
@@ -38,8 +54,8 @@ router.get('/summary', requireAuth, async (req, res) => {
     let mastered = 0; // Level 3
     let dueNow = 0;
 
-    const subjectsMap = {};
-    const topicsMap = {};
+    const subjectsMap = Object.create(null);
+    const topicsMap = Object.create(null);
 
     notebookItems.forEach(item => {
       if (item.active) active++;
@@ -63,7 +79,7 @@ router.get('/summary', requireAuth, async (req, res) => {
       else if (item.level === 3) subjectsMap[sub].mastered++;
 
       // Topic breakdown
-      const topKey = `${sub}:::${item.topic || 'General'}`;
+      const topKey = JSON.stringify([sub, item.topic || 'General']);
       if (!topicsMap[topKey]) {
         topicsMap[topKey] = { subject: sub, topic: item.topic || 'General', activeMistakes: 0 };
       }
@@ -71,11 +87,11 @@ router.get('/summary', requireAuth, async (req, res) => {
     });
 
     // Accuracy from attempts
-    const attemptsByTopic = {};
-    const attemptsBySubject = {};
+    const attemptsByTopic = Object.create(null);
+    const attemptsBySubject = Object.create(null);
     attempts.forEach(att => {
       const s = att.subject || 'General';
-      const t = `${s}:::${att.topic || 'General'}`;
+      const t = JSON.stringify([s, att.topic || 'General']);
 
       if (!attemptsBySubject[s]) attemptsBySubject[s] = { total: 0, correct: 0 };
       attemptsBySubject[s].total++;
@@ -92,6 +108,7 @@ router.get('/summary', requireAuth, async (req, res) => {
       const masteryPct = s.total > 0 ? Math.round((s.mastered / s.total) * 100) : 100;
       return {
         ...s,
+        category: resolveCategoryForSubject(s.subject),
         attemptAccuracyPercent: attPct,
         masteryPercent: masteryPct
       };
@@ -134,69 +151,62 @@ router.get('/summary', requireAuth, async (req, res) => {
 
 /**
  * GET /api/mistakes/drill
- * Returns prioritized due review questions (without revealing answers)
+ * Returns active mistakes, due first, optionally scoped to a subject and its topic.
  */
 router.get('/drill', requireAuth, async (req, res) => {
   try {
     const userId = new mongoose.Types.ObjectId(req.userId);
-    const { subject, limit = 10 } = req.query;
-    const now = new Date();
-
-    const query = {
-      userId,
-      active: true,
-      nextReviewAt: { $lte: now }
-    };
-    if (subject) query.subject = subject;
-
-    let items = await MistakeNotebook.find(query)
-      .populate('questionId')
-      .sort({ level: 1, wrongCount: -1, lastMissedAt: -1 })
-      .limit(Number(limit))
-      .lean();
-
-    // If not enough due, fetch any active mistakes
-    if (items.length < Number(limit)) {
-      const remainingLimit = Number(limit) - items.length;
-      const existingIds = items.map(i => i.questionId?._id);
-      const fallbackQuery = {
-        userId,
-        active: true,
-        questionId: { $nin: existingIds }
-      };
-      if (subject) fallbackQuery.subject = subject;
-
-      const fallbackItems = await MistakeNotebook.find(fallbackQuery)
-        .populate('questionId')
-        .sort({ level: 1, wrongCount: -1 })
-        .limit(remainingLimit)
-        .lean();
-
-      items = [...items, ...fallbackItems];
+    const { subject, topic, limit = '10' } = req.query;
+    if (Object.keys(req.query).some(key => !['subject', 'topic', 'limit'].includes(key))) {
+      return res.status(400).json({ ok: false, error: 'Unknown drill filter' });
+    }
+    if (typeof limit !== 'string' || !/^\d+$/.test(limit) || Number(limit) < 1) {
+      return res.status(400).json({ ok: false, error: 'Limit must be a positive integer' });
+    }
+    if (topic !== undefined && subject === undefined) {
+      return res.status(400).json({ ok: false, error: 'Choose a subject for this topic' });
     }
 
-    const drillQuestions = items
-      .filter(i => i.questionId)
-      .map(item => {
-        const q = item.questionId;
-        return {
-          notebookId: item._id,
-          questionId: q._id,
-          subject: item.subject,
-          topic: item.topic,
-          level: item.level,
-          wrongCount: item.wrongCount,
-          lastSelectedAnswer: item.lastSelectedAnswer,
-          questionText: q.questionText,
-          options: q.options,
-          hasDiagram: q.hasDiagram,
-          diagramUrl: q.diagramUrl
-        };
-      });
+    const filter = { userId, active: true };
+    for (const [field, value] of Object.entries({ subject, topic })) {
+      if (value === undefined) continue;
+      if (typeof value !== 'string' || !value.trim()) {
+        return res.status(400).json({ ok: false, error: `Invalid ${field}` });
+      }
+      const name = value.trim();
+      filter[field] = name === 'General' ? { $in: ['General', '', null] } : name;
+    }
+
+    const items = await MistakeNotebook.aggregate([
+      { $match: filter },
+      { $addFields: { due: { $and: [
+        { $eq: [{ $type: '$nextReviewAt' }, 'date'] },
+        { $lte: ['$nextReviewAt', new Date()] }
+      ] } } },
+      { $sort: { due: -1, level: 1, wrongCount: -1, lastMissedAt: -1, _id: 1 } },
+      { $lookup: { from: Question.collection.name, localField: 'questionId', foreignField: '_id', as: 'question' } },
+      // Deleted questions must not take a slot from the requested drill.
+      { $unwind: '$question' },
+      { $limit: Math.min(Number(limit), 50) },
+      { $project: {
+        _id: 0,
+        notebookId: '$_id',
+        questionId: 1,
+        subject: 1,
+        topic: 1,
+        level: 1,
+        wrongCount: 1,
+        lastSelectedAnswer: 1,
+        questionText: '$question.questionText',
+        options: '$question.options',
+        hasDiagram: '$question.hasDiagram',
+        diagramUrl: '$question.diagramUrl'
+      } }
+    ]);
 
     res.json({
       ok: true,
-      questions: drillQuestions
+      questions: items.map(item => ({ ...item, subject: item.subject || 'General', topic: item.topic || 'General' }))
     });
   } catch (err) {
     console.error('Error in /api/mistakes/drill:', err);
@@ -228,10 +238,12 @@ router.post('/resolve', requireAuth, async (req, res) => {
 
     let notebook = await MistakeNotebook.findOne({ userId, questionId });
     if (!notebook) {
+      const resolvedCategory = resolveCategoryForSubject(question.subject, question.category);
       notebook = new MistakeNotebook({
         userId,
         questionId,
-        exam: 'GATE',
+        exam: resolvedCategory === 'aptitude_core' ? 'ssc_allied' : resolvedCategory === 'gs' ? 'gs' : 'civil_eng',
+        category: resolvedCategory,
         subject: question.subject || 'General',
         topic: question.topic || 'General',
         level: 1,

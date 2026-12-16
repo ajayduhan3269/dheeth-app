@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import LatexRenderer from './LatexRenderer';
-import { socket } from '../socket';
+import useRematch from '../hooks/useRematch';
 import api, { getAvatarUrl } from '../api';
 import Confetti from './Confetti';
 import { sounds } from '../utils/sound';
@@ -30,12 +29,8 @@ const getOption = value => {
 };
 
 const MatchSummary = ({ summaryData, subject, matchPayload }) => {
-  const navigate = useNavigate();
+  const rematch = useRematch(matchPayload.roomId, matchPayload.opponent?.id);
   const [savedQuestions, setSavedQuestions] = useState(new Set());
-  const [rematchStatus, setRematchStatus] = useState('none');
-  const [acceptedCount, setAcceptedCount] = useState(0);
-  const [opponentRequestedRematch, setOpponentRequestedRematch] = useState(false);
-  const [rematchError, setRematchError] = useState(null);
   const [friendStatus, setFriendStatus] = useState('none');
   const [showConfetti, setShowConfetti] = useState(false);
   const [showMissedOnly, setShowMissedOnly] = useState(false);
@@ -54,62 +49,6 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    const handleRematchStatus = (data) => {
-      setAcceptedCount(data.acceptedCount);
-      const oppId = matchPayload?.opponent?.id;
-      const oppName = matchPayload?.opponent?.username;
-      if (
-        (oppId && data.requestedByUserIds?.includes(oppId.toString())) ||
-        (oppName && data.lastRequesterUsername === oppName)
-      ) {
-        setOpponentRequestedRematch(true);
-        sounds.success?.();
-      }
-    };
-    
-    const handleRematchAccepted = (payload) => {
-      setRematchStatus('accepted');
-      sounds.capture();
-      setTimeout(() => {
-         navigate('/match', { 
-           state: { 
-             matchData: payload, 
-             remountKey: `${payload.roomId || 'rematch'}_${Date.now()}` 
-           }, 
-           replace: true 
-         });
-      }, 1500);
-    };
-
-    const handleRematchFailed = (data) => {
-      setRematchStatus('none');
-      setAcceptedCount(0);
-      setOpponentRequestedRematch(false);
-      setRematchError(data?.message || 'Could not start the rematch. Try again.');
-    };
-
-    socket.on('rematch_status', handleRematchStatus);
-    socket.on('rematch_accepted', handleRematchAccepted);
-    socket.on('rematch_failed', handleRematchFailed);
-
-    return () => {
-      socket.off('rematch_status', handleRematchStatus);
-      socket.off('rematch_accepted', handleRematchAccepted);
-      socket.off('rematch_failed', handleRematchFailed);
-    };
-  }, [navigate, matchPayload]);
-
-  const handleRematch = () => {
-    setRematchError(null);
-    setRematchStatus('waiting');
-    socket.emit('request_rematch', { roomId: matchPayload.roomId });
-  };
-
-  const handleDashboard = () => {
-    navigate('/dashboard');
-  };
 
   const handleSaveQuestion = async (q) => {
     try {
@@ -154,7 +93,7 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
     bannerConfig = { gradient: 'from-rose-500/30 via-dh-card to-rose-500/20', text: 'Defeat', textColor: 'text-rose-400', emoji: '💀' };
   }
 
-  if (rematchStatus === 'accepted') {
+  if (rematch.phase === 'accepted') {
      const playerName = matchPayload?.player?.username || 'You';
      const opponentName = matchPayload?.opponent?.username || 'Opponent';
      const playerAvatar = getAvatarUrl(matchPayload?.player?.avatarSeed || playerName);
@@ -342,7 +281,7 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
       })()}
 
       {/* Opponent Rematch Alert Banner */}
-      {opponentRequestedRematch && rematchStatus !== 'waiting' && rematchStatus !== 'accepted' && (
+      {rematch.opponentRequested && rematch.phase === 'idle' && (
         <div className="w-full mb-3 py-3 px-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/40 flex items-center justify-between animate-bounce">
           <span className="text-sm font-heading font-black text-emerald-300 flex items-center gap-2">
             <span>🔥</span> {matchPayload?.opponent?.username || 'Opponent'} is waiting for a rematch!
@@ -356,11 +295,11 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
       {/* Action Buttons */}
       <div className="space-y-2.5 mb-6">
         <button
-          onClick={handleRematch}
-          disabled={rematchStatus === 'waiting'}
+          onClick={rematch.request}
+          disabled={rematch.phase !== 'idle'}
           className={`group relative w-full overflow-hidden rounded-2xl py-4 text-base font-heading font-black tracking-wide text-slate-950 transition-transform active:scale-[0.98] ${
-            rematchStatus === 'waiting'
-              ? 'bg-dh-accent/30 text-dh-accent-light cursor-wait animate-pulse border border-dh-accent/30'
+            rematch.phase !== 'idle'
+              ? 'bg-dh-accent/20 text-dh-accent-light border border-dh-accent/30'
               : isDecider
               ? 'bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 shadow-[0_0_28px_rgba(251,191,36,0.45)]'
               : 'bg-gradient-to-r from-emerald-400 via-dh-accent to-emerald-400 shadow-[0_0_28px_rgba(0,230,118,0.4)]'
@@ -368,18 +307,27 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
         >
           <span className="animate-dh-shimmer absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
           <span className="relative">
-            {rematchStatus === 'waiting'
+            {rematch.phase === 'closed' ? 'Rematch unavailable' : rematch.phase === 'waiting'
               ? `⏳ Waiting for ${matchPayload?.opponent?.username || 'Opponent'}...`
-              : opponentRequestedRematch
+              : rematch.opponentRequested
               ? `⚡ Accept ${matchPayload?.opponent?.username || 'Opponent'}'s Rematch`
               : isDecider ? 'Fight Decider Match 👑' : 'Request Rematch 🤝'}
           </span>
           <span className="relative ml-2 rounded-full bg-slate-950/20 px-2 py-0.5 text-[11px] font-heading font-black text-slate-900">
-            {acceptedCount > 0 ? `${acceptedCount}/2 Ready` : '1v1'}
+            {rematch.acceptedCount > 0 ? `${rematch.acceptedCount}/2 Ready` : '1v1'}
           </span>
         </button>
 
-        {rematchError && <p role="status" className="text-center text-sm text-dh-red">{rematchError}</p>}
+        {rematch.phase === 'waiting' && (
+          <button
+            type="button"
+            onClick={rematch.cancel}
+            className="w-full rounded-2xl border border-slate-600 py-3 text-sm font-heading font-bold text-slate-200 hover:bg-dh-card"
+          >
+            Cancel rematch
+          </button>
+        )}
+        {rematch.message && <p role="status" className="text-center text-sm text-slate-300">{rematch.message}</p>}
 
         {missedQuestions.length > 0 && (
           <button
@@ -397,8 +345,7 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
 
         <div className="flex gap-2.5">
           <button
-            onClick={handleDashboard}
-            disabled={rematchStatus !== 'none'}
+            onClick={rematch.backToDashboard}
             className="flex-1 rounded-2xl border border-slate-700 bg-dh-card/90 py-3 text-sm font-heading font-bold text-slate-300 backdrop-blur-md transition-colors hover:border-slate-500 hover:text-white active:scale-[0.98] disabled:opacity-50"
           >
             Back to Dashboard

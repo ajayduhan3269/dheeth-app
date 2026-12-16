@@ -7,6 +7,7 @@ const Duel = require('../models/Duel');
 const User = require('../models/User');
 const Rivalry = require('../models/Rivalry');
 const { publicMatchState } = require('../services/matchPayload');
+const { resolveCategoryForSubject, normalizeExamTrack } = require('../config/examsConfig');
 
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
@@ -42,12 +43,10 @@ router.post('/create', verifyToken, async (req, res) => {
       return res.status(404).json({ ok: false, error: 'User not found' });
     }
 
-    const { subject, category, questionCount, secondsPerQ } = req.body;
-    const GS_SUBJECTS = ['Ancient History', 'Medieval History', 'Modern History', 'Polity', 'Biology', 'Indian Geography & Resources', 'World Core & Climate'];
+    const { subject, category, examTrack, questionCount, secondsPerQ } = req.body;
     const chosenSubject = subject || 'Fluid Mechanics';
-    const resolvedCategory = (category === 'gs' || category === 'tech') 
-      ? category 
-      : (GS_SUBJECTS.includes(chosenSubject) ? 'gs' : 'tech');
+    const resolvedCategory = resolveCategoryForSubject(chosenSubject, category);
+    const resolvedExamTrack = normalizeExamTrack(examTrack) || user.examTrack || 'civil_eng';
 
     // Cancel any previous pending duels by this host to keep code space clean
     await Duel.updateMany(
@@ -73,6 +72,7 @@ router.post('/create', verifyToken, async (req, res) => {
           config: {
             subject: chosenSubject,
             category: resolvedCategory,
+            examTrack: resolvedExamTrack,
             questionCount: Number(questionCount) || 5,
             secondsPerQ: Number(secondsPerQ) || 20,
           },

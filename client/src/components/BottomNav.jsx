@@ -28,7 +28,7 @@ const navItems = [
     },
     {
       id: 'play',
-      label: '',
+      label: 'Quick Match',
       isCenter: true,
       icon: () => null,
     },
@@ -91,12 +91,14 @@ const BottomNav = () => {
                 key={item.id}
                 id="nav-play-btn"
                 type="button"
-                aria-label="Quick Match"
                 onClick={handleQuickMatch}
                 disabled={searching}
-                className="relative -translate-y-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-dh-red to-dh-red-dark shadow-lg shadow-dh-red/40 transition-all duration-300 hover:scale-110 hover:shadow-dh-red/60 active:scale-95 disabled:opacity-60 lightning-btn"
+                className="group flex flex-col items-center gap-1 rounded-xl px-1 pb-2 text-white focus-visible:outline-2 focus-visible:outline-dh-accent disabled:opacity-60"
               >
-                <span className="text-2xl drop-shadow-lg text-white">⚡</span>
+                <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-dh-red to-dh-red-dark text-2xl shadow-lg shadow-dh-red/40 transition duration-300 group-hover:scale-105 group-hover:shadow-dh-red/60 group-active:scale-95">
+                  ⚡
+                </span>
+                <span className="whitespace-nowrap font-heading text-[10px] leading-3 font-bold tracking-wide">{item.label}</span>
               </button>
             );
           }
@@ -109,7 +111,7 @@ const BottomNav = () => {
               onClick={() => handleClick(item)}
               aria-label={item.accessibleLabel}
               aria-current={active ? 'page' : undefined}
-              className="flex flex-col items-center justify-center gap-0.5 py-2 px-3 transition-all duration-200 group min-w-[52px]"
+              className="flex flex-col items-center justify-center gap-0.5 py-2 px-1 sm:px-3 transition-all duration-200 group min-w-[52px]"
             >
               <div className={`transition-transform duration-200 ${active ? 'scale-110' : 'group-hover:scale-105'}`}>
                 {item.icon(active)}

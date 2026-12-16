@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Dashboard from './components/Dashboard';
 import AuthPage from './pages/AuthPage';
 import MatchScreen from './components/MatchScreen';
@@ -15,6 +15,7 @@ import MistakeDrillPage from './pages/MistakeDrillPage';
 import RedeemChallengePage from './pages/RedeemChallengePage';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import BottomNav from './components/BottomNav';
+import ExamOnboarding from './components/ExamOnboarding';
 import { AuthProvider, AuthContext } from './context/AuthContext';
 import { AppModeProvider } from './context/AppModeContext';
 import { QuickMatchProvider } from './context/QuickMatchContext';
@@ -22,15 +23,27 @@ import { ServerHealthProvider, useServerHealth } from './context/ServerHealthCon
 import ServerWarmupSplash from './components/ServerWarmupSplash';
 import { socket } from './socket';
 
-const ProtectedRoute = ({ children, preserveDestination = false }) => {
-  const { currentUser, loading } = useContext(AuthContext);
+const ProtectedRoute = ({ children, preserveDestination = false, allowWithoutTrack = false }) => {
+  const { currentUser, loading, userSynced } = useContext(AuthContext);
   const { pathname, search } = useLocation();
   if (loading) return <div className="min-h-screen bg-dh-bg flex items-center justify-center text-dh-text font-heading font-bold text-xl animate-pulse">Loading...</div>;
-  if (currentUser) return children;
-  const authPath = preserveDestination && search
-    ? '/auth?' + new URLSearchParams({ redirect: pathname + search }).toString()
-    : '/auth';
-  return <Navigate to={authPath} />;
+  if (!currentUser) {
+    const authPath = preserveDestination && search
+      ? '/auth?' + new URLSearchParams({ redirect: pathname + search }).toString()
+      : '/auth';
+    return <Navigate to={authPath} />;
+  }
+
+  const hasTrackField = Object.hasOwn(currentUser, 'examTrack');
+  if (!userSynced && !hasTrackField) {
+    return <div className="min-h-screen bg-dh-bg flex items-center justify-center text-dh-text font-heading font-bold text-xl animate-pulse">Loading...</div>;
+  }
+
+  if (!allowWithoutTrack && !currentUser.examTrack) {
+    return <ExamOnboarding />;
+  }
+
+  return children;
 };
 
 const MatchWrapper = () => {
@@ -101,10 +114,37 @@ const MatchRequestOverlay = () => {
   );
 };
 
+const OnboardingRoute = () => {
+  const { currentUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+  const location = useLocation();
+  if (currentUser?.examTrack) {
+    const nextPath = location.state?.redirectTo || '/dashboard';
+    return <Navigate to={nextPath} replace />;
+  }
+  return (
+    <ExamOnboarding
+      onComplete={() => {
+        const nextPath = location.state?.redirectTo || '/dashboard';
+        navigate(nextPath, { replace: true });
+      }}
+    />
+  );
+};
+
 const AppLayout = () => {
   const location = useLocation();
   const { isServerReady } = useServerHealth();
-  const hideNav = location.pathname === '/auth' || location.pathname === '/match' || location.pathname === '/admin' || location.pathname.startsWith('/duel/') || location.pathname.startsWith('/d/');
+  const { currentUser } = useContext(AuthContext);
+  const needsOnboarding = Boolean(currentUser && Object.hasOwn(currentUser, 'examTrack') && !currentUser.examTrack);
+  const hideNav =
+    needsOnboarding ||
+    location.pathname === '/auth' ||
+    location.pathname === '/onboarding' ||
+    location.pathname === '/match' ||
+    location.pathname === '/admin' ||
+    location.pathname.startsWith('/duel/') ||
+    location.pathname.startsWith('/d/');
 
   if (!isServerReady) {
     return <ServerWarmupSplash />;
@@ -119,6 +159,11 @@ const AppLayout = () => {
         <Routes>
           <Route path="/auth" element={
             <AuthPage />
+          } />
+          <Route path="/onboarding" element={
+            <ProtectedRoute allowWithoutTrack>
+              <OnboardingRoute />
+            </ProtectedRoute>
           } />
           <Route path="/dashboard" element={
             <ProtectedRoute>
@@ -167,7 +212,7 @@ const AppLayout = () => {
             </ProtectedRoute>
           } />
           <Route path="/notebook/drill" element={
-            <ProtectedRoute>
+            <ProtectedRoute preserveDestination>
               <MistakeDrillPage />
             </ProtectedRoute>
           } />

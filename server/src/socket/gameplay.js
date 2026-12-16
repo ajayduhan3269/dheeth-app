@@ -10,10 +10,13 @@ const { botEngine } = require('../services/botEngine');
 const { botEmoteEngine } = require('../services/botEmoteEngine');
 const { emoteRateLimiter } = require('../services/emoteRateLimiter');
 const { publicQuestions, publicPlayers, publicMatchState, captureRoundScores, revealedRound } = require('../services/matchPayload');
+const { VALID_CATEGORIES, resolveCategoryForSubject } = require('../config/examsConfig');
 const statesData = require('../../data/statesData.json');
 
 const activeMatches = {};
-const rematchState = {};
+const rematchState = new Map();
+const REMATCH_WAIT_MS = 30_000;
+const RESULTS_IDLE_MS = 5 * 60_000;
 const activeMatchByUser = {}; // userId -> roomId
 const disconnectGraceTimers = new Map(); // `${roomId}:${userId}` -> Timeout
 const GRACE_PERIOD_MS = 30_000;
@@ -32,7 +35,7 @@ const SHIELD_HOURS = 12;
 const normalizeAttemptMode = (m) => {
   if (!m) return 'RANKED';
   const s = String(m).trim().toUpperCase();
-  if (s === 'GS' || s === 'TECH') return 'RANKED';
+  if (s === 'GS' || s === 'TECH' || s === 'APTITUDE_CORE') return 'RANKED';
   if (s === 'DUEL' || s === 'FRIEND' || s === 'FRIEND_DUEL') return 'FRIEND_DUEL';
   if (s === 'BOT' || s === 'BOT_MATCH') return 'BOT';
   if (s === 'DRILL') return 'DRILL';
@@ -45,6 +48,11 @@ async function recordAttemptAndMistake({ userId, question, isCorrect, selectedOp
   const attemptId = `att_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
   const answeredAt = new Date();
   const resolvedMode = normalizeAttemptMode(mode);
+  const resolvedCategory = resolveCategoryForSubject(
+    question.subject,
+    VALID_CATEGORIES.includes(question.category) ? question.category : (VALID_CATEGORIES.includes(mode) ? mode : undefined)
+  );
+  const resolvedExam = resolvedCategory === 'aptitude_core' ? 'ssc_allied' : resolvedCategory === 'gs' ? 'gs' : 'civil_eng';
 
   try {
     // 1. Immutable Attempt Record
@@ -54,6 +62,7 @@ async function recordAttemptAndMistake({ userId, question, isCorrect, selectedOp
       questionId: question._id,
       matchId: matchId || null,
       mode: resolvedMode,
+      category: resolvedCategory,
       subject: question.subject || 'General',
       topic: question.topic || 'General',
       correct: Boolean(isCorrect),
@@ -71,7 +80,8 @@ async function recordAttemptAndMistake({ userId, question, isCorrect, selectedOp
         { userId, questionId: question._id },
         {
           $set: {
-            exam: 'GATE',
+            exam: resolvedExam,
+            category: resolvedCategory,
             subject: question.subject || 'General',
             topic: question.topic || 'General',
             level: 1,
@@ -827,7 +837,8 @@ const moveToNextQuestion = (io, roomId) => {
       }
 
       // Save session rivalry to rematch state before deleting
-      rematchState[roomId] = {
+      openRematch(io, {
+        roomId,
         subject: match.subject || 'General',
         p1: p1 ? { socketId: p1.socketId || '', username: p1.username || '', userId: p1.userId || '', avatarSeed: p1.avatarSeed || '', targetState: p1.targetState || null } : null,
         p2: p2 ? { socketId: p2.socketId || '', username: p2.username || '', userId: p2.userId || '', avatarSeed: p2.avatarSeed || '', targetState: p2.targetState || null, title: p2.title, eloRating: p2.eloRating, archetype: p2.archetype } : null,
@@ -838,9 +849,8 @@ const moveToNextQuestion = (io, roomId) => {
         questionCount: match.questionCount || 5,
         roundNumber: (match.roundNumber || 1) + 1,
         sessionRivalry,
-        rivalryRecord,
-        requests: {}
-      };
+        rivalryRecord
+      });
 
       Duel.updateOne({ roomId }, { status: 'completed' }).catch(() => { });
       delete activeMatches[roomId];
@@ -907,7 +917,7 @@ const finishMatchForfeit = (io, roomId, loserId, winnerId) => {
   delete activeMatches[roomId];
 };
 
-const finishMatchAbandoned = (io, roomId) => {
+const finishMatchAbandoned = (io, roomId, message = 'Both players disconnected. Match cancelled.') => {
   const match = activeMatches[roomId];
   if (!match || match.status !== 'active') return;
 
@@ -917,12 +927,10 @@ const finishMatchAbandoned = (io, roomId) => {
   if (match.botAnswerTimeout) clearTimeout(match.botAnswerTimeout);
   if (match.standbyTimeout) clearTimeout(match.standbyTimeout);
 
-  io.to(roomId).emit('match_abandoned', {
-    message: 'Both players disconnected. Match cancelled.'
-  });
+  io.to(roomId).emit('match_abandoned', { roomId, message });
 
   Object.keys(match.players || {}).forEach(uid => {
-    if (uid && uid !== 'bot') delete activeMatchByUser[uid];
+    if (activeMatchByUser[uid] === roomId) delete activeMatchByUser[uid];
   });
   Duel.updateOne({ roomId }, { status: 'completed' }).catch(() => { });
   delete activeMatches[roomId];
@@ -933,21 +941,104 @@ async function loadRematchQuestions(state) {
   const sample = filter => Question.aggregate([{ $match: filter }, { $sample: { size } }]);
   const bySubject = await sample({ subject: state.subject });
   if (bySubject.length) return bySubject;
-  const byCategory = await sample({ category: state.mode === 'gs' ? 'gs' : 'tech' });
+  const fallbackCategory = VALID_CATEGORIES.includes(state.mode) ? state.mode : 'tech';
+  const byCategory = await sample({ category: fallbackCategory });
   if (!byCategory.length) throw new Error('No questions available for the rematch');
   return byCategory;
 }
 
-function failRematch(io, state, error) {
-  console.error('Could not start rematch:', error);
-  state.starting = false;
-  state.botTimeout = null;
-  state.requests = {};
-  for (const player of [state.p1, state.p2]) {
-    if (player?.socketId && player.userId !== 'bot') {
-      io.to(player.socketId).emit('rematch_failed', { message: 'Could not start the rematch. Try again.' });
+const rematchMessages = {
+  cancelled: 'The rematch request was cancelled.',
+  expired: 'The rematch request expired. You can try again.',
+  left: 'A player left the results screen. The rematch is closed.',
+  unavailable: 'This rematch is no longer available.',
+  failed: 'Could not start the rematch. Try again.'
+};
+
+function rematchEvent(state, player, payload) {
+  const requestId = state.invitation?.requests.get(String(player.userId))?.requestId;
+  return { ...payload, sourceRoomId: state.roomId, ...(requestId && { requestId }) };
+}
+
+function discardRematch(io, state) {
+  clearTimeout(state.timer);
+  clearTimeout(state.invitation?.botTimer);
+  rematchState.delete(state.roomId);
+  state.invitation = null;
+  for (const player of state.humans) {
+    const member = io.sockets.sockets.get(player.socketId);
+    if (member?.rematchRoomId === state.roomId) {
+      delete member.rematchRoomId;
+      if (member.activeRoomId === state.roomId) delete member.activeRoomId;
+      member.leave(state.roomId);
     }
   }
+}
+
+function armResultsTimer(io, state) {
+  state.timer = setTimeout(() => endRematch(io, state, 'unavailable', true), RESULTS_IDLE_MS);
+  state.timer.unref?.();
+}
+
+function openRematch(io, state) {
+  state.humans = [state.p1, state.p2].filter(player => player && player.userId !== 'bot');
+  const members = state.humans.map(player => io.sockets.sockets.get(player.socketId));
+  if (members.some(member => !member || member.connected === false)) return;
+  for (const member of members) {
+    const previous = rematchState.get(member.rematchRoomId);
+    if (previous) endRematch(io, previous, 'left', true);
+    member.rematchRoomId = state.roomId;
+  }
+  rematchState.set(state.roomId, state);
+  armResultsTimer(io, state);
+}
+
+function endRematch(io, state, reason, closed = false) {
+  if (rematchState.get(state.roomId) !== state) return;
+  if (state.startedRoomId) {
+    const match = getMatchByRoomId(state.startedRoomId);
+    if (!match || match.currentQuestionIndex !== 0 || match.roundPhase !== 'intro') {
+      discardRematch(io, state);
+      return;
+    }
+    closed = true;
+    finishMatchAbandoned(io, state.startedRoomId, rematchMessages[reason]);
+    for (const player of state.humans) {
+      const member = io.sockets.sockets.get(player.socketId);
+      member?.leave(state.startedRoomId);
+      if (member?.activeRoomId === state.startedRoomId) delete member.activeRoomId;
+    }
+  }
+  for (const player of state.humans) {
+    const failure = rematchEvent(state, player, { reason, message: rematchMessages[reason], closed });
+    io.to(player.socketId).emit('rematch_failed', failure);
+    if (failure.requestId) player.lastEndedRequestId = failure.requestId;
+  }
+  if (closed) {
+    discardRematch(io, state);
+  } else {
+    clearTimeout(state.timer);
+    clearTimeout(state.invitation?.botTimer);
+    state.invitation = null;
+    armResultsTimer(io, state);
+  }
+}
+
+function currentInvitation(io, state, invitation) {
+  if (state.invitation !== invitation || rematchState.get(state.roomId) !== state) return false;
+  if (Date.now() < invitation.expiresAt) return true;
+  endRematch(io, state, 'expired');
+  return false;
+}
+
+function startRematchIntro(io, state, newRoomId) {
+  // A cancellation sent before the client saw acceptance can still arrive during the intro.
+  state.startedRoomId = newRoomId;
+  clearTimeout(state.timer);
+  state.timer = setTimeout(() => {
+    discardRematch(io, state);
+    startQuestionTimer(io, newRoomId);
+  }, 3500);
 }
 
 const setupGameplaySockets = (io, socket) => {
@@ -982,16 +1073,25 @@ const setupGameplaySockets = (io, socket) => {
       disconnectGraceTimers.delete(timerKey);
     }
 
-    // Disconnect stale socket if exists
-    if (player.socketId && player.socketId !== socket.id) {
-      const oldSocket = io.sockets.sockets.get(player.socketId);
-      if (oldSocket) oldSocket.disconnect(true);
-    }
-
+    const oldSocket = io.sockets.sockets.get(player.socketId);
     player.socketId = socket.id;
     player.connected = true;
     socket.join(roomId);
     socket.activeRoomId = roomId;
+
+    if (oldSocket && oldSocket !== socket) {
+      // Transfer ownership before the old socket's disconnect listeners run.
+      const results = rematchState.get(oldSocket.rematchRoomId);
+      if (results?.startedRoomId === roomId) {
+        const participant = results.humans.find(member => member.socketId === oldSocket.id);
+        if (participant) {
+          participant.socketId = socket.id;
+          socket.rematchRoomId = results.roomId;
+          delete oldSocket.rematchRoomId;
+        }
+      }
+      oldSocket.disconnect(true);
+    }
 
     io.to(roomId).emit('player:connection', { userId, connected: true });
 
@@ -1021,7 +1121,10 @@ const setupGameplaySockets = (io, socket) => {
     }
 
     if (typeof ack === 'function') {
-      ack({ ok: true, matchId: roomId, ...publicMatchState(match, userId) });
+      const response = { ok: true, matchId: roomId, ...publicMatchState(match, userId) };
+      const results = rematchState.get(socket.rematchRoomId);
+      if (results?.startedRoomId === roomId) response.sourceRoomId = results.roomId;
+      ack(response);
     }
   });
 
@@ -1219,134 +1322,171 @@ const setupGameplaySockets = (io, socket) => {
   });
 
   socket.on('request_rematch', async (data) => {
-    const { roomId } = data || {};
-    const state = typeof roomId === 'string' && Object.hasOwn(rematchState, roomId) ? rematchState[roomId] : null;
-    if (!state || state.starting) return;
-
-    const userId = (socket.user?.id || socket.user?.userId || '').toString();
-    const participant = [state.p1, state.p2].find(player => player && String(player.userId) === userId);
-    if (!participant || userId === 'bot') return;
-
-    const username = socket.user?.username || 'Opponent';
-    participant.socketId = socket.id;
-    state.requests[userId] = { userId, username };
-    io.to(roomId).emit('rematch_status', {
-      acceptedCount: Object.keys(state.requests).length,
-      requestedByUserIds: Object.values(state.requests).map(r => r.userId),
-      lastRequesterUsername: username
+    const { roomId, requestId } = data || {};
+    const state = rematchState.get(roomId);
+    const userId = String(socket.user?.id || socket.user?.userId || '');
+    const participant = state?.humans.find(player => String(player.userId) === userId && player.socketId === socket.id);
+    const replyUnavailable = closed => socket.emit('rematch_failed', {
+      sourceRoomId: roomId, requestId, reason: 'unavailable', message: rematchMessages.unavailable, closed
     });
+    if (!participant) return replyUnavailable(true);
+    if (requestId !== undefined && (typeof requestId !== 'string' || !requestId || requestId.length > 128)) return replyUnavailable(false);
+    if (requestId && participant.lastEndedRequestId === requestId) return replyUnavailable(false);
+    if (state.startedRoomId) return;
+    if (state.invitation && Date.now() >= state.invitation.expiresAt) {
+      state.invitation.requests.set(userId, { requestId });
+      return endRematch(io, state, 'expired');
+    }
+    if (!state.invitation) {
+      clearTimeout(state.timer);
+      state.invitation = { requests: new Map(), expiresAt: Date.now() + REMATCH_WAIT_MS };
+      state.timer = setTimeout(() => endRematch(io, state, 'expired'), REMATCH_WAIT_MS);
+    }
+    const invitation = state.invitation;
+    const previous = invitation.requests.get(userId);
+    if (previous && previous.requestId !== requestId) return replyUnavailable(false);
+    const username = socket.user?.username || 'Opponent';
+    invitation.requests.set(userId, { requestId });
+    if (state.humans.some(player => hasActiveMatch(player.userId) || !io.sockets.sockets.has(player.socketId))) {
+      return endRematch(io, state, 'unavailable', true);
+    }
+    for (const player of state.humans) {
+      io.to(player.socketId).emit('rematch_status', rematchEvent(state, player, {
+        acceptedCount: invitation.requests.size,
+        requestedByUserIds: Array.from(invitation.requests.keys()),
+        lastRequesterUsername: username,
+        expiresAt: invitation.expiresAt
+      }));
+    }
+    if (previous) return;
+
+    const failedToStart = error => {
+      if (!currentInvitation(io, state, invitation)) return;
+      console.error('Could not start rematch:', error);
+      endRematch(io, state, 'failed');
+    };
 
     if (state.isBotMatch) {
-      if (!state.botTimeout) {
-        state.botTimeout = setTimeout(async () => {
-          try {
-            const questions = await loadRematchQuestions(state);
-            const pId = socket.user.id || socket.user.userId;
-            const dbUser = await User.findById(pId);
-            const guestSocket = io.sockets.sockets.get(participant.socketId);
-            if (!guestSocket || hasActiveMatch(pId)) throw new Error('Player is no longer available');
-            const pAvatar = dbUser?.equippedAvatar || socket.user.avatarSeed || 'default-seed';
-            const botOpp = state.p2.userId === 'bot' ? state.p2 : state.p1;
-            const newRoomId = 'room_' + randomUUID();
-
-            guestSocket.leave(roomId);
-            guestSocket.join(newRoomId);
-            guestSocket.activeRoomId = newRoomId;
-
-            const matchPayload = {
-              roomId: newRoomId, subject: state.subject, questions: publicQuestions(questions), isBotMatch: true,
-              secondsPerQ: state.secondsPerQ || 20,
-              roundNumber: state.roundNumber || 2,
-              player: { id: pId, username: socket.user.username, avatarSeed: pAvatar },
-              opponent: {
-                id: "bot",
-                username: botOpp.username,
-                avatarSeed: botOpp.avatarSeed || "bot-ronin",
-                title: botOpp.title || "Novice",
-                eloRating: botOpp.eloRating || 1200,
-                archetype: botOpp.archetype || null,
-                isBot: true
-              }
-            };
-
-            initializeMatch(newRoomId, state.subject, questions,
-              { socketId: guestSocket.id, username: socket.user.username, userId: pId, avatarSeed: pAvatar, targetState: socket.user.targetState, eloRating: dbUser?.eloRating || socket.user.eloRating || 1200 },
-              { socketId: "bot_socket_id", username: botOpp.username, userId: "bot", avatarSeed: botOpp.avatarSeed || "bot-ronin", title: botOpp.title, eloRating: botOpp.eloRating, archetype: botOpp.archetype },
-              true,
-              { secondsPerQ: state.secondsPerQ, roundNumber: state.roundNumber, sessionRivalry: state.sessionRivalry, mode: state.mode });
-            guestSocket.emit('rematch_accepted', matchPayload);
-            setTimeout(() => startQuestionTimer(io, newRoomId), 3500);
-
-            delete rematchState[roomId];
-          } catch (error) {
-            failRematch(io, state, error);
-          }
-        }, Math.random() * 2000 + 1500);
-      }
-    } else {
-      if (Object.keys(state.requests).length === 2) {
-        state.starting = true;
+      invitation.botTimer = setTimeout(async () => {
         try {
           const questions = await loadRematchQuestions(state);
-          const playerSockets = [state.p1, state.p2].map(player => io.sockets.sockets.get(player.socketId));
-          if (playerSockets.some(socket => !socket) || [state.p1, state.p2].some(player => hasActiveMatch(player.userId))) {
-            throw new Error('A player is no longer available');
-          }
+          if (!currentInvitation(io, state, invitation)) return;
+          const pId = socket.user.id || socket.user.userId;
+          const dbUser = await User.findById(pId);
+          if (!currentInvitation(io, state, invitation)) return;
+          const guestSocket = io.sockets.sockets.get(participant.socketId);
+          if (!guestSocket || hasActiveMatch(pId)) return endRematch(io, state, 'unavailable', true);
+          const pAvatar = dbUser?.equippedAvatar || socket.user.avatarSeed || 'default-seed';
+          const botOpp = state.p2.userId === 'bot' ? state.p2 : state.p1;
           const newRoomId = 'room_' + randomUUID();
 
-          for (const playerSocket of playerSockets) {
-            playerSocket.leave(roomId);
-            playerSocket.join(newRoomId);
-            playerSocket.activeRoomId = newRoomId;
-          }
+          guestSocket.leave(roomId);
+          guestSocket.join(newRoomId);
+          guestSocket.activeRoomId = newRoomId;
 
-          const p1WinsCount = state.rivalryRecord ? (state.rivalryRecord.players[0]?.toString() === state.p1.userId.toString() ? state.rivalryRecord.scoreA : state.rivalryRecord.scoreB) : 0;
-          const p2WinsCount = state.rivalryRecord ? (state.rivalryRecord.players[1]?.toString() === state.p2.userId.toString() ? state.rivalryRecord.scoreB : state.rivalryRecord.scoreA) : 0;
-
-          const prompts = publicQuestions(questions);
-          const p1Payload = {
-            roomId: newRoomId, subject: state.subject, questions: prompts, isBotMatch: false,
+          const matchPayload = {
+            roomId: newRoomId, subject: state.subject, questions: publicQuestions(questions), isBotMatch: true,
             secondsPerQ: state.secondsPerQ || 20,
             roundNumber: state.roundNumber || 2,
-            isDuel: true,
-            rivalry: state.rivalryRecord ? {
-              scoreHost: p1WinsCount,
-              scoreGuest: p2WinsCount,
-              totalDuels: state.rivalryRecord.totalDuels,
-              streak: state.rivalryRecord.currentStreak,
-            } : null,
-            player: { id: state.p1.userId, username: state.p1.username, avatarSeed: state.p1.avatarSeed },
-            opponent: { id: state.p2.userId, username: state.p2.username, avatarSeed: state.p2.avatarSeed }
-          };
-          const p2Payload = {
-            roomId: newRoomId, subject: state.subject, questions: prompts, isBotMatch: false,
-            secondsPerQ: state.secondsPerQ || 20,
-            roundNumber: state.roundNumber || 2,
-            isDuel: true,
-            rivalry: state.rivalryRecord ? {
-              scoreHost: p2WinsCount,
-              scoreGuest: p1WinsCount,
-              totalDuels: state.rivalryRecord.totalDuels,
-              streak: state.rivalryRecord.currentStreak,
-            } : null,
-            player: { id: state.p2.userId, username: state.p2.username, avatarSeed: state.p2.avatarSeed },
-            opponent: { id: state.p1.userId, username: state.p1.username, avatarSeed: state.p1.avatarSeed }
+            player: { id: pId, username: socket.user.username, avatarSeed: pAvatar },
+            opponent: {
+              id: "bot",
+              username: botOpp.username,
+              avatarSeed: botOpp.avatarSeed || "bot-ronin",
+              title: botOpp.title || "Novice",
+              eloRating: botOpp.eloRating || 1200,
+              archetype: botOpp.archetype || null,
+              isBot: true
+            }
           };
 
-          initializeMatch(newRoomId, state.subject, questions, state.p1, state.p2, false, {
-            secondsPerQ: state.secondsPerQ, roundNumber: state.roundNumber, sessionRivalry: state.sessionRivalry,
-            isDuel: true, duelCode: state.duelCode, mode: state.mode
-          });
-          io.to(state.p1.socketId).emit('rematch_accepted', p1Payload);
-          io.to(state.p2.socketId).emit('rematch_accepted', p2Payload);
-          setTimeout(() => startQuestionTimer(io, newRoomId), 3500);
-
-          delete rematchState[roomId];
+          initializeMatch(newRoomId, state.subject, questions,
+            { socketId: guestSocket.id, username: socket.user.username, userId: pId, avatarSeed: pAvatar, targetState: socket.user.targetState, eloRating: dbUser?.eloRating || socket.user.eloRating || 1200 },
+            { socketId: "bot_socket_id", username: botOpp.username, userId: "bot", avatarSeed: botOpp.avatarSeed || "bot-ronin", title: botOpp.title, eloRating: botOpp.eloRating, archetype: botOpp.archetype },
+            true,
+            { secondsPerQ: state.secondsPerQ, roundNumber: state.roundNumber, sessionRivalry: state.sessionRivalry, mode: state.mode });
+          startRematchIntro(io, state, newRoomId);
+          guestSocket.emit('rematch_accepted', rematchEvent(state, participant, matchPayload));
         } catch (error) {
-          failRematch(io, state, error);
+          failedToStart(error);
         }
+      }, Math.random() * 2000 + 1500);
+    } else if (invitation.requests.size === 2) {
+      try {
+        const questions = await loadRematchQuestions(state);
+        if (!currentInvitation(io, state, invitation)) return;
+        const playerSockets = [state.p1, state.p2].map(player => io.sockets.sockets.get(player.socketId));
+        if (playerSockets.some(socket => !socket) || [state.p1, state.p2].some(player => hasActiveMatch(player.userId))) {
+          return endRematch(io, state, 'unavailable', true);
+        }
+        const newRoomId = 'room_' + randomUUID();
+
+        for (const playerSocket of playerSockets) {
+          playerSocket.leave(roomId);
+          playerSocket.join(newRoomId);
+          playerSocket.activeRoomId = newRoomId;
+        }
+
+        const p1WinsCount = state.rivalryRecord ? (state.rivalryRecord.players[0]?.toString() === state.p1.userId.toString() ? state.rivalryRecord.scoreA : state.rivalryRecord.scoreB) : 0;
+        const p2WinsCount = state.rivalryRecord ? (state.rivalryRecord.players[1]?.toString() === state.p2.userId.toString() ? state.rivalryRecord.scoreB : state.rivalryRecord.scoreA) : 0;
+
+        const prompts = publicQuestions(questions);
+        const p1Payload = {
+          roomId: newRoomId, subject: state.subject, questions: prompts, isBotMatch: false,
+          secondsPerQ: state.secondsPerQ || 20,
+          roundNumber: state.roundNumber || 2,
+          isDuel: true,
+          rivalry: state.rivalryRecord ? {
+            scoreHost: p1WinsCount,
+            scoreGuest: p2WinsCount,
+            totalDuels: state.rivalryRecord.totalDuels,
+            streak: state.rivalryRecord.currentStreak,
+          } : null,
+          player: { id: state.p1.userId, username: state.p1.username, avatarSeed: state.p1.avatarSeed },
+          opponent: { id: state.p2.userId, username: state.p2.username, avatarSeed: state.p2.avatarSeed }
+        };
+        const p2Payload = {
+          roomId: newRoomId, subject: state.subject, questions: prompts, isBotMatch: false,
+          secondsPerQ: state.secondsPerQ || 20,
+          roundNumber: state.roundNumber || 2,
+          isDuel: true,
+          rivalry: state.rivalryRecord ? {
+            scoreHost: p2WinsCount,
+            scoreGuest: p1WinsCount,
+            totalDuels: state.rivalryRecord.totalDuels,
+            streak: state.rivalryRecord.currentStreak,
+          } : null,
+          player: { id: state.p2.userId, username: state.p2.username, avatarSeed: state.p2.avatarSeed },
+          opponent: { id: state.p1.userId, username: state.p1.username, avatarSeed: state.p1.avatarSeed }
+        };
+
+        initializeMatch(newRoomId, state.subject, questions, state.p1, state.p2, false, {
+          secondsPerQ: state.secondsPerQ, roundNumber: state.roundNumber, sessionRivalry: state.sessionRivalry,
+          isDuel: true, duelCode: state.duelCode, mode: state.mode
+        });
+        startRematchIntro(io, state, newRoomId);
+        io.to(state.p1.socketId).emit('rematch_accepted', rematchEvent(state, state.p1, p1Payload));
+        io.to(state.p2.socketId).emit('rematch_accepted', rematchEvent(state, state.p2, p2Payload));
+      } catch (error) {
+        failedToStart(error);
       }
     }
+  });
+
+  socket.on('cancel_rematch', data => {
+    const { roomId, requestId } = data || {};
+    const state = rematchState.get(roomId);
+    if (!state || socket.rematchRoomId !== roomId) return;
+    const userId = String(socket.user?.id || socket.user?.userId || '');
+    const consent = state.invitation?.requests.get(userId);
+    if (consent && consent.requestId === requestId) {
+      endRematch(io, state, 'cancelled');
+    }
+  });
+
+  socket.on('leave_rematch', data => {
+    const state = rematchState.get(data?.roomId);
+    if (state && socket.rematchRoomId === state.roomId) endRematch(io, state, 'left', true);
   });
 
   socket.on('send_reaction', (data) => {
@@ -1363,6 +1503,8 @@ const setupGameplaySockets = (io, socket) => {
   });
 
   socket.on('disconnect', () => {
+    const results = rematchState.get(socket.rematchRoomId);
+    if (results) endRematch(io, results, 'left', true);
     const userId = socket.user?.id || socket.user?.userId;
     if (!userId) return;
 

@@ -3,13 +3,14 @@ const router = express.Router();
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { normalizeExamTrack, getExamConfig } = require('../config/examsConfig');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_key_change_me';
 
 // POST /register
 router.post('/register', async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { username, password, examTrack: rawExamTrack, targetExam } = req.body;
     
     if (!username || !password) {
       return res.status(400).json({ message: 'Username and password are required' });
@@ -23,9 +24,18 @@ router.post('/register', async (req, res) => {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
+    const normalizedTrack = normalizeExamTrack(rawExamTrack);
+    const cleanTargetExam = typeof targetExam === 'string' && targetExam.trim()
+      ? targetExam.trim().slice(0, 40)
+      : null;
+
     const newUser = new User({
       username,
-      password: hashedPassword
+      password: hashedPassword,
+      examTrack: normalizedTrack,
+      targetExam: cleanTargetExam,
+      examTrackUpdatedAt: normalizedTrack ? new Date() : null,
+      bio: normalizedTrack ? getExamConfig(normalizedTrack).defaultBio : '',
     });
 
     await newUser.save();
@@ -44,7 +54,10 @@ router.post('/register', async (req, res) => {
         username: newUser.username,
         eloRating: newUser.eloRating,
         matches: newUser.matches,
-        wins: newUser.wins
+        wins: newUser.wins,
+        examTrack: newUser.examTrack ?? null,
+        targetExam: newUser.targetExam ?? null,
+        needsOnboarding: !newUser.examTrack,
       }
     });
   } catch (error) {
@@ -86,7 +99,10 @@ router.post('/login', async (req, res) => {
         username: user.username,
         eloRating: user.eloRating,
         matches: user.matches,
-        wins: user.wins
+        wins: user.wins,
+        examTrack: user.examTrack ?? null,
+        targetExam: user.targetExam ?? null,
+        needsOnboarding: !user.examTrack,
       }
     });
   } catch (error) {

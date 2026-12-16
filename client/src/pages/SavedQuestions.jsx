@@ -1,21 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import api from '../api';
 import LatexRenderer from '../components/LatexRenderer';
-import { useNavigate } from 'react-router-dom';
-import { formatLatex } from '../utils/latex';
+import { getSavedCategoryLabel } from '../config/examsConfig';
 
-const SUBJECT_CATEGORIES = {
-  'Soil Mechanics': 'Civil Engineering',
-  'Structural Analysis': 'Civil Engineering',
-  'Fluid Mechanics': 'Civil Engineering',
-  'Biology': 'GS',
-  'General Studies': 'GS',
-  'Polity': 'GS',
-  'World Core & Climate': 'GS',
-  'Indian Geography & Resources': 'GS',
-};
-
-const getCategory = (subject) => SUBJECT_CATEGORIES[subject] || 'Other';
+const getCategory = (subject) => getSavedCategoryLabel(subject);
 
 // Normalise options to a consistent array of { key, text } pairs
 const normaliseOptions = (opts) => {
@@ -37,7 +25,7 @@ const SavedQuestions = () => {
   const [practiceScore, setPracticeScore] = useState(0);
   const [practiceDone, setPracticeDone] = useState(false);
   const [shuffledQuestions, setShuffledQuestions] = useState([]);
-  const navigate = useNavigate();
+  const [missedQuestions, setMissedQuestions] = useState([]);
 
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedSubject, setSelectedSubject] = useState('All');
@@ -96,9 +84,10 @@ const SavedQuestions = () => {
   };
 
   // Practice mode handlers
-  const startPractice = () => {
-    const shuffled = [...filteredBookmarks].sort(() => Math.random() - 0.5);
+  const startPractice = (questions) => {
+    const shuffled = [...questions].sort(() => Math.random() - 0.5);
     setShuffledQuestions(shuffled);
+    setMissedQuestions([]);
     setPracticeMode(true);
     setPracticeIndex(0);
     setPracticeSelected(null);
@@ -114,6 +103,8 @@ const SavedQuestions = () => {
     const q = shuffledQuestions[practiceIndex];
     if (key === (q.correctOption || '').toUpperCase()) {
       setPracticeScore(s => s + 1);
+    } else {
+      setMissedQuestions(previous => [...previous, q]);
     }
   };
 
@@ -224,12 +215,17 @@ const SavedQuestions = () => {
           <div className="w-full h-3 bg-dh-surface rounded-full overflow-hidden mb-6 border border-dh-border/50">
             <div className={`h-full rounded-full transition-all duration-1000 ${passed ? 'bg-dh-green' : 'bg-dh-accent'}`} style={{ width: `${pct}%` }} />
           </div>
-          <div className="flex gap-3">
-            <button onClick={startPractice} className="flex-1 py-3 bg-dh-accent text-white rounded-xl font-heading font-bold text-lg hover:bg-dh-accent-light transition-all">
-              🔄 Retry
+          <div className="grid gap-3">
+            {missedQuestions.length > 0 && (
+              <button onClick={() => startPractice(missedQuestions)} className="min-h-12 px-3 py-2 bg-dh-accent text-black rounded-xl font-heading font-bold hover:bg-dh-accent-light transition-all">
+                Retry {missedQuestions.length} missed {missedQuestions.length === 1 ? 'question' : 'questions'}
+              </button>
+            )}
+            <button onClick={() => startPractice(filteredBookmarks)} className="min-h-12 px-3 py-2 bg-dh-card text-dh-text rounded-xl font-heading font-bold border-2 border-dh-border hover:border-dh-accent/50 transition-all">
+              Replay full set ({filteredBookmarks.length})
             </button>
-            <button onClick={exitPractice} className="flex-1 py-3 bg-dh-card text-dh-text rounded-xl font-heading font-bold text-lg border-2 border-dh-border hover:border-dh-accent/50 transition-all">
-              ← Back
+            <button onClick={exitPractice} className="min-h-11 text-sm text-dh-text-muted font-heading font-bold hover:text-dh-text">
+              Back to saved questions
             </button>
           </div>
         </div>
@@ -291,7 +287,7 @@ const SavedQuestions = () => {
         {/* Practice button */}
         {filteredBookmarks.length > 0 && (
           <button
-            onClick={startPractice}
+            onClick={() => startPractice(filteredBookmarks)}
             className="w-full mb-6 py-4 bg-gradient-to-r from-dh-accent to-dh-green text-black rounded-2xl font-heading font-black text-lg uppercase tracking-wide border-b-4 border-black/20 active:translate-y-[2px] active:border-b-0 transition-all shadow-lg shadow-dh-accent/20 hover:shadow-dh-accent/40"
           >
             ⚡ Practice Filtered Questions ({filteredBookmarks.length})

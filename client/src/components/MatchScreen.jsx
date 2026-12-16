@@ -60,6 +60,7 @@ const MatchScreen = ({ matchPayload }) => {
   const [answerError, setAnswerError] = useState(null);
   const [isMatchOver, setIsMatchOver] = useState(false);
   const [summaryData, setSummaryData] = useState(null);
+  const [abandonedMessage, setAbandonedMessage] = useState('');
   const [activeReactions, setActiveReactions] = useState([]);
   const [mutedReactions, setMutedReactions] = useState(() => {
     try {
@@ -84,6 +85,10 @@ const MatchScreen = ({ matchPayload }) => {
 
   const syncMatch = useCallback(() => {
     socket.timeout(5000).emit('match:sync', (error, response) => {
+      if (!error && matchPayload.sourceRoomId && (response?.error === 'No active match' || response?.error === 'Match not active')) {
+        setAbandonedMessage('This rematch is no longer available.');
+        return;
+      }
       if (error || !response?.ok || response.matchId !== roomId) return;
       const updated = getMatchState(response, pId, oId);
       if (updated.currentIndex < currentRoundRef.current) return;
@@ -114,7 +119,7 @@ const MatchScreen = ({ matchPayload }) => {
       setPowerupSlot(response.myPowerupSlot || null);
       if (updated.selectedOption || updated.roundReveal) setAnswerError(null);
     });
-  }, [roomId, pId, oId]);
+  }, [roomId, pId, oId, matchPayload.sourceRoomId]);
 
   useEffect(() => {
     if (matchPhase === 'waiting_host') {
@@ -216,6 +221,9 @@ const MatchScreen = ({ matchPayload }) => {
         setIsMatchOver(true);
         setSummaryData(data);
       },
+      match_abandoned(data) {
+        if (data.roomId === roomId) setAbandonedMessage(data.message || 'This match has ended.');
+      },
       next_question(data) {
         if (data.questionIndex <= currentRoundRef.current) return;
         openRound(data.questionIndex);
@@ -251,7 +259,7 @@ const MatchScreen = ({ matchPayload }) => {
     const listeners = Object.entries(handlers);
     listeners.forEach(([event, handler]) => socket.on(event, handler));
     return () => listeners.forEach(([event, handler]) => socket.off(event, handler));
-  }, [mutedReactions, navigate, pId, oId]);
+  }, [mutedReactions, navigate, pId, oId, roomId]);
 
   useEffect(() => {
     syncMatch();
@@ -344,6 +352,16 @@ const MatchScreen = ({ matchPayload }) => {
 
   if (isMatchOver && summaryData) {
     return <MatchSummary summaryData={summaryData} subject={matchPayload.subject} matchPayload={matchPayload} />;
+  }
+  if (abandonedMessage) {
+    return (
+      <main className="min-h-screen flex flex-col items-center justify-center gap-5 px-5 text-center">
+        <p role="status" className="font-heading text-lg font-bold text-dh-text">{abandonedMessage}</p>
+        <button onClick={() => navigate('/dashboard', { replace: true })} className="rounded-xl bg-dh-accent px-5 py-3 font-heading font-bold text-black">
+          Back to Dashboard
+        </button>
+      </main>
+    );
   }
 
   const totalQuestions = matchPayload.questions?.length || 0;

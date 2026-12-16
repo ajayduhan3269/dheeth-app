@@ -12,24 +12,11 @@ import PageSkeleton from '../components/PageSkeleton';
 import { sounds } from '../utils/sound';
 import { formatLatex } from '../utils/latex';
 import { getJourneyNodes, getJourneyNodeStatus, journeyPath } from '../utils/journey';
+import { getSubjectMeta, getSubjectsForMode, isValidModeForTrack } from '../config/examsConfig';
 
-const SUBJECT_META = {
-  'Fluid Mechanics': { icon: '🌊', gradient: 'from-cyan-500 to-blue-700' },
-  'Soil Mechanics': { icon: '⛰️', gradient: 'from-amber-500 to-orange-700' },
-  'Structural Analysis': { icon: '🏗️', gradient: 'from-purple-500 to-indigo-700' },
-  'General Studies': { icon: '📚', gradient: 'from-emerald-500 to-teal-700' },
-  'Building Materials': { icon: '🧱', gradient: 'from-rose-500 to-red-700' },
-  'Highway Engineering': { icon: '🛣️', gradient: 'from-slate-500 to-gray-700' },
-  'Irrigation Engineering': { icon: '🌾', gradient: 'from-lime-500 to-green-700' },
-  'Environmental Engineering': { icon: '🌿', gradient: 'from-teal-500 to-emerald-700' },
-  'Surveying': { icon: '🔭', gradient: 'from-blue-500 to-indigo-700' },
-  'Ancient History': { icon: '🏺', gradient: 'from-amber-500 to-amber-700' },
-  'Medieval History': { icon: '🏰', gradient: 'from-rose-600 to-red-800' },
-  'Modern History': { icon: '📜', gradient: 'from-slate-500 to-slate-700' },
-  'Biology': { icon: '🧬', gradient: 'from-emerald-500 to-green-700' },
-  'Polity': { icon: '🏛️', gradient: 'from-blue-600 to-indigo-800' },
-  'World Core & Climate': { icon: '🌏', gradient: 'from-cyan-600 to-blue-800' },
-  'Indian Geography & Resources': { icon: '🗺️', gradient: 'from-amber-600 to-orange-800' },
+const getJourneyVisualMeta = (subject) => {
+  const meta = getSubjectMeta(subject);
+  return { icon: meta.emoji || '📖', gradient: meta.gradient || 'from-zinc-600 to-zinc-800' };
 };
 
 // Winding horizontal offsets for the Duolingo-style path (in px)
@@ -294,12 +281,12 @@ const JourneyNode = ({
 const Journey = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { mode, toggleMode } = useAppMode();
+  const { mode, toggleMode, examTrack } = useAppMode();
   const { currentUser, refreshUser } = useContext(AuthContext);
   const requestedSubject = params.get('subject');
   const requestedNode = params.get('node');
   const linkCategory = params.get('category');
-  const category = linkCategory === 'tech' || linkCategory === 'gs' ? linkCategory : mode;
+  const category = isValidModeForTrack(linkCategory, examTrack) ? linkCategory : mode;
 
   const [loaded, setLoaded] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
@@ -324,7 +311,7 @@ const Journey = () => {
   const targetRef = useRef(null);
   const practiceRequest = useRef(null);
 
-  const loading = loaded?.category !== category || loaded?.retryCount !== retryCount;
+  const loading = loaded?.category !== category || loaded?.examTrack !== examTrack || loaded?.retryCount !== retryCount;
   const subjects = loading ? [] : loaded.subjects;
   const selectedSubject = subjects.find(subject => subject.subject === requestedSubject);
   const subjectName = selectedSubject?.subject;
@@ -350,7 +337,7 @@ const Journey = () => {
     async function loadJourney() {
       try {
         const [subRes, progRes] = await Promise.all([
-          api.get('/api/journey/subjects', { params: { category }, signal }),
+          api.get('/api/journey/subjects', { params: { category, examTrack }, signal }),
           api.get('/api/journey/progress', { signal }),
         ]);
         if (signal.aborted) return;
@@ -359,16 +346,16 @@ const Journey = () => {
         setProgress(userProgress.progress || {});
         setCoins(userProgress.coins || 0);
         setStreakFreeze(userProgress.streakFreeze || 0);
-        setLoaded({ category, retryCount, subjects: subRes.data.data });
+        setLoaded({ category, examTrack, retryCount, subjects: subRes.data.data });
       } catch (err) {
         if (signal.aborted) return;
         console.error('Failed to fetch journey data:', err);
-        setLoaded({ category, retryCount, subjects: [], error: true });
+        setLoaded({ category, examTrack, retryCount, subjects: [], error: true });
       }
     }
     void loadJourney();
     return () => controller.abort();
-  }, [category, retryCount]);
+  }, [category, examTrack, retryCount]);
 
   useEffect(() => {
     if (!loading && !loaded.error && requestedSubject && !subjectName) {
@@ -405,7 +392,7 @@ const Journey = () => {
     const controller = new AbortController();
     practiceRequest.current = controller;
     try {
-      let url = `/api/questions/solo-practice?subject=${encodeURIComponent(selectedSubject.subject)}&nodeIndex=${node.nodeIndex}`;
+      let url = `/api/questions/solo-practice?subject=${encodeURIComponent(selectedSubject.subject)}&nodeIndex=${node.nodeIndex}&category=${encodeURIComponent(category)}&examTrack=${encodeURIComponent(examTrack)}`;
       if (node.chapterName) {
         url += `&topic=${encodeURIComponent(node.chapterName)}`;
       }
@@ -473,6 +460,8 @@ const Journey = () => {
     try {
       const res = await api.post('/api/journey/complete', {
         subject: selectedSubject.subject,
+        category,
+        examTrack,
         nodeId: activeNode.nodeId,
         score: quizScore,
         totalQuestions: quizQuestions.length,
@@ -849,9 +838,27 @@ const Journey = () => {
 
           {unavailableSubject && <p role="status" className="mb-4 text-sm text-dh-text-muted">That subject is unavailable. Choose a subject below.</p>}
 
+          {category === 'aptitude_core' && subjects.length === 0 && (
+            <div className="mb-4 p-4 rounded-2xl bg-dh-blue/10 border border-dh-blue/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-heading font-bold text-white">CGL & Core Journeys Coming Soon</p>
+                <p className="text-xs text-dh-text-muted mt-0.5">
+                  Quant, Reasoning, English & Computer chapters unlock as questions are added. Your GS / GA Journey is live right now!
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => { sounds.click(); toggleMode('gs'); }}
+                className="px-4 py-2 rounded-xl bg-dh-orange text-dh-bg font-heading font-black text-xs uppercase tracking-wide shrink-0 hover:brightness-110 transition-all"
+              >
+                Open GS / GA →
+              </button>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 gap-4">
             {subjects.map((sub, idx) => {
-              const meta = SUBJECT_META[sub.subject] || { icon: '📖', gradient: 'from-zinc-600 to-zinc-800' };
+              const meta = getJourneyVisualMeta(sub.subject);
               const subNodes = getJourneyNodes(sub);
               const total = subNodes.length;
               const completed = subNodes.filter((n) => progress[n.nodeId]?.status === 'completed').length;
@@ -888,6 +895,28 @@ const Journey = () => {
                 </button>
               );
             })}
+
+            {category === 'aptitude_core' && getSubjectsForMode('aptitude_core')
+              .filter((planned) => !subjects.some((s) => s.subject === planned.name))
+              .map((planned) => (
+                <div
+                  key={planned.name}
+                  className="bg-dh-surface/60 rounded-2xl p-5 border-2 border-dh-border/70 text-left opacity-75 relative overflow-hidden"
+                >
+                  <div className="flex items-center gap-4 relative z-10">
+                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${planned.gradient} opacity-60 border-b-4 border-black/30 flex items-center justify-center text-2xl shadow-lg`}>
+                      {planned.emoji}
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-heading font-bold text-dh-text text-lg">{planned.name}</h3>
+                      <p className="text-dh-text-muted text-xs mt-0.5">Chapter-wise practice path coming soon</p>
+                    </div>
+                    <span className="text-[10px] font-heading font-black tracking-widest px-2.5 py-1 rounded-lg border-2 text-dh-yellow border-dh-yellow/40 bg-dh-yellow/10">
+                      COMING SOON
+                    </span>
+                  </div>
+                </div>
+              ))}
           </div>
         </div>
       </div>
@@ -897,7 +926,7 @@ const Journey = () => {
   // ─────────────────────────────────────────────────────────────
   // DUOLINGO-STYLE JOURNEY MAP (Subject Selected)
   // ─────────────────────────────────────────────────────────────
-  const meta = SUBJECT_META[selectedSubject.subject] || { icon: '📖', gradient: 'from-zinc-600 to-zinc-800' };
+  const meta = getJourneyVisualMeta(selectedSubject.subject);
   const completedCount = nodes.filter((n) => progress[n.nodeId]?.status === 'completed').length;
   const allDone = nodes.length > 0 && completedCount === nodes.length;
 
@@ -947,8 +976,8 @@ const Journey = () => {
           <div className="text-4xl drop-shadow-lg">{meta.icon}</div>
         </div>
 
-        {/* ── GS Chapter-Based Journey ── */}
-        {selectedSubject.category === 'gs' && selectedSubject.chapters ? (
+        {/* ── Chapter-Based Journey (GS & SSC Core) ── */}
+        {Array.isArray(selectedSubject.chapters) ? (
           <div className="flex flex-col gap-10 pt-8 pb-32">
             {selectedSubject.chapters.map((chapter, chapIdx) => {
               const firstNodeOfChap = chapter.nodes[0];

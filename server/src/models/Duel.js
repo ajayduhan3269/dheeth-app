@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { VALID_CATEGORIES, VALID_TRACKS } = require('../config/examsConfig');
 
 const DuelSchema = new mongoose.Schema({
   code: {
@@ -57,8 +58,13 @@ const DuelSchema = new mongoose.Schema({
     },
     category: {
       type: String,
-      enum: ['tech', 'gs'],
+      enum: VALID_CATEGORIES,
       default: 'tech',
+    },
+    examTrack: {
+      type: String,
+      enum: [...VALID_TRACKS, null],
+      default: null,
     },
     questionCount: {
       type: Number,

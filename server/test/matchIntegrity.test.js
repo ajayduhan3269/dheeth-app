@@ -8,7 +8,7 @@ const Rivalry = require('../src/models/Rivalry');
 const User = require('../src/models/User');
 const { botEngine } = require('../src/services/botEngine');
 const { botEmoteEngine } = require('../src/services/botEmoteEngine');
-const { activeMatches, initializeMatch, setupGameplaySockets, startQuestionTimer } = require('../src/socket/gameplay');
+const { activeMatches, hasActiveMatch, initializeMatch, setupGameplaySockets, startQuestionTimer } = require('../src/socket/gameplay');
 const { handleMatchmaking } = require('../src/socket/matchmaking');
 
 const SUBJECT = 'Surveying';
@@ -57,12 +57,12 @@ function createArena(t) {
     for (const roomId of Object.keys(activeMatches)) delete activeMatches[roomId];
   });
 
-  function connect(id) {
+  function connect(id, userId = id) {
     const handlers = new Map();
     const events = [];
     const socket = {
       id,
-      user: { id, username: id },
+      user: { id: userId, username: userId },
       connected: true,
       rooms: new Set(),
       on(event, handler) {
@@ -71,6 +71,12 @@ function createArena(t) {
       },
       emit: (event, payload) => events.push({ event, payload: structuredClone(payload) }),
       send: (event, ...args) => Promise.all((handlers.get(event) || []).map(handler => handler(...args))),
+      disconnect() {
+        socket.connected = false;
+        socket.rooms.clear();
+        sockets.delete(id);
+        return socket.send('disconnect');
+      },
       join(roomId) { socket.rooms.add(roomId); },
       leave(roomId) { socket.rooms.delete(roomId); },
       messages: event => events.filter(message => message.event === event).map(message => message.payload),
@@ -82,12 +88,12 @@ function createArena(t) {
     return socket;
   }
 
-  function startMatch(roomId, first, second, questionCount) {
+  function startMatch(roomId, first, second, questionCount, secondsPerQ = 5) {
     const player = socket => ({ socketId: socket.id, userId: socket.user.id, username: socket.user.username });
     first.join(roomId);
     second?.join(roomId);
     const opponent = second ? player(second) : { socketId: 'bot_socket_id', userId: 'bot', username: 'Bot' };
-    initializeMatch(roomId, SUBJECT, questions.slice(0, questionCount), player(first), opponent, !second, { secondsPerQ: 5 });
+    initializeMatch(roomId, SUBJECT, questions.slice(0, questionCount), player(first), opponent, !second, { secondsPerQ });
   }
 
   return { io, connect, startMatch };
@@ -107,6 +113,26 @@ const submit = (socket, roomId, questionIndex, selectedOption) => (
 
 function assertNoSolutions(payload) {
   assert.doesNotMatch(JSON.stringify(payload), /"(?:correctOption|explanation)"/);
+}
+
+async function reachMatchResults(t, roomId, isBot = false) {
+  const { io, connect, startMatch } = createArena(t);
+  const first = connect(roomId + '-first');
+  const second = isBot ? null : connect(roomId + '-second');
+  if (isBot) {
+    t.mock.method(botEngine, 'determineBotAction', () => ({
+      selectedOption: 'b', isCorrect: true, thinkingTime: 150, emote: null,
+    }));
+  }
+  startMatch(roomId, first, second, 1, 60);
+  startQuestionTimer(io, roomId);
+  if (second) await submit(second, roomId, 0, 'a');
+  else t.mock.timers.tick(150);
+  await submit(first, roomId, 0, 'b');
+  t.mock.timers.tick(3000);
+  await nextTurn();
+  assert.ok(first.latest('match_over'));
+  return { first, second, connect, startMatch };
 }
 
 test('Quick Match and sync keep the other player’s answer hidden until reveal', async t => {
@@ -286,3 +312,173 @@ test('bot answers stay private during live play and bot rematch entry is sanitiz
   assert.equal(rematch.isBotMatch, true);
   assertNoSolutions(rematch);
 });
+
+test('cancelling during question selection stops the old launch and preserves a newer request', async t => {
+  const roomId = 'cancel-human';
+  const { first, second } = await reachMatchResults(t, roomId);
+  let finishLoading;
+  Question.aggregate.mock.mockImplementationOnce(() => new Promise(resolve => { finishLoading = resolve; }));
+
+  await first.send('request_rematch', { roomId, requestId: 'first-1' });
+  const oldLaunch = second.send('request_rematch', { roomId, requestId: 'second-1' });
+  await nextTurn();
+  assert.equal(typeof finishLoading, 'function');
+  await first.send('cancel_rematch', { roomId, requestId: 'first-1' });
+  assert.equal(second.latest('rematch_failed').reason, 'cancelled');
+  await first.send('request_rematch', { roomId, requestId: 'first-2' });
+  await first.send('cancel_rematch', { roomId, requestId: 'first-1' });
+  finishLoading(questions.slice(0, 1));
+  await oldLaunch;
+  assert.equal(first.latest('rematch_accepted'), undefined);
+  assert.equal(second.latest('rematch_accepted'), undefined);
+  assert.deepEqual(Object.keys(activeMatches), []);
+
+  await second.send('request_rematch', { roomId, requestId: 'second-2' });
+  const accepted = first.latest('rematch_accepted');
+  assert.equal(accepted.sourceRoomId, roomId);
+  assert.equal(accepted.requestId, 'first-2');
+  assert.equal(second.latest('rematch_accepted').requestId, 'second-2');
+  assert.equal(second.latest('rematch_accepted').roomId, accepted.roomId);
+  t.mock.timers.tick(3500);
+  await first.send('cancel_rematch', { roomId, requestId: 'first-2' });
+  assert.equal(activeMatches[accepted.roomId].roundPhase, 'active');
+});
+
+test('a cancelled bot rematch cannot launch from its timer or from an in-flight lookup', async t => {
+  const roomId = 'cancel-bot';
+  const { first } = await reachMatchResults(t, roomId, true);
+  await first.send('request_rematch', { roomId, requestId: 'before-timer' });
+  await first.send('cancel_rematch', { roomId, requestId: 'before-timer' });
+  t.mock.timers.tick(3500);
+  await nextTurn();
+  assert.equal(Question.aggregate.mock.callCount(), 0);
+
+  let finishLoading;
+  Question.aggregate.mock.mockImplementationOnce(() => new Promise(resolve => { finishLoading = resolve; }));
+  await first.send('request_rematch', { roomId, requestId: 'during-lookup' });
+  t.mock.timers.tick(3500);
+  await nextTurn();
+  assert.equal(typeof finishLoading, 'function');
+  await first.send('cancel_rematch', { roomId, requestId: 'during-lookup' });
+  finishLoading(questions.slice(0, 1));
+  await nextTurn();
+  assert.equal(first.latest('rematch_accepted'), undefined);
+  assert.deepEqual(Object.keys(activeMatches), []);
+});
+
+test('an unanswered invitation expires after 30 seconds and both players must request again', async t => {
+  const roomId = 'expire-human';
+  const { first, second } = await reachMatchResults(t, roomId);
+  await first.send('request_rematch', { roomId, requestId: 'expired-request' });
+  t.mock.timers.tick(29_999);
+  assert.equal(first.latest('rematch_failed'), undefined);
+  t.mock.timers.tick(1);
+  assert.equal(first.latest('rematch_failed').sourceRoomId, roomId);
+  assert.equal(first.latest('rematch_failed').requestId, 'expired-request');
+  assert.equal(first.latest('rematch_failed').reason, 'expired');
+  assert.equal(second.latest('rematch_failed').reason, 'expired');
+
+  await second.send('request_rematch', { roomId, requestId: 'fresh-second' });
+  assert.equal(second.latest('rematch_accepted'), undefined);
+  await first.send('request_rematch', { roomId, requestId: 'fresh-first' });
+  assert.equal(first.latest('rematch_accepted').requestId, 'fresh-first');
+  assert.equal(second.latest('rematch_accepted').requestId, 'fresh-second');
+});
+
+test('a cancel crossing acceptance releases the players before the new round starts', async t => {
+  const roomId = 'cancel-in-intro';
+  const { first, second } = await reachMatchResults(t, roomId);
+  await first.send('request_rematch', { roomId, requestId: 'first-intro' });
+  await second.send('request_rematch', { roomId, requestId: 'second-intro' });
+  const newRoomId = first.latest('rematch_accepted').roomId;
+  await first.send('cancel_rematch', { roomId, requestId: 'outdated' });
+  assert.ok(activeMatches[newRoomId]);
+  const syncCount = second.messages('timer_sync').length;
+
+  await first.send('cancel_rematch', { roomId, requestId: 'first-intro' });
+  assert.equal(activeMatches[newRoomId], undefined);
+  for (const player of [first, second]) {
+    assert.equal(hasActiveMatch(player.user.id), false);
+    assert.equal(player.rooms.has(newRoomId), false);
+    assert.equal(player.latest('match_abandoned').roomId, newRoomId);
+  }
+  t.mock.timers.tick(3500);
+  await nextTurn();
+  assert.equal(second.messages('timer_sync').length, syncCount);
+});
+
+test('an untagged cancel withdraws legacy consent but cannot withdraw a newer tagged request', async t => {
+  const roomId = 'legacy-cancel';
+  const { first, second } = await reachMatchResults(t, roomId);
+  await first.send('request_rematch', { roomId });
+  await first.send('cancel_rematch', { roomId });
+  assert.equal(second.latest('rematch_failed').reason, 'cancelled');
+  await first.send('request_rematch', { roomId, requestId: 'new-consent' });
+  await first.send('cancel_rematch', { roomId });
+  await second.send('request_rematch', { roomId, requestId: 'opponent' });
+  assert.equal(first.latest('rematch_accepted').requestId, 'new-consent');
+});
+
+for (const leaveIntro of [false, true]) {
+  const action = leaveIntro ? 'can cancel with the original consent' : 'stays connected beyond the disconnect grace period';
+  test('a replacement socket in the accepted intro ' + action, async t => {
+    const roomId = 'handoff-' + leaveIntro;
+    const { first, second, connect } = await reachMatchResults(t, roomId);
+    await first.send('request_rematch', { roomId, requestId: 'handoff-consent' });
+    await second.send('request_rematch', { roomId, requestId: 'opponent' });
+    const rematchId = first.latest('rematch_accepted').roomId;
+    const replacement = connect('new-' + first.id, first.user.id);
+    const sync = await withReply(replacement, 'match:sync');
+    assert.equal(sync.matchId, rematchId);
+    assert.equal(sync.sourceRoomId, roomId);
+    assert.equal(sync.matchPhase, 'intro');
+    assert.equal(first.connected, false);
+    assert.equal(second.latest('match_abandoned'), undefined);
+    if (leaveIntro) {
+      await replacement.send('cancel_rematch', { roomId, requestId: 'handoff-consent' });
+      assert.equal(replacement.latest('rematch_failed').requestId, 'handoff-consent');
+      assert.equal(second.latest('match_abandoned').roomId, rematchId);
+      assert.equal(activeMatches[rematchId], undefined);
+    } else {
+      t.mock.timers.tick(3500);
+      t.mock.timers.tick(30_001);
+      assert.equal((await withReply(replacement, 'match:sync')).matchPhase, 'active');
+      assert.equal(second.latest('opponent_disconnected'), undefined);
+      assert.equal((await submit(replacement, rematchId, 0, 'b')).ok, true);
+    }
+  });
+}
+
+test('abandoning a rematch intro preserves a participant’s connection to a different duel', async t => {
+  const roomId = 'overlapping-results';
+  const { first, second, startMatch, connect } = await reachMatchResults(t, roomId);
+  await first.send('request_rematch', { roomId, requestId: 'first-intro' });
+  await second.send('request_rematch', { roomId, requestId: 'second-intro' });
+  const rematchId = first.latest('rematch_accepted').roomId;
+  const otherRoom = 'new-duel-during-intro';
+  startMatch(otherRoom, second, connect('other-duel-opponent'), 1);
+  assert.equal((await withReply(second, 'match:sync')).matchId, otherRoom);
+  await first.send('cancel_rematch', { roomId, requestId: 'first-intro' });
+  assert.equal(activeMatches[rematchId], undefined);
+  assert.equal(hasActiveMatch(first.user.id), false);
+  assert.equal((await withReply(second, 'match:sync')).matchId, otherRoom);
+});
+
+for (const leaveEvent of ['leave_rematch', 'disconnect']) {
+  test(leaveEvent + ' closes the results room even if the departing player never requested a rematch', async t => {
+    const roomId = 'leave-results-' + leaveEvent;
+    const { first, second } = await reachMatchResults(t, roomId);
+    await first.send('request_rematch', { roomId, requestId: 'waiting-player' });
+    await second.send(leaveEvent, { roomId });
+    const closed = first.latest('rematch_failed');
+    assert.equal(closed.sourceRoomId, roomId);
+    assert.equal(closed.closed, true);
+    const failureCount = first.messages('rematch_failed').length;
+
+    await first.send('request_rematch', { roomId, requestId: 'late-request' });
+    assert.equal(first.messages('rematch_failed').length, failureCount + 1);
+    assert.equal(first.latest('rematch_failed').requestId, 'late-request');
+    assert.equal(first.latest('rematch_failed').closed, true);
+    assert.equal(first.latest('rematch_accepted'), undefined);
+  });
+}

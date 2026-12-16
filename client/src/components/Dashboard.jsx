@@ -13,6 +13,7 @@ import { useAppMode } from '../context/AppModeContext';
 import { useQuickMatch } from '../context/QuickMatchContext';
 import { sounds } from '../utils/sound';
 import { getNextJourneyLevel, journeyPath } from '../utils/journey';
+import { getCategoryBadge, getSubjectMeta, getSubjectsForMode } from '../config/examsConfig';
 
 /* ─── Compact Top-Bar Target Mini-Ring ────────────────────── */
 const TargetMiniRing = ({ current = 0, goal = 50, size = 34, strokeWidth = 3.5, onClick }) => {
@@ -75,7 +76,7 @@ const ActiveDuelBanner = ({ duel, onRefresh, onNavigate }) => {
   const handleShareWhatsApp = (e) => {
     e.stopPropagation();
     sounds.click?.();
-    const catLabel = duel.config?.category === 'gs' ? '🌍 GS' : '🏗️ Civil Eng';
+    const catLabel = getCategoryBadge(duel.config?.category);
     const message = `🔥 *DHEETH 1v1 Quiz Duel!*\n\nI challenge you to a live quiz duel in *${duel.config?.subject || 'Quiz Duel'}* [${catLabel}] (${duel.config?.questionCount || 5} Qs · ${duel.config?.secondsPerQ || 20}s).\n\n👉 *Accept Challenge here:* ${duelUrl}\n\n⚔️ Or enter Code: *${duel.code}*`;
     if (navigator.share) {
       navigator.share({ title: 'DHEETH 1v1 Challenge', text: message, url: duelUrl }).catch(() => {
@@ -124,7 +125,7 @@ const ActiveDuelBanner = ({ duel, onRefresh, onNavigate }) => {
               </span>
             </div>
             <p className="text-xs font-heading font-bold text-dh-text truncate mt-1">
-              {duel.config?.subject} <span className="text-[10px] text-dh-text-muted font-normal">({duel.config?.category === 'gs' ? '🌍 GS' : '🏗️ Civil Eng'})</span> • {duel.config?.questionCount || 5} Questions
+              {duel.config?.subject} <span className="text-[10px] text-dh-text-muted font-normal">({getCategoryBadge(duel.config?.category)})</span> • {duel.config?.questionCount || 5} Questions
             </p>
           </div>
         </div>
@@ -188,6 +189,7 @@ const ActiveDuelBanner = ({ duel, onRefresh, onNavigate }) => {
 const JourneyHeroCard = ({ journeyNext }) => {
   if (!journeyNext) return null;
   const { category, subjectName, node, nodesDone, nodesTotal, subjectEmoji } = journeyNext;
+  const isFirstLevel = nodesDone === 0;
   const pct = nodesTotal > 0 ? Math.round((nodesDone / nodesTotal) * 100) : 0;
 
   return (
@@ -209,7 +211,7 @@ const JourneyHeroCard = ({ journeyNext }) => {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-heading font-black uppercase tracking-widest text-dh-accent bg-dh-accent/15 px-2.5 py-0.5 rounded-full border border-dh-accent/40">
-                Continue Journey
+                {isFirstLevel ? 'Journey' : 'Continue Journey'}
               </span>
               <span className="text-xs font-heading font-bold text-dh-text-muted">
                 {nodesDone}/{nodesTotal} Levels
@@ -240,7 +242,7 @@ const JourneyHeroCard = ({ journeyNext }) => {
         <span
           className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-dh-accent text-black font-heading font-black text-xs uppercase tracking-wider hover:brightness-110 shadow-lg shadow-dh-accent/20 flex items-center justify-center gap-2 flex-shrink-0 group-hover:scale-105 active:scale-95 transition-all"
         >
-          <span>Resume Level</span>
+          <span>{isFirstLevel ? `Start ${node.title}` : 'Resume Level'}</span>
           <span className="text-sm">▶</span>
         </span>
       </div>
@@ -249,41 +251,17 @@ const JourneyHeroCard = ({ journeyNext }) => {
 };
 
 /* ─── Subject battle card ──────────────────────────────────── */
-const SUBJECT_ICONS = {
-  'Fluid Mechanics': '💧',
-  'Soil Mechanics': '🪨',
-  'Structural Analysis': '🏗️',
-  'Geotechnical Engineering': '⛏️',
-  'Environmental Engineering': '🌿',
-  'Building Materials': '🧱',
-  'Irrigation Engineering': '🌾',
-  'Transportation Engineering': '🛣️',
-  'Highway Engineering': '🛣️',
-  'Steel Structures': '🔩',
-  'Concrete Structures': '🧱',
-  'Indian Polity': '🏛️',
-  'History': '📜',
-  'Geography': '🌍',
-  'Economics': '📊',
-  'Science & Technology': '🔬',
-  'Current Affairs': '📰',
-  'Surveying': '🔭',
-  'Ancient History': '🏺',
-  'Medieval History': '🏰',
-  'Modern History': '📜',
-  'Biology': '🧬',
-  'Polity': '🏛️',
-  'World Core & Climate': '🌏',
-  'Indian Geography & Resources': '🗺️',
-};
-
-const SubjectCard = ({ subject, index, onClick, disabled }) => {
-  const emoji = SUBJECT_ICONS[subject] || '⚡';
+const SubjectCard = ({ subject, index, onClick, disabled, comingSoon = false }) => {
+  const emoji = getSubjectMeta(subject).emoji || '⚡';
   return (
     <button
-      disabled={disabled}
-      onClick={() => onClick(subject)}
-      className="bg-dh-card/90 hover:bg-dh-card p-4 rounded-2xl border-2 border-b-4 border-dh-border hover:border-dh-accent/60 text-left transition-all active:translate-y-[2px] active:border-b-2 disabled:opacity-50 group relative overflow-hidden shadow-md"
+      disabled={disabled || comingSoon}
+      onClick={() => !comingSoon && onClick(subject)}
+      className={`p-4 rounded-2xl border-2 border-b-4 text-left transition-all relative overflow-hidden shadow-md ${
+        comingSoon
+          ? 'bg-dh-surface/60 border-dh-border/70 opacity-75 cursor-not-allowed'
+          : 'bg-dh-card/90 hover:bg-dh-card border-dh-border hover:border-dh-accent/60 active:translate-y-[2px] active:border-b-2 disabled:opacity-50 group'
+      }`}
       style={{ animation: `pop-in ${0.12 + index * 0.05}s ease-out both` }}
     >
       <div className="absolute inset-0 bg-gradient-to-r from-dh-accent/0 to-dh-accent/0 group-hover:from-dh-accent/5 group-hover:to-dh-accent/10 transition-all duration-300 pointer-events-none" />
@@ -296,12 +274,18 @@ const SubjectCard = ({ subject, index, onClick, disabled }) => {
             <h4 className="text-sm font-heading font-bold text-dh-text group-hover:text-white transition-colors leading-tight truncate">
               {subject}
             </h4>
-            <p className="text-dh-text-muted text-[11px] mt-0.5">Speed Duel • 60s</p>
+            <p className="text-dh-text-muted text-[11px] mt-0.5">
+              {comingSoon ? 'Questions Coming Soon' : 'Speed Duel • 60s'}
+            </p>
           </div>
         </div>
 
-        <div className="w-8 h-8 rounded-lg bg-dh-surface border border-dh-border/70 group-hover:bg-dh-accent group-hover:text-black group-hover:border-dh-accent flex items-center justify-center text-xs font-heading font-black text-dh-text-muted transition-all flex-shrink-0">
-          ⚔️
+        <div className={`px-2 h-8 rounded-lg bg-dh-surface border border-dh-border/70 flex items-center justify-center text-[10px] font-heading font-black transition-all flex-shrink-0 ${
+          comingSoon
+            ? 'text-dh-yellow border-dh-yellow/30'
+            : 'w-8 text-xs text-dh-text-muted group-hover:bg-dh-accent group-hover:text-black group-hover:border-dh-accent'
+        }`}>
+          {comingSoon ? 'SOON' : '⚔️'}
         </div>
       </div>
     </button>
@@ -349,7 +333,7 @@ const SearchingCard = ({ search, onCancel, onRetry }) => {
 /* ═══════════════════════════════════════════════════════════ */
 export default function Dashboard() {
   const { currentUser, logout } = useContext(AuthContext);
-  const { mode } = useAppMode();
+  const { mode, toggleMode, examTrack, examConfig } = useAppMode();
   const { search, startSearch, cancelSearch } = useQuickMatch();
   const isSearching = Boolean(search && search.phase !== 'failed');
   const navigate = useNavigate();
@@ -377,8 +361,8 @@ export default function Dashboard() {
       const [userRes, dailyRes, subjectsRes, journeySubjectsRes, journeyProgressRes, duelRes] = await Promise.allSettled([
         api.get('/api/user/me'),
         api.get('/api/daily'),
-        api.get(`/api/questions/subjects?category=${mode}`),
-        api.get(`/api/journey/subjects?category=${mode}`),
+        api.get('/api/questions/subjects', { params: { category: mode, examTrack } }),
+        api.get('/api/journey/subjects', { params: { category: mode, examTrack } }),
         api.get('/api/journey/progress'),
         api.get('/api/duel/active/mine'),
       ]);
@@ -411,7 +395,7 @@ export default function Dashboard() {
     } catch (err) {
       console.error('Dashboard fetch error:', err);
     }
-  }, [mode]);
+  }, [mode, examTrack]);
 
   useEffect(() => {
     fetchAll();
@@ -510,7 +494,7 @@ export default function Dashboard() {
       {/* 1. TOP COMMAND BAR (Unified Gamified Control Center)   */}
       {/* ═══════════════════════════════════════════════════════ */}
       <header className="sticky top-0 z-40 bg-dh-bg/90 backdrop-blur-xl border-b border-dh-border/70 shadow-sm">
-        <div className="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+        <div className="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 lg:max-w-6xl lg:px-6">
           {/* Left: Player Identity Pill (Clickable -> Profile) */}
           <button
             onClick={() => { sounds.click(); navigate('/profile'); }}
@@ -669,113 +653,159 @@ export default function Dashboard() {
       {/* ═══════════════════════════════════════════════════════ */}
       {/* 2. BODY CONTENT (Streamlined, Zero-Clutter Layout)     */}
       {/* ═══════════════════════════════════════════════════════ */}
-      <div className="max-w-2xl mx-auto px-4 pt-4 pb-6 space-y-4">
-        {/* Mode Toggle (Civil Eng vs General Studies) */}
-        <ModeToggle />
+      <div className="mx-auto max-w-2xl px-4 pt-4 pb-6 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-6 lg:px-6">
+        <div className="min-w-0 space-y-4">
+          {/* Exam Track Indicator + Mode Toggle */}
+          <div className="flex flex-col items-center gap-2">
+            <button
+              type="button"
+              onClick={() => { sounds.click(); navigate('/profile'); }}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dh-surface/80 border border-dh-border hover:border-dh-accent/50 text-[11px] font-heading font-bold text-dh-text-muted hover:text-white transition-all"
+              title="Change target exam in Profile"
+            >
+              <span>{examTrack === 'ssc_allied' ? '🎯' : '🏗️'}</span>
+              <span>{stats?.targetExam || currentUser?.targetExam || examConfig.name}</span>
+              <span className="text-dh-accent text-[10px]">Switch</span>
+            </button>
+            <ModeToggle />
+          </div>
 
-        {/* ⚔️ Persistent Active Duel Challenge Banner */}
-        <ActiveDuelBanner duel={activeDuel} onRefresh={fetchAll} onNavigate={navigate} />
+          {/* ⚔️ Persistent Active Duel Challenge Banner */}
+          <ActiveDuelBanner duel={activeDuel} onRefresh={fetchAll} onNavigate={navigate} />
 
-        {/* Primary Hero: Continue Journey */}
-        <JourneyHeroCard journeyNext={journeyNext?.category === mode ? journeyNext : null} />
+          {/* Primary Hero: Continue Journey */}
+          <JourneyHeroCard journeyNext={journeyNext?.category === mode ? journeyNext : null} />
 
-        {/* ═════════════════════════════════════════════════════ */}
-        {/* 3. QUICK ACTIONS 2-COLUMN HUB                        */}
-        {/* ═════════════════════════════════════════════════════ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {/* ⚔️ 1v1 Friend Challenge Tile */}
-          <div className="bg-dh-card/90 p-4 rounded-2xl border-2 border-b-4 border-dh-accent/30 flex flex-col justify-between shadow-md">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-dh-accent/15 border border-dh-accent/30 flex items-center justify-center text-xl flex-shrink-0">
-                ⚔️
+          {/* ═════════════════════════════════════════════════════ */}
+          {/* 3. QUICK ACTIONS 2-COLUMN HUB                        */}
+          {/* ═════════════════════════════════════════════════════ */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* ⚔️ 1v1 Friend Challenge Tile */}
+            <div className="bg-dh-card/90 p-4 rounded-2xl border-2 border-b-4 border-dh-accent/30 flex flex-col justify-between shadow-md">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-xl bg-dh-accent/15 border border-dh-accent/30 flex items-center justify-center text-xl flex-shrink-0">
+                  ⚔️
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-heading font-black text-white text-sm">1v1 Friend Duel</h3>
+                  <p className="text-dh-text-muted text-[11px] truncate">Direct Link & 6-Digit Code</p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <h3 className="font-heading font-black text-white text-sm">1v1 Friend Duel</h3>
-                <p className="text-dh-text-muted text-[11px] truncate">Direct Link & 6-Digit Code</p>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => { sounds.click(); setShowCreateDuel(true); }}
+                  className="flex-1 py-2 rounded-xl border border-dh-accent/40 text-dh-accent-light font-heading font-black text-xs uppercase tracking-wide hover:bg-dh-accent/10 active:scale-95 transition-all"
+                >
+                  🔥 Create
+                </button>
+                <button
+                  onClick={() => { sounds.click(); setShowJoinDuel(true); }}
+                  className="flex-1 py-2 rounded-xl bg-dh-surface border border-dh-border hover:border-dh-accent/50 text-white font-heading font-bold text-xs uppercase tracking-wide active:scale-95 transition-all"
+                >
+                  🔑 Join Code
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => { sounds.click(); setShowCreateDuel(true); }}
-                className="flex-1 py-2 rounded-xl bg-dh-accent text-black font-heading font-black text-xs uppercase tracking-wide hover:brightness-110 active:scale-95 transition-all shadow"
-              >
-                🔥 Create
-              </button>
-              <button
-                onClick={() => { sounds.click(); setShowJoinDuel(true); }}
-                className="flex-1 py-2 rounded-xl bg-dh-surface border border-dh-border hover:border-dh-accent/50 text-white font-heading font-bold text-xs uppercase tracking-wide active:scale-95 transition-all"
-              >
-                🔑 Join Code
-              </button>
+            {/* 🧠 AI Mistake Notebook Tile */}
+            <div
+              onClick={() => { sounds.click(); navigate('/notebook'); }}
+              className="bg-dh-card/90 hover:bg-dh-card p-4 rounded-2xl border-2 border-b-4 border-indigo-500/40 hover:border-indigo-500/70 flex flex-col justify-between shadow-md cursor-pointer group active:translate-y-[2px] transition-all"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                  🧠
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-heading font-black text-white text-sm">Mistake Drills</h3>
+                  <p className="text-dh-text-muted text-[11px] truncate">Spaced Repetition & Weak Qs</p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-1 text-indigo-400 font-heading font-black text-xs group-hover:text-indigo-300">
+                <span>Practice Weak Areas</span>
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
             </div>
           </div>
 
-          {/* 🧠 AI Mistake Notebook Tile */}
-          <div
-            onClick={() => { sounds.click(); navigate('/notebook'); }}
-            className="bg-dh-card/90 hover:bg-dh-card p-4 rounded-2xl border-2 border-b-4 border-indigo-500/40 hover:border-indigo-500/70 flex flex-col justify-between shadow-md cursor-pointer group active:translate-y-[2px] transition-all"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">
-                🧠
+          {/* ═════════════════════════════════════════════════════ */}
+          {/* 4. ARENA BATTLES (Subject Matchmaking Grid)          */}
+          {/* ═════════════════════════════════════════════════════ */}
+          <div className="pt-2">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <span className="text-base">⚡</span>
+                <h3 className="text-sm font-heading font-black text-white uppercase tracking-wider">
+                  Start a Battle
+                </h3>
               </div>
-              <div className="min-w-0">
-                <h3 className="font-heading font-black text-white text-sm">Mistake Drills</h3>
-                <p className="text-dh-text-muted text-[11px] truncate">Spaced Repetition & Weak Qs</p>
-              </div>
+              <span className="text-dh-text-muted text-[11px] font-heading font-bold uppercase tracking-widest bg-dh-surface px-2.5 py-0.5 rounded-full border border-dh-border/60">
+                {mode === 'aptitude_core' ? `${subjects.length} Ready` : `${subjects.length} Subjects`}
+              </span>
             </div>
 
-            <div className="flex items-center justify-between pt-1 text-indigo-400 font-heading font-black text-xs group-hover:text-indigo-300">
-              <span>Practice Weak Areas</span>
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
-            </div>
+            {/* Subject Grid */}
+            {(() => {
+              const plannedCore = mode === 'aptitude_core'
+                ? getSubjectsForMode('aptitude_core')
+                    .map((s) => s.name)
+                    .filter((name) => !subjects.includes(name))
+                : [];
+              const totalCount = subjects.length + plannedCore.length;
+
+              return (
+                <>
+                  {mode === 'aptitude_core' && subjects.length === 0 && (
+                    <div className="mb-3 p-3.5 rounded-2xl bg-dh-blue/10 border border-dh-blue/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                      <p className="text-dh-text font-medium">
+                        Quant, Reasoning & English banks are launching soon. Practice <strong className="text-dh-orange">GS / GA</strong> live right now!
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => { sounds.click(); toggleMode('gs'); }}
+                        className="px-3 py-1.5 rounded-xl bg-dh-orange text-dh-bg font-heading font-black text-[11px] uppercase tracking-wide shrink-0 hover:brightness-110 transition-all"
+                      >
+                        Explore GS / GA →
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {subjects.map((subj, i) => (
+                      <SubjectCard
+                        key={subj}
+                        subject={subj}
+                        index={i}
+                        onClick={subject => startSearch({ subject, mode })}
+                        disabled={isSearching}
+                      />
+                    ))}
+                    {plannedCore.map((subj, i) => (
+                      <SubjectCard
+                        key={subj}
+                        subject={subj}
+                        index={subjects.length + i}
+                        comingSoon
+                        disabled
+                      />
+                    ))}
+                  </div>
+                  {totalCount === 0 && (
+                    <p className="text-xs text-dh-text-muted text-center py-6">
+                      No subjects available in this category yet.
+                    </p>
+                  )}
+                </>
+              );
+            })()}
           </div>
         </div>
 
-        {/* ═════════════════════════════════════════════════════ */}
-        {/* 4. ARENA BATTLES (Subject Matchmaking Grid)          */}
-        {/* ═════════════════════════════════════════════════════ */}
-        <div className="pt-2">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <span className="text-base">⚡</span>
-              <h3 className="text-sm font-heading font-black text-white uppercase tracking-wider">
-                Start a Battle
-              </h3>
-            </div>
-            <span className="text-dh-text-muted text-[11px] font-heading font-bold uppercase tracking-widest bg-dh-surface px-2.5 py-0.5 rounded-full border border-dh-border/60">
-              {subjects.length} Subjects
-            </span>
-          </div>
-
-          {/* Subject Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {subjects.map((subj, i) => (
-              <SubjectCard
-                key={subj}
-                subject={subj}
-                index={i}
-                onClick={subject => startSearch({ subject, mode })}
-                disabled={isSearching}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* ═════════════════════════════════════════════════════ */}
-        {/* 5. LEADERBOARD SECTION                               */}
-        {/* ═════════════════════════════════════════════════════ */}
-        <div className="pt-6" id="leaderboard">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-base">🏆</span>
-            <h3 className="text-sm font-heading font-black text-white uppercase tracking-wider">
-              Leaderboard Rankings
-            </h3>
-            <div className="h-px flex-1 bg-dh-border" />
-          </div>
+        <section id="leaderboard" aria-label="Leaderboard" className="min-w-0 pt-10 lg:pt-0">
           <Leaderboard />
-        </div>
+        </section>
       </div>
 
       {search && <SearchingCard search={search} onCancel={cancelSearch} onRetry={() => startSearch(search.intent)} />}

@@ -1,5 +1,5 @@
 export function getJourneyNodes(subject) {
-  if (subject?.category === 'gs' && subject.chapters) {
+  if (Array.isArray(subject?.chapters)) {
     return subject.chapters.flatMap(chapter => chapter.nodes);
   }
   return subject?.nodes || [];

@@ -1,6 +1,7 @@
 const { v4: uuidv4 } = require('uuid');
 const Question = require('../models/Question');
 const User = require('../models/User');
+const { VALID_CATEGORIES, resolveCategoryForSubject } = require('../config/examsConfig');
 
 const rooms = {};
 
@@ -12,8 +13,11 @@ function setupGroupQuiz(io, socket) {
   // Host creates a room
   socket.on('create_room', async ({ subject, mode }) => {
     try {
+      const resolvedCategory = VALID_CATEGORIES.includes(mode)
+        ? mode
+        : resolveCategoryForSubject(subject, mode);
       const questions = await Question.aggregate([
-        { $match: { subject, category: mode || 'tech' } },
+        { $match: { subject, category: resolvedCategory } },
         { $sample: { size: 10 } }
       ]);
 
@@ -30,7 +34,7 @@ function setupGroupQuiz(io, socket) {
         host: socket.id,
         hostId: socket.userId,
         subject,
-        mode: mode || 'tech',
+        mode: resolvedCategory,
         players: [{ socketId: socket.id, username: socket.username, ready: false, score: 0 }],
         questions: questions.map(q => ({
           _id: q._id,

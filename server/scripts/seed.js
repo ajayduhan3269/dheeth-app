@@ -4,6 +4,7 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
 const Question = require('../src/models/Question');
+const { getDefaultExamTags } = require('../src/config/examsConfig');
 
 const seedDatabase = async () => {
   try {
@@ -81,6 +82,8 @@ const seedDatabase = async () => {
           subject: baseSubject,
           topic: finalTopic,
           category: category,
+          examTags: getDefaultExamTags(category),
+          paperTag: q.paperTag || q.paper_tag || null,
           questionNumber: qNum,
           questionText: q.question_text || q.questionText || 'No question text',
           options: {

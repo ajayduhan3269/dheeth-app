@@ -5,38 +5,57 @@ import LatexRenderer from '../components/LatexRenderer';
 import { sounds } from '../utils/sound';
 
 const MistakeDrillPage = () => {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const subjectParam = searchParams.get('subject');
+  const subject = searchParams.get('subject') ?? undefined;
+  const topic = searchParams.get('topic') ?? undefined;
+  const [batch, setBatch] = useState(0);
 
+  return (
+    <DrillSession
+      key={JSON.stringify([subject, topic, batch])}
+      subject={subject}
+      topic={topic}
+      onRestart={() => setBatch(value => value + 1)}
+    />
+  );
+};
+
+const DrillSession = ({ subject, topic, onRestart }) => {
+  const navigate = useNavigate();
+  const scope = [subject, topic].filter(Boolean).join(' · ') || 'All subjects';
   const [questions, setQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [selectedOption, setSelectedOption] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [resolveResult, setResolveResult] = useState(null);
-  const [completedCount, setCompletedCount] = useState(0);
+  const [answerError, setAnswerError] = useState(false);
+  const [correctCount, setCorrectCount] = useState(0);
 
   useEffect(() => {
-    fetchDrillQueue();
-  }, [subjectParam]);
-
-  const fetchDrillQueue = async () => {
-    setLoading(true);
-    try {
-      const url = subjectParam
-        ? `/api/mistakes/drill?subject=${encodeURIComponent(subjectParam)}&limit=10`
-        : '/api/mistakes/drill?limit=10';
-      const res = await api.get(url);
-      if (res.data?.ok) {
-        setQuestions(res.data.questions || []);
+    const controller = new AbortController();
+    async function loadQuestions() {
+      try {
+        const { data } = await api.get('/api/mistakes/drill', {
+          params: { subject, topic, limit: 10 },
+          signal: controller.signal
+        });
+        if (!data?.ok || !Array.isArray(data.questions)) throw new Error('Invalid drill queue');
+        if (!controller.signal.aborted) setQuestions(data.questions);
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setLoadError(err.response?.status === 400
+            ? 'Choose a subject or topic from your notebook to start a drill.'
+            : 'We couldn’t load these questions. Please try again.');
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
       }
-    } catch (err) {
-      console.error('Failed to load drill queue:', err);
-    } finally {
-      setLoading(false);
     }
-  };
+    loadQuestions();
+    return () => controller.abort();
+  }, [subject, topic]);
 
   const currentQ = questions[currentIndex];
 
@@ -52,16 +71,16 @@ const MistakeDrillPage = () => {
         selectedAnswer: optKey
       });
 
-      if (res.data?.ok) {
-        setResolveResult(res.data);
-        if (res.data.correct) {
-          sounds.correct();
-        } else {
-          sounds.wrong();
-        }
+      if (!res.data?.ok) throw new Error('Invalid grading response');
+      setResolveResult(res.data);
+      if (res.data.correct) {
+        setCorrectCount(count => count + 1);
+        sounds.correct();
+      } else {
+        sounds.wrong();
       }
-    } catch (err) {
-      console.error('Failed to resolve answer:', err);
+    } catch {
+      setAnswerError(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -71,14 +90,7 @@ const MistakeDrillPage = () => {
     sounds.click();
     setSelectedOption(null);
     setResolveResult(null);
-    setCompletedCount(prev => prev + 1);
-
-    if (currentIndex + 1 < questions.length) {
-      setCurrentIndex(prev => prev + 1);
-    } else {
-      // Done with batch
-      setCurrentIndex(questions.length);
-    }
+    setCurrentIndex(prev => prev + 1);
   };
 
   if (loading) {
@@ -87,25 +99,30 @@ const MistakeDrillPage = () => {
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center space-y-3">
             <span className="text-4xl animate-spin inline-block">🧠</span>
-            <p className="font-heading font-black text-white">Loading Spaced Repetition Drill...</p>
+            <p role="status" className="font-heading font-black text-white">Loading drill…</p>
           </div>
         </div>
       </div>
     );
   }
 
-  if (questions.length === 0 || currentIndex >= questions.length) {
+  if (loadError || questions.length === 0 || currentIndex >= questions.length) {
+    const finished = !loadError && questions.length > 0;
     return (
       <div className="min-h-screen bg-dh-bg text-dh-text flex flex-col">
         <main className="flex-1 max-w-lg w-full mx-auto px-4 flex flex-col items-center justify-center text-center">
           <div className="bg-dh-card border-2 border-dh-border rounded-3xl p-8 space-y-6 shadow-2xl animate-fade-in">
-            <span className="text-6xl">🎉</span>
-            <h2 className="text-2xl font-heading font-black text-white">
-              Drill Batch Completed!
-            </h2>
-            <p className="text-sm text-dh-text-muted">
-              You reviewed <strong>{completedCount || questions.length}</strong> questions in this session. Your mastery levels have been updated in the Leitner spaced review queue.
-            </p>
+            <p className="text-sm font-bold text-dh-accent break-words">{scope}</p>
+            <h1 className="text-2xl font-heading font-black text-white">
+              {loadError ? 'Drill unavailable' : finished ? 'Drill complete' : 'No active mistakes'}
+            </h1>
+            {loadError ? <p role="alert" className="text-sm text-dh-text-muted">{loadError}</p> : (
+              <p className="text-sm text-dh-text-muted">
+                {finished
+                  ? `You answered ${correctCount} of ${questions.length} correctly. Your notebook is up to date.`
+                  : 'There are no questions to practice in this selection.'}
+              </p>
+            )}
             <div className="flex flex-col gap-3 pt-2">
               <button
                 onClick={() => navigate('/notebook')}
@@ -113,16 +130,14 @@ const MistakeDrillPage = () => {
               >
                 Back to Mistake Notebook
               </button>
-              <button
-                onClick={() => {
-                  setCurrentIndex(0);
-                  setCompletedCount(0);
-                  fetchDrillQueue();
-                }}
-                className="w-full py-3.5 rounded-2xl bg-dh-surface border border-dh-border text-white font-heading font-bold text-sm hover:border-dh-accent transition-all"
-              >
-                Start Another Drill Batch 🔄
-              </button>
+              {(finished || loadError) && (
+                <button
+                  onClick={onRestart}
+                  className="w-full py-3.5 rounded-2xl bg-dh-surface border border-dh-border text-white font-heading font-bold text-sm hover:border-dh-accent transition-all"
+                >
+                  {loadError ? 'Try again' : 'Practice this selection again'}
+                </button>
+              )}
             </div>
           </div>
         </main>
@@ -134,23 +149,23 @@ const MistakeDrillPage = () => {
     <div className="min-h-screen bg-dh-bg text-dh-text flex flex-col pb-16">
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 pt-6 space-y-6">
         {/* Top Header & Progress */}
-        <div className="flex items-center justify-between">
+        <div className="space-y-3">
           <button
             onClick={() => navigate('/notebook')}
             className="text-xs font-heading font-bold text-dh-text-muted hover:text-white flex items-center gap-1"
           >
             ← Exit Drill
           </button>
-          <span className="text-xs font-heading font-black text-dh-accent px-3 py-1 rounded-full bg-dh-card border border-dh-border">
-            Question {currentIndex + 1} of {questions.length}
-          </span>
+          <h1 className="text-xl font-heading font-black text-white break-words">
+            {subject || topic ? scope : 'Smart drill'}
+          </h1>
         </div>
 
         {/* Question Card */}
         <div className="bg-dh-card border-2 border-dh-border rounded-3xl p-6 md:p-8 space-y-6 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between gap-2 border-b border-dh-border/60 pb-3">
             <span className="text-xs font-heading font-black uppercase text-dh-text-muted tracking-wider">
-              {currentQ.subject} • {currentQ.topic || 'General'}
+              Question {currentIndex + 1} of {questions.length}
             </span>
             <span className={`text-[10px] font-heading font-black px-2.5 py-0.5 rounded-full uppercase ${
               currentQ.level === 1 ? 'bg-dh-red/20 text-dh-red border border-dh-red/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -160,6 +175,11 @@ const MistakeDrillPage = () => {
           </div>
 
           {/* Question Text */}
+          {!topic && (
+            <p className="text-xs font-heading font-bold text-dh-text-muted">
+              {subject ? currentQ.topic || 'General' : `${currentQ.subject || 'General'} · ${currentQ.topic || 'General'}`}
+            </p>
+          )}
           <div className="text-lg md:text-xl font-medium text-white leading-relaxed">
             <LatexRenderer text={currentQ.questionText} />
           </div>
@@ -223,6 +243,16 @@ const MistakeDrillPage = () => {
             })}
           </div>
 
+          {isSubmitting && <p role="status" className="text-sm text-dh-text-muted">Checking your answer…</p>}
+          {answerError && (
+            <div role="alert" className="space-y-2 text-sm text-dh-text">
+              <p>We couldn’t confirm your answer. Return to your notebook to check your progress.</p>
+              <button onClick={() => navigate('/notebook')} className="font-heading font-bold text-dh-accent">
+                Back to Mistake Notebook
+              </button>
+            </div>
+          )}
+
           {/* Solution & Explanation Drawer */}
           {resolveResult && (
             <div className="mt-6 pt-6 border-t-2 border-dh-border space-y-4 animate-fade-in">
@@ -234,7 +264,7 @@ const MistakeDrillPage = () => {
               }`}>
                 <div className="space-y-0.5">
                   <h4 className="font-heading font-black text-sm flex items-center gap-2">
-                    <span>{resolveResult.correct ? '📈 Promotion!' : '⚠️ Needs Practice'}</span>
+                    <span>{resolveResult.correct ? 'Correct' : 'Needs practice'}</span>
                     <span>
                       {resolveResult.correct
                         ? `Level ${resolveResult.transition?.fromLevel} ➔ Level ${resolveResult.transition?.toLevel} ${resolveResult.transition?.toLevel === 3 ? '(Mastered! 🏆)' : ''}`
@@ -245,7 +275,7 @@ const MistakeDrillPage = () => {
                     {resolveResult.correct
                       ? resolveResult.transition?.toLevel === 3
                         ? 'Congratulations! This error has been cleared from your active mistake ledger.'
-                        : 'Scheduled for confirmation review in 48 hours.'
+                        : `Next review on ${new Date(resolveResult.transition.nextReviewAt).toLocaleString()}.`
                       : 'Added back to immediate review queue.'}
                   </p>
                 </div>

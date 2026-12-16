@@ -1,106 +1,123 @@
 const User = require('../models/User');
 const Question = require('../models/Question');
-
-// Icon lookup — add new subjects here as you seed them
-const SUBJECT_ICONS = {
-  'Fluid Mechanics': '💧',
-  'Building Materials': '🧱',
-  'Highway Engineering': '🛣️',
-  'Irrigation Engineering': '🌾',
-  'Environmental Engineering': '🌿',
-  'Soil Mechanics': '🪨',
-  'Structural Analysis': '🏗️',
-  'General Studies': '🌍',
-  'Ancient History': '🏺',
-  'Medieval History': '🏰',
-  'Modern History': '📜',
-  'Biology': '🧬',
-  'Polity': '🏛️',
-  'World Core & Climate': '🌏',
-  'Indian Geography & Resources': '🗺️',
-};
+const {
+  VALID_CATEGORIES,
+  MODE_CONFIG,
+  SUBJECT_META,
+  buildQuestionFilter,
+  normalizeExamTrack,
+} = require('../config/examsConfig');
 
 const BATCH_SIZE = 10; // questions per journey node
 
+function buildNodeId({ category, subject, chapterName, index }) {
+  const subjectSlug = subject.toLowerCase().replace(/\s+/g, '_');
+  if (category === 'gs') {
+    const chapterSlug = chapterName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    return `${subjectSlug}_${chapterSlug}_level_${index + 1}`;
+  }
+  if (category === 'aptitude_core') {
+    const chapterSlug = chapterName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    return `aptitude_core_${subjectSlug}_${chapterSlug}_level_${index + 1}`;
+  }
+  return `${subjectSlug}_level_${index + 1}`;
+}
+
+async function buildSubjectJourneyData(subject, category, baseFilter) {
+  const layout = MODE_CONFIG[category]?.journeyLayout || 'flat';
+  const icon = SUBJECT_META[subject]?.emoji || '📖';
+
+  if (layout === 'grouped') {
+    const matchFilter = { ...baseFilter, subject, category };
+    const chaptersData = await Question.aggregate([
+      { $match: matchFilter },
+      { $group: { _id: '$topic', count: { $sum: 1 }, minId: { $min: '$_id' } } },
+      { $sort: { minId: 1 } },
+    ]);
+
+    let totalQuestionsForSubject = 0;
+    const chapters = chaptersData.map((chap) => {
+      const chapterName = chap._id || 'General';
+      const totalQuestions = chap.count;
+      totalQuestionsForSubject += totalQuestions;
+      const nodeCount = Math.ceil(totalQuestions / BATCH_SIZE);
+
+      const nodes = [];
+      for (let i = 0; i < nodeCount; i++) {
+        const isLast = i === nodeCount - 1;
+        const questionsInNode = isLast ? totalQuestions - i * BATCH_SIZE : BATCH_SIZE;
+        const isMilestone = (i + 1) % 5 === 0;
+        nodes.push({
+          nodeId: buildNodeId({ category, subject, chapterName, index: i }),
+          title: `Level ${i + 1}`,
+          chapterName,
+          nodeIndex: i,
+          isMilestone,
+          coins: isMilestone ? 150 : (i < 5 ? 50 : i < 15 ? 75 : 100),
+          questionsRequired: questionsInNode,
+          passScore: 70,
+        });
+      }
+      return { chapterName, totalQuestions, nodes };
+    });
+
+    return {
+      subject,
+      category,
+      icon,
+      totalQuestions: totalQuestionsForSubject,
+      chapters,
+    };
+  }
+
+  const totalQuestions = await Question.countDocuments({ ...baseFilter, subject });
+  const nodeCount = Math.ceil(totalQuestions / BATCH_SIZE);
+
+  const nodes = [];
+  for (let i = 0; i < nodeCount; i++) {
+    const isLast = i === nodeCount - 1;
+    const questionsInNode = isLast ? totalQuestions - i * BATCH_SIZE : BATCH_SIZE;
+    const isMilestone = (i + 1) % 5 === 0;
+    nodes.push({
+      nodeId: buildNodeId({ category, subject, index: i }),
+      title: `Level ${i + 1}`,
+      nodeIndex: i,
+      isMilestone,
+      coins: isMilestone ? 150 : (i < 5 ? 50 : i < 15 ? 75 : 100),
+      questionsRequired: questionsInNode,
+      passScore: 70,
+    });
+  }
+
+  return {
+    subject,
+    category: category || 'tech',
+    icon,
+    totalQuestions,
+    nodes,
+  };
+}
+
 exports.getJourneySubjects = async (req, res) => {
   try {
-    const { category } = req.query;
-    const filter = category ? { category } : {};
+    const { category, examTrack } = req.query;
+    if (category && !VALID_CATEGORIES.includes(category)) {
+      return res.status(400).json({ success: false, message: 'Invalid category.' });
+    }
+
+    const filter = buildQuestionFilter({ category, examTrack });
 
     // Get only subjects that actually have questions in the DB
     const subjectNames = await Question.distinct('subject', filter);
 
-    // For each subject, count questions and auto-generate nodes
     const subjects = await Promise.all(
       subjectNames.map(async (subject) => {
-        if (category === 'gs') {
-          const chaptersData = await Question.aggregate([
-            { $match: { subject, category: 'gs' } },
-            { $group: { _id: "$topic", count: { $sum: 1 }, minId: { $min: "$_id" } } },
-            { $sort: { minId: 1 } }
-          ]);
-
-          let totalQuestionsForSubject = 0;
-          const chapters = chaptersData.map((chap) => {
-            const chapterName = chap._id || 'General';
-            const totalQuestions = chap.count;
-            totalQuestionsForSubject += totalQuestions;
-            const nodeCount = Math.ceil(totalQuestions / BATCH_SIZE);
-
-            const nodes = [];
-            for (let i = 0; i < nodeCount; i++) {
-              const isLast = i === nodeCount - 1;
-              const questionsInNode = isLast ? totalQuestions - i * BATCH_SIZE : BATCH_SIZE;
-              const isMilestone = (i + 1) % 5 === 0;
-              nodes.push({
-                nodeId: `${subject.toLowerCase().replace(/\s+/g, '_')}_${chapterName.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_level_${i + 1}`,
-                title: `Level ${i + 1}`,
-                chapterName,
-                nodeIndex: i,
-                isMilestone,
-                coins: isMilestone ? 150 : (i < 5 ? 50 : i < 15 ? 75 : 100),
-                questionsRequired: questionsInNode,
-                passScore: 70,
-              });
-            }
-            return { chapterName, totalQuestions, nodes };
-          });
-
-          return {
-            subject,
-            category: 'gs',
-            icon: SUBJECT_ICONS[subject] || '📖',
-            totalQuestions: totalQuestionsForSubject,
-            chapters
-          };
-        } else {
-          const totalQuestions = await Question.countDocuments({ ...filter, subject });
-          const nodeCount = Math.ceil(totalQuestions / BATCH_SIZE);
-
-          const nodes = [];
-          for (let i = 0; i < nodeCount; i++) {
-            const isLast = i === nodeCount - 1;
-            const questionsInNode = isLast ? totalQuestions - i * BATCH_SIZE : BATCH_SIZE;
-            const isMilestone = (i + 1) % 5 === 0;
-            nodes.push({
-              nodeId: `${subject.toLowerCase().replace(/\s+/g, '_')}_level_${i + 1}`,
-              title: `Level ${i + 1}`,
-              nodeIndex: i,
-              isMilestone,
-              coins: isMilestone ? 150 : (i < 5 ? 50 : i < 15 ? 75 : 100), // Milestone bonus
-              questionsRequired: questionsInNode,
-              passScore: 70,
-            });
-          }
-
-          return {
-            subject,
-            category: category || 'tech',
-            icon: SUBJECT_ICONS[subject] || '📖',
-            totalQuestions,
-            nodes,
-          };
+        let resolvedCategory = category;
+        if (!resolvedCategory) {
+          const sample = await Question.findOne({ ...filter, subject }).select('category').lean();
+          resolvedCategory = sample?.category || 'tech';
         }
+        return buildSubjectJourneyData(subject, resolvedCategory, filter);
       })
     );
 
@@ -141,69 +158,41 @@ exports.getJourneyProgress = async (req, res) => {
 
 exports.completeNode = async (req, res) => {
   try {
-    const { subject, nodeId, score, totalQuestions, answers } = req.body;
+    const { subject, nodeId, score, totalQuestions, answers, category: requestedCategory, examTrack: requestedTrack } = req.body;
     if (!subject || !nodeId || score === undefined) {
       return res.status(400).json({ success: false, message: 'subject, nodeId, and score are required' });
     }
 
-    // Determine category to regenerate nodes correctly
-    const sampleQuestion = await Question.findOne({ subject });
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ success: false, message: 'User not found' });
+
+    const resolvedTrack = normalizeExamTrack(requestedTrack) || user.examTrack || null;
+    const sampleQuery = buildQuestionFilter({
+      subject,
+      category: requestedCategory && VALID_CATEGORIES.includes(requestedCategory) ? requestedCategory : undefined,
+      examTrack: resolvedTrack,
+    });
+
+    const sampleQuestion = await Question.findOne(sampleQuery);
     if (!sampleQuestion) {
       return res.status(404).json({ success: false, message: 'Subject not found or has no questions' });
     }
     const category = sampleQuestion.category || 'tech';
+    const baseFilter = buildQuestionFilter({
+      category,
+      examTrack: category === 'gs' ? resolvedTrack : null,
+    });
 
-    let nodes = [];
-    if (category === 'gs') {
-      const chaptersData = await Question.aggregate([
-        { $match: { subject, category: 'gs' } },
-        { $group: { _id: "$topic", count: { $sum: 1 }, minId: { $min: "$_id" } } },
-        { $sort: { minId: 1 } }
-      ]);
-      chaptersData.forEach((chap) => {
-        const chapterName = chap._id || 'General';
-        const qCount = chap.count;
-        const nodeCount = Math.ceil(qCount / BATCH_SIZE);
-        for (let i = 0; i < nodeCount; i++) {
-          const isLast = i === nodeCount - 1;
-          const questionsInNode = isLast ? qCount - i * BATCH_SIZE : BATCH_SIZE;
-          const isMilestone = (i + 1) % 5 === 0;
-          nodes.push({
-            nodeId: `${subject.toLowerCase().replace(/\s+/g, '_')}_${chapterName.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_level_${i + 1}`,
-            nodeIndex: i,
-            isMilestone,
-            coins: isMilestone ? 150 : (i < 5 ? 50 : i < 15 ? 75 : 100),
-            questionsRequired: questionsInNode,
-            passScore: 70,
-          });
-        }
-      });
-    } else {
-      const questionCount = await Question.countDocuments({ subject });
-      const nodeCount = Math.ceil(questionCount / BATCH_SIZE);
-      for (let i = 0; i < nodeCount; i++) {
-        const isLast = i === nodeCount - 1;
-        const questionsInNode = isLast ? questionCount - i * BATCH_SIZE : BATCH_SIZE;
-        const isMilestone = (i + 1) % 5 === 0;
-        nodes.push({
-          nodeId: `${subject.toLowerCase().replace(/\s+/g, '_')}_level_${i + 1}`,
-          nodeIndex: i,
-          isMilestone,
-          coins: isMilestone ? 150 : (i < 5 ? 50 : i < 15 ? 75 : 100),
-          questionsRequired: questionsInNode,
-          passScore: 70,
-        });
-      }
-    }
+    const journeyData = await buildSubjectJourneyData(subject, category, baseFilter);
+    const nodes = Array.isArray(journeyData.chapters)
+      ? journeyData.chapters.flatMap((chap) => chap.nodes)
+      : (journeyData.nodes || []);
 
     const node = nodes.find(n => n.nodeId === nodeId);
     if (!node) return res.status(404).json({ success: false, message: 'Node not found' });
 
     const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
     const passed = percentage >= node.passScore;
-
-    const user = await User.findById(req.user.id);
-    if (!user) return res.status(404).json({ success: false, message: 'User not found' });
 
     if (!user.journeyProgress) user.journeyProgress = new Map();
 

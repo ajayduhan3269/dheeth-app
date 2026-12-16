@@ -4,34 +4,14 @@ import { socket } from '../socket';
 import { sounds } from '../utils/sound';
 import { useAppMode } from '../context/AppModeContext';
 import { isPushSupported, getNotificationPermission, subscribeToPush } from '../utils/pushNotifications';
-
-const SUBJECTS_BY_CATEGORY = {
-  tech: [
-    { name: 'Fluid Mechanics', emoji: '💧', color: 'from-blue-500/20 to-cyan-500/10 border-blue-500/30 text-blue-400' },
-    { name: 'Building Materials', emoji: '🧱', color: 'from-rose-500/20 to-pink-500/10 border-rose-500/30 text-rose-400' },
-    { name: 'Environmental Engineering', emoji: '🌿', color: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/30 text-emerald-400' },
-    { name: 'Highway Engineering', emoji: '🛣️', color: 'from-slate-500/20 to-zinc-500/10 border-slate-500/30 text-slate-300' },
-    { name: 'Irrigation Engineering', emoji: '🌾', color: 'from-lime-500/20 to-green-500/10 border-lime-500/30 text-lime-400' },
-    { name: 'Surveying', emoji: '🔭', color: 'from-indigo-500/20 to-purple-500/10 border-indigo-500/30 text-indigo-400' },
-    { name: 'Civil Engineering', emoji: '🏗️', color: 'from-orange-500/20 to-red-500/10 border-orange-500/30 text-orange-400' },
-  ],
-  gs: [
-    { name: 'Polity', emoji: '🏛️', color: 'from-sky-500/20 to-indigo-500/10 border-sky-500/30 text-sky-400' },
-    { name: 'Ancient History', emoji: '🏺', color: 'from-amber-700/20 to-orange-700/10 border-amber-600/30 text-amber-300' },
-    { name: 'Medieval History', emoji: '🏰', color: 'from-rose-600/20 to-red-600/10 border-rose-500/30 text-rose-400' },
-    { name: 'Modern History', emoji: '📜', color: 'from-slate-600/20 to-gray-600/10 border-slate-500/30 text-slate-300' },
-    { name: 'Indian Geography & Resources', emoji: '🗺️', color: 'from-amber-600/20 to-yellow-600/10 border-amber-500/30 text-amber-400' },
-    { name: 'World Core & Climate', emoji: '🌏', color: 'from-teal-500/20 to-emerald-500/10 border-teal-500/30 text-teal-400' },
-    { name: 'Biology', emoji: '🧬', color: 'from-emerald-500/20 to-green-500/10 border-emerald-500/30 text-emerald-400' },
-  ],
-};
+import { getCategoryBadge, getModesForTrack, getSubjectsForMode } from '../config/examsConfig';
 
 const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
-  const { mode: appMode } = useAppMode();
-  const [selectedCategory, setSelectedCategory] = useState(appMode === 'gs' ? 'gs' : 'tech');
-  const [selectedSubject, setSelectedSubject] = useState(
-    SUBJECTS_BY_CATEGORY[appMode === 'gs' ? 'gs' : 'tech'][0].name
-  );
+  const { mode: appMode, examTrack } = useAppMode();
+  const trackModes = getModesForTrack(examTrack);
+  const [selectedCategory, setSelectedCategory] = useState(appMode);
+  const [liveSubjectsByCat, setLiveSubjectsByCat] = useState({});
+  const [selectedSubject, setSelectedSubject] = useState('');
   const [questionCount, setQuestionCount] = useState(5);
   const [secondsPerQ, setSecondsPerQ] = useState(30);
   const [loading, setLoading] = useState(false);
@@ -42,19 +22,61 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
   const [enablingPush, setEnablingPush] = useState(false);
 
   useEffect(() => {
-    if (isOpen) {
-      const initialCat = appMode === 'gs' ? 'gs' : 'tech';
-      setSelectedCategory(initialCat);
-      setSelectedSubject(SUBJECTS_BY_CATEGORY[initialCat][0].name);
-      setPushStatus(getNotificationPermission());
+    if (!isOpen) return;
+    setSelectedCategory(appMode);
+    setPushStatus(getNotificationPermission());
+
+    let cancelled = false;
+    async function loadLiveSubjects() {
+      const modes = getModesForTrack(examTrack);
+      try {
+        const entries = await Promise.all(
+          modes.map(async (m) => {
+            const res = await api.get('/api/questions/subjects', { params: { category: m.id, examTrack } });
+            return [m.id, res.data?.success ? res.data.data : []];
+          })
+        );
+        if (cancelled) return;
+        const map = Object.fromEntries(entries);
+        setLiveSubjectsByCat(map);
+
+        const initialLive = map[appMode] || [];
+        const fallbackList = getSubjectsForMode(appMode).map((s) => s.name);
+        setSelectedSubject(initialLive[0] || fallbackList[0] || '');
+      } catch {
+        // Fallback to configured subjects if offline
+      }
     }
-  }, [isOpen, appMode]);
+    loadLiveSubjects();
+    return () => { cancelled = true; };
+  }, [isOpen, appMode, examTrack]);
+
+  const getModalSubjectsForCategory = (cat) => {
+    const live = liveSubjectsByCat[cat];
+    const configured = getSubjectsForMode(cat);
+    const configuredNames = new Set(configured.map((s) => s.name));
+    const extras = (live || [])
+      .filter((name) => !configuredNames.has(name))
+      .map((name) => ({
+        name,
+        emoji: '⚡',
+        duelColor: 'from-slate-500/20 to-zinc-500/10 border-slate-500/30 text-slate-300',
+        available: true,
+      }));
+    const merged = configured.map((item) => ({
+      ...item,
+      color: item.duelColor,
+      available: live ? live.includes(item.name) : !item.planned,
+    }));
+    return [...merged, ...extras];
+  };
 
   const handleCategoryChange = (cat) => {
     sounds.click?.();
     setSelectedCategory(cat);
-    const catSubjects = SUBJECTS_BY_CATEGORY[cat] || SUBJECTS_BY_CATEGORY.tech;
-    setSelectedSubject(catSubjects[0]?.name || 'Fluid Mechanics');
+    const catSubjects = getModalSubjectsForCategory(cat);
+    const firstAvailable = catSubjects.find((s) => s.available) || catSubjects[0];
+    setSelectedSubject(firstAvailable?.name || '');
   };
 
   const handleEnablePush = async () => {
@@ -103,12 +125,14 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
   if (!isOpen) return null;
 
   const handleCreate = async () => {
+    if (!selectedSubject) return;
     setLoading(true);
     sounds.click();
     try {
       const res = await api.post('/api/duel/create', {
         subject: selectedSubject,
         category: selectedCategory,
+        examTrack,
         questionCount,
         secondsPerQ,
       });
@@ -135,7 +159,7 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
     if (!createdDuel) return;
     sounds.click();
     const shareUrl = getShareUrl();
-    const catLabel = createdDuel.config?.category === 'gs' ? '🌍 GS' : '🏗️ Civil Eng';
+    const catLabel = getCategoryBadge(createdDuel.config?.category);
     const message = `🔥 *DHEETH 1v1 Quiz Duel!*\n\nI challenge you to a live quiz duel in *${createdDuel.config.subject}* [${catLabel}] (${createdDuel.config.questionCount} Questions · ${createdDuel.config.secondsPerQ}s).\n\n👉 *Accept Challenge here:* ${shareUrl}\n\n⚔️ Or enter Code: *${createdDuel.code}*`;
 
     // Try Web Share API first if on mobile
@@ -167,7 +191,8 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
     onClose();
   };
 
-  const currentSubjects = SUBJECTS_BY_CATEGORY[selectedCategory] || SUBJECTS_BY_CATEGORY.tech;
+  const currentSubjects = getModalSubjectsForCategory(selectedCategory);
+  const hasPlayableSelected = currentSubjects.some((s) => s.name === selectedSubject && s.available);
 
   return (
     <div className="fixed inset-0 z-[999] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
@@ -191,39 +216,37 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
               Challenge a Friend
             </h2>
             <p className="text-xs text-dh-text-muted mb-5">
-              Create a custom 1v1 live quiz duel in Civil Engineering or GS!
+              Create a custom 1v1 live quiz duel in your exam stream!
             </p>
 
-            {/* Category Selector (Civil Eng vs General Studies) */}
+            {/* Category Selector (Track-aware) */}
             <div className="mb-4 text-left">
               <label className="block text-[11px] font-heading font-bold text-dh-text-muted uppercase tracking-wider mb-2">
                 Exam Stream
               </label>
               <div className="flex items-center justify-center p-1 bg-dh-surface rounded-2xl border border-dh-border">
-                <button
-                  type="button"
-                  onClick={() => handleCategoryChange('tech')}
-                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-heading font-black flex items-center justify-center gap-1.5 transition-all ${
-                    selectedCategory === 'tech'
-                      ? 'bg-dh-purple text-white shadow-lg shadow-dh-purple/30 scale-[1.02]'
-                      : 'text-dh-text-muted hover:text-white'
-                  }`}
-                >
-                  <span className="text-sm">🏗️</span>
-                  <span>Civil Eng</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleCategoryChange('gs')}
-                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-heading font-black flex items-center justify-center gap-1.5 transition-all ${
-                    selectedCategory === 'gs'
+                {trackModes.map((tab) => {
+                  const isTabSelected = selectedCategory === tab.id;
+                  const tabActiveClass =
+                    tab.id === 'gs'
                       ? 'bg-dh-orange text-white shadow-lg shadow-dh-orange/30 scale-[1.02]'
-                      : 'text-dh-text-muted hover:text-white'
-                  }`}
-                >
-                  <span className="text-sm">🌍</span>
-                  <span>General Studies (GS)</span>
-                </button>
+                      : tab.id === 'aptitude_core'
+                      ? 'bg-dh-blue text-dh-bg shadow-lg shadow-dh-blue/30 scale-[1.02]'
+                      : 'bg-dh-purple text-white shadow-lg shadow-dh-purple/30 scale-[1.02]';
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => handleCategoryChange(tab.id)}
+                      className={`flex-1 py-2 px-3 rounded-xl text-xs font-heading font-black flex items-center justify-center gap-1.5 transition-all ${
+                        isTabSelected ? tabActiveClass : 'text-dh-text-muted hover:text-white'
+                      }`}
+                    >
+                      <span className="text-sm">{tab.icon}</span>
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -234,7 +257,7 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
                   Choose Subject
                 </label>
                 <span className="text-[10px] font-heading font-bold text-dh-text-muted uppercase">
-                  {currentSubjects.length} Available
+                  {currentSubjects.filter((s) => s.available).length} Ready
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1">
@@ -244,20 +267,26 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
                     <button
                       key={sub.name}
                       type="button"
+                      disabled={!sub.available}
                       onClick={() => {
                         setSelectedSubject(sub.name);
                         sounds.click();
                       }}
                       className={`p-2.5 rounded-xl border text-left flex items-center gap-2 transition-all ${
-                        isSelected
+                        !sub.available
+                          ? 'bg-dh-surface/40 border-dh-border/40 text-dh-text-muted opacity-55 cursor-not-allowed'
+                          : isSelected
                           ? `bg-gradient-to-r ${sub.color} border-dh-accent shadow-md scale-[1.02]`
                           : 'bg-dh-surface border-dh-border/60 hover:border-dh-border text-dh-text'
                       }`}
                     >
                       <span className="text-lg">{sub.emoji}</span>
-                      <span className="text-xs font-heading font-bold truncate">
+                      <span className="text-xs font-heading font-bold truncate flex-1">
                         {sub.name}
                       </span>
+                      {!sub.available && (
+                        <span className="text-[9px] font-heading font-black text-dh-yellow uppercase">Soon</span>
+                      )}
                     </button>
                   );
                 })}
@@ -322,7 +351,7 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
             {/* Create Button */}
             <button
               onClick={handleCreate}
-              disabled={loading}
+              disabled={loading || !hasPlayableSelected}
               className="w-full py-4 rounded-2xl bg-dh-accent hover:bg-dh-accent/90 border-b-4 border-dh-accent-dark active:border-b-0 active:translate-y-1 font-heading font-black text-black text-base uppercase tracking-wider shadow-lg shadow-dh-accent/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {loading ? (
@@ -347,7 +376,7 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
               Your Duel is Ready!
             </h2>
             <p className="text-xs text-dh-text-muted mb-4">
-              Share this with your friend in <span className="text-dh-accent font-bold">{createdDuel.config.subject}</span> ({createdDuel.config?.category === 'gs' ? '🌍 GS' : '🏗️ Civil Eng'}). As soon as they accept, the match starts!
+              Share this with your friend in <span className="text-dh-accent font-bold">{createdDuel.config.subject}</span> ({getCategoryBadge(createdDuel.config?.category)}). As soon as they accept, the match starts!
             </p>
 
             {/* Monospace Code Display */}

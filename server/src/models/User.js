@@ -29,7 +29,25 @@ const UserSchema = new mongoose.Schema({
   },
   bio: {
     type: String,
-    default: 'Aspiring Civil Engineer',
+    default: '',
+    trim: true,
+    maxlength: 160,
+  },
+  examTrack: {
+    type: String,
+    enum: ['civil_eng', 'ssc_allied', null],
+    default: null,
+    index: true,
+  },
+  targetExam: {
+    type: String,
+    default: null,
+    trim: true,
+    maxlength: 40,
+  },
+  examTrackUpdatedAt: {
+    type: Date,
+    default: null,
   },
   title: {
     type: String,

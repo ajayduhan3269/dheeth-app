@@ -1,9 +1,14 @@
+import os
+
 from openai import OpenAI
 
-# Client setup (Base URL aur API Key bilkul sahi hain aapke)
+api_key = os.environ.get("FEATHERLESS_API_KEY")
+if not api_key:
+    raise SystemExit("Set FEATHERLESS_API_KEY before running this script.")
+
 client = OpenAI(
     base_url="https://api.featherless.ai/v1", 
-    api_key="rc_230787e4bd4b2fd6cacff192d34bec18dd48f6a143c7036148fdd70ddced033b"
+    api_key=api_key
 )
 
 print("GLM 5.2 se response mang rahe hain...\n")

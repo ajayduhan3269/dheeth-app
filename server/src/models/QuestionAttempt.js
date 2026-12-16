@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
+const { VALID_CATEGORIES } = require('../config/examsConfig');
+
 const questionAttemptSchema = new Schema(
   {
     attemptId: { type: String, required: true, unique: true, index: true },
@@ -9,10 +11,11 @@ const questionAttemptSchema = new Schema(
     matchId: { type: String, default: null },
     mode: {
       type: String,
-      enum: ['FRIEND_DUEL', 'RANKED', 'BOT', 'DRILL', 'REDEEM', 'GS', 'TECH', 'gs', 'tech', 'duel', 'DUEL'],
+      enum: ['FRIEND_DUEL', 'RANKED', 'BOT', 'DRILL', 'REDEEM', 'GS', 'TECH', 'APTITUDE_CORE', 'gs', 'tech', 'aptitude_core', 'duel', 'DUEL'],
       default: 'RANKED',
       required: true
     },
+    category: { type: String, enum: VALID_CATEGORIES, default: null },
     subject: { type: String, required: true, index: true },
     topic: { type: String, default: 'General' },
     correct: { type: Boolean, required: true },

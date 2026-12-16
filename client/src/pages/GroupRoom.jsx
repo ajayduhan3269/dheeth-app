@@ -1,24 +1,20 @@
-import React, { useState, useEffect, useRef, useContext } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Latex from 'react-latex-next';
+import api from '../api';
 import { socket } from '../socket';
 import { useAppMode } from '../context/AppModeContext';
 import { formatLatex } from '../utils/latex';
-
-const SUBJECTS = [
-  { id: 'Fluid Mechanics', label: 'Fluid Mechanics' },
-  { id: 'Soil Mechanics', label: 'Soil Mechanics' },
-  { id: 'Structural Analysis', label: 'Structural Analysis' },
-  { id: 'General Studies', label: 'General Studies' },
-];
+import { getSubjectsForMode } from '../config/examsConfig';
 
 const GroupRoom = () => {
   const navigate = useNavigate();
-  const { mode } = useAppMode();
+  const { mode, examTrack } = useAppMode();
   const [view, setView] = useState('menu'); // menu | create | join | lobby | playing | finished
   const [code, setCode] = useState('');
   const [joinCode, setJoinCode] = useState('');
-  const [subject, setSubject] = useState(SUBJECTS[0].id);
+  const [availableSubjects, setAvailableSubjects] = useState(() => getSubjectsForMode(mode).map((s) => s.name));
+  const [subject, setSubject] = useState(() => getSubjectsForMode(mode)[0]?.name || 'Fluid Mechanics');
   const [players, setPlayers] = useState([]);
   const [currentQuestion, setCurrentQuestion] = useState(null);
   const [questionNumber, setQuestionNumber] = useState(0);
@@ -30,6 +26,27 @@ const GroupRoom = () => {
   const [results, setResults] = useState([]);
   const [timer, setTimer] = useState(20);
   const timerRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadSubjects() {
+      try {
+        const res = await api.get('/api/questions/subjects', { params: { category: mode, examTrack } });
+        if (!cancelled && res.data?.success && res.data.data.length > 0) {
+          setAvailableSubjects(res.data.data);
+          setSubject((prev) => (res.data.data.includes(prev) ? prev : res.data.data[0]));
+          return;
+        }
+      } catch {}
+      if (!cancelled) {
+        const fallback = getSubjectsForMode(mode).map((s) => s.name);
+        setAvailableSubjects(fallback);
+        setSubject((prev) => (fallback.includes(prev) ? prev : (fallback[0] || '')));
+      }
+    }
+    loadSubjects();
+    return () => { cancelled = true; };
+  }, [mode, examTrack]);
 
   useEffect(() => {
     socket.on('room_created', (data) => {
@@ -155,7 +172,7 @@ const GroupRoom = () => {
           <h2 className="text-2xl font-heading font-black text-dh-text mb-6">Create Room</h2>
           <label className="block text-sm font-heading font-bold text-dh-text-muted mb-2">Subject</label>
           <select value={subject} onChange={e => setSubject(e.target.value)} className="w-full bg-dh-surface text-dh-text border border-dh-border rounded-xl p-3 mb-6 font-body">
-            {SUBJECTS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+            {availableSubjects.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
           <button onClick={handleCreate} className="w-full py-3 bg-dh-accent border-b-4 border-dh-accent-dark text-white rounded-xl font-heading font-black text-lg uppercase tracking-wide active:translate-y-[2px] active:border-b-0 transition-all">
             Generate Room Code

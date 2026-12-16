@@ -39,6 +39,13 @@ const SUBJECT_SUFFIXES = Object.freeze({
   COMPUTER: ['CyberKavach', 'CodeStack', 'GATE_CSE', 'AlgoCore', 'Runtime'],
   PROGRAMMING: ['CyberKavach', 'CodeStack', 'AlgoCore', 'Runtime'],
   MATHEMATICS: ['MathForge', 'Calculus', 'NumberLab', 'AIR_Top'],
+  QUANTITATIVE: ['QuantWizard', 'MathForge', 'CGL_Topper', 'SpeedSolver'],
+  APTITUDE: ['QuantWizard', 'SpeedSolver', 'CGL_Ranker', 'ExamSprint'],
+  REASONING: ['LogicCore', 'SyllogismPro', 'CGL_Topper', 'MindMatrix'],
+  INTELLIGENCE: ['LogicCore', 'ReasoningLab', 'CGL_Ranker', 'MindMatrix'],
+  ENGLISH: ['VocabAce', 'GrammarPro', 'ComprehensionLab', 'CGL_Topper'],
+  COMPREHENSION: ['VocabAce', 'GrammarPro', 'WordCraft'],
+  APTITUDE_CORE: ['CGL_Topper', 'GovtRanker', 'CHSL_Ace', 'NTPC_Pro', 'ExamSprint'],
   PHYSICS: ['QuantumCore', 'PhysicsLab', 'Mechanics', 'VectorMind'],
   CHEMISTRY: ['ChemCore', 'ReactionLab', 'MoleculeMind', 'Catalyst'],
   GS: ['CivilServices', 'CurrentAffairs', 'GeneralMind', 'Aspirant']
@@ -102,13 +109,19 @@ class BotEngine {
    * Generates an authentic, subject-relevant student persona for bot matches.
    * Calibrates bot ELO to match the player's current ELO within a natural Gaussian offset.
    */
-  generateBotProfile(playerUser = {}, subject = 'General', category = 'tech') {
+  generateBotProfile(playerUser = {}, subject = 'General', category = 'tech', examTrack = null) {
     const playerElo = Number(playerUser.eloRating || playerUser.elo || 1200);
     const archetypes = Object.values(ARCHETYPES);
     const archetype = pickRandom(archetypes);
 
     const subjectKey = normalizeSubjectKey(subject);
-    const suffixPool = subjectKey ? SUBJECT_SUFFIXES[subjectKey] : (category === 'gs' ? SUBJECT_SUFFIXES.GS : GENERAL_SUFFIXES);
+    const suffixPool = subjectKey
+      ? SUBJECT_SUFFIXES[subjectKey]
+      : (category === 'gs'
+          ? SUBJECT_SUFFIXES.GS
+          : (category === 'aptitude_core' || examTrack === 'ssc_allied')
+          ? SUBJECT_SUFFIXES.APTITUDE_CORE
+          : GENERAL_SUFFIXES);
 
     const firstName = pickRandom(FIRST_NAMES);
     const suffix = pickRandom(suffixPool);
@@ -152,9 +165,12 @@ class BotEngine {
     const wpm = randomBetween(220, 270);
     const readingMs = (wordCount / wpm) * 60000;
 
-    // 2. LaTeX / Equation Cognitive Overhead
+    // 2. LaTeX / Equation / Quantitative Cognitive Overhead
     const formulaComplexity = countFormulaComplexity(text);
-    const formulaMs = formulaComplexity > 0 ? randomBetween(1200, Math.min(3000, 1500 + formulaComplexity * 150)) : 0;
+    const isCalculationSubject = /quant|aptitude|reasoning|intelligence/i.test(String(question.subject || '')) || question.category === 'aptitude_core';
+    const formulaMs = formulaComplexity > 0
+      ? randomBetween(1200, Math.min(3000, 1500 + formulaComplexity * 150))
+      : (isCalculationSubject ? randomBetween(1200, 2400) : 0);
 
     // 3. Option Scanning Time
     const totalOptionLength = optionTexts.reduce((acc, opt) => acc + String(opt || '').length, 0);

@@ -4,6 +4,11 @@ const User = require('../models/User');
 const { initializeMatch, startQuestionTimer, hasActiveMatch } = require('./gameplay');
 const { botEngine } = require('../services/botEngine');
 const { publicQuestions } = require('../services/matchPayload');
+const {
+  VALID_CATEGORIES,
+  buildQuestionFilter,
+  getCategoriesForTrack,
+} = require('../config/examsConfig');
 
 const BOT_WAIT_MS = 5000;
 const QUESTIONS_PER_MATCH = 5;
@@ -125,7 +130,7 @@ async function startBotMatch(io, search, player) {
     if (!isCurrent(search)) return;
     if (hasActiveMatch(search.userId)) return failSearch(search, 'You already have an active match.');
     if (!questions.length) return failSearch(search, `No questions found for ${search.subject}. Choose another subject or retry.`);
-    const bot = botEngine.generateBotProfile(player.user, search.subject, search.category);
+    const bot = botEngine.generateBotProfile(player.user, search.subject, search.category, search.examTrack);
     commitMatch(io, player, { socketId: 'bot_socket_id', user: { ...bot, id: 'bot' } }, search.subject, search.category, questions);
   } catch (err) {
     console.error('Could not prepare bot match:', err);
@@ -137,15 +142,42 @@ async function queuePlayer(io, search, randomSubject) {
   const { socket, userId, category } = search;
   const user = await User.findById(userId);
   if (!isCurrent(search)) return;
+  search.examTrack = user?.examTrack || search.examTrack || null;
 
   if (randomSubject) {
-    let subjects = await Question.distinct('subject', { category });
+    const activeCategory = category;
+    const distinctFilter = activeCategory === 'gs' && search.examTrack
+      ? buildQuestionFilter({ category: activeCategory, examTrack: search.examTrack })
+      : { category: activeCategory };
+    let subjects = await Question.distinct('subject', distinctFilter);
     if (!isCurrent(search)) return;
-    if (!subjects.length) subjects = await Question.distinct('subject');
-    if (!isCurrent(search)) return;
+    if (!subjects.length && activeCategory === 'gs') {
+      subjects = await Question.distinct('subject', { category: activeCategory });
+      if (!isCurrent(search)) return;
+    }
+    if (!subjects.length && search.examTrack) {
+      const trackCats = getCategoriesForTrack(search.examTrack);
+      for (const altCat of trackCats) {
+        if (altCat === activeCategory) continue;
+        const altFilter = altCat === 'gs'
+          ? buildQuestionFilter({ category: altCat, examTrack: search.examTrack })
+          : { category: altCat };
+        const altSubjects = await Question.distinct('subject', altFilter);
+        if (!isCurrent(search)) return;
+        if (altSubjects.length) {
+          subjects = altSubjects;
+          search.category = altCat;
+          break;
+        }
+      }
+    }
+    if (!subjects.length && !search.examTrack) {
+      subjects = await Question.distinct('subject');
+      if (!isCurrent(search)) return;
+    }
     if (!subjects.length) return failSearch(search, 'No subjects are ready for Quick Match.');
     search.subject = subjects[Math.floor(Math.random() * subjects.length)];
-    socket.emit('quick_match_redirect', { subject: search.subject, mode: category });
+    socket.emit('quick_match_redirect', { subject: search.subject, mode: search.category });
   }
 
   const player = {
@@ -163,13 +195,14 @@ async function queuePlayer(io, search, randomSubject) {
   };
 
   if (hasActiveMatch(userId)) return failSearch(search, 'You already have an active match.');
-  search.queueKey = JSON.stringify([category, search.subject]);
+  const resolvedCategory = search.category;
+  search.queueKey = JSON.stringify([resolvedCategory, search.subject]);
   const waiting = queues.get(search.queueKey);
   if (waiting && isCurrent(waiting)) {
     leaveQueue(waiting);
     notify(waiting, 'starting_match');
     notify(search, 'starting_match');
-    await startHumanMatch(io, waiting.player, player, search.subject, category);
+    await startHumanMatch(io, waiting.player, player, search.subject, resolvedCategory);
     return;
   }
 
@@ -187,8 +220,8 @@ const handleMatchmaking = (io, socket) => {
 
   function start({ subject, mode = 'tech', targetState, requestId } = {}, ack, randomSubject) {
     const reply = typeof ack === 'function' ? ack : () => {};
-    if (!['tech', 'gs'].includes(mode) || (!randomSubject && (typeof subject !== 'string' || !subject.trim()))) {
-      const message = 'Select a subject from Civil Engineering or General Studies.';
+    if (!VALID_CATEGORIES.includes(mode) || (!randomSubject && (typeof subject !== 'string' || !subject.trim()))) {
+      const message = 'Select a valid subject and category to start matching.';
       reply({ ok: false, message });
       if (requestId === undefined) socket.emit('error', { message });
       return;

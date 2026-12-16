@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
+const { VALID_CATEGORIES } = require('../config/examsConfig');
 
 const occurrenceSchema = new Schema(
   {
@@ -7,7 +8,7 @@ const occurrenceSchema = new Schema(
     matchId: { type: String, default: null },
     mode: { 
       type: String, 
-      enum: ['FRIEND_DUEL', 'RANKED', 'BOT', 'DRILL', 'REDEEM', 'GS', 'TECH', 'gs', 'tech', 'duel', 'DUEL'], 
+      enum: ['FRIEND_DUEL', 'RANKED', 'BOT', 'DRILL', 'REDEEM', 'GS', 'TECH', 'APTITUDE_CORE', 'gs', 'tech', 'aptitude_core', 'duel', 'DUEL'], 
       default: 'RANKED',
       required: true 
     },
@@ -23,7 +24,8 @@ const mistakeNotebookSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     questionId: { type: Schema.Types.ObjectId, ref: 'Question', required: true },
-    exam: { type: String, default: 'GATE', trim: true },
+    exam: { type: String, default: 'civil_eng', trim: true },
+    category: { type: String, enum: VALID_CATEGORIES, default: 'tech', index: true },
     subject: { type: String, required: true, trim: true },
     topic: { type: String, default: 'General', trim: true },
     subtopic: { type: String, default: null, trim: true },
@@ -68,6 +70,11 @@ mistakeNotebookSchema.index(
 mistakeNotebookSchema.index(
   { userId: 1, subject: 1, topic: 1, lastMissedAt: -1 },
   { name: 'weakness_breakdown' }
+);
+
+mistakeNotebookSchema.index(
+  { userId: 1, category: 1, subject: 1 },
+  { name: 'category_subject_summary' }
 );
 
 module.exports = mongoose.model('MistakeNotebook', mistakeNotebookSchema);

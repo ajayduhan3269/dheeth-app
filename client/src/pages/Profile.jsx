@@ -5,6 +5,7 @@ import { socket } from '../socket';
 import { useAppMode } from '../context/AppModeContext';
 import { AuthContext } from '../context/AuthContext';
 import ModeToggle from '../components/ModeToggle';
+import TrackSwitcherCard from '../components/TrackSwitcherCard';
 import { isPushSupported, getNotificationPermission, subscribeToPush, unsubscribeFromPush, sendTestPush } from '../utils/pushNotifications';
 import { sounds } from '../utils/sound';
 
@@ -23,7 +24,7 @@ const Profile = () => {
   const [pushPermission, setPushPermission] = useState(getNotificationPermission());
   const [pushBusy, setPushBusy] = useState(false);
   const [pushFeedback, setPushFeedback] = useState('');
-  const { mode } = useAppMode();
+  const { mode, examTrack } = useAppMode();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -97,14 +98,14 @@ const Profile = () => {
   useEffect(() => {
     const fetchSubjects = async () => {
       try {
-        const res = await api.get(`/api/questions/subjects?category=${mode}`);
+        const res = await api.get('/api/questions/subjects', { params: { category: mode, examTrack } });
         if (res.data.success) {
           setAvailableSubjects(res.data.data);
         }
       } catch (err) {}
     };
     fetchSubjects();
-  }, [mode]);
+  }, [mode, examTrack]);
 
   useEffect(() => {
     const handleMatchFound = () => setWaitingForFriendId(null);
@@ -247,6 +248,11 @@ const Profile = () => {
           <p className={`text-xs font-heading font-bold mt-0.5 uppercase tracking-wider ${rankTier.glow.split(' ')[2]}`}>
             {rankTier.title}
           </p>
+          {(profile.targetExam || profile.examTrack) && (
+            <p className="text-[11px] font-heading font-bold text-dh-text-muted mt-1">
+              🎯 {profile.targetExam || (profile.examTrack === 'ssc_allied' ? 'SSC CGL & Similar Exams' : 'Civil Engineering')}
+            </p>
+          )}
 
           {/* Customize in Shop Action */}
           <div className="mt-4 flex justify-center">
@@ -305,6 +311,9 @@ const Profile = () => {
             <span className="font-heading font-black text-cyan-300">{profile.streakFreeze || 0}</span>
           </div>
         </div>
+
+        {/* Target Exam Track Switcher */}
+        <TrackSwitcherCard onSwitched={(updatedUser) => setProfile(updatedUser)} />
 
         {/* Mode Toggle */}
         <div className="pt-1">
