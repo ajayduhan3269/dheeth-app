@@ -352,6 +352,7 @@ const initializeMatch = (roomId, subject, questions, p1, p2, isBotMatch, config 
   const isWaitingHost = Boolean(config?.waitingForHost);
   const match = {
     roomId,
+    powerupSecret: randomUUID(),
     subject,
     questions,
     currentQuestionIndex: 0,
@@ -393,6 +394,7 @@ const initializeMatch = (roomId, subject, questions, p1, p2, isBotMatch, config 
         multiplier: 1,
         connected: Boolean(p1.socketId && !isWaitingHost),
         activePowerupThisQuestion: null,
+        eliminatedOptionIds: [],
         powerupState: {
           slot: null,
           underdogGrants: 0,
@@ -419,6 +421,7 @@ const initializeMatch = (roomId, subject, questions, p1, p2, isBotMatch, config 
         multiplier: 1,
         connected: Boolean(p2.socketId),
         activePowerupThisQuestion: null,
+        eliminatedOptionIds: [],
         powerupState: {
           slot: null,
           underdogGrants: 0,
@@ -464,6 +467,7 @@ const startQuestionTimer = (io, roomId, announceNext = false) => {
   Object.values(match.players).forEach(p => {
     p.hasAnswered = false;
     p.activePowerupThisQuestion = null;
+    p.eliminatedOptionIds = [];
   });
 
   if (match.timerTimeout) clearTimeout(match.timerTimeout);
@@ -577,7 +581,7 @@ const closeRound = (io, match, timedOut = false) => {
   const room = io.to(match.roomId);
   if (timedOut) room.emit('time_up', { questionIndex: match.currentQuestionIndex });
   room.emit('reveal_answers', revealedRound(match));
-  setTimeout(() => moveToNextQuestion(io, match.roomId), 3000);
+  match.timerTimeout = setTimeout(() => moveToNextQuestion(io, match.roomId), 3000);
 };
 
 const handleQuestionDeadline = (io, roomId, questionIndex) => {
@@ -655,18 +659,7 @@ const moveToNextQuestion = (io, roomId) => {
   }
   if (match.timerTimeout) clearTimeout(match.timerTimeout);
 
-  // Evaluate EMP Power-up grants for both players at end of round
-  const powerupUpdates = evaluatePowerupGrants(match, match.currentQuestionIndex + 1);
-  powerupUpdates.forEach(update => {
-    const playerObj = match.players[update.userId];
-    if (playerObj && playerObj.socketId) {
-      io.to(playerObj.socketId).emit('powerup:charge_update', {
-        reason: update.reason,
-        slot: update.slot
-      });
-    }
-  });
-
+  const completedRound = match.currentQuestionIndex + 1;
   match.currentQuestionIndex++;
   if (match.currentQuestionIndex >= match.questions.length) {
     match.status = 'finishing';
@@ -754,46 +747,51 @@ const moveToNextQuestion = (io, roomId) => {
     ]).then(async ([p1Stats, p2Stats]) => {
       console.log(`Stats updated for room. Match Over.`);
 
-      // Update persistent DB Rivalry record if both are human players
-      let rivalryRecord = null;
-      if (p1 && p2 && p1Id && p2Id && p1Id !== 'bot' && p2Id !== 'bot') {
-        try {
-          rivalryRecord = await Rivalry.getOrCreateRivalry(p1Id, p2Id);
-          rivalryRecord.totalDuels = (rivalryRecord.totalDuels || 0) + 1;
-          rivalryRecord.lastPlayedAt = new Date();
+      // Update persistent DB Rivalry and conquest state in parallel
+      const rivalryTask = (p1 && p2 && p1Id && p2Id && p1Id !== 'bot' && p2Id !== 'bot')
+        ? (async () => {
+            try {
+              const record = await Rivalry.getOrCreateRivalry(p1Id, p2Id);
+              record.totalDuels = (record.totalDuels || 0) + 1;
+              record.lastPlayedAt = new Date();
 
-          const isP1UserA = rivalryRecord.players[0]?.toString() === p1Id.toString();
+              const isP1UserA = record.players[0]?.toString() === p1Id.toString();
 
-          if (p1Wins) {
-            if (isP1UserA) rivalryRecord.scoreA = (rivalryRecord.scoreA || 0) + 1;
-            else rivalryRecord.scoreB = (rivalryRecord.scoreB || 0) + 1;
+              if (p1Wins) {
+                if (isP1UserA) record.scoreA = (record.scoreA || 0) + 1;
+                else record.scoreB = (record.scoreB || 0) + 1;
 
-            if (rivalryRecord.currentStreak?.holderId?.toString() === p1Id.toString()) {
-              rivalryRecord.currentStreak.count = (rivalryRecord.currentStreak.count || 0) + 1;
-            } else {
-              rivalryRecord.currentStreak = { holderId: p1Id, count: 1 };
+                if (record.currentStreak?.holderId?.toString() === p1Id.toString()) {
+                  record.currentStreak.count = (record.currentStreak.count || 0) + 1;
+                } else {
+                  record.currentStreak = { holderId: p1Id, count: 1 };
+                }
+              } else if (p2Wins) {
+                if (isP1UserA) record.scoreB = (record.scoreB || 0) + 1;
+                else record.scoreA = (record.scoreA || 0) + 1;
+
+                if (record.currentStreak?.holderId?.toString() === p2Id.toString()) {
+                  record.currentStreak.count = (record.currentStreak.count || 0) + 1;
+                } else {
+                  record.currentStreak = { holderId: p2Id, count: 1 };
+                }
+              } else if (isDraw) {
+                record.draws = (record.draws || 0) + 1;
+              }
+              await record.save();
+              return record;
+            } catch (rErr) {
+              console.error('Error updating rivalry:', rErr);
+              return null;
             }
-          } else if (p2Wins) {
-            if (isP1UserA) rivalryRecord.scoreB = (rivalryRecord.scoreB || 0) + 1;
-            else rivalryRecord.scoreA = (rivalryRecord.scoreA || 0) + 1;
+          })()
+        : Promise.resolve(null);
 
-            if (rivalryRecord.currentStreak?.holderId?.toString() === p2Id.toString()) {
-              rivalryRecord.currentStreak.count = (rivalryRecord.currentStreak.count || 0) + 1;
-            } else {
-              rivalryRecord.currentStreak = { holderId: p2Id, count: 1 };
-            }
-          } else if (isDraw) {
-            rivalryRecord.draws = (rivalryRecord.draws || 0) + 1;
-          }
-          await rivalryRecord.save();
-        } catch (rErr) {
-          console.error('Error updating rivalry:', rErr);
-        }
-      }
-
-      // Conquer state for winners
-      const p1Conquest = p1Wins ? await handleConquest(p1Id, p1?.targetState) : null;
-      const p2Conquest = p2Wins ? await handleConquest(p2Id, p2?.targetState) : null;
+      const [rivalryRecord, p1Conquest, p2Conquest] = await Promise.all([
+        rivalryTask,
+        p1Wins ? handleConquest(p1Id, p1?.targetState) : Promise.resolve(null),
+        p2Wins ? handleConquest(p2Id, p2?.targetState) : Promise.resolve(null),
+      ]);
 
       const extractSelectedOption = (ans) => {
         if (!ans) return null;
@@ -866,7 +864,9 @@ const moveToNextQuestion = (io, roomId) => {
         const ggIntent = botEmoteEngine.evaluateEvent('MATCH_ENDED', match, { humanWon, isDraw });
         if (ggIntent) {
           setTimeout(() => {
-            io.to(roomId).emit('receive_reaction', { emoji: ggIntent.emoji, senderId: 'bot' });
+            if (rematchState.has(roomId)) {
+              io.to(roomId).emit('receive_reaction', { emoji: ggIntent.emoji, senderId: 'bot' });
+            }
           }, ggIntent.delayMs);
         }
       }
@@ -897,6 +897,18 @@ const moveToNextQuestion = (io, roomId) => {
       delete activeMatches[roomId];
     });
   } else {
+    // Evaluate EMP Power-up grants only when another round will be played
+    const powerupUpdates = evaluatePowerupGrants(match, completedRound);
+    powerupUpdates.forEach(update => {
+      const playerObj = match.players[update.userId];
+      if (playerObj && playerObj.userId !== 'bot' && playerObj.socketId) {
+        io.to(playerObj.socketId).emit('powerup:charge_update', {
+          reason: update.reason,
+          slot: update.slot
+        });
+      }
+    });
+
     match.roundPhase = 'intro';
     startQuestionTimer(io, roomId, true);
   }
@@ -922,6 +934,7 @@ const finishMatchForfeit = (io, roomId, loserId, winnerId) => {
   const winnerRating = remainingPlayer?.eloRating || 1200;
   const loserRating = loserPlayer?.eloRating || 1200;
 
+  const totalQuestionCount = match.questions?.length || match.questionCount || 5;
   Promise.all([
     loserId && loserId !== 'bot'
       ? updateUserMatchCompletion(loserId, {
@@ -930,7 +943,7 @@ const finishMatchForfeit = (io, roomId, loserId, winnerId) => {
         subject: match.subject,
         correctAnswers: 0,
         opponentRating: winnerRating,
-        questionCount: 5,
+        questionCount: totalQuestionCount,
       })
       : Promise.resolve({ xpGained: 0, newLevel: 0, eloChange: 0 }),
     winnerId && winnerId !== 'bot'
@@ -940,7 +953,7 @@ const finishMatchForfeit = (io, roomId, loserId, winnerId) => {
         subject: match.subject,
         correctAnswers: remainingPlayer?.correctAnswers || 0,
         opponentRating: loserRating,
-        questionCount: 5,
+        questionCount: totalQuestionCount,
       })
       : Promise.resolve({ xpGained: 0, newLevel: 0, eloChange: 0 })
   ]).then(() => console.log(`[Match] Stats updated after forfeit for room ${roomId}`))
@@ -1181,6 +1194,9 @@ const setupGameplaySockets = (io, socket) => {
     if (!['a', 'b', 'c', 'd'].includes(selectedOption) || typeof currentQ?.options?.[selectedOption] !== 'string') {
       return reply({ ok: false, message: 'Choose one of the available answers.' });
     }
+    if (Array.isArray(player.eliminatedOptionIds) && player.eliminatedOptionIds.includes(selectedOption)) {
+      return reply({ ok: false, message: 'That option was removed by 50-50.' });
+    }
 
     player.hasAnswered = true;
 
@@ -1306,46 +1322,67 @@ const setupGameplaySockets = (io, socket) => {
 
   // Power-up Activation
   socket.on('powerup:activate', (data, ack) => {
+    const reply = typeof ack === 'function' ? ack : () => {};
     const userId = socket.user?.id || socket.user?.userId;
-    const { roomId, powerupInstanceId } = data || {};
+    const { roomId, powerupInstanceId, questionIndex } = data || {};
     const match = typeof roomId === 'string' ? activeMatches[roomId] : null;
     if (!match || match.status !== 'active' || match.roundPhase !== 'active' || Date.now() >= match.questionEndsAt) {
-      if (typeof ack === 'function') ack({ ok: false, message: 'This question is closed.' });
+      reply({ ok: false, message: 'This question is closed.' });
+      return;
+    }
+
+    if (questionIndex !== undefined && questionIndex !== match.currentQuestionIndex) {
+      reply({ ok: false, message: 'This question has changed.' });
       return;
     }
 
     const player = match.players[userId];
     if (!player || player.socketId !== socket.id) {
-      if (typeof ack === 'function') ack({ ok: false, message: 'Player not in match' });
+      reply({ ok: false, message: 'Player not in match' });
       return;
     }
 
     if (player.hasAnswered) {
-      if (typeof ack === 'function') ack({ ok: false, message: 'Already answered this question' });
+      reply({ ok: false, message: 'Already answered this question' });
       return;
     }
 
     const slot = player.powerupState?.slot;
     if (!slot || slot.status !== 'READY' || (powerupInstanceId && slot.instanceId !== powerupInstanceId)) {
-      if (typeof ack === 'function') ack({ ok: false, message: 'Power-up not ready' });
+      reply({ ok: false, message: 'Power-up not ready' });
       return;
     }
 
-    slot.status = 'CONSUMED';
-    player.activePowerupThisQuestion = slot.type;
+    const currentQ = match.questions[match.currentQuestionIndex];
+    if (!currentQ) {
+      reply({ ok: false, message: 'Question unavailable' });
+      return;
+    }
+
     const cardType = slot.type;
+    const eliminated = cardType === 'EMP'
+      ? applyEmp(currentQ, match.powerupSecret || match.roomId, match.currentQuestionIndex)
+      : [];
+
+    slot.status = 'CONSUMED';
+    player.activePowerupThisQuestion = cardType;
+    player.eliminatedOptionIds = eliminated;
     player.powerupState.slot = null;
 
     // Acknowledge card consumption to sender
-    if (typeof ack === 'function') ack({ ok: true, type: cardType });
+    reply({
+      ok: true,
+      type: cardType,
+      questionIndex: match.currentQuestionIndex,
+      eliminatedOptionIds: eliminated
+    });
     socket.emit('powerup:charge_update', { reason: 'CONSUMED', slot: null });
 
-    const currentQ = match.questions[match.currentQuestionIndex];
     if (cardType === 'EMP') {
-      const eliminated = applyEmp(currentQ, match.roomId, match.currentQuestionIndex);
       socket.emit('powerup:effect_applied', {
         type: 'EMP',
         phase: 'ACTIVE',
+        questionIndex: match.currentQuestionIndex,
         sourceUserId: userId,
         targetUserId: userId,
         eliminatedOptionIds: eliminated

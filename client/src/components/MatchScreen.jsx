@@ -83,6 +83,8 @@ const MatchScreen = ({ matchPayload }) => {
       return false;
     }
   });
+  const mutedReactionsRef = useRef(mutedReactions);
+  const reactionTimersRef = useRef(new Set());
   const lastReactionTimeRef = useRef(0);
   const confirmedStreak = useRef(initial.playerStreak);
   const pendingPoints = useRef(null);
@@ -93,10 +95,21 @@ const MatchScreen = ({ matchPayload }) => {
   const [scoreDiff, setScoreDiff] = useState(null);
   const [savedMatchQuestions, setSavedMatchQuestions] = useState(new Set());
 
-  // EMP Disruptor Power-Up States
+  // EMP Disruptor (50-50) Power-Up States
   const [powerupSlot, setPowerupSlot] = useState(matchPayload.myPowerupSlot || null);
   const [isActivatingPowerup, setIsActivatingPowerup] = useState(false);
-  const [eliminatedOptions, setEliminatedOptions] = useState([]);
+  const activatingPowerupRef = useRef(false);
+  const [eliminatedOptions, setEliminatedOptions] = useState(() =>
+    (matchPayload.myEliminatedOptions || []).map(x => x.toUpperCase())
+  );
+
+  useEffect(() => {
+    const timers = reactionTimersRef.current;
+    return () => {
+      timers.forEach(clearTimeout);
+      timers.clear();
+    };
+  }, []);
 
   const syncMatch = useCallback(() => {
     const sentAt = Date.now();
@@ -118,9 +131,13 @@ const MatchScreen = ({ matchPayload }) => {
       const newRound = updated.currentIndex > currentRoundRef.current;
       if (newRound) {
         setExpiredDeadline(null);
-        setEliminatedOptions([]);
+        setEliminatedOptions((response.myEliminatedOptions || []).map(x => x.toUpperCase()));
+        activatingPowerupRef.current = false;
+        setIsActivatingPowerup(false);
         pendingPoints.current = null;
         setScoreDiff(null);
+      } else if (Array.isArray(response.myEliminatedOptions) && response.myEliminatedOptions.length > 0) {
+        setEliminatedOptions(response.myEliminatedOptions.map(x => x.toUpperCase()));
       }
       const awaitingAnswer = pendingAnswerRef.current?.questionIndex === updated.currentIndex
         && updated.phase === 'active' && !updated.selectedOption;
@@ -185,6 +202,8 @@ const MatchScreen = ({ matchPayload }) => {
       setFeedbackState(null);
       setRoundReveal(null);
       setAnswerError(null);
+      activatingPowerupRef.current = false;
+      setIsActivatingPowerup(false);
       setEliminatedOptions([]);
     }
 
@@ -272,17 +291,26 @@ const MatchScreen = ({ matchPayload }) => {
         startTimer(data);
       },
       receive_reaction(data) {
-        if (mutedReactions || !data?.emoji) return;
+        if (mutedReactionsRef.current || !data?.emoji) return;
         const id = Date.now() + Math.random();
         setActiveReactions(prev => [...prev.slice(-4), { emoji: data.emoji, id, isSelf: false }]);
         playReactionSound(getSoundTypeForEmoji(data.emoji));
-        setTimeout(() => setActiveReactions(prev => prev.filter(r => r.id !== id)), 2200);
+        const timer = setTimeout(() => {
+          reactionTimersRef.current.delete(timer);
+          setActiveReactions(prev => prev.filter(r => r.id !== id));
+        }, 2200);
+        reactionTimersRef.current.add(timer);
       },
       'powerup:charge_update'(data) {
         setPowerupSlot(data.slot || null);
+        if (!data.slot) {
+          activatingPowerupRef.current = false;
+          setIsActivatingPowerup(false);
+        }
         if (data.slot) sounds.streak?.();
       },
       'powerup:effect_applied'(data) {
+        if (data.questionIndex !== undefined && data.questionIndex !== currentRoundRef.current) return;
         if (data.type === 'EMP' && data.eliminatedOptionIds) {
           setEliminatedOptions(data.eliminatedOptionIds.map(x => x.toUpperCase()));
           sounds.capture?.();
@@ -290,7 +318,7 @@ const MatchScreen = ({ matchPayload }) => {
       },
       'duel:both_connected'(data) {
         if (data?.roomId && data.roomId !== roomId) return;
-        const deadline = introDeadline(data || {}, Date.now());
+        const deadline = introDeadline(data || {}, Date.now(), clockOffsetMs.current);
         setIntroEndsAt(previous => previous || deadline);
         setSecondsPerQ(previous => roundDuration(data?.secondsPerQ, previous));
         setMatchPhase(previous => previous === 'waiting_host' ? 'intro' : previous);
@@ -304,7 +332,7 @@ const MatchScreen = ({ matchPayload }) => {
     const listeners = Object.entries(handlers);
     listeners.forEach(([event, handler]) => socket.on(event, handler));
     return () => listeners.forEach(([event, handler]) => socket.off(event, handler));
-  }, [mutedReactions, navigate, pId, oId, roomId]);
+  }, [navigate, pId, oId, roomId]);
 
   useEffect(() => {
     if (isMatchOver || abandonedMessage) return;
@@ -347,12 +375,17 @@ const MatchScreen = ({ matchPayload }) => {
     const id = Date.now() + Math.random();
     setActiveReactions(prev => [...prev.slice(-4), { emoji, id, isSelf: true }]);
     playReactionSound(getSoundTypeForEmoji(emoji));
-    setTimeout(() => setActiveReactions(prev => prev.filter(r => r.id !== id)), 2200);
+    const timer = setTimeout(() => {
+      reactionTimersRef.current.delete(timer);
+      setActiveReactions(prev => prev.filter(r => r.id !== id));
+    }, 2200);
+    reactionTimersRef.current.add(timer);
   };
 
   const toggleMuteReactions = () => {
     setMutedReactions(prev => {
       const next = !prev;
+      mutedReactionsRef.current = next;
       try {
         localStorage.setItem('dheeth_mute_reactions', String(next));
       } catch {}
@@ -361,14 +394,32 @@ const MatchScreen = ({ matchPayload }) => {
   };
 
   const handleActivatePowerup = (slot) => {
-    if (!slot || isActivatingPowerup) return;
+    if (!slot || isActivatingPowerup || activatingPowerupRef.current || matchPhase !== 'active' || currentIndex !== currentRoundRef.current) return;
+    if (!socket.connected) {
+      setAnswerError('Connection lost. Try again when you’re connected.');
+      return;
+    }
+    activatingPowerupRef.current = true;
     setIsActivatingPowerup(true);
-    socket.emit('powerup:activate', { roomId: matchPayload.roomId, powerupInstanceId: slot.instanceId }, (ack) => {
-      setIsActivatingPowerup(false);
-      if (ack?.ok) {
+    setAnswerError(null);
+    const reqRound = currentIndex;
+    socket.timeout(5000).emit(
+      'powerup:activate',
+      { roomId: matchPayload.roomId, powerupInstanceId: slot.instanceId, questionIndex: reqRound },
+      (error, ack) => {
+        activatingPowerupRef.current = false;
+        setIsActivatingPowerup(false);
+        if (error || !ack?.ok) {
+          setAnswerError(ack?.message || 'Could not activate 50-50. Try again.');
+          syncMatch();
+          return;
+        }
         setPowerupSlot(null);
+        if (reqRound === currentRoundRef.current && Array.isArray(ack.eliminatedOptionIds)) {
+          setEliminatedOptions(ack.eliminatedOptionIds.map(x => x.toUpperCase()));
+        }
       }
-    });
+    );
   };
 
   const handleSaveMatchQuestion = async (q, solution = q) => {

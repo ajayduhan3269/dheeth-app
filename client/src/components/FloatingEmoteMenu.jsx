@@ -21,6 +21,16 @@ export default function FloatingEmoteMenu({
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
   const controlsRef = useRef(null);
+  const handleSelectRef = useRef(null);
+
+  const handleSelect = (emoji) => {
+    if (disabled) return;
+    playReactionSound(getSoundTypeForEmoji(emoji));
+    if (navigator.vibrate) navigator.vibrate(10);
+    onSendReaction(emoji);
+    setIsOpen(false);
+  };
+  handleSelectRef.current = handleSelect;
 
   // Let the tapped action finish before collapsing the picker and moving the layout.
   useEffect(() => {
@@ -54,7 +64,7 @@ export default function FloatingEmoteMenu({
         e.preventDefault();
         const selected = EMOTE_LIST[num - 1];
         if (selected) {
-          handleSelect(selected.emoji);
+          handleSelectRef.current?.(selected.emoji);
         }
       }
     };
@@ -62,14 +72,6 @@ export default function FloatingEmoteMenu({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [disabled]);
-
-  const handleSelect = (emoji) => {
-    if (disabled) return;
-    playReactionSound(getSoundTypeForEmoji(emoji));
-    if (navigator.vibrate) navigator.vibrate(10);
-    onSendReaction(emoji);
-    setIsOpen(false);
-  };
 
   return (
     <div ref={menuRef} className="contents select-none">

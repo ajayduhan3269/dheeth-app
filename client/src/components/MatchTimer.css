@@ -21,8 +21,8 @@
   height: 100%;
   overflow: visible;
 }
-.timer-arc { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 52%, transparent)); }
-.timer-tip { filter: drop-shadow(0 0 4px currentColor); }
+.match-timer[data-phase="urgent"] .timer-arc { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 52%, transparent)); }
+.match-timer[data-phase="urgent"] .timer-tip { filter: drop-shadow(0 0 4px currentColor); }
 .match-timer[data-phase="locked"] .timer-arc { filter: none; }
 .match-timer[data-phase="locked"] .timer-tip,
 .match-timer[data-phase="empty"] :is(.timer-tip, .timer-arc) { visibility: hidden; }

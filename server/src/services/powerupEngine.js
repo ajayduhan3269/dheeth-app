@@ -21,9 +21,9 @@ function evaluatePowerupGrants(match, roundNumber) {
         wrongStreakGrants: 0
       };
     }
-    // Check card expiration
+    // Check card expiration (expires after completing expiresAfterRound)
     if (p.powerupState.slot && p.powerupState.slot.status === 'READY') {
-      if (roundNumber > p.powerupState.slot.expiresAfterRound) {
+      if (roundNumber >= p.powerupState.slot.expiresAfterRound) {
         p.powerupState.slot = null;
         updates.push({
           userId: p.userId,
@@ -46,6 +46,7 @@ function evaluatePowerupGrants(match, roundNumber) {
   ];
 
   playersToCheck.forEach(({ p, deficit }) => {
+    if (!p || p.userId === 'bot') return;
     const state = p.powerupState;
     if (state.slot && state.slot.status === 'READY') {
       return; // Already holding EMP
@@ -55,7 +56,7 @@ function evaluatePowerupGrants(match, roundNumber) {
     if (deficit >= 150 && state.underdogGrants < 2 && roundNumber >= 2) {
       state.underdogGrants += 1;
       state.slot = {
-        instanceId: `pu_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+        instanceId: `pu_${crypto.randomUUID()}`,
         type: 'EMP',
         source: 'UNDERDOG_DEFICIT',
         earnedRound: roundNumber,
@@ -72,14 +73,16 @@ function evaluatePowerupGrants(match, roundNumber) {
     }
 
     // 2. Qualifying Two-Wrong Streak Trigger (round >= 2, max 1 grant)
-    const recentAnswers = p.answers || [];
-    if (recentAnswers.length >= 2 && state.wrongStreakGrants < 1 && roundNumber >= 2) {
-      const lastTwo = recentAnswers.slice(-2);
-      const allWrong = lastTwo.every(a => !a.isCorrect && !a.isTimeout && (a.timeSpentMs || 0) >= 2000);
+    const prevAnswer = p.answers?.[roundNumber - 2];
+    const lastAnswer = p.answers?.[roundNumber - 1];
+    if (prevAnswer && lastAnswer && state.wrongStreakGrants < 1 && roundNumber >= 2) {
+      const allWrong = [prevAnswer, lastAnswer].every(
+        a => !a.isCorrect && !a.isTimeout && (a.timeSpentMs || 0) >= 2000
+      );
       if (allWrong) {
         state.wrongStreakGrants += 1;
         state.slot = {
-          instanceId: `pu_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+          instanceId: `pu_${crypto.randomUUID()}`,
           type: 'EMP',
           source: 'WRONG_STREAK',
           earnedRound: roundNumber,
@@ -108,15 +111,14 @@ function applyEmp(question, matchSecret, roundIdx) {
     .map(k => k.toLowerCase())
     .filter(k => k !== correctOpt);
 
-  // Shuffle remaining incorrect options deterministically
-  const hash = crypto.createHash('sha256').update(`${matchSecret}:emp:${roundIdx}`).digest('hex');
-  const seedNum = parseInt(hash.substring(0, 8), 16);
-  
-  const shuffled = [...allKeys].sort((a, b) => {
-    return ((seedNum ^ a.charCodeAt(0)) % 10) - ((seedNum ^ b.charCodeAt(0)) % 10);
+  // Shuffle remaining incorrect options uniformly and deterministically per key
+  const ranked = [...allKeys].sort((a, b) => {
+    const ha = crypto.createHash('sha256').update(`${matchSecret}:emp:${roundIdx}:${a}`).digest();
+    const hb = crypto.createHash('sha256').update(`${matchSecret}:emp:${roundIdx}:${b}`).digest();
+    return Buffer.compare(ha, hb);
   });
 
-  return shuffled.slice(0, 2); // Eliminate exactly 2 wrong options
+  return ranked.slice(0, 2); // Eliminate up to 2 wrong options
 }
 
 module.exports = {

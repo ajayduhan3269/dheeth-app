@@ -71,7 +71,8 @@ function publicMatchState(match, viewerUserId) {
       timeSpentMs: myAnswer.timeSpentMs,
     } : null,
     roundReveal: revealedRound(match),
-    myPowerupSlot: viewer?.powerupState?.slot || null
+    myPowerupSlot: viewer?.powerupState?.slot || null,
+    myEliminatedOptions: viewer?.eliminatedOptionIds || []
   };
 }
 

@@ -97,7 +97,7 @@ export default function MatchTimer({ deadline, duration, locked, lockedMs, revea
             strokeWidth="5.5" strokeLinecap="round" pathLength="100" transform="rotate(-90 50 50)" />
           <circle ref={tip} className="timer-tip" cx="50" cy="8" r="4.1" fill="white" stroke="currentColor" strokeWidth="2" />
         </svg>
-        <div key={seconds} aria-hidden="true">
+        <div key={phase === 'urgent' ? seconds : phase} aria-hidden="true">
           <div className="timer-echo" />
           <div className="timer-value" data-double={seconds <= 2}>
             <strong>{seconds}</strong>

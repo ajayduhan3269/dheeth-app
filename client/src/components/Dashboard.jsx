@@ -333,7 +333,7 @@ const SearchingCard = ({ search, onCancel, onRetry }) => {
 /* ═══════════════════════════════════════════════════════════ */
 export default function Dashboard() {
   const { currentUser, logout } = useContext(AuthContext);
-  const { mode, toggleMode, examTrack, examConfig } = useAppMode();
+  const { mode, toggleMode, examTrack } = useAppMode();
   const { search, startSearch, cancelSearch } = useQuickMatch();
   const isSearching = Boolean(search && search.phase !== 'failed');
   const navigate = useNavigate();
@@ -655,18 +655,8 @@ export default function Dashboard() {
       {/* ═══════════════════════════════════════════════════════ */}
       <div className="mx-auto max-w-2xl px-4 pt-4 pb-6 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-6 lg:px-6">
         <div className="min-w-0 space-y-4">
-          {/* Exam Track Indicator + Mode Toggle */}
-          <div className="flex flex-col items-center gap-2">
-            <button
-              type="button"
-              onClick={() => { sounds.click(); navigate('/profile'); }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dh-surface/80 border border-dh-border hover:border-dh-accent/50 text-[11px] font-heading font-bold text-dh-text-muted hover:text-white transition-all"
-              title="Change target exam in Profile"
-            >
-              <span>{examTrack === 'ssc_allied' ? '🎯' : '🏗️'}</span>
-              <span>{stats?.targetExam || currentUser?.targetExam || examConfig.name}</span>
-              <span className="text-dh-accent text-[10px]">Switch</span>
-            </button>
+          {/* Mode Toggle */}
+          <div className="flex justify-center">
             <ModeToggle />
           </div>
 
