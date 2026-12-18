@@ -21,12 +21,14 @@ export const toggleMute = () => {
   if (!muted) {
     stopHeartbeat();
     stopMatchIntro();
+    stopSources(resultSources);
   }
   return !muted;
 };
 
 const heartbeatSources = new Set();
 const introSources = new Set();
+let resultSources = new Set();
 
 function scheduleSource(source, start, end, sources) {
   if (sources) source.onended = () => sources.delete(source);
@@ -107,15 +109,15 @@ const tone = (freq, duration, { type = 'triangle', delay = 0, volume = 0.12 } = 
   }
 };
 
-function makeNote(ac, output, sources) {
+function makeNote(ac, output, sources, { attack = 0.004, glide = 0.64 } = {}) {
   return (time, fromHz, toHz, duration, volume, type = 'sine') => {
     const osc = ac.createOscillator();
     const gain = ac.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(fromHz, time);
-    osc.frequency.exponentialRampToValueAtTime(toHz, time + duration * 0.64);
+    osc.frequency.exponentialRampToValueAtTime(toHz, time + duration * glide);
     gain.gain.setValueAtTime(0.0001, time);
-    gain.gain.exponentialRampToValueAtTime(volume, time + 0.004);
+    gain.gain.exponentialRampToValueAtTime(volume, time + attack);
     gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
     osc.connect(gain);
     gain.connect(output);
@@ -198,6 +200,58 @@ function matchIntro(elapsedMs = 0) {
     stopMatchIntro();
     return false;
   }
+}
+
+function matchResult(winner, durationMs = 850) {
+  stopSources(resultSources);
+  // An old screen's cleanup must never cancel a later result.
+  const sources = new Set();
+  resultSources = sources;
+  const cancel = () => stopSources(sources);
+  try {
+    if (isMuted() || !Number.isFinite(durationMs) || durationMs < 0) return cancel;
+    if (!['user', 'opponent', 'draw'].includes(winner)) return cancel;
+    const ac = getCtx();
+    if (!ac || ac.state !== 'running') return cancel;
+    const output = ac.createGain();
+    output.gain.value = 0.65;
+    output.connect(ac.destination);
+    const note = makeNote(ac, output, sources, { attack: 0.009, glide: 0.72 });
+    const start = ac.currentTime + 0.014;
+    const duration = durationMs / 1000;
+    const reveal = start + duration;
+
+    // Skip the five rising ticks when scores are shown immediately.
+    if (duration > 0) {
+      [0, 0.27, 0.52, 0.72, 0.85].forEach((fraction, i) => {
+        const hz = 330 + i * 45;
+        note(start + fraction * duration, hz, hz, 0.088, 0.055, 'triangle');
+      });
+    }
+
+    if (winner === 'user') {
+      note(reveal, 156, 56, 0.43, 0.3);
+      [523.25, 659.25, 784, 1046.5].forEach((hz, i) => {
+        const at = reveal + i * 0.095;
+        note(at, hz, hz, i === 3 ? 0.94 : 0.5, 0.165, 'triangle');
+        note(at, hz * 2, hz * 2, 0.31, 0.041);
+      });
+      [261.63, 392, 659.25].forEach(hz => note(reveal + 0.285, hz, hz, 0.84, 0.087));
+      note(reveal + 0.45, 1568, 1568, 0.62, 0.052);
+    } else if (winner === 'opponent') {
+      note(reveal, 329.63, 329.63, 0.6, 0.15);
+      note(reveal + 0.17, 293.66, 293.66, 0.58, 0.14);
+      note(reveal + 0.36, 246.94, 246.94, 0.83, 0.13);
+      note(reveal + 0.36, 123.47, 123.47, 0.68, 0.095);
+    } else {
+      note(reveal, 392, 392, 0.48, 0.14);
+      note(reveal + 0.15, 523.25, 523.25, 0.66, 0.14);
+      note(reveal + 0.15, 261.63, 261.63, 0.67, 0.105);
+    }
+  } catch {
+    cancel();
+  }
+  return cancel;
 }
 
 // The tap is immediate. The result can arrive later over the socket.
@@ -321,6 +375,7 @@ export const sounds = {
   stopHeartbeat,
   matchIntro,
   stopMatchIntro,
+  matchResult,
   tripleStrike,
   // Playing the tap unlocks the context for the later socket reply on mobile.
   answerTap: () => playAnswerCue('tap'),

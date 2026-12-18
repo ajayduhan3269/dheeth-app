@@ -255,6 +255,70 @@ test('server rejects invalid or late submissions and records one score per round
   assert.equal((await submit(second, roomId, 1, 'b')).ok, true);
 });
 
+// Each pair is the two players' response times in ms. A null means time ran out.
+async function timedResults(t, roomId, rounds) {
+  const { io, connect, startMatch } = createArena(t);
+  const players = [connect(roomId + '-first'), connect(roomId + '-second')];
+  startMatch(roomId, players[0], players[1], rounds.length, 5);
+  startQuestionTimer(io, roomId);
+  for (const [index, times] of rounds.entries()) {
+    const order = [0, 1].sort((a, b) => (times[a] ?? 5000) - (times[b] ?? 5000));
+    let elapsed = 0;
+    for (const player of order) {
+      const time = times[player] ?? 5000;
+      t.mock.timers.tick(time - elapsed);
+      elapsed = time;
+      if (times[player] !== null) assert.equal((await submit(players[player], roomId, index, 'b')).ok, true);
+    }
+    t.mock.timers.tick(3000);
+  }
+  await nextTurn();
+  return players.map(player => player.latest('match_over'));
+}
+
+test('both perspectives show actual round scores and the last change in lead even when both were correct', async t => {
+  const [first, second] = await timedResults(t, 'late-lead', [
+    [1000, 3000], [4000, 1000], [null, 1000], [1000, null], [1000, 4400],
+  ]);
+  assert.equal(first.winner, 'user');
+  assert.equal(second.winner, 'opponent');
+  const expected = [[125, 117], [108, 125], [0, 135], [125, 0], [188, 158]];
+  assert.deepEqual(first.questionsReview.map(q => [q.userPoints, q.opponentPoints]), expected);
+  assert.deepEqual(second.questionsReview.map(q => [q.opponentPoints, q.userPoints]), expected);
+  assert.equal(first.questionsReview[2].userSelectedOption, null);
+  for (const result of [first, second]) {
+    assert.deepEqual(result.questionsReview.map(q => q.isSwingQuestion), [false, false, false, false, true]);
+    assert.equal(result.questionsReview.reduce((sum, q) => sum + q.userPoints, 0), result.userStats.score);
+  }
+});
+
+test('a player leading from the start gets a highlight for their largest solo gain', async t => {
+  const [result] = await timedResults(t, 'solo-points', [[null, 4000], [null, 500]]);
+  assert.equal(result.winner, 'opponent');
+  assert.deepEqual(result.questionsReview.map(q => q.isSwingQuestion), [false, true]);
+});
+
+test('an uninterrupted speed lead with identical accuracy needs no swing question', async t => {
+  const [result] = await timedResults(t, 'speed-lead', [[500, 4000], [500, 4000]]);
+  assert.equal(result.winner, 'user');
+  assert.equal(result.questionsReview.some(q => q.isSwingQuestion), false);
+});
+
+test('a points tiebreak ignores earlier lead changes and picks the largest solo gain', async t => {
+  const [result] = await timedResults(t, 'speed-tiebreak', [
+    [100, null], [null, 1000], [null, null], [1000, 3000], [2600, 1000],
+  ]);
+  assert.equal(result.userStats.score, result.botStats.score);
+  assert.equal(result.winner, 'user');
+  assert.deepEqual(result.questionsReview.map(q => q.isSwingQuestion), [true, false, false, false, false]);
+});
+
+test('a draw has no swing question even if each player answered one question alone', async t => {
+  const [result] = await timedResults(t, 'tied-result', [[1000, null], [null, 1000], [null, null]]);
+  assert.equal(result.winner, 'draw');
+  assert.equal(result.questionsReview.some(q => q.isSwingQuestion), false);
+});
+
 test('results retain explanations and a retried rematch still hides answers', async t => {
   const { io, connect, startMatch } = createArena(t);
   const first = connect('rematch-first');
@@ -271,6 +335,10 @@ test('results retain explanations and a retried rematch still hides answers', as
   assert.equal(review.userSelectedOption, 'a');
   assert.equal(review.correctOption, questions[0].correctOption);
   assert.equal(review.explanation, questions[0].explanation);
+  assert.equal(review.hasDiagram, true);
+  assert.equal(review.diagramUrl, questions[0].diagramUrl);
+  assert.equal(review.userPoints, 0);
+  assert.equal(review.opponentPoints, first.latest('answer_result').scoreGained);
 
   const spectator = connect('rematch-spectator');
   await spectator.send('request_rematch', { roomId });
@@ -294,6 +362,19 @@ test('results retain explanations and a retried rematch still hides answers', as
     assert.equal(rematch.questions.length, 1);
     assertNoSolutions(rematch);
   }
+
+  const nextId = first.latest('rematch_accepted').roomId;
+  t.mock.timers.tick(3500);
+  await submit(first, nextId, 0, 'a');
+  await submit(second, nextId, 0, 'b');
+  t.mock.timers.tick(3000);
+  await nextTurn();
+  const nextResult = second.latest('match_over');
+  assert.equal(nextResult.roundNumber, 2);
+  assert.equal(nextResult.questionsReview[0].explanation, questions[0].explanation);
+  assert.equal(nextResult.questionsReview[0].diagramUrl, questions[0].diagramUrl);
+  assert.equal(nextResult.questionsReview[0].userPoints, 188);
+  assert.equal(nextResult.questionsReview[0].opponentPoints, 0);
 });
 
 test('bot answers stay private during live play and bot rematch entry is sanitized', async t => {
@@ -319,7 +400,12 @@ test('bot answers stay private during live play and bot rematch entry is sanitiz
   assert.equal(learner.latest('reveal_answers').correctOption, questions[0].correctOption);
   t.mock.timers.tick(3000);
   await nextTurn();
-  assert.equal(learner.latest('match_over').questionsReview[0].explanation, questions[0].explanation);
+  const [review] = learner.latest('match_over').questionsReview;
+  assert.equal(review.explanation, questions[0].explanation);
+  assert.equal(review.diagramUrl, questions[0].diagramUrl);
+  assert.equal(review.userPoints, 0);
+  assert.equal(review.opponentPoints, 188);
+  assert.equal(review.isSwingQuestion, true);
 
   await learner.send('request_rematch', { roomId });
   t.mock.timers.tick(3500);

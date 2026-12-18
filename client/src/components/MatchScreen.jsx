@@ -371,16 +371,16 @@ const MatchScreen = ({ matchPayload }) => {
     });
   };
 
-  const handleSaveMatchQuestion = async (q) => {
+  const handleSaveMatchQuestion = async (q, solution = q) => {
     const key = q._id || q.questionId || q.questionText;
-    if (!roundReveal?.correctOption || savedMatchQuestions.has(key)) return;
+    if (!solution?.correctOption || savedMatchQuestions.has(key)) return;
     try {
       await api.post('/api/bookmarks', {
         questionId: q._id || q.questionId,
         questionText: q.questionText,
         options: q.options,
-        correctOption: roundReveal.correctOption,
-        explanation: roundReveal.explanation || '',
+        correctOption: solution.correctOption,
+        explanation: solution.explanation || '',
         subject: matchPayload.subject || ''
       });
       setSavedMatchQuestions(prev => {
@@ -390,11 +390,20 @@ const MatchScreen = ({ matchPayload }) => {
       });
     } catch (err) {
       console.error('Failed to save question:', err);
+      if (isMatchOver) alert('Could not save the question. Please try again.');
     }
   };
 
   if (isMatchOver && summaryData) {
-    return <MatchSummary summaryData={summaryData} subject={matchPayload.subject} matchPayload={matchPayload} />;
+    return (
+      <MatchSummary
+        summaryData={summaryData}
+        subject={matchPayload.subject}
+        matchPayload={matchPayload}
+        savedQuestions={savedMatchQuestions}
+        onSaveQuestion={handleSaveMatchQuestion}
+      />
+    );
   }
   if (abandonedMessage) {
     return (
@@ -697,7 +706,7 @@ const MatchScreen = ({ matchPayload }) => {
                     {/* Bookmark button — appears after answer reveal */}
                     {roundReveal && correctOption && (
                       <button
-                        onClick={() => handleSaveMatchQuestion(currentQ)}
+                        onClick={() => handleSaveMatchQuestion(currentQ, roundReveal)}
                         disabled={savedMatchQuestions.has(currentQ._id || currentQ.questionId || currentQ.questionText)}
                         className={`mt-3 mb-1 px-5 py-1.5 rounded-full border-2 text-xs font-heading font-bold transition-all duration-200 shadow-sm ${
                           savedMatchQuestions.has(currentQ._id || currentQ.questionId || currentQ.questionText)

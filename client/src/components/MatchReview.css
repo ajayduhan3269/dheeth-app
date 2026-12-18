@@ -1,0 +1,48 @@
+.review-row { position: relative; overflow-wrap: anywhere; }
+.review-row + .review-row { border-top: 1px solid #2d3b52; }
+.review-row summary {
+  list-style: none;
+  cursor: pointer;
+  padding: .95rem clamp(.8rem, 3.5vw, 1.25rem);
+  outline-offset: -3px;
+}
+.review-row summary::-webkit-details-marker { display: none; }
+.review-row .latex-renderer { overflow-x: auto; max-width: 100%; }
+.review-row .latex-renderer__math--inline .katex { font-size: 1.05em; }
+.review-missed { background: linear-gradient(100deg, #fe647712, transparent 80%); }
+.review-swing {
+  background: linear-gradient(105deg, #ffbf201a, transparent 80%);
+  box-shadow: inset 3px 0 #ffce5a;
+}
+.review-line, .review-choice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .7rem;
+  font-size: .875rem;
+  font-weight: 500;
+}
+.review-line { margin-top: .45rem; font-size: .825rem; }
+.review-answer { display: flex; gap: .35rem; color: #46f0b1; max-width: 100%; font-weight: 700; }
+.review-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  color: #b5d4ff;
+  font-weight: 650;
+}
+.review-row details[open] .review-picks { display: none; }
+.review-row details[open] .review-toggle svg { transform: rotate(180deg); }
+.review-choice {
+  background: #202f49;
+  color: #c1d0e5;
+  border-radius: .65rem;
+  padding: .55rem .7rem;
+  gap: .4rem .6rem;
+}
+.review-correct { background: #0f4039; color: #83ffcb; }
+.review-incorrect { background: #46283b; color: #ffb3bc; }
+@media (hover: hover) {
+  .review-row summary:hover { background: #ffffff06; }
+}

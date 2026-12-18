@@ -570,6 +570,10 @@ const closeRound = (io, match, timedOut = false) => {
   match.roundPhase = 'revealed';
   clearTimeout(match.timerTimeout);
   clearTimeout(match.botAnswerTimeout);
+  // Use the awarded score, including streaks, rounding and the final multiplier.
+  for (const [id, player] of Object.entries(match.players)) {
+    player.answers[match.currentQuestionIndex].points = player.score - match.roundStartScores[id].score;
+  }
   const room = io.to(match.roomId);
   if (timedOut) room.emit('time_up', { questionIndex: match.currentQuestionIndex });
   room.emit('reveal_answers', revealedRound(match));
@@ -616,6 +620,30 @@ const handleQuestionDeadline = (io, roomId, questionIndex) => {
 
   closeRound(io, match, true);
 };
+
+function swingQuestionIndex(winner, loser) {
+  let winnerScore = 0;
+  let loserScore = 0;
+  let lastLeadChange = -1;
+  let biggestSoloGain = 0;
+  let soloIndex = -1;
+
+  winner.answers.forEach((answer, index) => {
+    const other = loser.answers[index];
+    // An opening lead from 0–0 isn't a comeback. Both players can score on a swing.
+    const wasBehindOrTied = loserScore > 0 && winnerScore <= loserScore;
+    winnerScore += answer.points;
+    loserScore += other.points;
+    if (wasBehindOrTied && winnerScore > loserScore) lastLeadChange = index;
+    if (answer.isCorrect && !other.isCorrect && answer.points > biggestSoloGain) {
+      biggestSoloGain = answer.points;
+      soloIndex = index;
+    }
+  });
+
+  // A points tie is settled by a tiebreaker, not an earlier change of lead.
+  return winnerScore > loserScore && lastLeadChange !== -1 ? lastLeadChange : soloIndex;
+}
 
 const moveToNextQuestion = (io, roomId) => {
   const match = activeMatches[roomId];
@@ -700,20 +728,7 @@ const moveToNextQuestion = (io, roomId) => {
     const p1Perfect = (p1?.correctAnswers || 0) === match.questions.length && match.questions.length > 0;
     const p2Perfect = (p2?.correctAnswers || 0) === match.questions.length && match.questions.length > 0;
 
-    // Detect Swing Question: pivotal question where winner got it right and loser missed
-    let swingIndex = -1;
-    let maxSwing = -1;
-    match.questions.forEach((q, idx) => {
-      const a1 = p1?.answers?.[idx];
-      const a2 = p2?.answers?.[idx];
-      if (p1Wins && a1?.isCorrect && !a2?.isCorrect) {
-        const val = a1.timeSpentMs || 1;
-        if (val > maxSwing) { maxSwing = val; swingIndex = idx; }
-      } else if (p2Wins && a2?.isCorrect && !a1?.isCorrect) {
-        const val = a2.timeSpentMs || 1;
-        if (val > maxSwing) { maxSwing = val; swingIndex = idx; }
-      }
-    });
+    const swingIndex = isDraw ? -1 : swingQuestionIndex(p1Wins ? p1 : p2, p1Wins ? p2 : p1);
 
     Promise.all([
       updateUserMatchCompletion(p1Id, {
@@ -825,6 +840,8 @@ const moveToNextQuestion = (io, roomId) => {
             hasDiagram: q.hasDiagram,
             diagramUrl: q.diagramUrl,
             isSwingQuestion: idx === swingIndex,
+            userPoints: me.answers[idx].points,
+            opponentPoints: opp.answers[idx].points,
             userSelectedOption: extractSelectedOption(me.answers ? me.answers[idx] : null),
             opponentSelectedOption: extractSelectedOption(opp.answers ? opp.answers[idx] : null)
           }))
