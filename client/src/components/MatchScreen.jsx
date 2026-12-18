@@ -5,6 +5,12 @@ import LatexRenderer from './LatexRenderer';
 import MatchSummary from './MatchSummary';
 import PowerUpDock from './PowerUpDock';
 import FloatingEmoteMenu from './FloatingEmoteMenu';
+import TripleStrike from './TripleStrike';
+import MatchAnswers from './MatchAnswers';
+import MatchTimer from './MatchTimer';
+import { AnswerStatus, ScoreGain, ScoreTrail } from './AnswerFeedback';
+import { shouldCelebrateStreak } from '../utils/streakFeedback';
+import { clockOffset, restoredTimeLeft, roundDuration } from '../utils/roundTimer';
 import api, { getAvatarUrl } from '../api';
 import { sounds } from '../utils/sound';
 import { playReactionSound, getSoundTypeForEmoji } from '../utils/audioFx';
@@ -43,9 +49,11 @@ const MatchScreen = ({ matchPayload }) => {
 
   const [matchPhase, setMatchPhase] = useState(initial.phase);
   const [standbySecondsLeft, setStandbySecondsLeft] = useState(150);
-  const [secondsPerQ, setSecondsPerQ] = useState(Number(matchPayload.secondsPerQ) || 20);
-  const [timeLeft, setTimeLeft] = useState(initial.phase === 'revealed' ? 0 : Number(matchPayload.secondsPerQ) || 20);
+  const [secondsPerQ, setSecondsPerQ] = useState(() => roundDuration(matchPayload.secondsPerQ));
+  const [lockedMs, setLockedMs] = useState(() => restoredTimeLeft(matchPayload));
+  const [expiredDeadline, setExpiredDeadline] = useState(null);
   const [questionEndsAt, setQuestionEndsAt] = useState(initial.questionEndsAt);
+  const clockOffsetMs = useRef(0);
   const [currentIndex, setCurrentIndex] = useState(initial.currentIndex);
   const currentRoundRef = useRef(initial.currentIndex);
   
@@ -57,6 +65,7 @@ const MatchScreen = ({ matchPayload }) => {
 
   const [selectedOption, setSelectedOption] = useState(initial.selectedOption);
   const pendingAnswerRef = useRef(null);
+  const handledRound = useRef(initial.selectedOption || initial.roundReveal ? initial.currentIndex : -1);
   const [answerError, setAnswerError] = useState(null);
   const [isMatchOver, setIsMatchOver] = useState(false);
   const [summaryData, setSummaryData] = useState(null);
@@ -70,11 +79,12 @@ const MatchScreen = ({ matchPayload }) => {
     }
   });
   const lastReactionTimeRef = useRef(0);
-  const [playerStreak, setPlayerStreak] = useState(initial.playerStreak);
+  const confirmedStreak = useRef(initial.playerStreak);
+  const pendingPoints = useRef(null);
+  const playerScoreRef = useRef(null);
+  const selectedAnswerRef = useRef(null);
   const [feedbackState, setFeedbackState] = useState(initial.feedbackState);
   const [roundReveal, setRoundReveal] = useState(initial.roundReveal);
-  const [showLightning, setShowLightning] = useState(false);
-  const [vibrate, setVibrate] = useState(false);
   const [scoreDiff, setScoreDiff] = useState(null);
   const [savedMatchQuestions, setSavedMatchQuestions] = useState(new Set());
 
@@ -84,6 +94,7 @@ const MatchScreen = ({ matchPayload }) => {
   const [eliminatedOptions, setEliminatedOptions] = useState([]);
 
   const syncMatch = useCallback(() => {
+    const sentAt = Date.now();
     socket.timeout(5000).emit('match:sync', (error, response) => {
       if (!error && matchPayload.sourceRoomId && (response?.error === 'No active match' || response?.error === 'Match not active')) {
         setAbandonedMessage('This rematch is no longer available.');
@@ -92,9 +103,14 @@ const MatchScreen = ({ matchPayload }) => {
       if (error || !response?.ok || response.matchId !== roomId) return;
       const updated = getMatchState(response, pId, oId);
       if (updated.currentIndex < currentRoundRef.current) return;
+      clockOffsetMs.current = clockOffset(response.serverNow, sentAt, Date.now());
 
-      if (updated.currentIndex > currentRoundRef.current) {
+      const newRound = updated.currentIndex > currentRoundRef.current;
+      if (newRound) {
+        setExpiredDeadline(null);
         setEliminatedOptions([]);
+        pendingPoints.current = null;
+        setScoreDiff(null);
       }
       const awaitingAnswer = pendingAnswerRef.current?.questionIndex === updated.currentIndex
         && updated.phase === 'active' && !updated.selectedOption;
@@ -102,15 +118,19 @@ const MatchScreen = ({ matchPayload }) => {
       if (!awaitingAnswer) {
         pendingAnswerRef.current = null;
         setSelectedOption(updated.selectedOption);
+        setLockedMs(previous => {
+          if (!updated.selectedOption) return null;
+          return newRound ? restoredTimeLeft(response) : previous ?? restoredTimeLeft(response);
+        });
       }
       setCurrentIndex(updated.currentIndex);
-      setQuestionEndsAt(updated.questionEndsAt);
+      setSecondsPerQ(previous => roundDuration(response.secondsPerQ, previous));
+      setQuestionEndsAt(updated.questionEndsAt ? updated.questionEndsAt + clockOffsetMs.current : 0);
       setMatchPhase(updated.phase);
-      if (response.secondsPerQ) setSecondsPerQ(Number(response.secondsPerQ));
-      if (updated.phase === 'revealed') setTimeLeft(0);
+      if (updated.selectedOption || updated.roundReveal) handledRound.current = updated.currentIndex;
       setPlayerScore(updated.playerScore);
       setPlayerCorrectCount(updated.playerCorrectCount);
-      setPlayerStreak(updated.playerStreak);
+      confirmedStreak.current = updated.playerStreak;
       setOpponentScore(updated.opponentScore);
       setOpponentCorrectCount(updated.opponentCorrectCount);
       setOpponentConnected(updated.opponentConnected);
@@ -130,35 +150,40 @@ const MatchScreen = ({ matchPayload }) => {
     }
   }, [matchPhase]);
 
-  // Local timer based on absolute end time
+  // Mobile browsers may need a gesture before the first countdown sound.
   useEffect(() => {
-    if (matchPhase !== 'active' || !questionEndsAt) return;
-    
-    const tick = () => {
-      const now = Date.now();
-      const remaining = Math.max(0, Math.ceil((questionEndsAt - now) / 1000));
-      setTimeLeft(prev => {
-        if (prev > 5 && remaining <= 5 && remaining > 0) sounds.tick();
-        return remaining;
-      });
+    const prepare = sounds.prepare;
+    window.addEventListener('pointerup', prepare, { once: true });
+    window.addEventListener('keydown', prepare, { once: true });
+    return () => {
+      window.removeEventListener('pointerup', prepare);
+      window.removeEventListener('keydown', prepare);
     };
-    
-    tick(); // initial
-    const interval = setInterval(tick, 1000);
-    return () => clearInterval(interval);
-  }, [questionEndsAt, matchPhase]);
+  }, []);
 
   useEffect(() => {
     function openRound(questionIndex) {
       if (questionIndex <= currentRoundRef.current) return;
       currentRoundRef.current = questionIndex;
       pendingAnswerRef.current = null;
+      pendingPoints.current = null;
+      setScoreDiff(null);
       setCurrentIndex(questionIndex);
       setSelectedOption(null);
+      setLockedMs(null);
+      setExpiredDeadline(null);
       setFeedbackState(null);
       setRoundReveal(null);
       setAnswerError(null);
       setEliminatedOptions([]);
+    }
+
+    function startTimer(data) {
+      if (data.questionIndex < currentRoundRef.current || data.questionIndex === handledRound.current) return;
+      openRound(data.questionIndex);
+      setSecondsPerQ(previous => roundDuration(data.secondsPerQ, previous));
+      setQuestionEndsAt(data.questionEndsAt ? data.questionEndsAt + clockOffsetMs.current : 0);
+      setMatchPhase('active');
     }
 
     function updateScores(players) {
@@ -167,6 +192,25 @@ const MatchScreen = ({ matchPayload }) => {
       if (player) {
         setPlayerScore(player.score);
         setPlayerCorrectCount(player.correctAnswers || 0);
+        // The server sends the breakdown in answer_result, then the authoritative
+        // streak in score_update. A timeout or reconnect only restores the count.
+        const previous = confirmedStreak.current;
+        confirmedStreak.current = player.currentStreak || 0;
+        const points = pendingPoints.current;
+        pendingPoints.current = null;
+        if (points && previous !== player.currentStreak) {
+          const strike = shouldCelebrateStreak(previous, player.currentStreak);
+          const startedAt = performance.now();
+          if (strike) sounds.tripleStrike();
+          else sounds.answerCorrect();
+          setScoreDiff({
+            key: points.questionIndex,
+            value: points.scoreGained ?? points.breakdown?.total ?? 0,
+            breakdown: points.breakdown,
+            streak: strike ? player.currentStreak : 0,
+            startedAt,
+          });
+        }
       }
       if (opponent) {
         setOpponentScore(opponent.score);
@@ -175,13 +219,7 @@ const MatchScreen = ({ matchPayload }) => {
     }
 
     const handlers = {
-      timer_sync(data) {
-        if (data.questionIndex < currentRoundRef.current) return;
-        openRound(data.questionIndex);
-        if (data.secondsPerQ) setSecondsPerQ(Number(data.secondsPerQ));
-        setQuestionEndsAt(data.questionEndsAt);
-        setMatchPhase('active');
-      },
+      timer_sync: startTimer,
       'player:connection'(data) {
         if (data.userId === oId || data.userId === 'bot') setOpponentConnected(data.connected);
       },
@@ -189,32 +227,27 @@ const MatchScreen = ({ matchPayload }) => {
         if (data.questionIndex === currentRoundRef.current) updateScores(data.players);
       },
       answer_result(data) {
-        if (data.questionIndex !== currentRoundRef.current) return;
+        if (data.questionIndex !== currentRoundRef.current || handledRound.current === data.questionIndex) return;
+        handledRound.current = data.questionIndex;
         pendingAnswerRef.current = null;
         setSelectedOption(getOptionLetter(data.selectedOption));
         setAnswerError(null);
         setFeedbackState(data.isCorrect ? 'correct' : 'wrong');
-        setPlayerStreak(prev => (data.isCorrect ? prev + 1 : 0));
         if (data.isCorrect) {
-          sounds.correct();
-          const key = Date.now();
-          const value = data.scoreGained || data.breakdown?.total || 100;
-          setScoreDiff({ value, breakdown: data.breakdown, key });
-          setTimeout(() => setScoreDiff(prev => (prev?.key === key ? null : prev)), 2200);
+          pendingPoints.current = data;
         } else {
-          sounds.wrong();
-          setVibrate(true);
-          setTimeout(() => setVibrate(false), 500);
+          sounds.answerWrong();
+          setScoreDiff({ key: data.questionIndex, value: 0 });
         }
       },
       reveal_answers(data) {
         if (data.questionIndex !== currentRoundRef.current) return;
+        handledRound.current = data.questionIndex;
         pendingAnswerRef.current = null;
         setAnswerError(null);
         setSelectedOption(getOptionLetter(data.answers?.[pId]));
         setRoundReveal(data);
         setMatchPhase('revealed');
-        setTimeLeft(0);
         updateScores(data.players);
       },
       match_over(data) {
@@ -226,8 +259,7 @@ const MatchScreen = ({ matchPayload }) => {
       },
       next_question(data) {
         if (data.questionIndex <= currentRoundRef.current) return;
-        openRound(data.questionIndex);
-        setQuestionEndsAt(0);
+        startTimer(data);
       },
       receive_reaction(data) {
         if (mutedReactions || !data?.emoji) return;
@@ -262,25 +294,22 @@ const MatchScreen = ({ matchPayload }) => {
   }, [mutedReactions, navigate, pId, oId, roomId]);
 
   useEffect(() => {
-    syncMatch();
-  }, [syncMatch]);
-
-  useEffect(() => {
-    // Lightning strike on every 3-answer streak (3, 6, 9...)
-    if (playerStreak >= 3 && playerStreak % 3 === 0) {
-      setShowLightning(true);
-      sounds.streak();
-      const t = setTimeout(() => setShowLightning(false), 1500);
-      return () => clearTimeout(t);
-    }
-  }, [playerStreak]);
+    if (isMatchOver || abandonedMessage) return;
+    socket.on('connect', syncMatch);
+    if (socket.connected) syncMatch();
+    return () => socket.off('connect', syncMatch);
+  }, [syncMatch, isMatchOver, abandonedMessage]);
 
   const handleAnswer = (option) => {
-    if (selectedOption || pendingAnswerRef.current || matchPhase !== 'active' || !questionEndsAt || currentIndex !== currentRoundRef.current) return;
+    const remainingMs = questionEndsAt - Date.now();
+    if (selectedOption || pendingAnswerRef.current || matchPhase !== 'active' || remainingMs <= 0 || currentIndex !== currentRoundRef.current) return;
     if (!socket.connected) {
       setAnswerError('Connection lost. Try again when you’re connected.');
       return;
     }
+    sounds.stopHeartbeat();
+    sounds.answerTap();
+    setLockedMs(remainingMs);
     const pendingAnswer = { roomId, selectedOption: option, questionIndex: currentIndex };
     pendingAnswerRef.current = pendingAnswer;
     setAnswerError(null);
@@ -290,6 +319,7 @@ const MatchScreen = ({ matchPayload }) => {
       pendingAnswerRef.current = null;
       if (!error && reply?.ok) return;
       setSelectedOption(null);
+      setLockedMs(null);
       setAnswerError(reply?.message || 'Could not confirm your answer. Try again.');
       syncMatch();
     });
@@ -369,33 +399,18 @@ const MatchScreen = ({ matchPayload }) => {
   const showRound = Boolean(currentQ && (matchPhase === 'active' || matchPhase === 'revealed'));
   const correctOption = getOptionLetter(roundReveal?.correctOption);
   const opponentSelected = getOptionLetter(roundReveal?.answers?.[oId]);
-  const answerLocked = Boolean(selectedOption || matchPhase !== 'active' || !questionEndsAt || roundReveal);
-  const timerPercent = (timeLeft / (secondsPerQ || 20)) * 100;
+  const timedOut = !selectedOption && (matchPhase === 'revealed' || expiredDeadline === questionEndsAt);
+  const answerLocked = Boolean(selectedOption || matchPhase !== 'active' || !questionEndsAt || roundReveal || timedOut);
+  const verdict = selectedOption && correctOption
+    ? (selectedOption === correctOption ? 'correct' : 'wrong')
+    : selectedOption && feedbackState;
+  const strike = scoreDiff?.streak > 0;
+  const showGain = scoreDiff?.value > 0 && !strike;
   const playerAvatar = getAvatarUrl(matchPayload.player.avatarSeed || matchPayload.player.username);
   const opponentAvatar = getAvatarUrl(matchPayload.opponent.avatarSeed || matchPayload.opponent.username);
 
   return (
-    <div className={`min-h-screen bg-dh-bg flex flex-col ${vibrate ? 'animate-vibration' : ''}`}>
-
-      {/* Streak Lightning Overlay */}
-      {showLightning && (
-        <div className="fixed inset-0 z-50 pointer-events-none">
-          {/* Screen flash */}
-          <div className="absolute inset-0 bg-white animate-screen-flash" />
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 text-7xl animate-lightning-strike drop-shadow-[0_0_25px_#ffc800]">⚡</div>
-          <div className="absolute top-1/3 left-1/4 text-5xl animate-lightning-strike drop-shadow-[0_0_20px_#ffc800]" style={{ animationDelay: '0.1s' }}>⚡</div>
-          <div className="absolute top-1/3 right-1/4 text-5xl animate-lightning-strike drop-shadow-[0_0_20px_#ffc800]" style={{ animationDelay: '0.2s' }}>⚡</div>
-          {/* Streak callout */}
-          <div className="absolute top-[45%] left-1/2 -translate-x-1/2 animate-pop-in text-center">
-            <span className="block text-4xl md:text-5xl font-heading font-black text-dh-yellow uppercase tracking-widest drop-shadow-[0_0_20px_#ffc800]">
-              {playerStreak} Streak!
-            </span>
-            <span className="block text-sm font-heading font-bold text-white/80 uppercase tracking-[0.3em] mt-1">
-              On Fire 🔥
-            </span>
-          </div>
-        </div>
-      )}
+    <div className="min-h-dvh bg-dh-bg flex flex-col">
 
       {/* Standby Waiting for Host (When friend accepted while host was offline) */}
       {matchPhase === 'waiting_host' && (
@@ -483,12 +498,12 @@ const MatchScreen = ({ matchPayload }) => {
 
       {/* Active Match - QuizUp Style */}
       {showRound && (
-        <div className="min-h-screen w-full bg-dh-black flex flex-col font-sans text-white relative overflow-hidden">
+        <div className="min-h-dvh w-full bg-dh-black flex flex-col font-sans text-white relative overflow-hidden">
           
           {/* Vertical Score Progress Bars (Left and Right edges) */}
           <div className="absolute left-0 top-0 bottom-0 w-2 md:w-3 bg-dh-surface z-0">
             <div 
-              className="absolute bottom-0 left-0 w-full bg-dh-accent transition-all duration-500 ease-out shadow-[0_0_15px_#00e676]"
+              className={`absolute bottom-0 left-0 w-full bg-dh-accent transition-all duration-500 ease-out shadow-[0_0_15px_#00e676] ${showGain ? 'answer-progress' : ''}`}
               style={{ height: `${(playerCorrectCount / totalQuestions) * 100}%` }}
             ></div>
           </div>
@@ -499,16 +514,16 @@ const MatchScreen = ({ matchPayload }) => {
             ></div>
           </div>
 
-          <div className="flex-1 flex flex-col items-center px-4 md:px-8 py-4 relative z-10 w-full max-w-4xl mx-auto">
+          <div className="flex-1 flex flex-col items-center px-4 md:px-8 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] relative z-10 w-full max-w-4xl mx-auto">
             
             {/* =========================================
                 TOP BAR (Scores & Timer)
                 ========================================= */}
-            <div className="w-full flex items-start justify-between mb-8">
+            <div className="relative z-30 w-full grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 mb-2.5 md:mb-4">
               
               {/* Player Section (Left) */}
-              <div className="flex items-center gap-3">
-                <div className="relative">
+              <div className="min-w-0 flex items-center gap-2 sm:gap-3">
+                <div className="relative shrink-0">
                   {/* Player Avatar Speech Bubble (Positioned below avatar to prevent top clipping) */}
                   {activeReactions.filter(r => r.isSelf).slice(-1).map(r => (
                     <div 
@@ -530,7 +545,7 @@ const MatchScreen = ({ matchPayload }) => {
                   <img 
                     src={playerAvatar}
                     alt="You"
-                    className="w-12 h-12 md:w-16 md:h-16 rounded-full relative z-10 border-2 border-dh-accent bg-dh-card object-cover"
+                    className={`size-10 sm:size-12 md:size-16 rounded-full relative z-10 border-2 border-dh-accent bg-dh-card object-cover ${showGain ? 'answer-glow' : ''}`}
                   />
                   {playerScore >= opponentScore && playerScore > 0 && (
                     <span className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 text-xs drop-shadow-[0_0_6px_#fbbf24]">
@@ -538,45 +553,38 @@ const MatchScreen = ({ matchPayload }) => {
                     </span>
                   )}
                 </div>
-                <div className="flex flex-col">
-                  <span className="font-bold text-sm md:text-base text-white">
+                <div className="min-w-0 flex flex-col">
+                  <span className="truncate font-bold text-sm md:text-base text-white" title={matchPayload.player.username}>
                     {matchPayload.player.username}
                   </span>
-                  <span className="font-mono font-black text-xl md:text-2xl text-dh-accent tracking-wider tabular-nums">
-                    {playerScore}
+                  <span ref={playerScoreRef} className={`self-start font-mono font-black text-lg sm:text-xl md:text-2xl text-dh-accent tracking-wider tabular-nums ${showGain ? 'answer-gain' : ''}`}>
+                    {showGain ? <ScoreGain key={scoreDiff.key} total={playerScore} award={scoreDiff} /> : playerScore}
                   </span>
                 </div>
               </div>
 
               {/* Timer Section (Center) */}
-              <div className="flex flex-col items-center justify-center pt-2">
-                <span className="text-[10px] md:text-xs font-bold text-[#1cb0f6] tracking-widest uppercase mb-1">
-                  Time Left
-                </span>
-                <span 
-                  className={`font-mono text-3xl md:text-5xl font-black tabular-nums transition-colors ${
-                    timeLeft <= 5 
-                      ? 'animate-dh-tick-flash text-dh-red' 
-                      : 'text-[#1cb0f6]'
-                  }`}
-                  style={{ textShadow: timeLeft <= 5 ? '0 0 14px #ff4b4b' : '0 0 8px rgba(28,176,246,0.4)' }}
-                >
-                  {timeLeft}
-                </span>
-              </div>
+              <MatchTimer
+                key={currentIndex}
+                deadline={questionEndsAt}
+                duration={secondsPerQ}
+                locked={Boolean(selectedOption)}
+                lockedMs={lockedMs}
+                revealed={matchPhase === 'revealed'}
+                onExpire={setExpiredDeadline}
+              />
 
               {/* Opponent Section (Right) */}
-              <div className="flex items-center gap-3 justify-end">
-                <div className="flex flex-col items-end">
-                  <span className="font-bold text-sm md:text-base text-white flex items-center gap-2">
-                    {!opponentConnected && <span className="text-[10px] bg-dh-red/20 text-dh-red px-2 py-0.5 rounded-full animate-pulse border border-dh-red/40">Reconnecting...</span>}
+              <div className="min-w-0 flex items-center gap-2 sm:gap-3 justify-end">
+                <div className="min-w-0 flex flex-col text-right">
+                  <span className="truncate font-bold text-sm md:text-base text-white" title={matchPayload.opponent.username}>
                     {matchPayload.opponent.username}
                   </span>
-                  <span className="font-mono font-black text-xl md:text-2xl text-dh-red tracking-wider tabular-nums">
+                  <span className="font-mono font-black text-lg sm:text-xl md:text-2xl text-dh-red tracking-wider tabular-nums">
                     {opponentScore}
                   </span>
                 </div>
-                <div className="relative">
+                <div className="relative shrink-0">
                   {/* Opponent Avatar Speech Bubble (Positioned below avatar to prevent top clipping) */}
                   {activeReactions.filter(r => !r.isSelf).slice(-1).map(r => (
                     <div 
@@ -598,7 +606,7 @@ const MatchScreen = ({ matchPayload }) => {
                   <img 
                     src={opponentAvatar}
                     alt="Opponent"
-                    className={`w-12 h-12 md:w-16 md:h-16 rounded-full relative z-10 border-2 ${opponentConnected ? 'border-dh-red' : 'border-dh-text-muted opacity-50'} bg-dh-card object-cover`}
+                    className={`size-10 sm:size-12 md:size-16 rounded-full relative z-10 border-2 ${opponentConnected ? 'border-dh-red' : 'border-dh-text-muted opacity-50'} bg-dh-card object-cover`}
                   />
                   {opponentScore > playerScore && (
                     <span className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 text-xs drop-shadow-[0_0_6px_#fbbf24]">
@@ -609,21 +617,32 @@ const MatchScreen = ({ matchPayload }) => {
               </div>
             </div>
 
-            {/* Score popup & Live Component Breakdown */}
-            {scoreDiff && (
-              <div key={scoreDiff.key} className="pointer-events-none absolute left-1/2 top-20 z-50 -translate-x-1/2 animate-dh-float-out">
-                <div className="animate-dh-pop flex flex-col items-center gap-2">
-                  <span className="text-3xl sm:text-4xl font-black font-heading tracking-tight text-emerald-400 drop-shadow-[0_0_18px_rgba(0,230,118,0.75)]">
+            {showGain && <ScoreTrail key={scoreDiff.key} answerRef={selectedAnswerRef} scoreRef={playerScoreRef} />}
+            {strike ? (
+              <TripleStrike
+                scoreRef={playerScoreRef}
+                answerRef={selectedAnswerRef}
+                streak={scoreDiff.streak}
+                bonus={scoreDiff.breakdown?.streak}
+                startedAt={scoreDiff.startedAt}
+              />
+            ) : (
+              <AnswerStatus index={currentIndex} total={totalQuestions} verdict={verdict} award={scoreDiff} timedOut={timedOut} />
+            )}
+            {strike && (
+              <div key={scoreDiff.key} className="pointer-events-none strike-points">
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-2xl font-black font-heading tracking-tight text-emerald-400 drop-shadow-[0_0_18px_rgba(0,230,118,0.75)]">
                     +{scoreDiff.value} pts
                   </span>
                   {scoreDiff.breakdown && (
-                    <div className="flex flex-wrap justify-center gap-1.5 max-w-xs">
+                    <div className="flex flex-wrap justify-center gap-1.5 max-w-xs [&>span]:px-1.5">
                       <span className="rounded-full border border-sky-400/40 bg-sky-400/15 px-2.5 py-0.5 text-[10px] font-heading font-black text-sky-300 backdrop-blur-md shadow-sm">
                         🎯 +100 Base
                       </span>
                       {scoreDiff.breakdown.speed > 0 && (
                         <span className="rounded-full border border-amber-300/40 bg-amber-300/15 px-2.5 py-0.5 text-[10px] font-heading font-black text-amber-300 backdrop-blur-md shadow-sm">
-                          ⚡ +{scoreDiff.breakdown.speed}s Speed
+                          ⚡ +{scoreDiff.breakdown.speed} Speed
                         </span>
                       )}
                       {scoreDiff.breakdown.streak > 0 && (
@@ -640,6 +659,12 @@ const MatchScreen = ({ matchPayload }) => {
                   )}
                 </div>
               </div>
+            )}
+
+            {!opponentConnected && (
+              <span role="status" className="mb-3 rounded-full border border-dh-red/40 bg-dh-red/20 px-2 py-0.5 text-xs font-bold text-dh-red">
+                Opponent reconnecting…
+              </span>
             )}
 
             {/* =========================================
@@ -662,7 +687,7 @@ const MatchScreen = ({ matchPayload }) => {
               } else if (len > 80) {
                 typographyClass = 'text-xl sm:text-2xl md:text-3xl font-extrabold';
               } else {
-                typographyClass = 'text-2xl sm:text-3xl md:text-4xl font-extrabold';
+                typographyClass = 'text-xl min-[380px]:text-2xl sm:text-3xl md:text-4xl font-extrabold';
               }
 
               return (
@@ -676,7 +701,7 @@ const MatchScreen = ({ matchPayload }) => {
                   )}
 
                   {/* Question Container - Full Arena Breadth */}
-                  <div className="w-full flex flex-col items-center flex-1 justify-center mb-6 max-w-3xl md:max-w-4xl px-2">
+                  <div className="w-full flex flex-col items-center flex-1 justify-center mb-4 sm:mb-6 max-w-3xl md:max-w-4xl px-2">
                     <div className={`w-full font-heading text-white text-center leading-snug tracking-tight ${typographyClass} drop-shadow-md my-auto`}>
                       <LatexRenderer text={qText} />
                     </div>
@@ -710,89 +735,43 @@ const MatchScreen = ({ matchPayload }) => {
                   {/* =========================================
                       OPTIONS GRID (QuizUp Tactile 2x2 Layout)
                       ========================================= */}
-                  <div className="relative w-full max-w-3xl md:max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-4.5 pb-3">
-                    {Object.entries(currentQ.options || {}).map(([key, value]) => {
-                      const keyUpper = key.toUpperCase();
-                      const isCorrect = keyUpper === correctOption;
-                      const isPlayerSelected = keyUpper === selectedOption;
-                      const isOpponentSelected = keyUpper === opponentSelected;
-                      const isEliminated = eliminatedOptions.includes(keyUpper);
-
-                      let styleClasses = "bg-white text-slate-950 border-b-[5px] border-slate-300 hover:border-slate-400 hover:bg-slate-50";
-                      
-                      if (roundReveal) {
-                        if (isCorrect) {
-                           styleClasses = "bg-dh-accent text-slate-950 border-b-[5px] border-emerald-700 font-black shadow-[0_0_30px_rgba(0,230,118,0.7)] animate-pop-in";
-                        } else if (isPlayerSelected) {
-                           styleClasses = "bg-dh-red text-white border-b-[5px] border-rose-800 font-black shadow-[0_0_30px_rgba(255,75,75,0.7)] animate-vibration";
-                        } else if (isOpponentSelected) {
-                           styleClasses = "bg-slate-800 text-slate-300 border-b-[5px] border-slate-950 opacity-80";
-                        } else {
-                           styleClasses = "bg-white/60 text-slate-600 border-b-[5px] border-slate-300/40 opacity-40";
-                        }
-                      } else { // Not revealed
-                        if (isPlayerSelected) {
-                          styleClasses = feedbackState === 'correct'
-                            ? "bg-dh-accent text-slate-950 border-b-[5px] border-emerald-700 font-black shadow-[0_0_25px_rgba(0,230,118,0.5)]"
-                            : feedbackState === 'wrong'
-                            ? "bg-dh-red text-white border-b-[5px] border-rose-800 font-black"
-                            : "bg-sky-100 text-slate-950 border-b-[5px] border-sky-500 font-black";
-                        } else if (isEliminated) {
-                          styleClasses = "bg-slate-900/60 text-slate-500 line-through border-2 border-dashed border-cyan-500/40 cursor-not-allowed opacity-30";
-                        }
-                      }
-
-                      return (
-                        <button
-                          key={key}
-                          onClick={() => handleAnswer(keyUpper)}
-                          disabled={answerLocked || isEliminated}
-                          className={`relative w-full min-h-[64px] sm:min-h-[72px] md:min-h-[82px] p-3.5 sm:p-5 flex items-center justify-center text-center font-heading font-bold text-base sm:text-lg md:text-xl rounded-2xl transition-all duration-150 active:translate-y-1 active:border-b-[2px] overflow-hidden shadow-md select-none ${styleClasses}`}
-                        >
-                          {/* Player Avatar Indicator (Left) */}
-                          {isPlayerSelected && (
-                            <div className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-full border-2 border-white bg-dh-accent shadow-lg z-20">
-                               <img src={playerAvatar} alt="You" className="w-full h-full rounded-full" />
-                            </div>
-                          )}
-                          
-                          {/* Opponent Avatar Indicator (Right) - ONLY SHOW AFTER REVEAL */}
-                          {roundReveal && isOpponentSelected && (
-                            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-full border-2 border-white bg-dh-red shadow-lg z-20">
-                               <img src={opponentAvatar} alt="Opp" className="w-full h-full rounded-full" />
-                            </div>
-                          )}
-                          
-                          <span className="relative z-10 w-full px-6 leading-snug"><LatexRenderer text={value} /></span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <MatchAnswers
+                    key={currentIndex}
+                    options={currentQ.options}
+                    selected={selectedOption}
+                    opponentSelected={opponentSelected}
+                    verdict={verdict}
+                    revealedAnswer={correctOption}
+                    eliminated={eliminatedOptions}
+                    locked={answerLocked}
+                    playerAvatar={playerAvatar}
+                    opponentAvatar={opponentAvatar}
+                    selectedRef={selectedAnswerRef}
+                    onAnswer={handleAnswer}
+                    live={Boolean(scoreDiff)}
+                  />
                   {answerError && <p role="status" className="mb-2 text-sm font-semibold text-dh-red">{answerError}</p>}
                 </>
               );
             })()}
             
-            {/* Tactical Power-Up Dock */}
-            <PowerUpDock
-              powerupSlot={powerupSlot}
-              onActivate={handleActivatePowerup}
-              disabled={answerLocked}
-              isActivating={isActivatingPowerup}
-            />
-
+            {/* The picker can take its own row without covering answers or the power-up. */}
+            <div className="grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 sm:gap-x-4">
+              <PowerUpDock
+                powerupSlot={powerupSlot}
+                onActivate={handleActivatePowerup}
+                disabled={answerLocked}
+                isActivating={isActivatingPowerup}
+              />
+              <FloatingEmoteMenu
+                onSendReaction={sendReaction}
+                mutedOpponent={mutedReactions}
+                onToggleMute={toggleMuteReactions}
+                disabled={isMatchOver}
+              />
+            </div>
           </div>
         </div>
-      )}
-
-      {/* Floating Action Button Emote Menu */}
-      {showRound && (
-        <FloatingEmoteMenu
-          onSendReaction={sendReaction}
-          mutedOpponent={mutedReactions}
-          onToggleMute={toggleMuteReactions}
-          disabled={isMatchOver}
-        />
       )}
 
       {/* Floating Reaction Stream Particles */}

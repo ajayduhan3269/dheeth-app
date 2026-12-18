@@ -56,6 +56,7 @@ function publicMatchState(match, viewerUserId) {
     players: publicPlayers(match, viewerUserId),
     currentQuestionIndex: match.currentQuestionIndex,
     questionEndsAt: match.questionEndsAt,
+    serverNow: Date.now(),
     secondsPerQ: match.secondsPerQ,
     waitingForHost: match.waitingForHost,
     matchPhase: match.waitingForHost ? 'waiting_host' : match.roundPhase,
@@ -63,7 +64,11 @@ function publicMatchState(match, viewerUserId) {
     isDuel: match.isDuel,
     duelCode: match.duelCode,
     roundNumber: match.roundNumber,
-    myAnswer: myAnswer ? { selectedOption: selectedOption(myAnswer), isCorrect: myAnswer.isCorrect } : null,
+    myAnswer: myAnswer ? {
+      selectedOption: selectedOption(myAnswer),
+      isCorrect: myAnswer.isCorrect,
+      timeSpentMs: myAnswer.timeSpentMs,
+    } : null,
     roundReveal: revealedRound(match),
     myPowerupSlot: viewer?.powerupState?.slot || null
   };

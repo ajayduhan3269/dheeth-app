@@ -1,0 +1,89 @@
+.strike-arcs {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 100vw;
+  height: 100%;
+  pointer-events: none;
+}
+
+.strike-banner {
+  /* Anchor to the bottom of the score row as the timer changes size. */
+  position: relative;
+  height: 0;
+  top: 1.5rem;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  animation: strike-reward 900ms 330ms both;
+}
+
+.strike-banner::before,
+.strike-banner::after {
+  content: '';
+  width: clamp(24px, 9vw, 65px);
+  height: 17px;
+  background: linear-gradient(90deg, transparent, #ffba2988);
+  clip-path: polygon(0 0,100% 0,98% 18%,18% 18%,27% 43%,95% 43%,92% 60%,45% 60%,57% 84%,90% 84%,87% 100%,59% 100%);
+}
+
+.strike-banner::after { transform: rotate(180deg); }
+
+.strike-medal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: skew(-11deg);
+  padding: 4px 11px 5px 23px;
+  border-radius: 6px;
+  border: 1px solid #ffc733b3;
+  background: linear-gradient(100deg, #643601, #392409 73%, #36220b);
+  box-shadow: inset 0 1px 3px #ffbd0030, 0 0 25px #ffb70021;
+  color: #fff1be;
+  font: 900 clamp(18px, 4.3vw, 22px)/1.16 var(--font-heading);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.strike-medal svg {
+  position: absolute;
+  left: -10px;
+  height: 43px;
+  width: 31px;
+  transform: skew(11deg);
+  filter: drop-shadow(0 0 6px #ffb50075);
+}
+
+.strike-medal > span { color: #ffc73c; font-size: 15px; }
+
+/* Let the regular points breakdown take over after the strike. */
+.strike-points {
+  width: 100%;
+  min-height: 4rem;
+  margin-bottom: 8px;
+  animation: strike-breakdown 1s 1.2s both;
+}
+
+@keyframes strike-reward {
+  0% { opacity: 0; transform: scale(.67); }
+  9% { opacity: 1; transform: scale(1.12); }
+  18%, 82% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(.94); }
+}
+
+@keyframes strike-breakdown {
+  0%, 100% { opacity: 0; }
+  10%, 80% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strike-arcs { display: none; }
+  .strike-banner { animation: strike-breakdown 1.2s both; }
+}

@@ -20,18 +20,19 @@ export default function FloatingEmoteMenu({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
+  const controlsRef = useRef(null);
 
-  // Close on outside click
+  // Let the tapped action finish before collapsing the picker and moving the layout.
   useEffect(() => {
+    if (!isOpen) return;
+    controlsRef.current?.scrollIntoView({ block: 'nearest' });
     const handleClickOutside = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
         setIsOpen(false);
       }
     };
-    if (isOpen) {
-      document.addEventListener('pointerdown', handleClickOutside);
-    }
-    return () => document.removeEventListener('pointerdown', handleClickOutside);
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
   }, [isOpen]);
 
   // Keyboard shortcut listener (keys 1 - 8 & Escape)
@@ -71,51 +72,35 @@ export default function FloatingEmoteMenu({
   };
 
   return (
-    <div ref={menuRef} className="fixed bottom-5 right-4 md:bottom-8 md:right-8 z-40 select-none">
-      {/* Expanded Radial / Arc Emote Palette */}
+    <div ref={menuRef} className="contents select-none">
       {isOpen && (
-        <div className="absolute bottom-16 right-0 mb-2 flex flex-col items-end gap-2 animate-dh-pop">
-          {/* Glassmorphic Palette Container */}
-          <div className="bg-slate-900/90 backdrop-blur-xl border border-white/20 p-2.5 rounded-2xl shadow-2xl flex flex-wrap max-w-[280px] gap-2 justify-center items-center">
-            {EMOTE_LIST.map((item, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => handleSelect(item.emoji)}
-                className="group relative w-11 h-11 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 text-2xl hover:scale-125 hover:-translate-y-1 transition-all active:scale-95 shadow-md cursor-pointer"
-                title={`${item.label} (Press ${item.key})`}
-              >
-                <span>{item.emoji}</span>
-                <span className="absolute -top-2 -right-1 text-[9px] font-mono font-black text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 px-1 rounded-full border border-white/10">
-                  {item.key}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* Quick Mute Indicator Toolbar */}
-          <div className="flex items-center gap-2 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 shadow-lg text-xs text-slate-300">
-            <span>Opponent Emotes:</span>
+        <div className="col-span-full row-start-1 grid grid-cols-4 min-[30rem]:grid-cols-8 gap-2 justify-self-end rounded-2xl border border-white/20 bg-slate-900/95 p-2.5 shadow-2xl animate-pop-in">
+          {EMOTE_LIST.map(item => (
             <button
+              key={item.key}
               type="button"
-              onClick={onToggleMute}
-              className={`px-2 py-0.5 rounded-full font-bold transition-all flex items-center gap-1 cursor-pointer ${
-                mutedOpponent ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-              }`}
+              onClick={() => handleSelect(item.emoji)}
+              aria-label={item.label}
+              className="group relative size-11 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 text-2xl hover:scale-125 hover:-translate-y-1 transition-all active:scale-95 shadow-md cursor-pointer"
+              title={`${item.label} (Press ${item.key})`}
             >
-              {mutedOpponent ? '🔇 Muted' : '🔊 Active'}
+              <span>{item.emoji}</span>
+              <span className="absolute -top-2 -right-1 text-[9px] font-mono font-black text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 px-1 rounded-full border border-white/10">
+                {item.key}
+              </span>
             </button>
-          </div>
+          ))}
         </div>
       )}
 
-      {/* Floating Action Trigger Button (FAB) */}
-      <div className="flex items-center gap-2">
+      <div ref={controlsRef} className="col-start-2 flex min-h-13 sm:min-h-16 scroll-mb-[max(1rem,env(safe-area-inset-bottom))] items-center gap-2">
         {/* Compact Mute Toggle Button */}
         <button
           type="button"
           onClick={onToggleMute}
-          className={`w-9 h-9 flex items-center justify-center rounded-full backdrop-blur-md border shadow-lg transition-all active:scale-90 cursor-pointer ${
+          aria-label="Mute opponent reactions"
+          aria-pressed={mutedOpponent}
+          className={`size-11 flex items-center justify-center rounded-full backdrop-blur-md border shadow-lg transition-all active:scale-90 cursor-pointer ${
             mutedOpponent
               ? 'bg-slate-900/80 border-rose-500/40 text-rose-400'
               : 'bg-slate-900/60 border-white/10 text-slate-400 hover:text-white hover:bg-slate-900/90'
@@ -125,7 +110,6 @@ export default function FloatingEmoteMenu({
           <span className="text-sm">{mutedOpponent ? '🔇' : '🔊'}</span>
         </button>
 
-        {/* Main Floating Trigger Button */}
         <button
           type="button"
           disabled={disabled}
@@ -136,13 +120,14 @@ export default function FloatingEmoteMenu({
               : 'bg-slate-900/90 hover:bg-slate-800 border-white/20 hover:border-dh-accent/60 text-white shadow-black/60 hover:scale-105'
           }`}
           title="Send Reaction (Press 1-8)"
-          aria-label="Open reactions"
+          aria-label={isOpen ? 'Close reactions' : 'Open reactions'}
+          aria-expanded={isOpen}
         >
           <span className="text-2xl transition-transform duration-300">
             {isOpen ? '✕' : '💬'}
           </span>
           {!isOpen && (
-            <span className="absolute -top-1 -right-1 flex h-3 w-3">
+            <span className="pointer-events-none absolute -top-1 -right-1 flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-dh-accent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-dh-accent"></span>
             </span>

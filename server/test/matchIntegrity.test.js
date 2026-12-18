@@ -161,13 +161,17 @@ test('Quick Match and sync keep the other player’s answer hidden until reveal'
   assertNoSolutions(intro);
   t.mock.timers.tick(3500);
 
+  t.mock.timers.tick(1375);
   assert.equal((await submit(first, roomId, 0, 'b')).ok, true);
   const answer = first.latest('answer_result');
   assert.equal(answer.isCorrect, true);
   assertNoSolutions(answer);
+  t.mock.timers.tick(700);
   const firstState = await withReply(first, 'match:sync');
   assert.equal(firstState.matchPhase, 'active');
+  assert.equal(firstState.questionEndsAt - firstState.serverNow, firstState.secondsPerQ * 1000 - 2075);
   assert.equal(firstState.myAnswer.selectedOption, 'b');
+  assert.equal(firstState.myAnswer.timeSpentMs, 1375);
   assertNoSolutions(firstState);
   const privateScore = first.latest('score_update');
   assertNoSolutions(privateScore);
@@ -178,7 +182,7 @@ test('Quick Match and sync keep the other player’s answer hidden until reveal'
   assert.equal(secondState.myAnswer, null);
   assert.equal(secondState.roundReveal, null);
   assertNoSolutions(secondState);
-  assert.doesNotMatch(JSON.stringify(secondState), /"(?:answers|selectedOption)"/);
+  assert.doesNotMatch(JSON.stringify(secondState), /"(?:answers|selectedOption|timeSpentMs)"/);
   assert.equal(secondState.players[first.user.id].score, 0);
   assert.deepEqual(second.messages('score_update'), []);
   assert.deepEqual(second.messages('reveal_answers'), []);
@@ -194,6 +198,8 @@ test('Quick Match and sync keep the other player’s answer hidden until reveal'
   assert.equal(second.messages('reveal_answers').length, 1);
   const revealedState = await withReply(second, 'match:sync');
   assert.equal(revealedState.matchPhase, 'revealed');
+  assert.equal(revealedState.myAnswer.timeSpentMs, 2075);
+  assert.doesNotMatch(JSON.stringify(revealedState.roundReveal), /"timeSpentMs"/);
   assert.equal(revealedState.roundReveal.correctOption, questions[0].correctOption);
   assertNoSolutions(revealedState.questions);
 });

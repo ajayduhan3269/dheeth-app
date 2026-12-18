@@ -52,8 +52,6 @@
   --animate-pulse-fast: pulse-fast 0.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-slide-up: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-pop-in: pop-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-lightning-strike: lightning 0.5s ease-out forwards;
-  --animate-vibration: vibrate 0.1s linear 5;
   --animate-castle-build: castle-build 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 
   /* Keyframes */
@@ -75,22 +73,6 @@
   @keyframes pop-in {
     0% { transform: scale(0.8); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
-  }
-
-  @keyframes lightning {
-    0% { opacity: 0; transform: scale(0) rotate(-15deg); }
-    20% { opacity: 1; transform: scale(1.2) rotate(10deg); filter: brightness(2); }
-    40% { opacity: 0; transform: scale(1) rotate(-5deg); }
-    60% { opacity: 1; transform: scale(1.1) rotate(5deg); filter: brightness(1.5); }
-    100% { opacity: 0; transform: scale(1.5) rotate(0deg); }
-  }
-
-  @keyframes vibrate {
-    0% { transform: translateX(0); }
-    25% { transform: translateX(-3px); }
-    50% { transform: translateX(0); }
-    75% { transform: translateX(3px); }
-    100% { transform: translateX(0); }
   }
 
   @keyframes castle-build {
@@ -134,18 +116,6 @@ body {
   background-color: rgba(15, 23, 42, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-}
-
-/* Streak lightning screen flash */
-.animate-screen-flash {
-  animation: screen-flash 0.5s ease-out forwards;
-}
-@keyframes screen-flash {
-  0% { opacity: 0; }
-  15% { opacity: 0.55; }
-  30% { opacity: 0; }
-  45% { opacity: 0.3; }
-  100% { opacity: 0; }
 }
 
 /* Rematch accepted clash animations */
@@ -229,11 +199,6 @@ body {
   100% { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-@keyframes dh-float-out {
-  0%, 75% { opacity: 1; transform: translateY(0); }
-  100%    { opacity: 0; transform: translateY(-24px); }
-}
-
 @keyframes dh-pulse-ring {
   0%, 100% { box-shadow: 0 0 12px 2px var(--glow, rgba(0,230,118,0.3)); }
   50%      { box-shadow: 0 0 24px 6px var(--glow, rgba(0,230,118,0.6)); }
@@ -249,19 +214,12 @@ body {
   100% { transform: translateY(-80px) scale(0); opacity: 0; }
 }
 
-@keyframes dh-tick-flash {
-  0%, 100% { color: #ff4b4b; text-shadow: 0 0 10px #ff4b4b; }
-  50%      { color: #ffffff; text-shadow: 0 0 4px #ffffff; }
-}
-
 .animate-dh-pop        { animation: dh-pop 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
-.animate-dh-float-out  { animation: dh-float-out 2.2s ease-in both; }
 .animate-dh-pulse-ring { animation: dh-pulse-ring 1.6s ease-in-out infinite; }
 .animate-dh-shimmer {
   background-size: 200% 100%;
   animation: dh-shimmer 2.4s linear infinite;
 }
-.animate-dh-tick-flash { animation: dh-tick-flash 0.8s ease-in-out infinite; }
 
 /* ─── Avatar Reaction Speech Bubble Animations ─── */
 @keyframes bubble-pop-self {
