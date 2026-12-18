@@ -1,7 +1,7 @@
 const { randomUUID } = require('node:crypto');
 const Question = require('../models/Question');
 const User = require('../models/User');
-const { initializeMatch, startQuestionTimer, hasActiveMatch } = require('./gameplay');
+const { initializeMatch, startMatchIntro, hasActiveMatch } = require('./gameplay');
 const { botEngine } = require('../services/botEngine');
 const { publicQuestions } = require('../services/matchPayload');
 const {
@@ -86,14 +86,16 @@ function commitMatch(io, p1, p2, subject, category, questions) {
   }
 
   initializeMatch(roomId, subject, questions, enter(p1), enter(p2), isBotMatch);
-  const base = { roomId, subject, questions: publicQuestions(questions), isBotMatch, mode: category };
+  const base = {
+    roomId, subject, questions: publicQuestions(questions), isBotMatch, mode: category,
+    ...startMatchIntro(io, roomId)
+  };
   for (const [player, opponent] of [[p1, p2], [p2, p1]]) {
     player.socket?.emit('match_found', {
       ...base, targetState: player.targetState, player: profile(player),
       opponent: opponent.socket ? profile(opponent) : { ...opponent.user, isBot: true }
     });
   }
-  setTimeout(() => startQuestionTimer(io, roomId), 3500);
 }
 
 async function startHumanMatch(io, p1, p2, subject, category) {

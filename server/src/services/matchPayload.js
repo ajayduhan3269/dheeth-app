@@ -55,6 +55,7 @@ function publicMatchState(match, viewerUserId) {
     questions: publicQuestions(match.questions),
     players: publicPlayers(match, viewerUserId),
     currentQuestionIndex: match.currentQuestionIndex,
+    introEndsAt: match.introEndsAt,
     questionEndsAt: match.questionEndsAt,
     serverNow: Date.now(),
     secondsPerQ: match.secondsPerQ,

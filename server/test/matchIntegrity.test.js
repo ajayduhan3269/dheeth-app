@@ -148,6 +148,9 @@ test('Quick Match and sync keep the other player’s answer hidden until reveal'
   const entry = first.latest('match_found');
   const roomId = entry.roomId;
   assert.equal(second.latest('match_found').roomId, roomId);
+  assert.equal(second.latest('match_found').introEndsAt, entry.introEndsAt);
+  assert.equal(entry.introEndsAt - entry.serverNow, 3500);
+  assert.equal(entry.secondsPerQ, 60);
   assert.equal(entry.questions.length, 5);
   assert.equal(entry.questions[0].diagramUrl, questions[0].diagramUrl);
   assert.deepEqual(entry.questions[0].options, questions[0].options);
@@ -155,11 +158,17 @@ test('Quick Match and sync keep the other player’s answer hidden until reveal'
   assertNoSolutions(second.latest('match_found'));
   assert.equal(activeMatches[roomId].questions[0].correctOption, 'b');
 
+  t.mock.timers.tick(1900);
   const intro = await withReply(second, 'match:sync');
   assert.equal(intro.ok, true);
   assert.equal(intro.matchPhase, 'intro');
+  assert.equal(intro.introEndsAt, entry.introEndsAt);
+  assert.equal(intro.introEndsAt - intro.serverNow, 1600);
   assertNoSolutions(intro);
-  t.mock.timers.tick(3500);
+  t.mock.timers.tick(1599);
+  assert.equal(first.latest('timer_sync'), undefined);
+  t.mock.timers.tick(1);
+  assert.equal(first.latest('timer_sync').questionEndsAt, entry.introEndsAt + entry.secondsPerQ * 1000);
 
   t.mock.timers.tick(1375);
   assert.equal((await submit(first, roomId, 0, 'b')).ok, true);
@@ -169,6 +178,7 @@ test('Quick Match and sync keep the other player’s answer hidden until reveal'
   t.mock.timers.tick(700);
   const firstState = await withReply(first, 'match:sync');
   assert.equal(firstState.matchPhase, 'active');
+  assert.equal(firstState.introEndsAt, 0);
   assert.equal(firstState.questionEndsAt - firstState.serverNow, firstState.secondsPerQ * 1000 - 2075);
   assert.equal(firstState.myAnswer.selectedOption, 'b');
   assert.equal(firstState.myAnswer.timeSpentMs, 1375);
@@ -316,6 +326,7 @@ test('bot answers stay private during live play and bot rematch entry is sanitiz
   await nextTurn();
   const rematch = learner.latest('rematch_accepted');
   assert.equal(rematch.isBotMatch, true);
+  assert.equal(rematch.introEndsAt - rematch.serverNow, 3500);
   assertNoSolutions(rematch);
 });
 
@@ -342,6 +353,8 @@ test('cancelling during question selection stops the old launch and preserves a 
   await second.send('request_rematch', { roomId, requestId: 'second-2' });
   const accepted = first.latest('rematch_accepted');
   assert.equal(accepted.sourceRoomId, roomId);
+  assert.equal(accepted.introEndsAt - accepted.serverNow, 3500);
+  assert.equal(accepted.introEndsAt, second.latest('rematch_accepted').introEndsAt);
   assert.equal(accepted.requestId, 'first-2');
   assert.equal(second.latest('rematch_accepted').requestId, 'second-2');
   assert.equal(second.latest('rematch_accepted').roomId, accepted.roomId);

@@ -8,9 +8,11 @@ import FloatingEmoteMenu from './FloatingEmoteMenu';
 import TripleStrike from './TripleStrike';
 import MatchAnswers from './MatchAnswers';
 import MatchTimer from './MatchTimer';
+import MatchIntro from './MatchIntro';
 import { AnswerStatus, ScoreGain, ScoreTrail } from './AnswerFeedback';
 import { shouldCelebrateStreak } from '../utils/streakFeedback';
 import { clockOffset, restoredTimeLeft, roundDuration } from '../utils/roundTimer';
+import { introDeadline, rivalryWins } from '../utils/matchIntro';
 import api, { getAvatarUrl } from '../api';
 import { sounds } from '../utils/sound';
 import { playReactionSound, getSoundTypeForEmoji } from '../utils/audioFx';
@@ -48,6 +50,9 @@ const MatchScreen = ({ matchPayload }) => {
   const initial = getMatchState(matchPayload, pId, oId);
 
   const [matchPhase, setMatchPhase] = useState(initial.phase);
+  const [introEndsAt, setIntroEndsAt] = useState(() =>
+    initial.phase === 'intro' ? introDeadline(matchPayload, Date.now()) : 0
+  );
   const [standbySecondsLeft, setStandbySecondsLeft] = useState(150);
   const [secondsPerQ, setSecondsPerQ] = useState(() => roundDuration(matchPayload.secondsPerQ));
   const [lockedMs, setLockedMs] = useState(() => restoredTimeLeft(matchPayload));
@@ -104,6 +109,11 @@ const MatchScreen = ({ matchPayload }) => {
       const updated = getMatchState(response, pId, oId);
       if (updated.currentIndex < currentRoundRef.current) return;
       clockOffsetMs.current = clockOffset(response.serverNow, sentAt, Date.now());
+      if (updated.phase === 'intro' && response.introEndsAt) {
+        const deadline = introDeadline(response, Date.now(), clockOffsetMs.current);
+        // Ignore network jitter so a routine sync won't cut and replay the swoosh.
+        setIntroEndsAt(previous => !previous || previous - deadline > 80 ? deadline : previous);
+      }
 
       const newRound = updated.currentIndex > currentRoundRef.current;
       if (newRound) {
@@ -278,9 +288,12 @@ const MatchScreen = ({ matchPayload }) => {
           sounds.capture?.();
         }
       },
-      'duel:both_connected'() {
-        sounds.success?.();
-        setMatchPhase('intro');
+      'duel:both_connected'(data) {
+        if (data?.roomId && data.roomId !== roomId) return;
+        const deadline = introDeadline(data || {}, Date.now());
+        setIntroEndsAt(previous => previous || deadline);
+        setSecondsPerQ(previous => roundDuration(data?.secondsPerQ, previous));
+        setMatchPhase(previous => previous === 'waiting_host' ? 'intro' : previous);
       },
       'duel:host_timeout'(data) {
         alert(data?.message || 'Challenge standby expired.');
@@ -395,6 +408,7 @@ const MatchScreen = ({ matchPayload }) => {
   }
 
   const totalQuestions = matchPayload.questions?.length || 0;
+  const wins = rivalryWins(matchPayload.rivalry, pId);
   const currentQ = matchPayload.questions?.[currentIndex];
   const showRound = Boolean(currentQ && (matchPhase === 'active' || matchPhase === 'revealed'));
   const correctOption = getOptionLetter(roundReveal?.correctOption);
@@ -410,7 +424,7 @@ const MatchScreen = ({ matchPayload }) => {
   const opponentAvatar = getAvatarUrl(matchPayload.opponent.avatarSeed || matchPayload.opponent.username);
 
   return (
-    <div className="min-h-dvh bg-dh-bg flex flex-col">
+    <div className="match-screen min-h-dvh bg-dh-bg flex flex-col">
 
       {/* Standby Waiting for Host (When friend accepted while host was offline) */}
       {matchPhase === 'waiting_host' && (
@@ -459,41 +473,15 @@ const MatchScreen = ({ matchPayload }) => {
         </div>
       )}
 
-      {/* Intro Animation */}
       {matchPhase === 'intro' && (
-        <div className="flex-1 flex flex-col items-center justify-center p-4">
-          <div className="animate-match-found text-center max-w-sm w-full">
-            {matchPayload.isDuel && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dh-accent/15 border border-dh-accent/40 text-dh-accent font-heading font-black text-xs uppercase tracking-widest mb-4">
-                <span>⚔️</span> Friend Duel • Round {matchPayload.roundNumber || 1}
-              </div>
-            )}
-            <div className="flex items-center justify-center gap-6 mb-6">
-              <div className="flex flex-col items-center">
-                <img src={playerAvatar} alt="You" className="w-20 h-20 rounded-full border-3 border-dh-accent shadow-lg shadow-dh-accent/40 bg-dh-card" />
-                <p className="text-dh-text font-heading font-bold text-sm mt-2">{matchPayload.player.username}</p>
-                {matchPayload.rivalry && (
-                  <span className="text-[10px] font-heading font-black text-dh-accent bg-dh-accent/10 px-2 py-0.5 rounded-full mt-1">
-                    {matchPayload.rivalry.scoreHost} Wins
-                  </span>
-                )}
-              </div>
-              <div className="text-3xl font-heading font-black text-dh-secondary animate-pulse">VS</div>
-              <div className="flex flex-col items-center">
-                <img src={opponentAvatar} alt="Opponent" className="w-20 h-20 rounded-full border-3 border-dh-red shadow-lg shadow-dh-red/40 bg-dh-card" />
-                <p className="text-dh-text font-heading font-bold text-sm mt-2">{matchPayload.opponent.username}</p>
-                {matchPayload.rivalry && (
-                  <span className="text-[10px] font-heading font-black text-dh-red bg-dh-red/10 px-2 py-0.5 rounded-full mt-1">
-                    {matchPayload.rivalry.scoreGuest} Wins
-                  </span>
-                )}
-              </div>
-            </div>
-            <div className="text-dh-accent text-lg font-heading font-bold animate-pulse">
-              {matchPayload.isDuel ? '⚔️ DUEL COMMENCING!' : matchPayload.isBotMatch ? 'BOT MATCH FOUND!' : 'MATCH FOUND!'}
-            </div>
-          </div>
-        </div>
+        <MatchIntro
+          match={matchPayload}
+          wins={wins}
+          deadline={introEndsAt}
+          playerAvatar={playerAvatar}
+          opponentAvatar={opponentAvatar}
+          secondsPerQ={secondsPerQ}
+        />
       )}
 
       {/* Active Match - QuizUp Style */}
@@ -514,7 +502,7 @@ const MatchScreen = ({ matchPayload }) => {
             ></div>
           </div>
 
-          <div className="flex-1 flex flex-col items-center px-4 md:px-8 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] relative z-10 w-full max-w-4xl mx-auto">
+          <div className="flex-1 flex flex-col items-center px-[var(--match-inset)] pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] relative z-10 w-full max-w-4xl mx-auto">
             
             {/* =========================================
                 TOP BAR (Scores & Timer)
@@ -545,7 +533,7 @@ const MatchScreen = ({ matchPayload }) => {
                   <img 
                     src={playerAvatar}
                     alt="You"
-                    className={`size-10 sm:size-12 md:size-16 rounded-full relative z-10 border-2 border-dh-accent bg-dh-card object-cover ${showGain ? 'answer-glow' : ''}`}
+                    className={`size-[var(--match-face)] rounded-full relative z-10 border-2 border-dh-accent bg-dh-card object-cover ${showGain ? 'answer-glow' : ''}`}
                   />
                   {playerScore >= opponentScore && playerScore > 0 && (
                     <span className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 text-xs drop-shadow-[0_0_6px_#fbbf24]">
@@ -606,7 +594,7 @@ const MatchScreen = ({ matchPayload }) => {
                   <img 
                     src={opponentAvatar}
                     alt="Opponent"
-                    className={`size-10 sm:size-12 md:size-16 rounded-full relative z-10 border-2 ${opponentConnected ? 'border-dh-red' : 'border-dh-text-muted opacity-50'} bg-dh-card object-cover`}
+                    className={`size-[var(--match-face)] rounded-full relative z-10 border-2 ${opponentConnected ? 'border-dh-red' : 'border-dh-text-muted opacity-50'} bg-dh-card object-cover`}
                   />
                   {opponentScore > playerScore && (
                     <span className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 text-xs drop-shadow-[0_0_6px_#fbbf24]">
@@ -692,11 +680,11 @@ const MatchScreen = ({ matchPayload }) => {
 
               return (
                 <>
-                  {matchPayload.rivalry && (
+                  {wins && (
                     <div className="flex items-center gap-2 px-4 py-1 rounded-full bg-dh-surface/90 border border-dh-border text-xs sm:text-sm font-heading font-bold text-dh-text-muted mb-3 shadow-sm">
                       <span className="text-dh-accent font-black tracking-wide">Round #{matchPayload.roundNumber || 1}</span>
                       <span className="text-dh-border">•</span>
-                      <span>Rivalry: <strong className="text-dh-green font-black">{matchPayload.rivalry.scoreHost}</strong> - <strong className="text-dh-red font-black">{matchPayload.rivalry.scoreGuest}</strong></span>
+                      <span>Rivalry: <strong className="text-dh-green font-black">{wins.mine}</strong> - <strong className="text-dh-red font-black">{wins.theirs}</strong></span>
                     </div>
                   )}
 

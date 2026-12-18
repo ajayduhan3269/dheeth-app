@@ -29,13 +29,16 @@ export default function useRematch(roomId, opponentId) {
     function onAccepted(data) {
       if (left.current || data.sourceRoomId !== roomId || !pending.current || data.requestId !== pending.current) return;
       clearTimeout(navigationTimer);
-      setState(current => ({ ...current, phase: 'accepted', message: '' }));
-      sounds.capture();
-      navigationTimer = setTimeout(() => {
+      function enterMatch() {
         left.current = true;
         pending.current = null;
         navigate('/match', { state: { matchData: data, remountKey: data.roomId }, replace: true });
-      }, 1500);
+      }
+      if (data.introEndsAt) return enterMatch();
+      // Older servers do not provide a shared intro deadline.
+      setState(current => ({ ...current, phase: 'accepted', message: '' }));
+      sounds.capture();
+      navigationTimer = setTimeout(enterMatch, 1500);
     }
     function onFailed(data) {
       if (left.current || data.sourceRoomId !== roomId) return;
@@ -69,6 +72,7 @@ export default function useRematch(roomId, opponentId) {
 
   function request() {
     if (pending.current || left.current || state.phase === 'closed') return;
+    sounds.prepare();
     if (!socket.connected) {
       setState({ ...idle, message: 'Reconnect to request a rematch.' });
       return;

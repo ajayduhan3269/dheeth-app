@@ -3,7 +3,7 @@ const Duel = require('../models/Duel');
 const User = require('../models/User');
 const Question = require('../models/Question');
 const Rivalry = require('../models/Rivalry');
-const { activeMatches, initializeMatch, startQuestionTimer } = require('./gameplay');
+const { activeMatches, initializeMatch, startMatchIntro } = require('./gameplay');
 const { publicQuestions } = require('../services/matchPayload');
 const pushService = require('../services/pushService');
 const { resolveCategoryForSubject } = require('../config/examsConfig');
@@ -191,8 +191,9 @@ function setupDuelSockets(io, socket) {
         isDuel: true,
         duelCode: duel.code,
         ratingMode: 'friendly',
-        secondsPerQ: duel.config.secondsPerQ || 20,
+        ...startMatchIntro(io, roomId),
         rivalry: {
+          hostId: duel.hostId.toString(),
           scoreHost: duel.hostId.toString() === rivalry.players[0].toString() ? rivalry.scoreA : rivalry.scoreB,
           scoreGuest: fullUser._id.toString() === rivalry.players[0].toString() ? rivalry.scoreA : rivalry.scoreB,
           totalDuels: rivalry.totalDuels,
@@ -246,10 +247,7 @@ function setupDuelSockets(io, socket) {
         },
       }).catch(pErr => console.error('[PushService] Challenge push error:', pErr));
 
-      if (isHostActiveInLobby) {
-        // Start the countdown / first question timer immediately after 3.5s intro
-        setTimeout(() => startQuestionTimer(io, roomId), 3500);
-      } else {
+      if (!isHostActiveInLobby) {
         // Standby window: wait up to 150s (2.5 minutes) for host to receive push notification and join
         const match = activeMatches[roomId];
         if (match) {
@@ -336,11 +334,9 @@ function setupDuelSockets(io, socket) {
 
           io.to(targetRoomId).emit('duel:both_connected', {
             roomId: targetRoomId,
+            ...startMatchIntro(io, targetRoomId),
             message: 'Both contenders ready! Commencing match!',
           });
-
-          // Launch synchronized 3.5s countdown timer
-          setTimeout(() => startQuestionTimer(io, targetRoomId), 3500);
         }
       }
 

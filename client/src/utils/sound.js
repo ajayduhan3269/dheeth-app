@@ -1,3 +1,5 @@
+import { COUNTDOWN_MS, IMPACT_MS } from './matchIntro.js';
+
 // Tiny WebAudio sound engine - synthesized tones, no audio files needed.
 let ctx = null;
 
@@ -16,23 +18,37 @@ export const isMuted = () => localStorage.getItem('dheeth_mute') === 'true';
 export const toggleMute = () => {
   const muted = isMuted();
   localStorage.setItem('dheeth_mute', String(!muted));
-  if (!muted) stopHeartbeat();
+  if (!muted) {
+    stopHeartbeat();
+    stopMatchIntro();
+  }
   return !muted;
 };
 
 const heartbeatSources = new Set();
+const introSources = new Set();
 
-function stopHeartbeat() {
-  // Stopping the oscillator also cancels a second pulse scheduled in the future.
-  for (const source of heartbeatSources) {
+function scheduleSource(source, start, end, sources) {
+  if (sources) source.onended = () => sources.delete(source);
+  source.start(start);
+  sources?.add(source);
+  source.stop(end);
+}
+
+function stopSources(sources) {
+  // Calling stop again cancels both active and future starts for this cue.
+  for (const source of sources) {
     try {
       source.stop();
     } catch {
       // The context may already have been closed.
     }
   }
-  heartbeatSources.clear();
+  sources.clear();
 }
+
+const stopHeartbeat = () => stopSources(heartbeatSources);
+const stopMatchIntro = () => stopSources(introSources);
 
 function heartbeat(second) {
   stopHeartbeat();
@@ -58,10 +74,7 @@ function heartbeat(second) {
         envelope.gain.exponentialRampToValueAtTime(0.0001, time + duration);
         osc.connect(envelope);
         envelope.connect(output);
-        osc.onended = () => heartbeatSources.delete(osc);
-        osc.start(time);
-        heartbeatSources.add(osc);
-        osc.stop(time + duration + 0.008);
+        scheduleSource(osc, time, time + duration + 0.008, heartbeatSources);
       }
     }
 
@@ -94,6 +107,99 @@ const tone = (freq, duration, { type = 'triangle', delay = 0, volume = 0.12 } = 
   }
 };
 
+function makeNote(ac, output, sources) {
+  return (time, fromHz, toHz, duration, volume, type = 'sine') => {
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(fromHz, time);
+    osc.frequency.exponentialRampToValueAtTime(toHz, time + duration * 0.64);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(volume, time + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+    osc.connect(gain);
+    gain.connect(output);
+    scheduleSource(osc, time, time + duration + 0.006, sources);
+  };
+}
+
+function matchIntro(elapsedMs = 0) {
+  stopMatchIntro();
+  const goMs = COUNTDOWN_MS[3];
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 0 || elapsedMs > goMs) return false;
+  try {
+    if (isMuted()) return false;
+    const ac = getCtx();
+    // A gesture can retry with the current elapsed time once audio is unlocked.
+    if (!ac || ac.state !== 'running') return false;
+    const output = ac.createGain();
+    output.gain.value = 0.56;
+    output.connect(ac.destination);
+    const start = ac.currentTime + 0.008;
+    const at = ms => start + (ms - elapsedMs) / 1000;
+    const note = makeNote(ac, output, introSources);
+
+    function sweep(time, duration, pan, volume) {
+      const noise = ac.createBuffer(1, Math.ceil(ac.sampleRate * duration), ac.sampleRate);
+      const samples = noise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+      const source = ac.createBufferSource();
+      const filter = ac.createBiquadFilter();
+      const gain = ac.createGain();
+      source.buffer = noise;
+      filter.type = 'bandpass';
+      filter.Q.value = 0.82;
+      filter.frequency.setValueAtTime(pan ? 420 : 3300, time);
+      filter.frequency.exponentialRampToValueAtTime(pan ? 2600 : 700, time + duration * 0.88);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(volume, time + duration * (pan ? 0.72 : 0.06));
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+      source.connect(filter);
+      filter.connect(gain);
+      if (pan && ac.createStereoPanner) {
+        const stereo = ac.createStereoPanner();
+        stereo.pan.setValueAtTime(pan, time);
+        stereo.pan.linearRampToValueAtTime(0, time + duration);
+        gain.connect(stereo);
+        stereo.connect(output);
+      } else {
+        gain.connect(output);
+      }
+      scheduleSource(source, time, time + duration, introSources);
+    }
+
+    function pluck(time, hz, volume) {
+      note(time, hz, hz, 0.21, volume);
+      note(time, hz * 2.002, hz * 2.002, 0.11, volume * 0.27);
+      note(time, hz * 3.01, hz * 3.01, 0.066, volume * 0.085);
+    }
+
+    // Allow a few frames of startup lag, keeping both sweeps clear of impact.
+    if (elapsedMs <= 80) {
+      sweep(start, 0.36 - elapsedMs / 1000, -0.86, 0.117);
+      sweep(start + 0.044, 0.342 - elapsedMs / 1000, 0.86, 0.111);
+    }
+    if (elapsedMs <= IMPACT_MS) {
+      const impact = at(IMPACT_MS);
+      note(impact, 177, 69, 0.25, 0.23);
+      sweep(impact, 0.068, 0, 0.103);
+      note(impact + 0.003, 988, 985, 0.138, 0.046);
+      note(impact + 0.005, 1481, 1483, 0.12, 0.021);
+    }
+    [329.63, 392, 493.88].forEach((hz, i) => {
+      if (elapsedMs <= COUNTDOWN_MS[i]) pluck(at(COUNTDOWN_MS[i]), hz, 0.132);
+    });
+    const go = at(goMs);
+    pluck(go, 659.25, 0.155);
+    pluck(go + 0.055, 987.77, 0.094);
+    note(go, 158, 97, 0.16, 0.128);
+    return true;
+  } catch {
+    stopMatchIntro();
+    return false;
+  }
+}
+
 // The tap is immediate. The result can arrive later over the socket.
 function playAnswerCue(cue) {
   try {
@@ -105,20 +211,7 @@ function playAnswerCue(cue) {
     output.connect(ac.destination);
     const start = ac.currentTime + 0.008;
 
-    function note(time, fromHz, toHz, duration, volume, type = 'sine') {
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(fromHz, time);
-      osc.frequency.exponentialRampToValueAtTime(toHz, time + duration * 0.64);
-      gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.exponentialRampToValueAtTime(volume, time + 0.004);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-      osc.connect(gain);
-      gain.connect(output);
-      osc.start(time);
-      osc.stop(time + duration + 0.006);
-    }
+    const note = makeNote(ac, output);
 
     function pluck(time, hz, volume) {
       note(time, hz, hz, 0.42, volume);
@@ -226,6 +319,8 @@ export const sounds = {
   },
   heartbeat,
   stopHeartbeat,
+  matchIntro,
+  stopMatchIntro,
   tripleStrike,
   // Playing the tap unlocks the context for the later socket reply on mobile.
   answerTap: () => playAnswerCue('tap'),

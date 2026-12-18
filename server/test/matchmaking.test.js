@@ -55,6 +55,8 @@ test('Quick Match selects a subject and starts a bot at five seconds', async t =
   const match = socket.match();
   assert.equal(match.mode, 'gs');
   assert.equal(match.isBotMatch, true);
+  assert.equal(match.introEndsAt - match.serverNow, 3500);
+  assert.equal(match.secondsPerQ, activeMatches[match.roomId].secondsPerQ);
   assert.equal(activeMatches[match.roomId].players.bot.archetype, match.opponent.archetype);
 });
 

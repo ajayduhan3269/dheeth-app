@@ -131,7 +131,7 @@ const DuelLobbyPage = () => {
         const res = await api.get(`/api/duel/${code.toUpperCase()}/match-payload`);
         if (isCancelled || !res.data?.ok || !res.data?.matchData) return;
 
-        sounds.capture?.();
+        if (res.data.matchData.matchPhase === 'active') sounds.capture?.();
 
         // Join socket room
         socket.emit('duel:join_live_match', {

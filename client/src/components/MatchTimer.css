@@ -1,5 +1,5 @@
 .match-timer {
-  --diameter: clamp(75px, 17vw, 94px);
+  --diameter: var(--match-clock);
   position: relative;
   display: grid;
   place-items: center;

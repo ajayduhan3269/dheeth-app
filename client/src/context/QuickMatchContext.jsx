@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { socket } from '../socket';
+import { sounds } from '../utils/sound';
 
 const QuickMatchContext = createContext(null);
 
@@ -28,6 +29,7 @@ export function QuickMatchProvider({ children }) {
 
   const startSearch = useCallback(intent => {
     if (current.current && current.current.phase !== 'failed') return;
+    sounds.prepare();
     const requestId = String(++nextRequestId.current);
     const pending = { intent, requestId, subject: intent.subject, phase: 'preparing' };
     if (!socket.connected) {

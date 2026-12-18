@@ -15,6 +15,7 @@ const statesData = require('../../data/statesData.json');
 
 const activeMatches = {};
 const rematchState = new Map();
+const MATCH_INTRO_MS = 3500;
 const REMATCH_WAIT_MS = 30_000;
 const RESULTS_IDLE_MS = 5 * 60_000;
 const activeMatchByUser = {}; // userId -> roomId
@@ -369,6 +370,7 @@ const initializeMatch = (roomId, subject, questions, p1, p2, isBotMatch, config 
     botAnswerTimeout: null,
     status: 'active',
     roundPhase: 'intro',
+    introEndsAt: 0,
     questionEndsAt: 0,
     questionStartedAt: 0,
     pendingEffects: {}, // effectId -> { type, sourceUserId, targetUserId, parryDeadlineAt, ... }
@@ -432,6 +434,21 @@ const initializeMatch = (roomId, subject, questions, p1, p2, isBotMatch, config 
   if (p2.userId !== 'bot') activeMatchByUser[p2.userId] = roomId;
 };
 
+// Announce the deadline from the same timer that opens the first question.
+// Standby rooms have no deadline until the host connects.
+function startMatchIntro(io, roomId, beforeStart) {
+  const match = activeMatches[roomId];
+  const serverNow = Date.now();
+  if (!match.waitingForHost && match.roundPhase === 'intro' && !match.introEndsAt) {
+    match.introEndsAt = serverNow + MATCH_INTRO_MS;
+    match.timerTimeout = setTimeout(() => {
+      beforeStart?.();
+      startQuestionTimer(io, roomId);
+    }, MATCH_INTRO_MS);
+  }
+  return { introEndsAt: match.introEndsAt, serverNow, secondsPerQ: match.secondsPerQ };
+}
+
 const startQuestionTimer = (io, roomId, announceNext = false) => {
   const match = activeMatches[roomId];
   if (!match || match.status !== 'active' || match.waitingForHost || match.roundPhase !== 'intro') return;
@@ -439,6 +456,7 @@ const startQuestionTimer = (io, roomId, announceNext = false) => {
   const seconds = match.secondsPerQ;
   const questionIndex = match.currentQuestionIndex;
   match.roundPhase = 'active';
+  match.introEndsAt = 0;
   match.questionStartedAt = Date.now();
   match.questionEndsAt = match.questionStartedAt + seconds * 1000;
   match.roundStartScores = captureRoundScores(match);
@@ -1035,10 +1053,9 @@ function startRematchIntro(io, state, newRoomId) {
   // A cancellation sent before the client saw acceptance can still arrive during the intro.
   state.startedRoomId = newRoomId;
   clearTimeout(state.timer);
-  state.timer = setTimeout(() => {
-    discardRematch(io, state);
-    startQuestionTimer(io, newRoomId);
-  }, 3500);
+  const timing = startMatchIntro(io, newRoomId, () => discardRematch(io, state));
+  state.timer = activeMatches[newRoomId].timerTimeout;
+  return timing;
 }
 
 const setupGameplaySockets = (io, socket) => {
@@ -1112,11 +1129,9 @@ const setupGameplaySockets = (io, socket) => {
 
         io.to(roomId).emit('duel:both_connected', {
           roomId,
+          ...startMatchIntro(io, roomId),
           message: 'Both contenders ready! Commencing match!',
         });
-
-        // Synchronously launch question timer
-        setTimeout(() => startQuestionTimer(io, roomId), 3500);
       }
     }
 
@@ -1386,7 +1401,6 @@ const setupGameplaySockets = (io, socket) => {
 
           const matchPayload = {
             roomId: newRoomId, subject: state.subject, questions: publicQuestions(questions), isBotMatch: true,
-            secondsPerQ: state.secondsPerQ || 20,
             roundNumber: state.roundNumber || 2,
             player: { id: pId, username: socket.user.username, avatarSeed: pAvatar },
             opponent: {
@@ -1405,8 +1419,8 @@ const setupGameplaySockets = (io, socket) => {
             { socketId: "bot_socket_id", username: botOpp.username, userId: "bot", avatarSeed: botOpp.avatarSeed || "bot-ronin", title: botOpp.title, eloRating: botOpp.eloRating, archetype: botOpp.archetype },
             true,
             { secondsPerQ: state.secondsPerQ, roundNumber: state.roundNumber, sessionRivalry: state.sessionRivalry, mode: state.mode });
-          startRematchIntro(io, state, newRoomId);
-          guestSocket.emit('rematch_accepted', rematchEvent(state, participant, matchPayload));
+          const timing = startRematchIntro(io, state, newRoomId);
+          guestSocket.emit('rematch_accepted', rematchEvent(state, participant, { ...matchPayload, ...timing }));
         } catch (error) {
           failedToStart(error);
         }
@@ -1433,7 +1447,6 @@ const setupGameplaySockets = (io, socket) => {
         const prompts = publicQuestions(questions);
         const p1Payload = {
           roomId: newRoomId, subject: state.subject, questions: prompts, isBotMatch: false,
-          secondsPerQ: state.secondsPerQ || 20,
           roundNumber: state.roundNumber || 2,
           isDuel: true,
           rivalry: state.rivalryRecord ? {
@@ -1447,7 +1460,6 @@ const setupGameplaySockets = (io, socket) => {
         };
         const p2Payload = {
           roomId: newRoomId, subject: state.subject, questions: prompts, isBotMatch: false,
-          secondsPerQ: state.secondsPerQ || 20,
           roundNumber: state.roundNumber || 2,
           isDuel: true,
           rivalry: state.rivalryRecord ? {
@@ -1464,9 +1476,9 @@ const setupGameplaySockets = (io, socket) => {
           secondsPerQ: state.secondsPerQ, roundNumber: state.roundNumber, sessionRivalry: state.sessionRivalry,
           isDuel: true, duelCode: state.duelCode, mode: state.mode
         });
-        startRematchIntro(io, state, newRoomId);
-        io.to(state.p1.socketId).emit('rematch_accepted', rematchEvent(state, state.p1, p1Payload));
-        io.to(state.p2.socketId).emit('rematch_accepted', rematchEvent(state, state.p2, p2Payload));
+        const timing = startRematchIntro(io, state, newRoomId);
+        io.to(state.p1.socketId).emit('rematch_accepted', rematchEvent(state, state.p1, { ...p1Payload, ...timing }));
+        io.to(state.p2.socketId).emit('rematch_accepted', rematchEvent(state, state.p2, { ...p2Payload, ...timing }));
       } catch (error) {
         failedToStart(error);
       }
@@ -1548,5 +1560,5 @@ const setupGameplaySockets = (io, socket) => {
 const getMatchByRoomId = (roomId) => activeMatches[roomId] || null;
 const hasActiveMatch = userId => getMatchByRoomId(activeMatchByUser[userId])?.status === 'active';
 
-module.exports = { initializeMatch, startQuestionTimer, setupGameplaySockets, activeMatches, getMatchByRoomId, hasActiveMatch };
+module.exports = { initializeMatch, startMatchIntro, startQuestionTimer, setupGameplaySockets, activeMatches, getMatchByRoomId, hasActiveMatch };
 

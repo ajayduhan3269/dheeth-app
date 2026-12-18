@@ -207,6 +207,7 @@ router.get('/:code/match-payload', verifyToken, async (req, res) => {
       player: isHost ? p1Data : p2Data,
       opponent: isHost ? p2Data : p1Data,
       rivalry: {
+        hostId: duel.hostId.toString(),
         scoreHost: duel.hostId.toString() === rivalry.players[0].toString() ? rivalry.scoreA : rivalry.scoreB,
         scoreGuest: duel.guestId.toString() === rivalry.players[0].toString() ? rivalry.scoreA : rivalry.scoreB,
         totalDuels: rivalry.totalDuels,
