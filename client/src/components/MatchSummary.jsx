@@ -93,9 +93,9 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
     bannerConfig = { gradient: 'from-rose-500/30 via-dh-card to-rose-500/20', text: 'Defeat', textColor: 'text-rose-400', emoji: '💀' };
   }
 
+  const opponentName = matchPayload?.opponent?.username || 'Opponent';
   if (rematch.phase === 'accepted') {
      const playerName = matchPayload?.player?.username || 'You';
-     const opponentName = matchPayload?.opponent?.username || 'Opponent';
      const playerAvatar = getAvatarUrl(matchPayload?.player?.avatarSeed || playerName);
      const opponentAvatar = getAvatarUrl(matchPayload?.opponent?.avatarSeed || opponentName);
      return (
@@ -109,19 +109,19 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
          </span>
 
          {/* Avatars facing off */}
-         <div className="flex items-center gap-6 mb-8">
-           <div className="flex flex-col items-center">
+         <div className="grid w-full max-w-sm grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 mb-8">
+           <div className="min-w-0 flex flex-col items-center">
              <div className="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-dh-accent to-dh-yellow shadow-lg shadow-dh-accent/20">
                <img src={playerAvatar} alt={playerName} className="w-full h-full rounded-full object-cover bg-dh-card" />
              </div>
-             <p className="text-dh-text font-heading font-bold text-sm mt-3">{playerName}</p>
+             <p className="max-w-full truncate text-dh-text font-heading font-bold text-sm mt-3" title={playerName}>{playerName}</p>
            </div>
            <div className="text-2xl font-heading font-black text-dh-yellow animate-pulse">VS</div>
-           <div className="flex flex-col items-center">
+           <div className="min-w-0 flex flex-col items-center">
              <div className="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-dh-red to-orange-500 shadow-lg shadow-dh-red/20">
                <img src={opponentAvatar} alt={opponentName} className="w-full h-full rounded-full object-cover bg-dh-card" />
              </div>
-             <p className="text-dh-text font-heading font-bold text-sm mt-3">{opponentName}</p>
+             <p className="max-w-full truncate text-dh-text font-heading font-bold text-sm mt-3" title={opponentName}>{opponentName}</p>
            </div>
          </div>
 
@@ -144,6 +144,11 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
   }
 
   const isDecider = summaryData.rivalry?.isDecider;
+  const inlineOpponent = (
+    <span className="inline-block max-w-[12ch] sm:max-w-[24ch] truncate align-bottom" title={opponentName}>
+      {opponentName}
+    </span>
+  );
 
   return (
     <div className="w-full max-w-4xl mx-auto p-4 md:p-8 bg-dh-surface rounded-3xl shadow-2xl border border-dh-border" style={{ animation: 'fadeInUp 0.5s ease-out forwards' }}>
@@ -203,7 +208,7 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
               </span>
             )}
           </div>
-          <div className="flex items-center justify-center gap-8 my-1">
+          <div className="grid w-full max-w-sm grid-cols-[1fr_auto_1fr] items-center gap-3 my-1">
             <div className="text-center">
               <span className="block text-3xl font-mono font-black tabular-nums text-dh-green">
                 {summaryData.rivalry.myWins}
@@ -213,12 +218,12 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
             <div className="text-xs font-heading font-black text-dh-text-muted tracking-widest uppercase">
               VS
             </div>
-            <div className="text-center">
+            <div className="min-w-0 text-center">
               <span className={`block text-3xl font-mono font-black tabular-nums ${isDecider ? 'text-amber-300' : 'text-dh-red'}`}>
                 {summaryData.rivalry.opponentWins}
               </span>
-              <span className="text-xs font-heading font-bold text-dh-text-muted uppercase">
-                {matchPayload?.opponent?.username || 'Opponent'}
+              <span className="block truncate text-xs font-heading font-bold text-dh-text-muted uppercase" title={opponentName}>
+                {opponentName}
               </span>
             </div>
           </div>
@@ -243,7 +248,7 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
         </div>
 
         <div className="bg-dh-card/90 p-5 rounded-2xl border border-rose-500/30 flex flex-col items-center backdrop-blur-md">
-          <h2 className="text-sm font-heading font-bold text-rose-400 mb-1 uppercase tracking-wider">{matchPayload?.opponent?.username || 'Opponent'}</h2>
+          <h2 className="max-w-full truncate text-sm font-heading font-bold text-rose-400 mb-1 uppercase tracking-wider" title={opponentName}>{opponentName}</h2>
           <div className="text-4xl font-mono font-black tabular-nums text-rose-400 mb-1">{botStats.score} pts</div>
           <p className="text-rose-400/80 font-semibold text-xs">{botStats.correctAnswers} Correct Answers</p>
         </div>
@@ -284,7 +289,7 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
       {rematch.opponentRequested && rematch.phase === 'idle' && (
         <div className="w-full mb-3 py-3 px-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/40 flex items-center justify-between animate-bounce">
           <span className="text-sm font-heading font-black text-emerald-300 flex items-center gap-2">
-            <span>🔥</span> {matchPayload?.opponent?.username || 'Opponent'} is waiting for a rematch!
+            <span>🔥</span> <span>{inlineOpponent} is waiting for a rematch!</span>
           </span>
           <span className="text-xs bg-emerald-400 text-black font-heading font-black px-2.5 py-0.5 rounded-full uppercase">
             1/2 Ready
@@ -297,7 +302,7 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
         <button
           onClick={rematch.request}
           disabled={rematch.phase !== 'idle'}
-          className={`group relative w-full overflow-hidden rounded-2xl py-4 text-base font-heading font-black tracking-wide text-slate-950 transition-transform active:scale-[0.98] ${
+          className={`group relative w-full overflow-hidden rounded-2xl px-3 py-4 text-base font-heading font-black tracking-wide text-slate-950 transition-transform active:scale-[0.98] ${
             rematch.phase !== 'idle'
               ? 'bg-dh-accent/20 text-dh-accent-light border border-dh-accent/30'
               : isDecider
@@ -308,9 +313,9 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
           <span className="animate-dh-shimmer absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
           <span className="relative">
             {rematch.phase === 'closed' ? 'Rematch unavailable' : rematch.phase === 'waiting'
-              ? `⏳ Waiting for ${matchPayload?.opponent?.username || 'Opponent'}...`
+              ? <>⏳ Waiting for {inlineOpponent}…</>
               : rematch.opponentRequested
-              ? `⚡ Accept ${matchPayload?.opponent?.username || 'Opponent'}'s Rematch`
+              ? <>⚡ Accept {inlineOpponent}’s Rematch</>
               : isDecider ? 'Fight Decider Match 👑' : 'Request Rematch 🤝'}
           </span>
           <span className="relative ml-2 rounded-full bg-slate-950/20 px-2 py-0.5 text-[11px] font-heading font-black text-slate-900">
@@ -378,13 +383,13 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
               alert(err.response?.data?.message || 'Failed to send request');
             }
           }}
-          className="w-full mb-8 py-2.5 rounded-2xl font-heading font-bold text-xs border border-dh-accent/30 text-dh-accent-light hover:bg-dh-accent/10 transition-all"
+          className="w-full mb-8 px-3 py-2.5 wrap-anywhere rounded-2xl font-heading font-bold text-xs border border-dh-accent/30 text-dh-accent-light hover:bg-dh-accent/10 transition-all"
         >
           + Add {matchPayload.opponent.username} as Friend
         </button>
       )}
       {friendStatus === 'sent' && (
-        <p className="text-center text-dh-green font-heading font-bold text-xs mb-8">✓ Friend request sent to {matchPayload?.opponent?.username}</p>
+        <p className="wrap-anywhere text-center text-dh-green font-heading font-bold text-xs mb-8">✓ Friend request sent to {matchPayload?.opponent?.username}</p>
       )}
 
       {/* Match Review Section */}
@@ -488,8 +493,8 @@ const MatchSummary = ({ summaryData, subject, matchPayload }) => {
                       ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300' 
                       : 'border-rose-400/30 bg-rose-400/10 text-rose-300'
                   }`}>
-                    <span className="font-heading font-bold text-[10px] uppercase opacity-75">{matchPayload?.opponent?.username || 'Opponent'}</span>
-                    <span className="font-bold flex items-center gap-1.5">
+                    <span className="mr-2 truncate font-heading font-bold text-[10px] uppercase opacity-75" title={opponentName}>{opponentName}</span>
+                    <span className="shrink-0 font-bold flex items-center gap-1.5">
                       {isOppCorrect ? '✓' : '✗'} {oppOpt ? `Option ${oppOpt}` : 'No answer'}
                     </span>
                   </div>

@@ -136,13 +136,14 @@ const AppLayout = () => {
   const location = useLocation();
   const { isServerReady } = useServerHealth();
   const { currentUser } = useContext(AuthContext);
+  const inMatch = location.pathname === '/match';
   const needsOnboarding = Boolean(currentUser && Object.hasOwn(currentUser, 'examTrack') && !currentUser.examTrack);
   const hideNav =
     needsOnboarding ||
     location.pathname === '/auth' ||
     location.pathname === '/register' ||
     location.pathname === '/onboarding' ||
-    location.pathname === '/match' ||
+    inMatch ||
     location.pathname === '/admin' ||
     location.pathname.startsWith('/duel/') ||
     location.pathname.startsWith('/d/');
@@ -152,9 +153,9 @@ const AppLayout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dh-bg text-dh-text w-full font-sans">
+    <div className={`${inMatch ? 'min-h-dvh' : 'min-h-screen'} bg-dh-bg text-dh-text w-full font-sans`}>
       <MatchRequestOverlay />
-      <PWAInstallPrompt />
+      <PWAInstallPrompt hidden={inMatch} />
       {/* Bottom padding = nav height + raised play button + device safe area, so content never hides under the nav */}
       <div style={hideNav ? undefined : { paddingBottom: 'calc(96px + env(safe-area-inset-bottom))' }}>
         <Routes>

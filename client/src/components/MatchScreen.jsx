@@ -428,7 +428,7 @@ const MatchScreen = ({ matchPayload }) => {
 
       {/* Standby Waiting for Host (When friend accepted while host was offline) */}
       {matchPhase === 'waiting_host' && (
-        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center animate-fade-in max-w-md mx-auto">
+        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center wrap-anywhere animate-fade-in w-full max-w-md mx-auto">
           <div className="w-20 h-20 rounded-full border-4 border-dh-accent border-t-transparent animate-spin mb-5 shadow-[0_0_30px_rgba(0,230,118,0.3)]" />
           <h2 className="text-2xl md:text-3xl font-heading font-black text-white mb-2">
             Waiting for {matchPayload.opponent?.username || 'Host'} to Enter...

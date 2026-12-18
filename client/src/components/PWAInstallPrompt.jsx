@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { sounds } from '../utils/sound';
 
-const PWAInstallPrompt = () => {
+const PWAInstallPrompt = ({ hidden = false }) => {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isIOS, setIsIOS] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
@@ -46,7 +46,7 @@ const PWAInstallPrompt = () => {
     };
   }, []);
 
-  if (!visible) return null;
+  if (hidden || !visible) return null;
 
   const handleInstallClick = async () => {
     sounds.click();

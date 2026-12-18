@@ -204,7 +204,7 @@ const DuelLobbyPage = () => {
         <h2 className="text-2xl font-heading font-black text-white mb-2 animate-pulse">
           ⚔️ Entering 1v1 Battle Arena...
         </h2>
-        <p className="text-dh-text-muted text-sm max-w-xs">
+        <p className="wrap-anywhere text-dh-text-muted text-sm max-w-xs">
           Connecting you with <span className="text-white font-bold">{isHost ? duel.guestUsername || 'Friend' : duel.hostUsername}</span> in {duel.config?.subject}...
         </p>
       </div>
@@ -220,7 +220,7 @@ const DuelLobbyPage = () => {
           <h2 className="text-xl font-heading font-black text-white mb-2">
             Duel Already Started!
           </h2>
-          <p className="text-dh-text-muted text-sm mb-6">
+          <p className="wrap-anywhere text-dh-text-muted text-sm mb-6">
             Someone already accepted this challenge with <span className="text-white font-bold">{duel.hostUsername}</span>.
           </p>
           <button
@@ -252,7 +252,7 @@ const DuelLobbyPage = () => {
           </p>
 
           <div className="bg-dh-accent/10 border border-dh-accent/30 rounded-2xl p-3 mb-5 text-left">
-            <p className="text-xs text-dh-accent font-heading font-black mb-0.5">
+            <p className="wrap-anywhere text-xs text-dh-accent font-heading font-black mb-0.5">
               👑 You are the Creator ({currentUser?.username})
             </p>
             <p className="text-[11px] text-dh-text-muted leading-relaxed">
@@ -273,7 +273,7 @@ const DuelLobbyPage = () => {
           </div>
 
           {peerStatus && (
-            <div className="bg-dh-green/15 border border-dh-green/40 text-dh-green text-xs font-heading font-bold py-2 px-3 rounded-xl mb-4 animate-bounce">
+            <div className="wrap-anywhere bg-dh-green/15 border border-dh-green/40 text-dh-green text-xs font-heading font-bold py-2 px-3 rounded-xl mb-4 animate-bounce">
               🎉 {peerStatus}
             </div>
           )}
@@ -329,14 +329,14 @@ const DuelLobbyPage = () => {
         </div>
 
         {/* Rivalry Banner */}
-        <div className="bg-dh-surface/90 border border-dh-border rounded-xl py-1.5 px-4 mb-5 text-[11px] font-heading font-black text-dh-accent tracking-wide shadow-inner">
+        <div className="wrap-anywhere bg-dh-surface/90 border border-dh-border rounded-xl py-1.5 px-4 mb-5 text-[11px] font-heading font-black text-dh-accent tracking-wide shadow-inner">
           {rivalrySummary}
         </div>
 
         {/* VS Avatars Display */}
-        <div className="flex items-center justify-center gap-6 mb-6">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6 mb-6">
           {/* Host */}
-          <div className="flex flex-col items-center">
+          <div className="min-w-0 flex flex-col items-center">
             <div className="relative">
               <div className="absolute -inset-1 bg-dh-red rounded-full opacity-60 blur-[3px]" />
               <img
@@ -345,7 +345,7 @@ const DuelLobbyPage = () => {
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-full relative z-10 border-3 border-dh-red bg-dh-surface object-cover shadow-lg"
               />
             </div>
-            <p className="font-heading font-black text-white text-sm mt-2 truncate max-w-[100px]">
+            <p className="font-heading font-black text-white text-sm mt-2 truncate max-w-full" title={duel.hostUsername}>
               {duel.hostUsername}
             </p>
             <span className="text-[10px] font-heading font-bold text-dh-red bg-dh-red/10 px-2 py-0.5 rounded-full border border-dh-red/30 mt-0.5">
@@ -364,7 +364,7 @@ const DuelLobbyPage = () => {
           </div>
 
           {/* You (Guest) */}
-          <div className="flex flex-col items-center">
+          <div className="min-w-0 flex flex-col items-center">
             <div className="relative">
               <div className="absolute -inset-1 bg-dh-accent rounded-full opacity-60 blur-[3px]" />
               <img
@@ -373,7 +373,7 @@ const DuelLobbyPage = () => {
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-full relative z-10 border-3 border-dh-accent bg-dh-surface object-cover shadow-lg"
               />
             </div>
-            <p className="font-heading font-black text-white text-sm mt-2 truncate max-w-[100px]">
+            <p className="font-heading font-black text-white text-sm mt-2 truncate max-w-full" title={currentUser?.username}>
               {currentUser?.username || 'You'}
             </p>
             <span className="text-[10px] font-heading font-bold text-dh-accent bg-dh-accent/10 px-2 py-0.5 rounded-full border border-dh-accent/30 mt-0.5">
