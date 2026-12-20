@@ -1,4 +1,7 @@
 .latex-renderer {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
   color: inherit;
   font: inherit;
   line-height: 1.6;

@@ -217,7 +217,7 @@ const JourneyHeroCard = ({ journeyNext }) => {
                 {nodesDone}/{nodesTotal} Levels
               </span>
             </div>
-            <h2 className="font-heading font-black text-white text-lg leading-tight truncate">
+            <h2 className={`font-heading font-black text-white text-lg leading-tight ${category === 'tech' ? 'wrap-anywhere' : 'truncate'}`}>
               {subjectName}
             </h2>
             <p className="text-dh-accent-light text-xs font-semibold mt-0.5">
@@ -252,7 +252,7 @@ const JourneyHeroCard = ({ journeyNext }) => {
 
 /* ─── Subject battle card ──────────────────────────────────── */
 const SubjectCard = ({ subject, index, onClick, disabled, comingSoon = false }) => {
-  const emoji = getSubjectMeta(subject).emoji || '⚡';
+  const { emoji = '⚡', category } = getSubjectMeta(subject);
   return (
     <button
       disabled={disabled || comingSoon}
@@ -271,7 +271,7 @@ const SubjectCard = ({ subject, index, onClick, disabled, comingSoon = false }) 
             {emoji}
           </div>
           <div className="min-w-0">
-            <h4 className="text-sm font-heading font-bold text-dh-text group-hover:text-white transition-colors leading-tight truncate">
+            <h4 className={`text-sm font-heading font-bold text-dh-text group-hover:text-white transition-colors leading-tight ${category === 'tech' ? 'wrap-anywhere' : 'truncate'}`}>
               {subject}
             </h4>
             <p className="text-dh-text-muted text-[11px] mt-0.5">

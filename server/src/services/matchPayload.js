@@ -39,11 +39,11 @@ function selectedOption(answer) {
 function revealedRound(match) {
   if (match.roundPhase !== 'revealed') return null;
   const questionIndex = match.currentQuestionIndex;
-  const { correctOption, explanation } = match.questions[questionIndex];
+  const { correctOption, explanation, solutionDiagramUrls } = match.questions[questionIndex];
   const answers = Object.fromEntries(Object.entries(match.players).map(([id, player]) => [
     id, selectedOption(player.answers?.[questionIndex])
   ]));
-  return { questionIndex, correctOption, explanation, players: publicPlayers(match), answers };
+  return { questionIndex, correctOption, explanation, solutionDiagramUrls, players: publicPlayers(match), answers };
 }
 
 function publicMatchState(match, viewerUserId) {

@@ -835,6 +835,7 @@ const moveToNextQuestion = (io, roomId) => {
             options: q.options,
             correctOption: q.correctOption,
             explanation: q.explanation,
+            solutionDiagramUrls: q.solutionDiagramUrls,
             hasDiagram: q.hasDiagram,
             diagramUrl: q.diagramUrl,
             isSwingQuestion: idx === swingIndex,

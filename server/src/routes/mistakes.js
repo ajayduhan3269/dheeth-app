@@ -335,6 +335,7 @@ router.post('/resolve', requireAuth, async (req, res) => {
       solution: {
         correctOption: question.correctOption,
         explanation: question.explanation,
+        solutionDiagramUrls: question.solutionDiagramUrls,
         questionText: question.questionText,
         options: question.options,
         hasDiagram: question.hasDiagram,
@@ -492,7 +493,8 @@ router.post('/redeem/:challengeId/answer', requireAuth, async (req, res) => {
       rewardIssued,
       solution: {
         correctOption: question.correctOption,
-        explanation: question.explanation
+        explanation: question.explanation,
+        solutionDiagramUrls: question.solutionDiagramUrls
       }
     });
   } catch (err) {

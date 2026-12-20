@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { socket } from '../socket';
 import LatexRenderer from './LatexRenderer';
+import QuestionFigures from './QuestionFigures';
 import MatchSummary from './MatchSummary';
 import PowerUpDock from './PowerUpDock';
 import FloatingEmoteMenu from './FloatingEmoteMenu';
@@ -769,15 +770,7 @@ const MatchScreen = ({ matchPayload }) => {
                       </button>
                     )}
                     
-                    {currentQ.hasDiagram && currentQ.diagramUrl && (
-                      <div className="w-full max-w-md my-3 flex justify-center">
-                        <img 
-                          src={currentQ.diagramUrl} 
-                          alt="Diagram" 
-                          className="w-full rounded-2xl object-contain border border-white/20 bg-dh-surface/80 max-h-56 shadow-lg"
-                        />
-                      </div>
-                    )}
+                    <QuestionFigures question={currentQ} />
                   </div>
 
                   {/* =========================================

@@ -1,0 +1,2628 @@
+[
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "1",
+    "question_text": "The rail is designated by its",
+    "options": {
+      "a": "length",
+      "b": "weight",
+      "c": "cross-section",
+      "d": "weight per unit length"
+    },
+    "correct_answer": "d",
+    "solution": "The rail is designated by its weight per unit length. In metric units it is in kg per metre and in FPS units, it is in lbs per yard. A 52 kg/m rail denotes that it has a weight of 52 kg per metre. The weight of a rail and its section is decided after considerations given below: Heaviest axle load Depth of ballast cushion Type and spacing of sleeper Maximum permissible speed • Other miscellaneous factors",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 398,
+    "question_scan": "gupta1_scans/0_1_question.png",
+    "solution_scan": "gupta1_scans/0_1_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "2",
+    "question_text": "Two important constituents in the composition of steel used for rail are",
+    "options": {
+      "a": "carbon and silicon",
+      "b": "manganese and phosphoiO",
+      "c": "carbon and manganese",
+      "d": "carbon and sulphur"
+    },
+    "correct_answer": "c",
+    "solution": "Two important constituents in the composition of steel used for rail are carbon and manganese. Indian Railways has mostly been using medium manganese rails with an ultimate tensile strength (UTS) of 72 kg/mm2",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 398,
+    "question_scan": "gupta1_scans/0_2_question.png",
+    "solution_scan": "gupta1_scans/0_2_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "3",
+    "question_text": "The standard length of rail for Broad Gauge and Metre Gauge are respectively",
+    "options": {
+      "a": "12 m and 12 m",
+      "b": "12 m and 13 m",
+      "c": "13 m and 12 m",
+      "d": "13 m and 13 m"
+    },
+    "correct_answer": "c",
+    "solution": "The standard rail length prescribed on Indian Railways are given below: auge kat length Broad gauge 13m Meter gauge 12m Narrow gauge 12m Different gauges: Broad gauge (B.G.) — 1.676m Meter gauge (M.G.) — 1.0m Narrow gauge (N.G.) — 0.762m Standard gau 'G.) — 1.435m",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 398,
+    "question_scan": "gupta1_scans/0_3_question.png",
+    "solution_scan": "gupta1_scans/0_3_solution.png",
+    "diagram_bbox": [
+      44,
+      498,
+      354,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_3_p398_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788003/ocr_diagrams/gupta1/fb5ffea6d4b982d5e237bee614e46ec5.png",
+    "diagram_page_index": 398
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "4",
+    "question_text": "The fo towing tests are conducted for rail Yi) falling weight test ii) tensile test iii) hammer test The compulsory tests are",
+    "options": {
+      "a": "only (i)",
+      "b": "(i) and (ii)",
+      "c": "(ii) and (iii)",
+      "d": "(i) and (iii)"
+    },
+    "correct_answer": "b",
+    "solution": "The following tests dre conducted to determine the serviceability of a rail section: Falling weight/ tup test • Tensile test • Hammer test Hammer test is no longer required as per IRS/T- 18-88",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 398,
+    "question_scan": "gupta1_scans/0_4_question.png",
+    "solution_scan": "gupta1_scans/0_4_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "5",
+    "question_text": "Largest dimension of a rail is its",
+    "options": {
+      "a": "height",
+      "b": "foot width",
+      "c": "head width",
+      "d": "any of the above"
+    },
+    "correct_answer": "a",
+    "solution": "Largest dimension of a rail is its height. Head Fishing angle Web Height Foot",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 398,
+    "question_scan": "gupta1_scans/0_5_question.png",
+    "solution_scan": "gupta1_scans/0_5_solution.png",
+    "diagram_bbox": [
+      57,
+      38,
+      227,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_5_p399_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788004/ocr_diagrams/gupta1/fb241376681d97ae90c4e8eca0c58fd6.png",
+    "diagram_page_index": 399
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "6",
+    "question_text": "Largest percentage of material in the rail is in its",
+    "options": {
+      "a": "head",
+      "b": "web",
+      "c": "foot",
+      "d": "head and foot both"
+    },
+    "correct_answer": "a",
+    "solution": "Largest percentage of material in the rail is in its head.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 399,
+    "question_scan": "gupta1_scans/0_6_question.png",
+    "solution_scan": "gupta1_scans/0_6_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "7",
+    "question_text": "The purpose of providing fillet in a rail section is to",
+    "options": {
+      "a": "increase the lateral strength",
+      "b": "increase the vertical stiffness",
+      "c": "avoid the stress concentratio",
+      "d": "reduce the wear"
+    },
+    "correct_answer": "c",
+    "solution": "The purpose of providing fillet in a rail section is to avoid the stress concentration",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 399,
+    "question_scan": "gupta1_scans/0_7_question.png",
+    "solution_scan": "gupta1_scans/0_7_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "8",
+    "question_text": "The cross-sectional area of 52 kg flat footed rail is",
+    "options": {
+      "a": "6155 mm2",
+      "b": "6615 mm2",
+      "c": "7235 mm2",
+      "d": "7825 mm2"
+    },
+    "correct_answer": "b",
+    "solution": "Cross-sectional area of a 52-kg rail section = 66.15 cm2. The standard rail sections in use on Indian Railways are 60 kg, 52 kg, 90 R, 75 R, 60 R and 50 R.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 399,
+    "question_scan": "gupta1_scans/0_8_question.png",
+    "solution_scan": "gupta1_scans/0_8_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "9",
+    "question_text": "52 kg rails are mostly used in",
+    "options": {
+      "a": "Broad Gauge",
+      "b": "Metre Gauge",
+      "c": "Narrow Gauge",
+      "d": "both (a) and (b)"
+    },
+    "correct_answer": "a",
+    "solution": "The rails standardized for Indian Railways are 60 kg and 52 kg for BG track. Whereas 90 R, 75 R and 60 R, for MG track. (R stands for revised British specifications)",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 399,
+    "question_scan": "gupta1_scans/0_9_question.png",
+    "solution_scan": "gupta1_scans/0_9_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "10",
+    "question_text": "Tensilestrength of steel used in rails should not be less than",
+    "options": {
+      "a": "450MPa",
+      "b": "500 MPa",
+      "c": "700 MPa",
+      "d": "850 MPa"
+    },
+    "correct_answer": "c",
+    "solution": "Indian Railways has mostly been using medium manganese rails with an ultimate tensile strength (UTS) of 72 kg/mm2 (æ700MPa) manufactured at the Bhilai steel plant.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 399,
+    "question_scan": "gupta1_scans/0_10_question.png",
+    "solution_scan": "gupta1_scans/0_10_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "11",
+    "question_text": "Head width of 52 kg rail section is",
+    "options": {
+      "a": "61.9 mm",
+      "b": "66.7mm",
+      "c": "67mm",
+      "d": "72.33 mm"
+    },
+    "correct_answer": "c",
+    "solution": "The labelled head width of the 52 kg rail section is 67 mm.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 399,
+    "question_scan": "gupta1_scans/0_11_question.png",
+    "solution_scan": "gupta1_scans/0_11_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_11_p399_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788005/ocr_diagrams/gupta1/0f499ce4def614145af7f81d39be6234.png",
+    "diagram_page_index": 399
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "12",
+    "question_text": "60 R rails are mostly used in",
+    "options": {
+      "a": "Broad Gauge",
+      "b": "Metre Gauge",
+      "c": "Narrow Gauge",
+      "d": "none of the above h"
+    },
+    "correct_answer": "b",
+    "solution": "The listed metre-gauge rail sections include 90 R, 75 R and 60 R. The broad-gauge sections given are 60 kg and 52 kg.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 400,
+    "question_scan": "gupta1_scans/0_12_question.png",
+    "solution_scan": "gupta1_scans/0_12_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "13",
+    "question_text": "Ordinary rails are made o",
+    "options": {
+      "a": "mild steel",
+      "b": "cast iron",
+      "c": "wroughl iron",
+      "d": "high carbon steel"
+    },
+    "correct_answer": "d",
+    "solution": "Rails are the members of the track laid in two parallel lines to provide a continuous, unchanging and level surface for the movement of trains. To be able to withstand stresses, rails are made of high-carbon steel.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 400,
+    "question_scan": "gupta1_scans/0_13_question.png",
+    "solution_scan": "gupta1_scans/0_13_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "14",
+    "question_text": "The main function of a fish plate is",
+    "options": {
+      "a": "to join the two rails together",
+      "b": "to join rails with the sleeper",
+      "c": "to allow rail to expand and contract freely",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "The function oi fish plate is to join and hold two rails together in both the horizontal and vertical planes. Fish plate Fish boh Rail",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 400,
+    "question_scan": "gupta1_scans/0_14_question.png",
+    "solution_scan": "gupta1_scans/0_14_solution.png",
+    "diagram_bbox": [
+      199,
+      498,
+      384,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_14_p400_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788005/ocr_diagrams/gupta1/045836b0526c6fea23764d9fe2911b51.png",
+    "diagram_page_index": 400
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "15",
+    "question_text": "Number of fish bolts per fish plate is",
+    "options": {
+      "a": "2",
+      "b": "4",
+      "c": "5",
+      "d": "6"
+    },
+    "correct_answer": "b",
+    "solution": "At a rail joint, ends of adjoining rails are connected with a pair of fish plate and 4 fish bolt.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 400,
+    "question_scan": "gupta1_scans/0_15_question.png",
+    "solution_scan": "gupta1_scans/0_15_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "16",
+    "question_text": "Fish plate is in contact with rail at",
+    "options": {
+      "a": "web of rail",
+      "b": "fishing plane",
+      "c": "head of rail",
+      "d": "foot of rail"
+    },
+    "correct_answer": "b",
+    "solution": "The name 'fish plate' derives from the fish-shaped section of fitting. Fish plate is in contact with rail at fishing plane. Fish plates are manufactured using a special type of steel. The function of a fish plate is to hold two rails together in both the horizontal and vertical planes. Fish plates are designed to have the same strength as the rail section. • the section area of two fish plates connecting the rail ends is kept about the same as that of the rail section.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 400,
+    "question_scan": "gupta1_scans/0_16_question.png",
+    "solution_scan": "gupta1_scans/0_16_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "17",
+    "question_text": "Gauge is the distance between",
+    "options": {
+      "a": "centre to centre of rails",
+      "b": "running faces of rails",
+      "c": "outer faces of rails",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "Gauge is the minimum distance between the running faces of the two rails.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 401,
+    "question_scan": "gupta1_scans/0_17_question.png",
+    "solution_scan": "gupta1_scans/0_17_solution.png",
+    "diagram_bbox": [
+      258,
+      38,
+      409,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_17_p401_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788005/ocr_diagrams/gupta1/9e4902451e4b5fbca6b320c528a8125a.png",
+    "diagram_page_index": 401
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "18",
+    "question_text": "Which of the following factors govern the choice of the gauge ? (i) volume and nature of traffic (ii) speed of train (iii) physical features of the country The correct answer is",
+    "options": {
+      "a": "only (i)",
+      "b": "both (i) and (ii)",
+      "c": "both (ii) and (iii)",
+      "d": "(i), (ii) and (iii)"
+    },
+    "correct_answer": "d",
+    "solution": "Following factors theoretically influence the choice of the gauge: • Traffic factor (volume of traffic, size of wagons, speed and hauling capacity of the train) Physical Features of the Country Cost consideration • Uniformity of Gauge",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 401,
+    "question_scan": "gupta1_scans/0_18_question.png",
+    "solution_scan": "gupta1_scans/0_18_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "19",
+    "question_text": "For developing thinly populated areas, the correct choice of gauge is",
+    "options": {
+      "a": "Broad Gauge",
+      "b": "Metre Gauge",
+      "c": "Narrow Gauge",
+      "d": "any of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Narrow gauges (widths of 762 mm and 610 mm) were introduced for thinly populated areas, mountain railways, and other miscellaneous purposes.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 401,
+    "question_scan": "gupta1_scans/0_19_question.png",
+    "solution_scan": "gupta1_scans/0_19_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "20",
+    "question_text": "Due to battering action of wheels over the end of the rails, the rails get bent down and are deflected at ends. These rails are called",
+    "options": {
+      "a": "roaring rails",
+      "b": "hogged rails",
+      "c": "corrugated rails",
+      "d": "buckled rails"
+    },
+    "correct_answer": "b",
+    "solution": "Repeated wheel impacts bend the rail ends downwards, producing hogged rails.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 401,
+    "question_scan": "gupta1_scans/0_20_question.png",
+    "solution_scan": "gupta1_scans/0_20_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_20_p401_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788006/ocr_diagrams/gupta1/55849a03ff275a9babbb6bcb097680e1.png",
+    "diagram_page_index": 401
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "21",
+    "question_text": "The slipping of driving wheels of locomotives on the rail surface causes",
+    "options": {
+      "a": "wheel burns",
+      "b": "hogging of rails",
+      "c": "scabbing of rails",
+      "d": "corrugation of rails"
+    },
+    "correct_answer": "a",
+    "solution": "Slipping locomotive driving wheels cause local damage known as wheel burns.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 402,
+    "question_scan": "gupta1_scans/0_21_question.png",
+    "solution_scan": "gupta1_scans/0_21_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "22",
+    "question_text": "The width of foot for 90 R rail section is",
+    "options": {
+      "a": "100 mm",
+      "b": "122.2 mm",
+      "c": "136.5 mm",
+      "d": "146.0 mm"
+    },
+    "correct_answer": "c",
+    "solution": "The 90 R section has a foot width of 136.5 mm, marked B in the diagram.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 402,
+    "question_scan": "gupta1_scans/0_22_question.png",
+    "solution_scan": "gupta1_scans/0_22_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_22_p402_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788006/ocr_diagrams/gupta1/f62022f734b48c98c596e82acd1fbc90.png",
+    "diagram_page_index": 402
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "23",
+    "question_text": "The height of the rail for 52 kg rail section is",
+    "options": {
+      "a": "143 mm",
+      "b": "156 mm",
+      "c": "172 mm",
+      "d": "129mm"
+    },
+    "correct_answer": "b",
+    "solution": "Height of flat footed rail is denoted by A in the figure given in question 22. Now referring the table given in question 22, A for 52kg rail is 156 mm.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 402,
+    "question_scan": "gupta1_scans/0_23_question.png",
+    "solution_scan": "gupta1_scans/0_23_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "24",
+    "question_text": "The formation width for a railway track depends on the (i) type of gauge (ii) number of tracks to be laid side by side (iii) slope of sides of embankment or cutting The correct answer is",
+    "options": {
+      "a": "only (i)",
+      "b": "both (i) and (ii)",
+      "c": "both (i) and (iii)",
+      "d": "(i), (ii) and (iii)"
+    },
+    "correct_answer": "b",
+    "solution": "Formation width depends on gauge and the number of tracks. The side slope does not determine the formation width.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 402,
+    "question_scan": "gupta1_scans/0_24_question.png",
+    "solution_scan": "gupta1_scans/0_24_solution.png",
+    "diagram_bbox": [
+      56,
+      38,
+      454,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_24_p403_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788006/ocr_diagrams/gupta1/bc4f55fb8ee1cb1e60104e4eb746fa4e.png",
+    "diagram_page_index": 403
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "25",
+    "question_text": "The formation width for a single line metre gauge track in embankment as adopted on Indian Railways is",
+    "options": {
+      "a": "4.27 m",
+      "b": "4.88 m",
+      "c": "5.49m",
+      "d": "6.10 m"
+    },
+    "correct_answer": "b",
+    "solution": "The single-line metre gauge embankment width in the table is 4.88 m.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 403,
+    "question_scan": "gupta1_scans/0_25_question.png",
+    "solution_scan": "gupta1_scans/0_25_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "26",
+    "question_text": "The side slope of embankments for a railway track is generally taken as",
+    "options": {
+      "a": "1:1",
+      "b": "1.5:1",
+      "c": "2:1",
+      "d": "1:2"
+    },
+    "correct_answer": "c",
+    "solution": "Measurements of the selected land should be such that it can serves to the following requirement: Side slope: This depends on the nature of the soil and is normally taken as 2:1 Width of formation: The land should be adequate so as to accommodate the width of the formation. Width of berm: The width of the berm is usually kept as 3 m.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 403,
+    "question_scan": "gupta1_scans/0_26_question.png",
+    "solution_scan": "gupta1_scans/0_26_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "27",
+    "question_text": "The formation width for a double line Broad Gauge track in cutting (excluding drains) as adopted on Indian Railways is",
+    "options": {
+      "a": "6.10 m",
+      "b": "8.84 m",
+      "c": "10.21 m",
+      "d": "10.82 m"
+    },
+    "correct_answer": "c",
+    "solution": "For a double broad gauge line in a cutting, the table gives 10.21 m excluding drains.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 403,
+    "question_scan": "gupta1_scans/0_27_question.png",
+    "solution_scan": "gupta1_scans/0_27_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "28",
+    "question_text": "The total gap on both sides between the inside edges of wheel flanges and gauge faces of the rail is kept as",
+    "options": {
+      "a": "10mm",
+      "b": "13mm",
+      "c": "16mm",
+      "d": "19 mm"
+    },
+    "correct_answer": "d",
+    "solution": "The total gap on both sides between the inside edges of wheel flanges and gauge faces of the rail is kept as 19 mm.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 403,
+    "question_scan": "gupta1_scans/0_28_question.png",
+    "solution_scan": "gupta1_scans/0_28_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "29",
+    "question_text": "Creep is the",
+    "options": {
+      "a": "longitudinal movement of rail",
+      "b": "lateral movement of rail",
+      "c": "vertical movement of rail",
+      "d": "difference in level of two rails"
+    },
+    "correct_answer": "a",
+    "solution": "Creep is defined as the longitudinal movement of the rail with respect to the sleepers. Causes of creep are • Ironing out effect. • Breaking action of engine. • Wheel impact during track expansion or construction. Lack of proper drainage. • Loose packing. Yielding formation resulting in uneven cross-levels.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 403,
+    "question_scan": "gupta1_scans/0_29_question.png",
+    "solution_scan": "gupta1_scans/0_29_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "30",
+    "question_text": "Anti-creep bearing plates are provided on",
+    "options": {
+      "a": "bridges and approaches",
+      "b": "joints",
+      "c": "both (a) and (b)",
+      "d": "none of the above"
+    },
+    "correct_answer": "d",
+    "solution": "Anti-creep bearing plates should be provided on wooden sleepers to arrest creep.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 404,
+    "question_scan": "gupta1_scans/0_30_question.png",
+    "solution_scan": "gupta1_scans/0_30_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "31",
+    "question_text": "Study the following statements regarding creep. (i) Creep is greater on curves than on tangent railway track. (ii) Creep in new rails is more than that in old rails. (iii) Creep is more on steep gradients than on level track. The correct answer is",
+    "options": {
+      "a": "only (i)",
+      "b": "(i) and (ii)",
+      "c": "(ii) and (iii)",
+      "d": "(i) and (iii)"
+    },
+    "correct_answer": "d",
+    "solution": "Creep is greater on curves and steep gradients. Old rails show greater creep than new rails, so statements (i) and (iii) are correct.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 404,
+    "question_scan": "gupta1_scans/0_31_question.png",
+    "solution_scan": "gupta1_scans/0_31_solution.png",
+    "editor_note": "The source had no matching choice. Option (d) was revised to match the explanation."
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "32",
+    "question_text": "The maximum degree of curvature for Metre Gauge is limited to",
+    "options": {
+      "a": "10°",
+      "b": "16°",
+      "c": "30°",
+      "d": "40°"
+    },
+    "correct_answer": "b",
+    "solution": "The metre gauge limit given in the chapter is 16°.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 404,
+    "question_scan": "gupta1_scans/0_32_question.png",
+    "solution_scan": "gupta1_scans/0_32_solution.png",
+    "diagram_bbox": [
+      145,
+      498,
+      391,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_32_p404_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788004/ocr_diagrams/gupta1/78b5bb98a76671a01865d69b0c73aa29.png",
+    "diagram_page_index": 404
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "33",
+    "question_text": "Staggered joints are generally provided",
+    "options": {
+      "a": "on curves",
+      "b": "on straight track",
+      "c": "when two different rail sections are required to be joined",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "Staggered joints: In this case, the joints in one rail are staggered and are not opposite to joints in the other rail. These are normally preferred on curved tracks as they hinder the centrifugal force that pushes the track outward. 2 3 4 Rails Picn Of 5 cutved troek 6 Staggered Rail Joint, Square joint: In this case, the joints in one rail are exactly opposite to the joints in the other rail. This type of joint is most common on Indian Railways. Rails Joint Square joint",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 404,
+    "question_scan": "gupta1_scans/0_33_question.png",
+    "solution_scan": "gupta1_scans/0_33_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_33_p404_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788005/ocr_diagrams/gupta1/9587e7a17cd3fb513070a1d96bd28fa1.png",
+    "diagram_page_index": 404
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "34",
+    "question_text": "When the rail ends rest on a joint sleeper, the joint is termed as",
+    "options": {
+      "a": "supported rail joint",
+      "b": "suspended rail joint",
+      "c": "bridge joint",
+      "d": "base joint"
+    },
+    "correct_answer": "a",
+    "solution": "Different types of rail joints: Supported joint: In this type of joint, the ends of the rails are supported directly on the sleeper. there would be no cantilever action. It is expected that supporting the joint would reduce the wear and tear of the rails. Rail Rail Sleeper Sleeper Supported rail joint Suspended joint: In this joint, the ends of the rails are suspended between two sleepers and some portion of the rail is cantilevered at the joint. As a result, the packing under the sleepers of the joint becomes loose. Suspended joint Bridge joints: bridge joint is like the suspended joint except that the two sleepers on either side of a bridge joint are connected by means of a corrugated plate or metal flat known as a bridge plate This type of joint is generally not used on Indian Railways. Rail Steeper Bridp of metal (a) Bridge joint With metal flat Rail Sleeper Bridge plate (b) Bridge joint with bridge plate",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 405,
+    "question_scan": "gupta1_scans/0_34_question.png",
+    "solution_scan": "gupta1_scans/0_34_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_34_p405_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788007/ocr_diagrams/gupta1/6b391d9cd07990e60e8ed0959c8ee547.png",
+    "diagram_page_index": 405
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "35",
+    "question_text": "Which of the following types of sleepers is preferred on joints ?",
+    "options": {
+      "a": "CST-9 sleeper",
+      "b": "steel trough sleeper",
+      "c": "wooden sleeper",
+      "d": "concrete sleeper"
+    },
+    "correct_answer": "c",
+    "solution": "wooden sleeper is preferred on joints.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 405,
+    "question_scan": "gupta1_scans/0_35_question.png",
+    "solution_scan": "gupta1_scans/0_35_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "36",
+    "question_text": "Minimum depth of ballast cushion for a Broad Gauge wooden sleeper of size 275x25x13 cm with 75cm sleeper spacing is",
+    "options": {
+      "a": "15 cm",
+      "b": "20 cm",
+      "c": "25 cm",
+      "d": "30 cm"
+    },
+    "correct_answer": "c",
+    "solution": "Ballast depth D = (S − B)/2 = (75 − 25)/2 = 25 cm.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 405,
+    "question_scan": "gupta1_scans/0_36_question.png",
+    "solution_scan": "gupta1_scans/0_36_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_36_p405_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788006/ocr_diagrams/gupta1/59d1e4394a16f1741dd3943135086d25.png",
+    "diagram_page_index": 405,
+    "editor_note": "Reconstructed the malformed distractor from the surrounding 15, 20 and 25 cm choices.",
+    "source_note": "Option (d) reads 300m in the scan. The calculated answer is (c)."
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "37",
+    "question_text": "Sleeper density in India is normally kept as (M is the rail length in metres)",
+    "options": {
+      "a": "M+2 to M+7",
+      "b": "M to M+2",
+      "c": "M+5 to M+10",
+      "d": "M"
+    },
+    "correct_answer": "a",
+    "solution": "Sleeper density is the number of sleepers per rail length. It is specified as M + x where, M is the length of the rail in metres and x is a number that varies according to factors such as: (a) axle load and speed, (b) nature of formation, (c) type and strength of the sleeper (d) type of ballast and ballai! (e) type and section of Slecpcr density normally varies from M+2 to M+7 in India Examplc: If the sleeper density is M + 6 on a broad-gauge route and the length of the rail is 13 m, it means that 13 +6= 19 sleepers will be used per rail on that route.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 406,
+    "question_scan": "gupta1_scans/0_37_question.png",
+    "solution_scan": "gupta1_scans/0_37_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "38",
+    "question_text": "For a Broad Gauge route with M+7 sleeper density, number of sleepers per rail length is",
+    "options": {
+      "a": "18",
+      "b": "19",
+      "c": "20",
+      "d": "21"
+    },
+    "correct_answer": "c",
+    "solution": "Sleeper density M + 7 gives 13 + 7 = 20 sleepers per 13 m rail.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 406,
+    "question_scan": "gupta1_scans/0_38_question.png",
+    "solution_scan": "gupta1_scans/0_38_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "39",
+    "question_text": "Standard size of wooden sleeper for Broad Gauge track is",
+    "options": {
+      "a": "275 x 25 x 13cm",
+      "b": "180 x 20 x 11.5 cm",
+      "c": "225 x 23 x 13 cm",
+      "d": "250 x 26 x 12 cm"
+    },
+    "correct_answer": "a",
+    "solution": "The listed broad gauge wooden sleeper measures 275 cm × 25 cm × 13 cm.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 406,
+    "question_scan": "gupta1_scans/0_39_question.png",
+    "solution_scan": "gupta1_scans/0_39_solution.png",
+    "diagram_bbox": [
+      263,
+      498,
+      471,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_39_p406_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788006/ocr_diagrams/gupta1/ccc19bf9ffc1ad0d68a03575be614851.png",
+    "diagram_page_index": 406
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "40",
+    "question_text": "Composite sleeper index is the index of",
+    "options": {
+      "a": "hardness and strength",
+      "b": "strength and toughness",
+      "c": "toughness and wear resistance",
+      "d": "wear resistance and hardness"
+    },
+    "correct_answer": "a",
+    "solution": "Composite sleeper index CSI = (S + 10H)/20, where S represents strength and H represents hardness, based on green and dry timber at 12% moisture content.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 406,
+    "question_scan": "gupta1_scans/0_40_question.png",
+    "solution_scan": "gupta1_scans/0_40_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "41",
+    "question_text": "Minimum composite sleeper index prescribed on Indian Railways for a track sleeper is",
+    "options": {
+      "a": "552",
+      "b": "783",
+      "c": "1352",
+      "d": "1455"
+    },
+    "correct_answer": "b",
+    "solution": "The table gives a minimum composite sleeper index of 783 for track sleepers, 1352 for crossing sleepers and 1455 for bridge sleepers.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 407,
+    "question_scan": "gupta1_scans/0_41_question.png",
+    "solution_scan": "gupta1_scans/0_41_solution.png",
+    "diagram_bbox": [
+      175,
+      38,
+      354,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_41_p407_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788006/ocr_diagrams/gupta1/32f2aeab9c5016bf0b9de5bfc0ccf2f1.png",
+    "diagram_page_index": 407
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "42",
+    "question_text": "Dog spikes are used for fixing rails to which type of sleeper?",
+    "options": {
+      "a": "wooden sleepers",
+      "b": "CST-9 sleepers",
+      "c": "steel trough sleepers",
+      "d": "concrete sleepers"
+    },
+    "correct_answer": "a",
+    "solution": "Dog spikes secure rails to wooden sleepers.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 407,
+    "question_scan": "gupta1_scans/0_42_question.png",
+    "solution_scan": "gupta1_scans/0_42_solution.png",
+    "diagram_bbox": [
+      507,
+      38,
+      676,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_42_p407_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788007/ocr_diagrams/gupta1/e0f3daba0e6200d0acea23ec50adf29c.png",
+    "diagram_page_index": 407
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "43",
+    "question_text": "Number of dog spikes normally used per rail seat on curved track is",
+    "options": {
+      "a": "one on either side",
+      "b": "two outside and one inside",
+      "c": "one outside and two inside",
+      "d": "two outside and two inside"
+    },
+    "correct_answer": "b",
+    "solution": "The number of dog spikes normally used is as follows: Locatiom Number of dog spikes On straight 2 (1 on either side and track duly staggered) On curved 3 (2 outside and 1 track inside) Joint sleepers, 4 (2 outside and 2 bridges inside)",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 407,
+    "question_scan": "gupta1_scans/0_43_question.png",
+    "solution_scan": "gupta1_scans/0_43_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_43_p407_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788007/ocr_diagrams/gupta1/86f7394cca3d1830d9208a236ed24463.png",
+    "diagram_page_index": 407
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "44",
+    "question_text": "The type of bearing plate used in all joints and on curves to give better bearing area to the rails is",
+    "options": {
+      "a": "flat mild steel bearing plate",
+      "b": "mild steel canted bearing plate",
+      "c": "cast iron anti-creep bearing plate",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "A mild steel canted bearing plate spreads the load at joints and on curves.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 407,
+    "question_scan": "gupta1_scans/0_44_question.png",
+    "solution_scan": "gupta1_scans/0_44_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_44_p407_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788007/ocr_diagrams/gupta1/b85ce9d0b31a8ab3e42d75f1da9ad2e2.png",
+    "diagram_page_index": 407
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "45",
+    "question_text": "Flat mild steel bearing plates are used",
+    "options": {
+      "a": "for points and crossings in the lead portion",
+      "b": "with wooden sleepers at locations where creep is likely to be developed",
+      "c": "on all joints and curves",
+      "d": "on all the above"
+    },
+    "correct_answer": "a",
+    "solution": "Flat MS bearing plates are used sat* points and crossings in the lead portiomofr turnout. No cant is provided in these plates.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 408,
+    "question_scan": "gupta1_scans/0_45_question.png",
+    "solution_scan": "gupta1_scans/0_45_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "46",
+    "question_text": "The nominal size of ballast used for points and crossings is",
+    "options": {
+      "a": "25 mm",
+      "b": "40 mm",
+      "c": "50 rnrn",
+      "d": "10mm"
+    },
+    "correct_answer": "a",
+    "solution": "For point and crossing, maximum size of ballast is 25mm. For wooden sleeper, maximum size of ballast = 50mm.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 408,
+    "question_scan": "gupta1_scans/0_46_question.png",
+    "solution_scan": "gupta1_scans/0_46_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "47",
+    "question_text": "At points and crossings, the total number of sleepers for 1 in 12 turnouts in Broad Gauge is",
+    "options": {
+      "a": "51",
+      "b": "62",
+      "c": "70",
+      "d": "78"
+    },
+    "correct_answer": "c",
+    "solution": "At points and crossings, the total number of sleepers for 1 in 12 turnouts in Broad Gauge is 70.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 408,
+    "question_scan": "gupta1_scans/0_47_question.png",
+    "solution_scan": "gupta1_scans/0_47_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "48",
+    "question_text": "Width of ballast section for Broad Gauge is",
+    "options": {
+      "a": "1.83 m",
+      "b": "2.25 m",
+      "c": "3.35 m",
+      "d": "4.30 m"
+    },
+    "correct_answer": "c",
+    "solution": "The listed ballast widths are 3.35 m for broad gauge, 2.25 m for metre gauge and 1.83 m for narrow gauge.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 408,
+    "question_scan": "gupta1_scans/0_48_question.png",
+    "solution_scan": "gupta1_scans/0_48_solution.png",
+    "diagram_bbox": [
+      214,
+      498,
+      373,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_48_p408_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788007/ocr_diagrams/gupta1/f68d899d4aac5ed6106d635304171674.png",
+    "diagram_page_index": 408
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "49",
+    "question_text": "The type of spike used for fixing chairs of pull headed rails to wooden sleepers is",
+    "options": {
+      "a": "dog spike",
+      "b": "rail screw",
+      "c": "elastic spike",
+      "d": "round spike"
+    },
+    "correct_answer": "d",
+    "solution": "Round spike is used for fixing chairs of bull headed rails to wooden sleepers. • The round spike has a round section of a diameter of 18 mm. • These are also used for fixing assemblies of switches onto wooden sleepers. • Round spikes are obsolete now.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 408,
+    "question_scan": "gupta1_scans/0_49_question.png",
+    "solution_scan": "gupta1_scans/0_49_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "50",
+    "question_text": "The sleepers resting directly on girder are fastened to the top flange of girder by",
+    "options": {
+      "a": "hook bolts",
+      "b": "dog spikes",
+      "c": "fang bolts",
+      "d": "rail screws"
+    },
+    "correct_answer": "a",
+    "solution": "The sleeper resting directly on girder are fastened to the top flange of girder by hook bolt. Dog spikes: Dog spikes are used for fixing rails to wooden sleepers. Fang bolt: Fang bolt are employed under the switches for fastening slide chairs to the sleepers.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 408,
+    "question_scan": "gupta1_scans/0_50_question.png",
+    "solution_scan": "gupta1_scans/0_50_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_50_p409_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788007/ocr_diagrams/gupta1/71def1ea9bc1886bdd2596723f9684c3.png",
+    "diagram_page_index": 409
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "51",
+    "question_text": "Number of keys used in CST-9 sleeper is",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "4",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "The CST-9 sleeper is a standard sleeper and is being most extensively used On ndian Railways. The sleeper is a combination Of pot, plate, and box sleepers. It is called CST-9 i.e. Central Standard Trial-9 because it is the ninth of the series produced by the Central Standard Office. Two-way keys are universally used for fixing trough sleepers, pot sleepers, and CST-9 sleepers. Cotter Two way key Cotter Tie bar Keel Elevation A two-way taper is provided at both ends of a two way key and as such the key can be driven in either direction.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 409,
+    "question_scan": "gupta1_scans/0_51_question.png",
+    "solution_scan": "gupta1_scans/0_51_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_51_p409_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788007/ocr_diagrams/gupta1/7067b6be8a4ef7213fd091c5259e9889.png",
+    "diagram_page_index": 409
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "52",
+    "question_text": "Loose jaws of steel trough sleepers are made of",
+    "options": {
+      "a": "cast steel",
+      "b": "mild steel",
+      "c": "cast iron",
+      "d": "spring steel"
+    },
+    "correct_answer": "d",
+    "solution": "Loose jaws and keys are used for holding the rail and the steel trough sleeper together. These are made up of spring steel. Key Loose jaw inserted Loose jaw into holes inserted into holes S,TS sleeper Sleeper with losse jaws inserted into holes The older type of trough sleepers was easily cracked, damaged or deformed due to the provision of pressed-up lugs. These problems have been solved by introducing spring steel loose jaws, which have been standardized on Indian Railways.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 409,
+    "question_scan": "gupta1_scans/0_52_question.png",
+    "solution_scan": "gupta1_scans/0_52_solution.png",
+    "diagram_bbox": [
+      217,
+      498,
+      576,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_52_p409_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788007/ocr_diagrams/gupta1/f8e094c6a331996dff36183f2ca5d5ab.png",
+    "diagram_page_index": 409
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "53",
+    "question_text": "Number of cotters used in CST-9 sleepers is",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "4",
+      "d": "5"
+    },
+    "correct_answer": "c",
+    "solution": "Number of cotters used in CST-9 sleepers is 4.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 409,
+    "question_scan": "gupta1_scans/0_53_question.png",
+    "solution_scan": "gupta1_scans/0_53_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "54",
+    "question_text": "Pandrol clips cannot be used with",
+    "options": {
+      "a": "wooden sleepers",
+      "b": "concrete sleepers",
+      "c": "CST-9 sleepers",
+      "d": "steel trough sleepers"
+    },
+    "correct_answer": "c",
+    "solution": "The Pandrol (also known as an elastic rail clip or PR 401 clip) is a standard type of elastic fastening used on Indian Railways. It is a 'fit and forget' type of fastening that requires very little attention towards its maintenance. Pandrol clips cannot be used with CST-9 sleepers",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 409,
+    "question_scan": "gupta1_scans/0_54_question.png",
+    "solution_scan": "gupta1_scans/0_54_solution.png",
+    "diagram_bbox": [
+      36,
+      38,
+      419,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_54_p410_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788008/ocr_diagrams/gupta1/b2feea3e5d511daf6a3cd197dcda6e66.png",
+    "diagram_page_index": 410
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "55",
+    "question_text": "The desirable rate of change of cant deficiency in case of Metre Gauge is",
+    "options": {
+      "a": "20 mm/sec",
+      "b": "35 mm/sec.",
+      "c": "55 mm/sec",
+      "d": "65 mm/sec"
+    },
+    "correct_answer": "b",
+    "solution": "The table gives a desirable rate of change of cant deficiency of 35 mm/s for metre gauge.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 410,
+    "question_scan": "gupta1_scans/0_55_question.png",
+    "solution_scan": "gupta1_scans/0_55_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_55_p410_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788008/ocr_diagrams/gupta1/485fa27623df68de7a2e370b4961e4c1.png",
+    "diagram_page_index": 410
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "56",
+    "question_text": "The limiting value of cant excess for Broad Gauge is",
+    "options": {
+      "a": "55mm",
+      "b": "65mm",
+      "c": "75mm",
+      "d": "100mm"
+    },
+    "correct_answer": "c",
+    "solution": "Cant excess occurs below equilibrium speed. The broad gauge limit in the table is 75 mm.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 410,
+    "question_scan": "gupta1_scans/0_56_question.png",
+    "solution_scan": "gupta1_scans/0_56_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "57",
+    "question_text": "The limiting value of cant gradient for all gauges is",
+    "options": {
+      "a": "1 in 360",
+      "b": "1 in 720",
+      "c": "1 in 1000",
+      "d": "1 in 1200"
+    },
+    "correct_answer": "b",
+    "solution": "The cant gradient should not excccd 1 in 360 on BG and 1 in 720 on MG and NG. Therefore, for all gauges it should not exceed minimum of 1 in 360 and 1 in 720 i.e. 1 in 720.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 410,
+    "question_scan": "gupta1_scans/0_57_question.png",
+    "solution_scan": "gupta1_scans/0_57_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "58",
+    "question_text": "If G denotes the track gauge, what is the normal limiting value of cant?",
+    "options": {
+      "a": "G/8",
+      "b": "G/10",
+      "c": "G/12",
+      "d": "G/15"
+    },
+    "correct_answer": "b",
+    "solution": "The normal limiting cant is one tenth of the gauge.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 410,
+    "question_scan": "gupta1_scans/0_58_question.png",
+    "solution_scan": "gupta1_scans/0_58_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_58_p411_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788009/ocr_diagrams/gupta1/6d74cc2ae0e43854e636fe28c71b2658.png",
+    "diagram_page_index": 411
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "59",
+    "question_text": "Vertical curves are provided where algebraic difference between grades is equal to",
+    "options": {
+      "a": "less than 2 mm/m",
+      "b": "more than 2 mm/m",
+      "c": "less than 4 mm/m",
+      "d": "more than 4mm/m"
+    },
+    "correct_answer": "d",
+    "solution": "Vertical curves are provided where algebraic difference between grades is more than 4mm/m.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 411,
+    "question_scan": "gupta1_scans/0_59_question.png",
+    "solution_scan": "gupta1_scans/0_59_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "60",
+    "question_text": "The limiting value of cant deficiency for Metre Gauge routes is",
+    "options": {
+      "a": "40 mm",
+      "b": "50mm",
+      "c": "75mm",
+      "d": "100mm"
+    },
+    "correct_answer": "b",
+    "solution": "Cant deficiency is the equilibrium cant minus the actual cant. The table lists 50 mm for metre gauge.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 411,
+    "question_scan": "gupta1_scans/0_60_question.png",
+    "solution_scan": "gupta1_scans/0_60_solution.png",
+    "diagram_bbox": [
+      519,
+      38,
+      689,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_60_p411_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788008/ocr_diagrams/gupta1/35c8492d210123b539e1cf30b1d59a66.png",
+    "diagram_page_index": 411
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "61",
+    "question_text": "The steepest gradient permissible on a 2.5° curve for a broad gauge line having a ruling gradient of 1 in 200 is",
+    "options": {
+      "a": "1 in 250",
+      "b": "1 in 222",
+      "c": "1 in 235",
+      "d": "1 in 275"
+    },
+    "correct_answer": "a",
+    "solution": "Ruling gradient = 100/200 = 0.5%. Compensation = 0.04% × 2.5 = 0.1%. Compensated gradient = 0.4% = 1 in 250.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 411,
+    "question_scan": "gupta1_scans/0_61_question.png",
+    "solution_scan": "gupta1_scans/0_61_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "62",
+    "question_text": "Normally maximum cant permissible in Metre Gauge is",
+    "options": {
+      "a": "75 mm",
+      "b": "90 mm",
+      "c": "140 mm",
+      "d": "165 mm"
+    },
+    "correct_answer": "b",
+    "solution": "The normal maximum cant in the metre gauge row is 90 mm.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 411,
+    "question_scan": "gupta1_scans/0_62_question.png",
+    "solution_scan": "gupta1_scans/0_62_solution.png",
+    "diagram_bbox": [
+      219,
+      498,
+      417,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_62_p411_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788010/ocr_diagrams/gupta1/dc43c60a215c3e08a33567980f1792b4.png",
+    "diagram_page_index": 411
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "63",
+    "question_text": "Cant deficiency occurs when a vehicle travels around a curve at",
+    "options": {
+      "a": "equilibrium speed",
+      "b": "speeds higher than equilibrium speed",
+      "c": "speeds lower than equilibrium speed",
+      "d": "booked speed"
+    },
+    "correct_answer": "b",
+    "solution": "Cant deficiency: Cant deficiency is the difference between the equilibrium cant on a curve and the actual cant. It occurs when a vehicle travels around a curve at speeds higher than equilibrium speed. Whereas Cant excess occurs when a vehicle travels around a curve at a speed lower than the equilibrium speed.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 411,
+    "question_scan": "gupta1_scans/0_63_question.png",
+    "solution_scan": "gupta1_scans/0_63_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "64",
+    "question_text": "The compensation for curvature on a gradient for metre gauge is given by (R is the radius in metres)",
+    "options": {
+      "a": "70/R",
+      "b": "52.5/R",
+      "c": "35/R",
+      "d": "105/R"
+    },
+    "correct_answer": "b",
+    "solution": "For a curve of degree D and radius R in metres, use the smaller percentage in each pair. BG: min(0.04D, 70/R). MG: min(0.03D, 52.5/R). NG: min(0.02D, 35/R).",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 411,
+    "question_scan": "gupta1_scans/0_64_question.png",
+    "solution_scan": "gupta1_scans/0_64_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "65",
+    "question_text": "The shape of transition curve used by Indian Railways is",
+    "options": {
+      "a": "cubic parabola",
+      "b": "spiral",
+      "c": "sine curve 3,",
+      "d": "lemniscate of Bernoulli"
+    },
+    "correct_answer": "a",
+    "solution": "A cubic parabola is used as a transition curve. Its equation is y = x³/(6RL), where L is transition length. Curvature and cant vary linearly along the transition.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 412,
+    "question_scan": "gupta1_scans/0_65_question.png",
+    "solution_scan": "gupta1_scans/0_65_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "66",
+    "question_text": "If R is the radius of the curve, the versine on a chord of length C is given by",
+    "options": {
+      "a": "C²/(4R)",
+      "b": "C/(8R)",
+      "c": "C²/(8R)",
+      "d": "C/(4R)"
+    },
+    "correct_answer": "c",
+    "solution": "V(2R − V) = (C/2)². Neglecting V² for small V gives 2RV ≈ C²/4, hence V ≈ C²/(8R).",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 412,
+    "question_scan": "gupta1_scans/0_66_question.png",
+    "solution_scan": "gupta1_scans/0_66_solution.png",
+    "diagram_bbox": [
+      40,
+      498,
+      553,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_66_p412_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788008/ocr_diagrams/gupta1/0850788721af77bc46d978a902025f74.png",
+    "diagram_page_index": 412
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "67",
+    "question_text": "A Broad Gauge branch line takes off as a contrary flexure from a main line if the super-elevation required for branch line is 10 mm and cant deficiency is 75 mm, the super- elevation to be actually provided on the branch line will be",
+    "options": {
+      "a": "-10 mm",
+      "b": "64 mm",
+      "c": "85 mm",
+      "d": "-65 mm"
+    },
+    "correct_answer": "d",
+    "solution": "Provided cant = required cant − cant deficiency = 10 − 75 = −65 mm.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 412,
+    "question_scan": "gupta1_scans/0_67_question.png",
+    "solution_scan": "gupta1_scans/0_67_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "68",
+    "question_text": "The degree of a railway curve of radius R metres is approximately",
+    "options": {
+      "a": "1600/R",
+      "b": "1700/R",
+      "c": "1750/R",
+      "d": "1850/R"
+    },
+    "correct_answer": "c",
+    "solution": "For a 30.5 m chord, degree of curve D ≈ 1750/R, with R in metres.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 412,
+    "question_scan": "gupta1_scans/0_68_question.png",
+    "solution_scan": "gupta1_scans/0_68_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "69",
+    "question_text": "The equilibrium super-elevation to be provided on a curve of radius R metres and speed of vehicle V kmph is given by (G is gauge)",
+    "options": {
+      "a": "GV²/(127R)",
+      "b": "GV²/(160R)",
+      "c": "GV²/(147R)",
+      "d": "GV²/(217R)"
+    },
+    "correct_answer": "a",
+    "solution": "Equilibrium cant e = GV²/(127R), with G and e in the same units, V in km/h and R in metres.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 413,
+    "question_scan": "gupta1_scans/0_69_question.png",
+    "solution_scan": "gupta1_scans/0_69_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_69_p413_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788008/ocr_diagrams/gupta1/53b34b5a0833fd327da4276ab541e362.png",
+    "diagram_page_index": 413,
+    "source_note": "Printed option (a) omits R in the denominator. Restored R using the printed solution. The key remains (a)."
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "70",
+    "question_text": "Switch angle is the angle between",
+    "options": {
+      "a": "the gauge face of the stock rail and tongue rail",
+      "b": "the outer face of the stock rail and tongue rail",
+      "c": "the gauge face of the stock rail and outer face of the tongue rail",
+      "d": "the outer face of the stock rail and the gauge face of the tongue rail"
+    },
+    "correct_answer": "a",
+    "solution": "The switch angle is measured between the gauge faces of the stock and tongue rails at the theoretical toe.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 413,
+    "question_scan": "gupta1_scans/0_70_question.png",
+    "solution_scan": "gupta1_scans/0_70_solution.png",
+    "diagram_bbox": [
+      311,
+      498,
+      546,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_70_p413_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788008/ocr_diagrams/gupta1/78174733362c2cfdfe7b15eda2398953.png",
+    "diagram_page_index": 413
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "71",
+    "question_text": "Switch angle depends on i) heel divergence ii) length of tongue rail iii) flangeway clearance iv) throw of switch The correct answer is",
+    "options": {
+      "a": "(i) and (ii)",
+      "b": "(ii) and (iii)",
+      "c": "(iii) and (iv)",
+      "d": "(i) and (iv)"
+    },
+    "correct_answer": "a",
+    "solution": "Switch angle θ = sin⁻¹(d/D), where d is heel divergence and D is the length of the tongue rail.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 413,
+    "question_scan": "gupta1_scans/0_71_question.png",
+    "solution_scan": "gupta1_scans/0_71_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_71_p414_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788009/ocr_diagrams/gupta1/d90c467b6174746e12a2bc33d19bbf2d.png",
+    "diagram_page_index": 414
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "72",
+    "question_text": "Maximum value of throw of switch for Broad Gauge track is",
+    "options": {
+      "a": "89 mm",
+      "b": "95 mm",
+      "c": "100 mm",
+      "d": "115mm"
+    },
+    "correct_answer": "d",
+    "solution": "For broad gauge the table lists a maximum throw of 115 mm and a minimum of 95 mm.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 414,
+    "question_scan": "gupta1_scans/0_72_question.png",
+    "solution_scan": "gupta1_scans/0_72_solution.png",
+    "diagram_bbox": [
+      347,
+      38,
+      572,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_72_p414_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788009/ocr_diagrams/gupta1/7194c4a91ed31c41a3e04188a18431ec.png",
+    "diagram_page_index": 414
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "73",
+    "question_text": "Stretcher bar is provided",
+    "options": {
+      "a": "to permit lateral movement of the tongue rail",
+      "b": "to maintain the two tongue rails at the exact distance",
+      "c": "to ensure exact gauge at the toe of the switch as well as the nose of crossing",
+      "d": "to prevent any vertical movement between the wing rail and nose of crossing"
+    },
+    "correct_answer": "b",
+    "solution": "A stretcher bar maintains the required spacing between the two tongue rails.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 414,
+    "question_scan": "gupta1_scans/0_73_question.png",
+    "solution_scan": "gupta1_scans/0_73_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_73_p414_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788009/ocr_diagrams/gupta1/3c7feea1a1098db4a04abdc239e9b833.png",
+    "diagram_page_index": 414
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "74",
+    "question_text": "Which of the following methods of designation of crossing is mostly used in India?",
+    "options": {
+      "a": "centre line method",
+      "b": "right angle method",
+      "c": "isosceles angle method",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "The right-angle method used in India gives N = cot α. The centre-line method uses N = ½cot(α/2) and the isosceles triangle method uses N = ½cosec(α/2).",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 414,
+    "question_scan": "gupta1_scans/0_74_question.png",
+    "solution_scan": "gupta1_scans/0_74_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_74_p414_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788009/ocr_diagrams/gupta1/7fc55a0a9b84a67b6a97435cd05974dc.png",
+    "diagram_page_index": 414
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "75",
+    "question_text": "If α is the crossing angle, the crossing number N according to the right-angle method is",
+    "options": {
+      "a": "½cot(α/2)",
+      "b": "cot(α/2)",
+      "c": "cot(α)",
+      "d": "½cosec(α/2)"
+    },
+    "correct_answer": "c",
+    "solution": "In the right-angle (Coles) method, N = cot α.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 415,
+    "question_scan": "gupta1_scans/0_75_question.png",
+    "solution_scan": "gupta1_scans/0_75_solution.png",
+    "diagram_bbox": [
+      600,
+      38,
+      807,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_75_p415_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788009/ocr_diagrams/gupta1/1c23c149da8542e8db2073866a57f0fa.png",
+    "diagram_page_index": 415
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "76",
+    "question_text": "Which of the following turnouts is most commonly used for goods train on Indian Railways?",
+    "options": {
+      "a": "1 in 8.5",
+      "b": "1 in 12",
+      "c": "1 in 16",
+      "d": "1 in 20"
+    },
+    "correct_answer": "a",
+    "solution": "The turnout given for goods trains is 1 in 8.5.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 415,
+    "question_scan": "gupta1_scans/0_76_question.png",
+    "solution_scan": "gupta1_scans/0_76_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "77",
+    "question_text": "Lead of crossing is the distance from the",
+    "options": {
+      "a": "heel of the switch to the toe of the switch",
+      "b": "heel of the switch to the theoretical nose of the crossing",
+      "c": "toe of the switch to the theoretical nose of crossing",
+      "d": "toe of the switch to the actual nose of crossing"
+    },
+    "correct_answer": "b",
+    "solution": "The crossing lead L runs from the heel of the switch to the theoretical nose of the crossing. L = curve lead (CL) − switch lead (SL).",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 415,
+    "question_scan": "gupta1_scans/0_77_question.png",
+    "solution_scan": "gupta1_scans/0_77_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_77_p415_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788009/ocr_diagrams/gupta1/9f046ffe9fec2130b71f711b977d8b82.png",
+    "diagram_page_index": 415
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "78",
+    "question_text": "Number of switches provided on a Gauntletted track is",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "d": "none of the above"
+    },
+    "correct_answer": "d",
+    "solution": "Gauntletted Track is a temporary diversion provided on a double-line track to allow one of the tracks to shift and pass through the other track. Both the tracks run together on the same sleepers. Track under repair TNC TNC It is useful connection when on j Of a bridge on a double-line sec jo eqyred to be blocked for rnajor repair or bullding. The speciality of this is that there are two crossings at the ends and no switches.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 416,
+    "question_scan": "gupta1_scans/0_78_question.png",
+    "solution_scan": "gupta1_scans/0_78_solution.png",
+    "diagram_bbox": [
+      259,
+      38,
+      642,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_78_p416_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788010/ocr_diagrams/gupta1/8ad791f6b4869450f6719b666ec76b6a.png",
+    "diagram_page_index": 416
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "79",
+    "question_text": "The correct relation between curve lead (CL), switch lead (SL) and lead of crossing (L) is given by",
+    "options": {
+      "a": "CL=L-SL",
+      "b": "L=CL-SL",
+      "c": "SL=L+CL",
+      "d": "L=(CL+SL)/2"
+    },
+    "correct_answer": "b",
+    "solution": "Lead of crossing (L) = curve lead (CL) - switch lead (SL)",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 416,
+    "question_scan": "gupta1_scans/0_79_question.png",
+    "solution_scan": "gupta1_scans/0_79_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "80",
+    "question_text": "In a scissors cross-over, the crossings provided are (i) 2 obtuse angle crossings (ii) 4 obtuse angle crossings (iii) 4 acute angle crossings (iv) 6 acute angle crossings The correct answer is",
+    "options": {
+      "a": "(i) and (iii)",
+      "b": "(i) and (iv)",
+      "c": "(ii) and (iii)",
+      "d": "(ii) and (iv)"
+    },
+    "correct_answer": "b",
+    "solution": "A scissors crossover combines two crossovers in limited space. It has two obtuse and six acute crossings.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 416,
+    "question_scan": "gupta1_scans/0_80_question.png",
+    "solution_scan": "gupta1_scans/0_80_solution.png",
+    "diagram_bbox": [
+      335,
+      498,
+      642,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_80_p416_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788010/ocr_diagrams/gupta1/6579bb5e1cdd240fff7a820002e74849.png",
+    "diagram_page_index": 416
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "81",
+    "question_text": "The distance through which the tongue rail moves laterally at the toe of the switch for movement of trains is called",
+    "options": {
+      "a": "flangeway clearance",
+      "b": "heel divergence",
+      "c": "throw of the switch",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "The lateral movement of the tongue rail at the toe is called the throw of the switch.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 416,
+    "question_scan": "gupta1_scans/0_81_question.png",
+    "solution_scan": "gupta1_scans/0_81_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_81_p417_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788010/ocr_diagrams/gupta1/ddf0779e21f0d05a99a9314d555628d5.png",
+    "diagram_page_index": 417
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "82",
+    "question_text": "Flangeway clearance is the distance",
+    "options": {
+      "a": "between the adjoining faces of the running rail and the check rail near the crossing",
+      "b": "between the gauge faces of the stock rail and the tongue rail",
+      "c": "through which the tongue rail moves laterally at the toe of the switch",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "Flangeway clearance is measured between the adjacent faces of the running rail and the check or wing rail.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 417,
+    "question_scan": "gupta1_scans/0_82_question.png",
+    "solution_scan": "gupta1_scans/0_82_solution.png",
+    "diagram_bbox": [
+      377,
+      38,
+      589,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_82_p417_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788010/ocr_diagrams/gupta1/abd70a46ac7a85a4a6f4906ee6a60b9c.png",
+    "diagram_page_index": 417
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "83",
+    "question_text": "Heel divergence is",
+    "options": {
+      "a": "always less than flangeway clearance",
+      "b": "equal to flangeway clearance",
+      "c": "always greater than flangeway clearance",
+      "d": "sometimes greater than flangeway clearance"
+    },
+    "correct_answer": "c",
+    "solution": "Heel divergence is equal to flangeway clearance plus tolerance for wear plus the width of head of rail. Therefore, Heel divergence is always greater than flangeway clearance.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 417,
+    "question_scan": "gupta1_scans/0_83_question.png",
+    "solution_scan": "gupta1_scans/0_83_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "84",
+    "question_text": "Which of the following mechanical devices is used to ensure that route cannot be changed while the train is on the point even after putting back the signal?",
+    "options": {
+      "a": "detectors",
+      "b": "point lock",
+      "c": "lock bar",
+      "d": "stretcher bar"
+    },
+    "correct_answer": "c",
+    "solution": "A lock bar prevents movement of the points while a train is passing over them.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 417,
+    "question_scan": "gupta1_scans/0_84_question.png",
+    "solution_scan": "gupta1_scans/0_84_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "85",
+    "question_text": "The treadle bar is provided",
+    "options": {
+      "a": "in the middle of the track a little in front of the toes of the tongue rail",
+      "b": "near and parallel to inner side of one of the rails",
+      "c": "at right angle to the rail",
+      "d": "near and parallel to inner side of both the rails"
+    },
+    "correct_answer": "b",
+    "solution": "Treadle is a basic electro-mechanical device used for monitoring the passage of a train. A treadle unit is fastened with the rails. The passage of the train deflects the point of contact, which is transmitted to the cabin thereby confirming the passage of the train. The treadle bar is provided near and parallel to inner side of one of the rails.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 417,
+    "question_scan": "gupta1_scans/0_85_question.png",
+    "solution_scan": "gupta1_scans/0_85_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "86",
+    "question_text": "The object of providing a point lock is",
+    "options": {
+      "a": "to ensure that each switch is correctly set",
+      "b": "to ensure that the point may not be operated while the train is on it",
+      "c": "to detect any obstruction between and tongue rail",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "A point lock is provided to ensure that each point/switch is set correctly. It is provided between two tongue rails and near the toe of the switch assembly. The point lock consists of a plunger. The plunger is worked by means of a plunger rod, which is connected to the signal cabin through a lock bar.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 418,
+    "question_scan": "gupta1_scans/0_86_question.png",
+    "solution_scan": "gupta1_scans/0_86_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "87",
+    "question_text": "Which of the following devices is used to transfer the wagons or locomotives to and from parallel tracks without any necessity of shunting ?",
+    "options": {
+      "a": "triangle",
+      "b": "turntable",
+      "c": "traverser",
+      "d": "scotchBblqck"
+    },
+    "correct_answer": "c",
+    "solution": "A traverser moves a vehicle sideways to a parallel track without shunting.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 418,
+    "question_scan": "gupta1_scans/0_87_question.png",
+    "solution_scan": "gupta1_scans/0_87_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_87_p418_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788010/ocr_diagrams/gupta1/72de753beb463e2f809ce17bc1e4ea51.png",
+    "diagram_page_index": 418
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "88",
+    "question_text": "A triangle is used for",
+    "options": {
+      "a": "changing the direction of engine",
+      "b": "transferring wagons to and from parallel tracks without shunting",
+      "c": "separating all the sidings and shunting lines from main lines",
+      "d": "preventing the vehicles from running off the track"
+    },
+    "correct_answer": "a",
+    "solution": "Triangle is used for changing direction of engine. triangle is mostly provided in terminal yards for changing the direction of engine.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 418,
+    "question_scan": "gupta1_scans/0_88_question.png",
+    "solution_scan": "gupta1_scans/0_88_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "89",
+    "question_text": "The height of the centre of arm of a semaphore signal above the ground is",
+    "options": {
+      "a": "5.5m",
+      "b": "6.5 m",
+      "c": "7.5 m",
+      "d": "8.5m"
+    },
+    "correct_answer": "c",
+    "solution": "The stop signals normally used on railways are semaphore signals, coloured light signals, and other signals. The height of the centre of arm of a semaphore signal above the ground is 7.5 m A semaphore signal consists of a movable arm pivoted on a vertical post through a horizontal pin as shown: Red glass Green glass Spindle Do.vn rod 7.5M Counter weight Lever Pulley Wire from Signal post cabin Semaphore signal",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 418,
+    "question_scan": "gupta1_scans/0_89_question.png",
+    "solution_scan": "gupta1_scans/0_89_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_89_p418_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788011/ocr_diagrams/gupta1/1bb58fede76aeeb0f3db0fd48a42afcd.png",
+    "diagram_page_index": 418
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "90",
+    "question_text": "The reception signal is (i) outer signal (ii) home signal (iii) starter (iv) advanced starter The correct answer is",
+    "options": {
+      "a": "(i) and (ii)",
+      "b": "(ii) and (iii)",
+      "c": "(iii) and (iv)",
+      "d": "(i) and (iv)"
+    },
+    "correct_answer": "a",
+    "solution": "Outer signal controls the reception of trains, it comes under the category of reception signals. The home signal also comes in the category of reception signals.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 419,
+    "question_scan": "gupta1_scans/0_90_question.png",
+    "solution_scan": "gupta1_scans/0_90_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "91",
+    "question_text": "Yellow light hand signal indicates",
+    "options": {
+      "a": "stop",
+      "b": "Proceed",
+      "c": "proceed cautiously",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Yellow light hand signal indicates proceed cautiously.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 419,
+    "question_scan": "gupta1_scans/0_91_question.png",
+    "solution_scan": "gupta1_scans/0_91_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "92",
+    "question_text": "When semaphore and warner are installed on the same post, then the stop indication is given when",
+    "options": {
+      "a": "both arms are horizontal",
+      "b": "semaphore arm lowered but warner arm horizontal",
+      "c": "both semaphore and warner arms lowered",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "With both arms horizontal, the signal indicates stop.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 419,
+    "question_scan": "gupta1_scans/0_92_question.png",
+    "solution_scan": "gupta1_scans/0_92_solution.png",
+    "diagram_bbox": [
+      265,
+      498,
+      498,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_92_p419_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788011/ocr_diagrams/gupta1/967c7c5f493c20a8f15f3d8b773f3c37.png",
+    "diagram_page_index": 419
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "93",
+    "question_text": "In a shunting signal if the red band is inclined at 45° it indicates",
+    "options": {
+      "a": "stop",
+      "b": "proceed",
+      "c": "proceed cautiously",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "A red band at 45° in the shunting signal indicates proceed.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 419,
+    "question_scan": "gupta1_scans/0_93_question.png",
+    "solution_scan": "gupta1_scans/0_93_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_93_p419_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788011/ocr_diagrams/gupta1/ccda10e477c424b1c3a7c004319a2900.png",
+    "diagram_page_index": 419
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "94",
+    "question_text": "Match List I with List II. List I ? A. Wire claw, B. Jim crow, C. Beater, D. Mallet. List II ? 1. To clean the ballast, 2. To pack the ballast under the sleeper, 3. To bend the rails, 4. To sound the sleeper for packing.",
+    "options": {
+      "a": "1,3,2,4",
+      "b": "1,4,3,2",
+      "c": "2,1,3,4",
+      "d": "2,3,1,4"
+    },
+    "correct_answer": "a",
+    "solution": "Wire claw or ballas€rake draw or pull out ballast whil screening, packing etc. Jim Crow is used to bend or break the rails Beater is used to pack ballast under the sleeper. Malley or wooden hammer is used to check packing of the sleepers.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 420,
+    "question_scan": "gupta1_scans/0_94_question.png",
+    "solution_scan": "gupta1_scans/0_94_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_94_p420_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788013/ocr_diagrams/gupta1/1dad9e8156e87554247d9672a18212b5.png",
+    "diagram_page_index": 420
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "95",
+    "question_text": "For the purpose of track maintenance, the number of turn out equivalent to one track km are",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "5",
+      "d": "10"
+    },
+    "correct_answer": "d",
+    "solution": "For the purpose of track maintenance, 10 turnouts are equivalent to one track km.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 420,
+    "question_scan": "gupta1_scans/0_95_question.png",
+    "solution_scan": "gupta1_scans/0_95_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "96",
+    "question_text": "A train is hauled by 4-8-2 locomotive. The number of driving wheels in this locomotive is",
+    "options": {
+      "a": "4",
+      "b": "8",
+      "c": "12",
+      "d": "14"
+    },
+    "correct_answer": "b",
+    "solution": "A locomotive with a nomenclature of 4-8-2 indicates four idle wheels in the front, eight driving wheels, and two idle wheels after the driving wheels. It may be noted here that the middle digit indicating the driving or coupled wheels is the most important of all. The hauling capacity of the locomotive is decided by the number of driving wheels.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 420,
+    "question_scan": "gupta1_scans/0_96_question.png",
+    "solution_scan": "gupta1_scans/0_96_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "97",
+    "question_text": "To ensure exact gauge, the gauge tie plates are provided at",
+    "options": {
+      "a": "toe of the switch",
+      "b": "nose of crossing",
+      "c": "both (a) and (b)",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Gauge tie plates are provided over the sleepers directly under the toe of the switches, and under the nose of the crossing to ensure proper gauge at these locations.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 421,
+    "question_scan": "gupta1_scans/0_97_question.png",
+    "solution_scan": "gupta1_scans/0_97_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "98",
+    "question_text": "Consider the following statements. (i) Slide chairs are provided under tongue rails to allow lateral movement. (ii) Stretcher bars are provided to maintain the two tongue rails at correct distance. (iii) Grade off chairs are provided behind the heel of the switches to give a ramp to tongue rail, Of the above statements.",
+    "options": {
+      "a": "(i) and (ii) are correct",
+      "b": "(ii) and (iii) are correct",
+      "c": "(i) and (iii) are correct",
+      "d": "(i), (ii) and (iii) are correct"
+    },
+    "correct_answer": "d",
+    "solution": "Slide chairs are provided under tongue rails to allow them to move laterally. These are different for ordinary switches and overriding switches. Stretcher bars are provided to maintain the two tongue rails at an exact distance. Grade off chairs These are special chairs provided behind the heel of the switches to give a suitable ramp to the tongue rail, which is raised by 6 mm at the heel.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 421,
+    "question_scan": "gupta1_scans/0_98_question.png",
+    "solution_scan": "gupta1_scans/0_98_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "99",
+    "question_text": "On a single rail track, goods trains loaded with heavy iron material run starting from A to B and then empty wagons run from B to A. The amount of creep in the rails.",
+    "options": {
+      "a": "will be more in the direction of B to",
+      "b": "will be more in the direction of A to",
+      "c": "will be maximum at the middle of A and B",
+      "d": "cannot be determined from the given data."
+    },
+    "correct_answer": "b",
+    "solution": "Creep will be more in the direction of heavy traffic. So, running from A to B with heavy loads will lead to more creep in the direction of A to B",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 421,
+    "question_scan": "gupta1_scans/0_99_question.png",
+    "solution_scan": "gupta1_scans/0_99_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "100",
+    "question_text": "For one kilometre of double-rail broad gauge track using 13 m rails, which quantities of rails, fish plates and fish bolts are required respectively, ignoring end effects?",
+    "options": {
+      "a": "154, 308, 308",
+      "b": "154, 308, 616",
+      "c": "77, 154, 308",
+      "d": "168, 336, 672"
+    },
+    "correct_answer": "b",
+    "solution": "Rails = 2 × 1000/13 ≈ 154. Each rail joint uses two fish plates and four bolts. The approximate counts are 308 plates and 616 bolts.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 421,
+    "question_scan": "gupta1_scans/0_100_question.png",
+    "solution_scan": "gupta1_scans/0_100_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_100_p421_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788011/ocr_diagrams/gupta1/8a6d8f11124148803160e51f832dd071.png",
+    "diagram_page_index": 421,
+    "editor_note": "The unverified bearing-plate column was removed. Its calculation would require the sleeper spacing.",
+    "source_note": "The printed bearing plate count cannot be verified without a sleeper count."
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "101",
+    "question_text": "Fig. represents",
+    "options": {
+      "a": "goods yard",
+      "b": "gravitational yard",
+      "c": "hump yard",
+      "d": "loco yard"
+    },
+    "correct_answer": "c",
+    "solution": "Hump yard: In this vera, an artificial hump is created hy means of proper earthwork. The wagons are pushed up to the summit of the hump with the help of an engine from where they slide down and reach the sidings under the effect of gravity. A hump yard, therefore, can be said to be a gravitation yard as shunting is done under the effect of gravity. Gravitation yard: The tracks are so laid that the wagons move to the siding assigned for the purpose of sorting by the action of gravity. Goods yard: A goods yard provides facilities for the reception, stabling, loading, unloading, and dispatch of goods wagons. Locomotive yard: This is the yard which keeps the locomotive. Facilities for watering, fuelling, repairing, examining locomotives, etq., are provided in this yard.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 422,
+    "question_scan": "gupta1_scans/0_101_question.png",
+    "solution_scan": "gupta1_scans/0_101_solution.png",
+    "diagram_bbox": [
+      303,
+      38,
+      583,
+      494
+    ],
+    "local_diagram_path": "railway_engineering_images/q_101_p422_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788012/ocr_diagrams/gupta1/0d416f5f90d4754283f7455ea32fd2a6.png",
+    "diagram_page_index": 422
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "102",
+    "question_text": "Which of the following statements regarding ballast materials are correct? 1. Brick ballast has poor drainage characteristics. 2. Coal ash is not used as ballast with stee -cast iron sleepers. Gra ballast gives better pyformance on soft formation. 4. and ballast causes excessive wear on top of rail. Select the correct answer using the codes given below. Codes :",
+    "options": {
+      "a": "1 and 2",
+      "b": "1 and 4",
+      "c": "1 and 3",
+      "d": "2, 3 and 4"
+    },
+    "correct_answer": "d",
+    "solution": "Sand ballast: • Sand ballast is used primarily for cast iron (Cl) pots. It is also used with wooden • Coarse sand is preferred in comparison to fine sand. It has good drainage properties but has the drawback of blowing off because of being light. • Causes excessive wear • Poor retentivity Moorum ballast • The decomposition of laterite results in the formation of moorum. • It is red, and sometimes yellow, in colour. The moorum ballast is n • normally used as the initial ballast in new constructions. • As it prevents water from percolating into the formation, it is also used as a blanketing material for black cotton soil. Coal ash or cinder • This type of ballast is normally used in yards and sidings or as the initial ballast in new constructions since it is very cheap and easily available. • It is harmful for steel sleepers and fittings because of its corrosive action. So, it should not be used with these sleepers. Broken stone ballast • This type of ballast is used the most on Indian Railways. • The quality of stone should be such that neither is it porous nor does it flake off due to the vagaries of weather. • A good stone ballast is generally procured from hard stones such as granite, quartzite, and hard trap. • Good quality hard stone is normally used for high-speed tracks. This type of ballast works out to be economical in the long run.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 422,
+    "question_scan": "gupta1_scans/0_102_question.png",
+    "solution_scan": "gupta1_scans/0_102_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "103",
+    "question_text": "Which one of the following relates to the percussion theory for explaining the causes of creep?",
+    "options": {
+      "a": "Pushing the rails forward and backward during starting and slowing",
+      "b": "Impact of wheels at the rail end ahead at joints",
+      "c": "Pushing the rail off the track due to the thrust on driving wheels",
+      "d": "Formation of vertical reverse curves behind and ahead of wheels"
+    },
+    "correct_answer": "b",
+    "solution": "The percussion theory attributes creep to wheel impacts on the receiving rail at each joint.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 423,
+    "question_scan": "gupta1_scans/0_103_question.png",
+    "solution_scan": "gupta1_scans/0_103_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_103_p423_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788012/ocr_diagrams/gupta1/8623a0b8c6a58ac6e5dc938bb9f25a22.png",
+    "diagram_page_index": 423
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "104",
+    "question_text": "Metal sleepers are superior to wooden sleepers with respect to",
+    "options": {
+      "a": "cost",
+      "b": "life",
+      "c": "track circuiting",
+      "d": "fastening"
+    },
+    "correct_answer": "b",
+    "solution": "The comparison in this question favours metal sleepers for their longer service life.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 424,
+    "question_scan": "gupta1_scans/0_104_question.png",
+    "solution_scan": "gupta1_scans/0_104_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_104_p424_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788012/ocr_diagrams/gupta1/53bab8152d046aba09d83b5cf05db19e.png",
+    "diagram_page_index": 424
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "105",
+    "question_text": "Which one of the following rail failures is caused by loose fish bolts at expansion joints?",
+    "options": {
+      "a": "crushed head",
+      "b": "angular break",
+      "c": "split head",
+      "d": "transverse fissures"
+    },
+    "correct_answer": "a",
+    "solution": "Loose fish bolts allow repeated impact at the joint, leading to a crushed rail head.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 424,
+    "question_scan": "gupta1_scans/0_105_question.png",
+    "solution_scan": "gupta1_scans/0_105_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_105_p425_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788012/ocr_diagrams/gupta1/f60f46625a674a72444fac1c903fcf97.png",
+    "diagram_page_index": 425
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "106",
+    "question_text": "An 8° branch curve diverges in the opposite direction from a 5° main curve in a broad gauge yard. What cant is provided on the branch if the main-line speed is 45 km/h, G = 1.676 m and permitted main-line cant deficiency is 7.6 cm? Use the radius convention R = 1720/D metres, where D is the curve degree.",
+    "options": {
+      "a": "0.168 cm",
+      "b": "-0.168 cm",
+      "c": "7.432 cm",
+      "d": "7.768 cm"
+    },
+    "correct_answer": "b",
+    "solution": "R = 1720/5 = 344 m. Equilibrium cant = 1676 × 45²/(127 × 344) ≈ 77.685 mm. The opposite cant is (76 − 77.685)/10 ≈ −0.1685 cm. The closest option is (b).",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 425,
+    "question_scan": "gupta1_scans/0_106_question.png",
+    "solution_scan": "gupta1_scans/0_106_solution.png",
+    "source_note": "The printed answer uses the alternative radius convention stated at the end of the solution."
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "107",
+    "question_text": "Consider the following statements: Automatic signalling system results in 1. greater risk 2. higher efficiency 3. avoidance of block instruments 4. higher operating cost Of these statements",
+    "options": {
+      "a": "1 and 2 are correct",
+      "b": "3 and 4 are correct",
+      "c": "1 and 4 are correct",
+      "d": "2 and 3 are correct"
+    },
+    "correct_answer": "d",
+    "solution": "Continuous automatic signalling system comprise of the following special features: higher efficiency Automatic train protection Automatic train supervision avoidance of block instruments • reduced risk lower operating cost Automatic train operation",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 425,
+    "question_scan": "gupta1_scans/0_107_question.png",
+    "solution_scan": "gupta1_scans/0_107_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "108",
+    "question_text": "Wear of rails is maximum in",
+    "options": {
+      "a": "tangent track",
+      "b": "sharp curve",
+      "c": "tunnels",
+      "d": "coastal area"
+    },
+    "correct_answer": "b",
+    "solution": "Wear is more prominent at some special locations of the track such as: • on sharp curves, due to centrifugal forces • on approaches to railway stations, possibly due to acceleration and deceleration • on steep gradients, due to the extra force applied by the engine • in tunnels and coastal areas, due to humidity and weather effects",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 426,
+    "question_scan": "gupta1_scans/0_108_question.png",
+    "solution_scan": "gupta1_scans/0_108_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "109",
+    "question_text": "The 'axle load' including weight of wheels and axle (provided the rail has not lost more than 5% of its original section) for a 44.5 kg/m rail section for board gauge should be",
+    "options": {
+      "a": "17.5 tonnes",
+      "b": "19 tonnes",
+      "c": "23 tonnes",
+      "d": "28.5 tonnes"
+    },
+    "correct_answer": "c",
+    "solution": "Using the given 1:510 ratio, axle load = 510 × 44.5 = 22,695 kg ≈ 23 tonnes.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 426,
+    "question_scan": "gupta1_scans/0_109_question.png",
+    "solution_scan": "gupta1_scans/0_109_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "110",
+    "question_text": "Which one of the following figures represents a \"Warner signal' in railways?",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "b",
+    "solution": "Warner signal is similar to a stop signal except that the movable arm is given the shape of fish tail by providing a V-shaped notch at the free end; the white strip is also V- shaped. Black 'V-Notcb Yellow Spectacle",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 426,
+    "question_scan": "gupta1_scans/0_110_question.png",
+    "solution_scan": "gupta1_scans/0_110_solution.png",
+    "diagram_bbox": [
+      516,
+      498,
+      763,
+      954
+    ],
+    "local_diagram_path": "railway_engineering_images/q_110_p426_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788012/ocr_diagrams/gupta1/86c6a199604871c0280618315c943b32.png",
+    "diagram_page_index": 426
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "111",
+    "question_text": "The grade compensation on a 4° curve on a broad gauge railway track is",
+    "options": {
+      "a": "0.20%",
+      "b": "0.16%",
+      "c": "0.12%",
+      "d": "0.08%"
+    },
+    "correct_answer": "b",
+    "solution": "Broad gauge compensation = 0.04% × 4 = 0.16%.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 427,
+    "question_scan": "gupta1_scans/0_111_question.png",
+    "solution_scan": "gupta1_scans/0_111_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "112",
+    "question_text": "Which pairs are correctly matched? 1. Flangeway clearance — distance between adjoining faces of running and check rails. 2. Heel divergence — lateral movement of the tongue rail at the toe. 3. Throw of switch — distance between the stock and tongue rail gauge faces at the heel. 4. Switch angle — angle between the gauge faces of stock and tongue rails.",
+    "options": {
+      "a": "1 and 4",
+      "b": "2 and 4",
+      "c": "3 and 4",
+      "d": "1, 2, 3 and 4"
+    },
+    "correct_answer": "a",
+    "solution": "Flangeway clearance refers to the running and check rail faces. Throw is the lateral movement at the toe, while heel divergence is the gap at the heel. Statements 2 and 3 interchange these definitions.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 427,
+    "question_scan": "gupta1_scans/0_112_question.png",
+    "solution_scan": "gupta1_scans/0_112_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_112_p427_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788012/ocr_diagrams/gupta1/d43f85dbe5e0296933246d957d5e029c.png",
+    "diagram_page_index": 427
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "113",
+    "question_text": "Match List I and List II and select the correct answer using the codes given below the lists : List I A. Shovel B. Crow bars C. Rail tongs D. Claw bar List II 1. To lift rail 2. To remove dog spikes from sleepers 3. To correct track alignment 4. To handle ballast Codes: A B c",
+    "options": {
+      "a": "3 4 2 1",
+      "b": "4 3 2 1",
+      "c": "4 3 1 2",
+      "d": "3 4 1 2"
+    },
+    "correct_answer": "c",
+    "solution": "Shovels handle ballast, crowbars correct alignment, rail tongs lift rails and claw bars remove dog spikes. The matching order is 4, 3, 1, 2.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 427,
+    "question_scan": "gupta1_scans/0_113_question.png",
+    "solution_scan": "gupta1_scans/0_113_solution.png",
+    "local_diagram_path": "railway_engineering_images/q_113_p428_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788012/ocr_diagrams/gupta1/d504f754f56bc9a8b440025784f54a89.png",
+    "diagram_page_index": 428
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "114",
+    "question_text": "A train is hauled by 2-8-2 locomotive with 22.5 tonnes and on each driving axle. Assuming the coefficient of rail- wheel friction to be 0.25, what would be the hauling capacity of the locomotive?",
+    "options": {
+      "a": "15.0 tonnes",
+      "b": "22.5 tonnes",
+      "c": "45.0 tonnes",
+      "d": "90.0 tonnes"
+    },
+    "correct_answer": "b",
+    "solution": "A 2-8-2 locomotive has 8 driving wheels, or 4 pairs. Hauling capacity = 4 × 22.5 × 0.25 = 22.5 tonnes.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 428,
+    "question_scan": "gupta1_scans/0_114_question.png",
+    "solution_scan": "gupta1_scans/0_114_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "115",
+    "question_text": "A treadle bar is used for",
+    "options": {
+      "a": "interlocking points and signal",
+      "b": "setting points and crossings",
+      "c": "setting nnarshalling yard signals",
+      "d": "track maintenance"
+    },
+    "correct_answer": "a",
+    "solution": "A treadle bar is used for interlocking points and signal. The treadle bar is provided near and parallel to inner side of one of the rails. Treadle is a basic electro-mechanical device used for monitoring the passage of a train. A treadle unit is fastened with the rails. The passage of the train deflects the point of contact, which is transmitted to the cabin thereby confirming the passage of the train.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 428,
+    "question_scan": "gupta1_scans/0_115_question.png",
+    "solution_scan": "gupta1_scans/0_115_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "116",
+    "question_text": "Consider the following statements about concrete sleepers. 1. They improve the track modulus. 2. They have good scrap value. 3. They render transportation easy. 4.They maintain the gauge quite satisfactorily. Of these statements",
+    "options": {
+      "a": "1 and 2 are correct",
+      "b": "2 and 3 are correct",
+      "c": "3 and 4 are correct",
+      "d": "1 and 4 are correct"
+    },
+    "correct_answer": "d",
+    "solution": "Concrete sleepers have more weight than other sleepers, so their transportation is not easy Scrap value of concret+leepers is almost nil Low cost of maintenance No damage by white ants and almost no corrosion Creep is minimum for concrete sleepers maintain the gauge satisfactorily",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 429,
+    "question_scan": "gupta1_scans/0_116_question.png",
+    "solution_scan": "gupta1_scans/0_116_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "117",
+    "question_text": "What will be the curve lead for a 1 in 8.5 turnout taking off from a straight broad, gauge track?",
+    "options": {
+      "a": "28.49 m",
+      "b": "21.04 m",
+      "c": "14.24 m",
+      "d": "7.45 m"
+    },
+    "correct_answer": "a",
+    "solution": "Curve lead = 2GN = 2 × 1.676 × 8.5 ≈ 28.49 m.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 429,
+    "question_scan": "gupta1_scans/0_117_question.png",
+    "solution_scan": "gupta1_scans/0_117_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "118",
+    "question_text": "Consider the following surveys. 1. Reconnaissance survey 2. Preliminary survey 3. Traffic survey 4. Location survey The correct sequence in which these surveys are conducted before the alignment of a track is finalised is",
+    "options": {
+      "a": "1,3,2,4",
+      "b": "1,3,4,2",
+      "c": "3,1,4,2",
+      "d": "3,1,2,4"
+    },
+    "correct_answer": "d",
+    "solution": "TGe following types of surveys are normally conducted in sequence: (i) Traffic survey (ii) Reconnaissance survey (iii) Preliminary survey (iv) Final location survey",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 429,
+    "question_scan": "gupta1_scans/0_118_question.png",
+    "solution_scan": "gupta1_scans/0_118_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "119",
+    "question_text": "The load on each axle ofa locomotive is 22 tonnes. If the coefficient of friction is 0.2, then the hauling capacity due to 3 pairs of driving wheels will be",
+    "options": {
+      "a": "26.4 t",
+      "b": "19.8 t",
+      "c": "13.2 t",
+      "d": "6.6 t"
+    },
+    "correct_answer": "c",
+    "solution": "Hauling capacity = 3 × 22 × 0.20 = 13.2 tonnes.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 429,
+    "question_scan": "gupta1_scans/0_119_question.png",
+    "solution_scan": "gupta1_scans/0_119_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "120",
+    "question_text": "On a broad gauge track with a ruling gradient of 1 in 250, the permissible gradient on a 3° horizontal curve is",
+    "options": {
+      "a": "1 in 257",
+      "b": "1 in 357",
+      "c": "1 in 457",
+      "d": "1 in 512"
+    },
+    "correct_answer": "b",
+    "solution": "Ruling gradient = 100/250 = 0.40%. Compensation = 3 × 0.04% = 0.12%. Net gradient = 0.28%, approximately 1 in 357.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 430,
+    "question_scan": "gupta1_scans/0_120_question.png",
+    "solution_scan": "gupta1_scans/0_120_solution.png"
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "121",
+    "question_text": "Using an effective rail length of 12.8 m and a nominal sleeper density of n + 5 with n = 13, how many sleepers are required for 650 m of track? Count any partial rail length as a full length.",
+    "options": {
+      "a": "975",
+      "b": "918",
+      "c": "900",
+      "d": "880"
+    },
+    "correct_answer": "b",
+    "solution": "The number of rail lengths is ceil(650/12.8) = 51. Each has 13 + 5 = 18 sleepers, giving 51 × 18 = 918 sleepers.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 430,
+    "question_scan": "gupta1_scans/0_121_question.png",
+    "solution_scan": "gupta1_scans/0_121_solution.png",
+    "source_note": "The printed solution uses 12.8 m for rail count and 13 m for density."
+  },
+  {
+    "subject": "Railway Engineering",
+    "chapter_name": "Railway Engineering",
+    "question_number": "122",
+    "question_text": "If 'A' is the angle formed by two gauge faces, the crossing number will be",
+    "options": {
+      "a": "tan A",
+      "b": "cot A",
+      "c": "sec A",
+      "d": "A rad"
+    },
+    "correct_answer": "b",
+    "solution": "The right-angle method gives crossing number N = cot A.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 430,
+    "question_scan": "gupta1_scans/0_122_question.png",
+    "solution_scan": "gupta1_scans/0_122_solution.png"
+  }
+]

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../api';
 import LatexRenderer from '../components/LatexRenderer';
+import QuestionFigures from '../components/QuestionFigures';
 import { sounds } from '../utils/sound';
 
 const MistakeDrillPage = () => {
@@ -185,15 +186,7 @@ const DrillSession = ({ subject, topic, onRestart }) => {
           </div>
 
           {/* Diagram if available */}
-          {currentQ.hasDiagram && currentQ.diagramUrl && (
-            <div className="flex justify-center my-4">
-              <img
-                src={currentQ.diagramUrl}
-                alt="Diagram"
-                className="max-h-60 rounded-xl border border-dh-border bg-dh-surface p-2"
-              />
-            </div>
-          )}
+          <QuestionFigures question={currentQ} />
 
           {/* Options Grid */}
           <div className="grid grid-cols-1 gap-3 pt-2">
@@ -288,6 +281,7 @@ const DrillSession = ({ subject, topic, onRestart }) => {
                 </h5>
                 <div className="text-sm text-dh-text leading-relaxed">
                   <LatexRenderer text={resolveResult.solution?.explanation || 'No explanation available.'} />
+                  <QuestionFigures question={resolveResult.solution} solution />
                 </div>
               </div>
 

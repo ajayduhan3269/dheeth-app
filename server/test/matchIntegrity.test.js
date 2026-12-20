@@ -22,6 +22,7 @@ const questions = Array.from({ length: 5 }, (_, index) => ({
   explanation: 'Explanation ' + (index + 1),
   hasDiagram: index === 0,
   diagramUrl: index === 0 ? '/diagrams/first.svg' : null,
+  solutionDiagramUrls: ['/diagrams/solution.svg'],
 }));
 
 // The event double copies outgoing payloads at emit time, as Socket.IO does.
@@ -112,7 +113,7 @@ const submit = (socket, roomId, questionIndex, selectedOption) => (
 );
 
 function assertNoSolutions(payload) {
-  assert.doesNotMatch(JSON.stringify(payload), /"(?:correctOption|explanation)"/);
+  assert.doesNotMatch(JSON.stringify(payload), /"(?:correctOption|explanation|solutionDiagramUrls)"/);
 }
 
 async function reachMatchResults(t, roomId, isBot = false) {
@@ -202,6 +203,7 @@ test('Quick Match and sync keep the other player’s answer hidden until reveal'
   assert.equal(reveal.questionIndex, 0);
   assert.equal(reveal.correctOption, questions[0].correctOption);
   assert.equal(reveal.explanation, questions[0].explanation);
+  assert.deepEqual(reveal.solutionDiagramUrls, questions[0].solutionDiagramUrls);
   assert.equal(reveal.answers[first.user.id], 'b');
   assert.equal(reveal.answers[second.user.id], 'a');
   assert.ok(reveal.players[first.user.id].score > 0);
@@ -335,6 +337,7 @@ test('results retain explanations and a retried rematch still hides answers', as
   assert.equal(review.userSelectedOption, 'a');
   assert.equal(review.correctOption, questions[0].correctOption);
   assert.equal(review.explanation, questions[0].explanation);
+  assert.deepEqual(review.solutionDiagramUrls, questions[0].solutionDiagramUrls);
   assert.equal(review.hasDiagram, true);
   assert.equal(review.diagramUrl, questions[0].diagramUrl);
   assert.equal(review.userPoints, 0);

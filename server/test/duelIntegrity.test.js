@@ -101,6 +101,24 @@ function prepareDuel(t, hostInLobby) {
   return { host, guest, outsider, duel };
 }
 
+test('a Civil friend duel selects the requested subject and hides solution diagrams', async t => {
+  const { guest, duel } = prepareDuel(t, true);
+  const { readCivilFile } = require('../scripts/civilSeeds');
+  const file = 'design_of_steel_structures_questions.json';
+  const pool = readCivilFile(file, require('../data/seeds/' + file));
+  duel.config.subject = 'Design of Steel Structures';
+  Question.aggregate.mock.mockImplementation(async ([{ $match }]) => {
+    assert.deepEqual($match, { category: 'tech', subject: duel.config.subject });
+    return pool.filter(q => q.solutionDiagramUrls).slice(0, 5);
+  });
+  const accepted = await guest.request('duel:accept', { code: duelCode });
+  assert.ok(accepted.ok);
+  const payload = guest.events.find(event => event.event === 'match_found').payload;
+  assert.equal(payload.subject, duel.config.subject);
+  assert.equal(payload.questions.length, 5);
+  assert.doesNotMatch(JSON.stringify(payload.questions), /solutionDiagramUrls|correctOption|explanation/);
+});
+
 test('duel entry and authorized resume only expose public questions', async t => {
   const { host, guest, outsider, duel } = prepareDuel(t, true);
   const accepted = await guest.request('duel:accept', { code: duelCode });

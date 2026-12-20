@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import api from '../api';
 import LatexRenderer from '../components/LatexRenderer';
+import QuestionFigures from '../components/QuestionFigures';
 import { getSavedCategoryLabel } from '../config/examsConfig';
 
 const getCategory = (subject) => getSavedCategoryLabel(subject);
@@ -150,6 +151,7 @@ const SavedQuestions = () => {
           <div className="bg-dh-card rounded-2xl p-5 mb-4 border border-dh-border">
             <div className="text-base font-semibold text-dh-text">
               <LatexRenderer text={q.questionText} />
+              <QuestionFigures question={q} />
             </div>
           </div>
 
@@ -187,6 +189,7 @@ const SavedQuestions = () => {
             <div className="mt-4 p-4 bg-dh-accent/5 border-l-4 border-dh-accent rounded-r-lg text-dh-text text-sm animate-fade-in">
               <span className="font-heading font-bold text-dh-accent-light">Explanation: </span>
               <LatexRenderer text={q.explanation} />
+              <QuestionFigures question={q} solution />
             </div>
           )}
 
@@ -329,6 +332,7 @@ const SavedQuestions = () => {
 
                   <div className="text-lg font-semibold text-dh-text mb-6">
                     <LatexRenderer text={b.questionText} />
+                    <QuestionFigures question={b} />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -358,6 +362,7 @@ const SavedQuestions = () => {
                     <div className="mt-6 p-4 bg-dh-accent/5 border-l-4 border-dh-accent rounded-r-lg text-dh-text text-sm">
                       <span className="font-heading font-bold text-dh-accent-light">Explanation: </span> 
                       <LatexRenderer text={b.explanation} />
+                      <QuestionFigures question={b} solution />
                     </div>
                   )}
                   

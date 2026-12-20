@@ -18,7 +18,9 @@ const questionSchema = new mongoose.Schema({
   correctOption: { type: String, required: true },
   explanation: { type: String, required: true },
   hasDiagram: { type: Boolean, default: false },
-  diagramUrl: { type: String, default: null }
+  diagramUrl: { type: String, default: null },
+  solutionDiagramUrls: { type: [String], default: undefined },
+  seedKey: { type: String, select: false }
 });
 
 questionSchema.pre('save', function () {

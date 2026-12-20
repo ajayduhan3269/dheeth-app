@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import LatexRenderer from './LatexRenderer';
+import QuestionFigures from './QuestionFigures';
 import './MatchReview.css';
 
 function AnswerComparison({ item, opponentName }) {
@@ -61,6 +62,7 @@ function Solution({ item, opponentName, explanation }) {
         <section className="mt-3 rounded-xl bg-dh-black/65 px-3.5 py-3">
           <h4 className="mb-1 text-sm font-bold text-emerald-300">Solution &amp; Concept</h4>
           <LatexRenderer className="text-sm leading-relaxed text-slate-100 sm:text-base" text={explanation} />
+          <QuestionFigures question={question} solution />
         </section>
       )}
     </div>
@@ -95,10 +97,7 @@ function ReviewQuestion({ item, opponentName, isSaved, onSaveQuestion, swingRef,
               <LatexRenderer className="font-semibold text-white sm:text-lg" text={question.questionText} />
             </div>
           </div>
-          {question.hasDiagram && question.diagramUrl && (
-            <img src={question.diagramUrl} alt={`Diagram for question ${number}`}
-              className="mx-auto mt-2 max-h-52 max-w-full rounded-xl bg-white object-contain p-1" />
-          )}
+          <QuestionFigures question={question} />
           <div className="review-line">
             <div className="review-answer">
               <span aria-label="Correct answer">✓</span>

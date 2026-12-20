@@ -3,6 +3,7 @@ import api, { getAvatarUrl } from '../api';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Latex from 'react-latex-next';
 import LatexRenderer from '../components/LatexRenderer';
+import QuestionFigures from '../components/QuestionFigures';
 import { useAppMode } from '../context/AppModeContext';
 import { AuthContext } from '../context/AuthContext';
 import ModeToggle from '../components/ModeToggle';
@@ -571,8 +572,8 @@ const Journey = () => {
           </div>
           <div className="bg-dh-card rounded-2xl p-5 mb-4 border border-dh-border">
             <div className="flex justify-between items-start gap-2">
-              <div className="text-base font-semibold text-dh-text flex-1">
-                <Latex>{formatLatex(q.questionText)}</Latex>
+              <div className="text-base font-semibold text-dh-text flex-1 min-w-0">
+                {category === 'tech' ? <LatexRenderer text={q.questionText} /> : <Latex>{formatLatex(q.questionText)}</Latex>}
               </div>
               {quizAnswered && (
                 <button
@@ -585,9 +586,7 @@ const Journey = () => {
                 </button>
               )}
             </div>
-            {q.hasDiagram && q.diagramUrl && (
-              <img src={q.diagramUrl} alt="Diagram" className="mt-3 max-h-36 rounded-lg object-contain bg-dh-surface" />
-            )}
+            <QuestionFigures question={q} />
           </div>
           <div className="space-y-2.5">
             {Object.entries(q.options).map(([key, opt]) => {
@@ -613,7 +612,9 @@ const Journey = () => {
                   <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-mono font-bold text-sm ${quizAnswered && optLetter === correctLetter ? 'bg-dh-green text-black' : quizAnswered && optLetter === quizSelected ? 'bg-dh-red text-white' : 'bg-dh-surface text-dh-text-muted'}`}>
                     {key}
                   </span>
-                  <span className="flex-1"><Latex>{formatLatex(opt)}</Latex></span>
+                  <span className="flex-1 min-w-0">
+                    {category === 'tech' ? <LatexRenderer text={opt} /> : <Latex>{formatLatex(opt)}</Latex>}
+                  </span>
                 </button>
               );
             })}
@@ -741,11 +742,7 @@ const Journey = () => {
                       </button>
                     </div>
 
-                    {q.hasDiagram && q.diagramUrl && (
-                      <div className="my-2 flex justify-center">
-                        <img src={q.diagramUrl} alt="Diagram" className="max-h-52 rounded-xl border border-dh-border" />
-                      </div>
-                    )}
+                    <QuestionFigures question={q} />
 
                     {/* Options list */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -793,6 +790,7 @@ const Journey = () => {
                       </p>
                       <div className="text-sm text-dh-text">
                         <LatexRenderer text={q.solution || q.explanation || 'No explanation available.'} />
+                        <QuestionFigures question={q} solution />
                       </div>
                     </div>
                   </div>
@@ -875,8 +873,8 @@ const Journey = () => {
                     <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${meta.gradient} border-b-4 border-black/30 flex items-center justify-center text-2xl shadow-lg`}>
                       {meta.icon}
                     </div>
-                    <div className="flex-1">
-                      <h3 className="font-heading font-bold text-dh-text text-lg">{sub.subject}</h3>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-heading font-bold text-dh-text text-lg wrap-anywhere">{sub.subject}</h3>
                       <p className="text-dh-text-muted text-xs mt-0.5">{sub.totalQuestions} questions</p>
                       <div className="flex items-center gap-3 mt-1.5">
                         <div className="flex-1 h-2.5 bg-dh-surface rounded-full overflow-hidden border border-dh-border/50">

@@ -104,7 +104,7 @@ function setupDuelSockets(io, socket) {
       const count = duel.config.questionCount || 5;
 
       let questions = await Question.aggregate([
-        { $match: { subject } },
+        { $match: { subject, category } },
         { $sample: { size: count } },
       ]);
 

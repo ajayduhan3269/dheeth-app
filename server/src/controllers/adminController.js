@@ -1,4 +1,5 @@
 const Question = require('../models/Question');
+const { questionDiagrams } = require('../services/questionDiagrams');
 const {
   resolveCategoryForSubject,
   getDefaultExamTags,
@@ -37,8 +38,7 @@ function transformQuestion(q, fallbackSubject, fallbackCategory) {
     },
     correctOption: q.correct_answer || q.correctOption || 'a',
     explanation: q.solution || q.explanation || 'No explanation provided.',
-    hasDiagram: q.has_diagram || q.hasDiagram || false,
-    diagramUrl: q.diagram_link || q.diagramUrl || null,
+    ...questionDiagrams(q),
   };
 }
 

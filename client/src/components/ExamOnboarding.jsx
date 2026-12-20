@@ -12,7 +12,7 @@ const TRACK_CARDS = [
     selectedBorder: 'border-dh-accent shadow-[0_0_28px_rgba(0,230,118,0.18)]',
     pillBg: 'bg-dh-accent/15 text-dh-accent border-dh-accent/30',
     ctaClass: 'bg-dh-accent border-dh-accent-dark text-dh-bg hover:brightness-105',
-    preview: ['Fluid Mechanics', 'Soil Mechanics', 'Structural Analysis', 'Surveying', '+4 Tech & 7 GS'],
+    preview: ['Fluid Mechanics', 'Soil Mechanics', 'Structural Analysis', 'Surveying', '+14 Tech & 7 GS'],
   },
   {
     id: 'ssc_allied',

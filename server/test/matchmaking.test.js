@@ -60,6 +60,32 @@ test('Quick Match selects a subject and starts a bot at five seconds', async t =
   assert.equal(activeMatches[match.roomId].players.bot.archetype, match.opponent.archetype);
 });
 
+test('Speed Duel and Civil Quick Match can pair on a new technical subject', async t => {
+  const connect = setup(t);
+  const a = connect('civil-speed');
+  const b = connect('civil-quick');
+  const subject = 'Construction Planning and Management';
+  const { readCivilFile } = require('../scripts/civilSeeds');
+  const file = 'construction_planning_and_management_questions.json';
+  const pool = readCivilFile(file, require('../data/seeds/' + file));
+  Question.distinct.mock.mockImplementation(async (field, filter) => {
+    assert.deepEqual(filter, { category: 'tech' });
+    return [subject];
+  });
+  Question.aggregate.mock.mockImplementation(async ([{ $match }, { $sample }]) => {
+    assert.equal($match.category, 'tech');
+    assert.equal($match.subject, subject);
+    return pool.slice(0, $sample.size);
+  });
+  a.send('join_queue', { subject, mode: 'tech', requestId: 'speed' });
+  await nextTurn();
+  b.send('quick_match', { mode: 'tech', requestId: 'quick' });
+  await nextTurn();
+  assert.equal(a.match().roomId, b.match().roomId);
+  assert.equal(b.match().subject, subject);
+  assert.equal(a.match().questions[0].questionText, pool[0].questionText);
+});
+
 test('cancel during subject selection stops the search before it enters the queue', async t => {
   const socket = setup(t)('cancel-during-lookup');
   let select;

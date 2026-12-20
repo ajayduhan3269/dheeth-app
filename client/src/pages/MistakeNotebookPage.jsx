@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import api from '../api';
 import { sounds } from '../utils/sound';
 import { useAppMode } from '../context/AppModeContext';
+import { getSubjectMeta } from '../config/examsConfig';
 
 const CircularMasteryDial = ({ percentage, size = 110, strokeWidth = 9 }) => {
   const pct = Math.min(Math.max(percentage, 0), 100);
@@ -144,6 +145,7 @@ function NotebookSummary({ summary, selectedSubject, setSelectedSubject }) {
                 <div className="flex justify-between items-start gap-2">
                   <div className="min-w-0">
                     <h3 className="break-words font-heading font-black text-white text-base leading-tight">
+                      {sub.category === 'tech' && <span aria-hidden="true">{getSubjectMeta(sub.subject).emoji} </span>}
                       {sub.subject}
                     </h3>
                     <p className="text-[11px] text-dh-text-muted mt-0.5">

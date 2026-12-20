@@ -1,0 +1,1195 @@
+[
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "1",
+    "question_text": "In a masonry column, which is an isolated vertical load bearing member, the ratio of width to thickness does not exceed",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "4",
+      "d": "6"
+    },
+    "correct_answer": "c",
+    "solution": "As per IS 1905: 1987 (clause 2.3.1) Column is an isolated vertical load bearing member, width of which does not exceed four times the thickness.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 588,
+    "question_scan": "scan4/1_1_question.png",
+    "solution_scan": "scan4/1_1_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "2",
+    "question_text": "If the effective length, effective height and effective thickness of a masonry wall are l, h and t respectively, then the slenderness ratio of the wall shall be",
+    "options": {
+      "a": "l/t",
+      "b": "h/t",
+      "c": "larger of l/t and h/t",
+      "d": "smaller of l/t and h/t"
+    },
+    "correct_answer": "d",
+    "solution": "Vertically loaded walls and columné can fail by crushing due to direct compression or, if they are slender, by lateral bucklingeA measure of the tendency to fail by buckling before crushing is the slenderness ratio (SR). For a wall, slenderness ratio shall be the ratio of effective height to effective thickness or effective length to effective thickness whichever less i.e., smaller of - and — t",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 588,
+    "question_scan": "scan4/1_2_question.png",
+    "solution_scan": "scan4/1_2_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "3",
+    "question_text": "If the ratio of centre to centre spacing of intersecting walls to actual thickness of intersecting wall is more than 20, then the stiffening coefficient for wall proper will be",
+    "options": {
+      "a": "0",
+      "b": "between 0 and 1",
+      "c": "1",
+      "d": "greater than 1"
+    },
+    "correct_answer": "c",
+    "solution": "As per IS 1905:1987 Stiffening Coefficient, k * [p/wp 1 2 3 6 1.0 1.4 8 1.3 10 1.0 15 1.0 12 20 or more 10 1.0 1.0 Ip = centre-to-centre spacing of the pier or cross wall width of the pier in the direction of the wall or the actual thickness of the cross wall tp = the thickness of pier tw = act al th!ckness of wall",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 588,
+    "question_scan": "scan4/1_3_question.png",
+    "solution_scan": "scan4/1_3_solution.png",
+    "diagram_bbox": [
+      47,
+      491,
+      288,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_3_p588_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_3_p588_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "4",
+    "question_text": "If the Actual thickness of a masonry wall is 19 cm, effective length is 2.70 m, effective height is 2.82 m and stiffening coefficient is 1.2, then the slenderness ratio of wall for design be taken as",
+    "options": {
+      "a": "11.8",
+      "b": "12.4",
+      "c": "14.2",
+      "d": "14.8"
+    },
+    "correct_answer": "b",
+    "solution": "As per IS 1905: 1987 For solid walls adequately bonded into piers/buttresses, effective thickness for determining slenderness ratio based on effective height shall be the actual thickness of wall multiplied by stiffening coefficient (k). Therefore slenderness ratio = min• slenderness ratio 282 270 = min• 19 slenderness ratio = min• (12.36, 14.21) —S.L. = mill .(12.36, 14.21) 12.4",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 588,
+    "question_scan": "scan4/1_4_question.png",
+    "solution_scan": "scan4/1_4_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "5",
+    "question_text": "As per the masonry code, the stiffening coefficient for walls stiffened by piers, buttresses or intersecting walls can be",
+    "options": {
+      "a": "Oto 1.0",
+      "b": "1.0 to 2.0",
+      "c": "greater than 2.0",
+      "d": "any value"
+    },
+    "correct_answer": "b",
+    "solution": "Refer table given in question no. 3",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 588,
+    "question_scan": "scan4/1_5_question.png",
+    "solution_scan": "scan4/1_5_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "6",
+    "question_text": "Match List I with List 11 and select the correct answer using the codes given below. List I (Masonry member) A. Load bearing column B. Free standing wall C. Panel and curtain walls D. Load bearing walls in cement mortar 1:6 List 11 (Maximum slenderness ratio) 1. 12 2. 18 3. 24 4. 30 Codes: B c",
+    "options": {
+      "a": "1 4 3 2",
+      "b": "1 3 4 2",
+      "c": "2 4 3 2",
+      "d": "2 3 4 1"
+    },
+    "correct_answer": "b",
+    "solution": "Load bearing column-—--------- _ _ + 12 Free standing 24 Panel and curtain walls------------+30 Load bearing walls in cement mortad ___ _______________ 18",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 589,
+    "question_scan": "scan4/1_6_question.png",
+    "solution_scan": "scan4/1_6_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "7",
+    "question_text": "According to the IS 1905:1987 table, what is the maximum slenderness ratio for a load-bearing wall in a dwelling of more than two storeys when lime mortar is used?",
+    "options": {
+      "a": "12",
+      "b": "13",
+      "c": "18",
+      "d": "24"
+    },
+    "correct_answer": "b",
+    "solution": "IS 1905-1987 gives maximum slenderness ratios of 27 for Portland cement or Portland pozzolana cement mortar and 20 for lime mortar up to two storeys. Above two storeys the limits are 27 and 13 respectively.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 589,
+    "question_scan": "scan4/1_7_question.png",
+    "solution_scan": "scan4/1_7_solution.png",
+    "diagram_bbox": [
+      52,
+      491,
+      210,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_7_p589_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_7_p589_solution.png",
+    "editor_note": "The original key was *. Reframed using the lime mortar column of the supplied solution table."
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "8",
+    "question_text": "Where a structural component or a system is providing lateral support to five or more walls or columns, the lateral load to be resisted may be taken as",
+    "options": {
+      "a": "4 percent",
+      "b": "5 percent",
+      "c": "6 percent",
+      "d": "7 percent of the total vertical load on the most heavily loaded wall or column in the group."
+    },
+    "correct_answer": "d",
+    "solution": "Lateral support to Lateral load to walls/columns be resisted two 4% Three 5% Four 6% five 7%",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 589,
+    "question_scan": "scan4/1_8_question.png",
+    "solution_scan": "scan4/1_8_solution.png",
+    "diagram_bbox": [
+      412,
+      491,
+      560,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_8_p589_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_8_p589_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "9",
+    "question_text": "The effective height of free standing non-load bearing wall and column respectively will be",
+    "options": {
+      "a": "1.011 and I.OH",
+      "b": "1.5H and 1.5H",
+      "c": "2.OH and 1.5H",
+      "d": "2.OH and 2.0H where H is the height of wall or column between centers of supports."
+    },
+    "correct_answer": "d",
+    "solution": "As per clause 4.3.2 of IS 1905: 1987 In case of a column, effective height shall be taken as actual height for the direction it is laterally supported and as twice the actual height for the direction it is not laterally supported. As per IS 1905: 1987 Support condition Effective height Of all Lateral as well as rotational 0.75H restraint (full restraint) at top and bottom. Lateral as well as rotational 0.85H restraint (full restraint ) at one end and only lateral restraint artial restraint at the other. Lateral restraint, without 1.0 H rotational restraint (partial restraint on both ends. Lateral restraint as well as 1.5 H rotational restraint (full restraint ) at bottom but have no restraint at the to",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 590,
+    "question_scan": "scan4/1_9_question.png",
+    "solution_scan": "scan4/1_9_solution.png",
+    "diagram_bbox": [
+      62,
+      46,
+      356,
+      479
+    ],
+    "local_diagram_path": "masonry_structures_images/q_9_p590_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_9_p590_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "10",
+    "question_text": "If H is the height of wall between centers of supports, then the effective height of wall where concrete floors have a bearing on wall irrespective of the direction of span will be",
+    "options": {
+      "a": "0.75 H",
+      "b": "0.85 H",
+      "c": "1.0 H",
+      "d": "1.5 H"
+    },
+    "correct_answer": "a",
+    "solution": "As per IS 1905: 1987 Lateral as well as rotational restraint (that is, full restraint) at top and bottom. Then effective height is taken asO.75H For example, when the floor/roof spans on the walls so that reaction to load of floor/roof IS provided by the walls or when an RCC floor/roof has bearing on the wall irrespective of the direction of the span.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 590,
+    "question_scan": "scan4/1_10_question.png",
+    "solution_scan": "scan4/1_10_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "11",
+    "question_text": "The thickness of each leaf of a cavity wall shall not be less than",
+    "options": {
+      "a": "5 cm",
+      "b": "7.5 cm",
+      "c": "10 cm",
+      "d": "15 cm"
+    },
+    "correct_answer": "b",
+    "solution": "As per IS 1905: 1987 (clause 5.5.1.2) Thickness of each leaf of a cavity wall shall not be less than 7.5 cm. Cavity wall: Two parallel single leaf walls effectively tied together with wall ties, the space between being left as a continuous cavity or filled with non-load-bearing material. Limb. • inner or outer portion of a cavity wall.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 590,
+    "question_scan": "scan4/1_11_question.png",
+    "solution_scan": "scan4/1_11_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "12",
+    "question_text": "If the horizontal cross-sectional area of a wall is 1200 cm2, then the basic stress shall be multiplied by a reduction factor equal to",
+    "options": {
+      "a": "0.6",
+      "b": "0.75",
+      "c": "0.85",
+      "d": "0.95"
+    },
+    "correct_answer": "c",
+    "solution": "Where area of cross section of a wall or column does not exceed 3000cm2 the basic stress shall be multiplied by a reduction factor equal to 0.75 + where A is area in cm 2 12000 Therefore, for A=1200 cm2, RF = 0.75 + — 1200 = 0.85 12000 But As per IS 1905: 1987 (clause 5.4.1.2) Area redirction factor: This factor takes into consideration'mallness of the sectional area of the element and is applicable when sectional area of the element is less than 0.2 •öYn2 The factor, 0.7 + 1.5 A A being the area of section in m2. Therefore by this k = 0.7 + 1.5 * 1200 10000 0.88",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 590,
+    "question_scan": "scan4/1_12_question.png",
+    "solution_scan": "scan4/1_12_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "13",
+    "question_text": "A free standing brick wall 20 cm thick is subjected to a wind pressure of 75kg/m2. The maximum height of wall from stability consideration is",
+    "options": {
+      "a": "0.64 m",
+      "b": "0.96 m",
+      "c": "1.28 m",
+      "d": "1.5 m"
+    },
+    "correct_answer": "a",
+    "solution": "For stability, Resisting moment =1.5xoverturning moment t 1.5pwH2 YHt x 2¯ 2 Assuming y = 2000kg/m3 actual thickness should be used in design calculation rather than nominal thickness. Therefore t=19cm 0.19 2000 * H(O.19) x — 2 2 H O. 64m",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 590,
+    "question_scan": "scan4/1_13_question.png",
+    "solution_scan": "scan4/1_13_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "14",
+    "question_text": "The bending stress in a wall or column subjected to effective vertical load need not be considered, if the eccentricity ratio is",
+    "options": {
+      "a": "less than or equal to 1/24",
+      "b": "less than or equal to 1/6",
+      "c": "more than 1/24",
+      "d": "less than or equal to 1/ 12"
+    },
+    "correct_answer": "a",
+    "solution": "As per IS 1905: 1987 When resultant eccentricity ratio of loading is 1/24 or less, compressive stress due to bending shall be ignored and only axial stress need be computed for the purpose of design.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 591,
+    "question_scan": "scan4/1_14_question.png",
+    "solution_scan": "scan4/1_14_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "15",
+    "question_text": "Assertion A: For. eccentricity ratio exceeding 1/6, effective thickness of masonry will get reduced. Reason R: For eccentricity ratio exceeding 1/6, there will be tension on one side of the member. Select your answer according to the codes give below:",
+    "options": {
+      "a": "Both A and R are true and R is the correct explanation of A.",
+      "b": "Both A and R are true and R is not the correct explanation of A,",
+      "c": "A is true but R is false.",
+      "d": "A is false but R is true."
+    },
+    "correct_answer": "a",
+    "solution": "As per IS 1905: 1987 (clause 5.4.1.4 (b)) When resultant eccentricity ratio exceeds 1/6, 25 percent increase in permissible stress is allowed but the area of the section under tension shall be disregarded for computing the load carrying capacity of the member. Therefore, effective thickness of masonry will get reduced.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 591,
+    "question_scan": "scan4/1_15_question.png",
+    "solution_scan": "scan4/1_15_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "16",
+    "question_text": "If the eccentricity ratio is more than 1/24, then increase in the permissible stress in the design of wall subjected to eccentric loading as per code is",
+    "options": {
+      "a": "10%",
+      "b": "25%",
+      "c": "33⅓%",
+      "d": "50%"
+    },
+    "correct_answer": "b",
+    "solution": "As per IS 1905: 1987 (clause 5.4.1.4 (a)) When resultant eccentricity ratio exceeds 1/24 but does not exceed 1/6, 25 percent increase in permissible compressive stress is allowed in design.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 591,
+    "question_scan": "scan4/1_16_question.png",
+    "solution_scan": "scan4/1_16_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "17",
+    "question_text": "For designing masonry components of a structure, seismic forces provision in the design calculation is not necessary for buildings constructed in",
+    "options": {
+      "a": "Zone I only",
+      "b": "Zone I and 11",
+      "c": "Zone l, 11 and Ill",
+      "d": "Zone l, 11, Ill and IV"
+    },
+    "correct_answer": "b",
+    "solution": "As per IS 1905: 1987 (clause 6.1.2) No special provisions on construction are necessary for buildings constructed in zones I and 11. Specials feaAåJres of construction for earthquake resistant masonry buildings in zones and V shall be applicable as given in IS: 4326-1976 Now Zone I is merged in Zone 11.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 591,
+    "question_scan": "scan4/1_17_question.png",
+    "solution_scan": "scan4/1_17_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "18",
+    "question_text": "The mode of failure of a very short masonry member having h/t ratio of less than 4 is by",
+    "options": {
+      "a": "shear",
+      "b": "vertical tensile splitting",
+      "c": "buckling",
+      "d": "any of the above"
+    },
+    "correct_answer": "a",
+    "solution": "The mode of failure of a very short masonry member having h/t ratio of less than 4 is by shear. For — 2 4 then vertical tensile splitting",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 591,
+    "question_scan": "scan4/1_18_question.png",
+    "solution_scan": "scan4/1_18_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "19",
+    "question_text": "Assertion A: From consideration of structural soundness and economy of design, most codes control the maximum slenderness ratio of masonry walls and columns. Reason R: By controlling the maximum slenderness ratio, failure is by excessive stress and not by buckling. Select your answer according to codes given below:",
+    "options": {
+      "a": "Both A and R are true and R is the correct explanation of A.",
+      "b": "Both A and R are true but R is not the correct explanation of A.",
+      "c": "A is true but R is false.",
+      "d": "A is false but R is true."
+    },
+    "correct_answer": "a",
+    "solution": "Vertically loaded walls and columns can fail by crushing due to direct compression or, if they are slender, by lateral buckling. Tendency to fail by buckling before crushing is controlled by slenderness ratio (SR).",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 591,
+    "question_scan": "scan4/1_19_question.png",
+    "solution_scan": "scan4/1_19_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "20",
+    "question_text": "The timber floor not spanning on the masonry wall but properly anchored to the wall gives",
+    "options": {
+      "a": "lateral restraint but not rotational restraint",
+      "b": "rotational restraint but not lateral restraint",
+      "c": "both lateral and rotational restraints",
+      "d": "neither lateral nor rotational restraint"
+    },
+    "correct_answer": "a",
+    "solution": "As per IS 1905: 1987 (Tablo 4) Lateral restraint (partial restraint) For example: timber floor/roof not spanning on wall, but adequately anchored to it. Lateral as well as rotational restraint (full restraint) For example, RCC floor/roof at one end spanning or adequately bearing on the wall",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 592,
+    "question_scan": "scan4/1_20_question.png",
+    "solution_scan": "scan4/1_20_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "21",
+    "question_text": "Full restraint is provided by (i) foundation footing of a wall (ii) timber floor spanning on the wall and anchored to the wall (iii) RCC slab with a minimum bearing of 10 cm on the wall Of these statements",
+    "options": {
+      "a": "(i) and (iii) are correct",
+      "b": "(i) and (ii) are correct",
+      "c": "(ii) and (iii) are correct",
+      "d": "(i), (ii) and (iii) are correct"
+    },
+    "correct_answer": "d",
+    "solution": "Full restraint is provided by: • Foundation footing of a wall Timber floor spanning on the wall and anchored to the wall. RCC slab with a minimum bearing of 10 cm on the wall",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 592,
+    "question_scan": "scan4/1_21_question.png",
+    "solution_scan": "scan4/1_21_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "22",
+    "question_text": "Minimum thickness of stiffening wall for 1 to 3 storeys shall not be less than",
+    "options": {
+      "a": "10 cm",
+      "b": "15 cm",
+      "c": "20 cm",
+      "d": "30cm"
+    },
+    "correct_answer": "a",
+    "solution": "Thickness and spacing of stiffening wall is given below: As per IS 1905: 1987 (Table 2) Stiffening Wall * Thickness of Storey Height Thickness not less than Maximum Load spacing Bearing Wall to to Exceed be Stiffened It03 4 (m) storeys storeys (m) (mm) (mm) 100 3.2 100 32 6.0 100 80 above 300 50 200 8.0",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 592,
+    "question_scan": "scan4/1_22_question.png",
+    "solution_scan": "scan4/1_22_solution.png",
+    "diagram_bbox": [
+      212,
+      491,
+      484,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_22_p592_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_22_p592_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "23",
+    "question_text": "Which of the following will give higher ratio of brickwork strength to mortar strength?",
+    "options": {
+      "a": "1:¼:3",
+      "b": "1:½:4½",
+      "c": "1:1:6",
+      "d": "1:2:9"
+    },
+    "correct_answer": "d",
+    "solution": "•l O •G will give higher ratio ot brickwork strength to mortar strength. It has been observed that lime based mortars give higher ratio of brickwork strength to mortar strength as compared to non-lime mortars.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 592,
+    "question_scan": "scan4/1_23_question.png",
+    "solution_scan": "scan4/1_23_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "24",
+    "question_text": "Assertion A: Lime based mortars give higher ratio of brickwork strength to mortar strength as compared to non- lime mortar. Reason R: Lime based mortars have lower bond strength as compared to non-lime mortars. Select your answer according to the codes given below:",
+    "options": {
+      "a": "Both A and R are true and R is the correct explanation of A.",
+      "b": "Both A and R are true but R is not the correct explanation of A.",
+      "c": "A is true but R is false.",
+      "d": "A is false but R is true."
+    },
+    "correct_answer": "c",
+    "solution": "The Assertion is correct but the reason is wrong lime-based mortars have much higher bond strength, as compared to non lime mortar and hence the former produce brickwork of higher strength.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 592,
+    "question_scan": "scan4/1_24_question.png",
+    "solution_scan": "scan4/1_24_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "25",
+    "question_text": "For masonry work with solid bricks, consistency of mortar should be",
+    "options": {
+      "a": "5 to 8 cm",
+      "b": "9 to 13 cm",
+      "c": "14 to 18 cm",
+      "d": "19 to 23 cm"
+    },
+    "correct_answer": "b",
+    "solution": "As per IS 2250: 1981 The working consistency of the mortar is usually judged by the worker during application. The water should be enough to maintain the fluidity of the mortar during application, but at the same time it shall not be excessive leading to segregation of aggregates from the cementitious material. Type of work Depth of penetration For laying walls 90 to 130mm with solid bricks For laying 70 to 80mm perforated bricks For filling cavities 130 to 150mm",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 593,
+    "question_scan": "scan4/1_25_question.png",
+    "solution_scan": "scan4/1_25_solution.png",
+    "diagram_bbox": [
+      460,
+      46,
+      685,
+      479
+    ],
+    "local_diagram_path": "masonry_structures_images/q_25_p593_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_25_p593_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "26",
+    "question_text": "Water retentivity for brick masonry should not be less than",
+    "options": {
+      "a": "50%",
+      "b": "60%",
+      "c": "70%",
+      "d": "80%"
+    },
+    "correct_answer": "c",
+    "solution": "As per IS 2250: 1981 Water Retentivity: The ability of mortars to retain water against suction and evaporation in general. It is indirectly a measure of the workability of mortars. It is measured by the flow of mortar when tested on a standard flow table before and after application of a specified suction Measurement of water retentivity may be necessary only in the case where mortar is to be used with masonry unit which has got high suction characteristics. The flow after suction in the test shall not be less than 70 percent of the flow before suction.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 593,
+    "question_scan": "scan4/1_26_question.png",
+    "solution_scan": "scan4/1_26_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "27",
+    "question_text": "Minimum compressive strength in N/mm2 for HI type mortar used for masonry is",
+    "options": {
+      "a": "3",
+      "b": "5",
+      "c": "7.5",
+      "d": "10"
+    },
+    "correct_answer": "d",
+    "solution": "As per IS 1905: 1987 Grade of Minimum compress we mortar strength at 28 days in N/mm2 10 6 to 7.5 MI 3 to 5 1.5 LI 0.7 0.5",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 593,
+    "question_scan": "scan4/1_27_question.png",
+    "solution_scan": "scan4/1_27_solution.png",
+    "diagram_bbox": [
+      337,
+      491,
+      564,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_27_p593_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_27_p593_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "28",
+    "question_text": "Rich cement mortars are more liable to cracking as compared to lean mortars because rich mortars have",
+    "options": {
+      "a": "high shrinkage",
+      "b": "less strength",
+      "c": "both (a) and (b)",
+      "d": "none of above"
+    },
+    "correct_answer": "a",
+    "solution": "Rich cement mortars are more liable to cracking as compared to lean mortars because rich mortars have high shrinkage. As per IS 2212: 1991 When the mortar of the brickwork is lean, then cracks are distributed over a large number of joints so that they are not significantly visible. However, when the mortar is rich, the resulting cracks are few but wider, occurring at the weakest point in the brick or mortar. These cracks have no adverse effect on the structural strength of the work and may be easily rectified",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 593,
+    "question_scan": "scan4/1_28_question.png",
+    "solution_scan": "scan4/1_28_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "29",
+    "question_text": "Cement mortars richer than 1 : 3 are not used in masonry because (i) there is no gain in strength of masonry (ii) there is high shrinkage (iii) they are prone to segregation Of these statements",
+    "options": {
+      "a": "Only (ii) is correct",
+      "b": "(i) and (ii) are correct",
+      "c": "(ii) and (iii) are correct",
+      "d": "(i), (ii) and (iii) are correct"
+    },
+    "correct_answer": "b",
+    "solution": "Mortars richer than 1:3 are not used in masonry because these cause high shrinkage and do not increase in strength of masonry. Mortars leaner than 1:5 tend to become harsh and unworkable and are prone to segregation.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 594,
+    "question_scan": "scan4/1_29_question.png",
+    "solution_scan": "scan4/1_29_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "30",
+    "question_text": "For earthquake resistant masonry buildings, the vertical distance between openings one above other in a load bearing wall shall not be less than",
+    "options": {
+      "a": "50 cm",
+      "b": "60cm",
+      "c": "75 cm",
+      "d": "100cm"
+    },
+    "correct_answer": "b",
+    "solution": "IS 4326: 1993 Door and window openings in walls reduce their lateral load resistance and hence, should preferably be small and more centrally located. Positiop ofOpenQ Building type-A or Pier width between 340mm consecutive openings (min.) Vertical distance between 600mm two openings one above the other (min.) Width of opening of 900mm ventilator (max.)",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 594,
+    "question_scan": "scan4/1_30_question.png",
+    "solution_scan": "scan4/1_30_solution.png",
+    "diagram_bbox": [
+      631,
+      46,
+      901,
+      479
+    ],
+    "local_diagram_path": "masonry_structures_images/q_30_p594_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_30_p594_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "31",
+    "question_text": "For earthquake resistant masonry buildings, where seismic coefficient is less than 0.08, the horizontal distance between two openings shall not be less than",
+    "options": {
+      "a": "1/4 x height of shorter Opening",
+      "b": "1/4 x height of longer opening",
+      "c": "1/2 x height of shorter opening",
+      "d": "1/2 x height of longer opening"
+    },
+    "correct_answer": "a",
+    "solution": "For earthquake resistant masonry buildings, where seismic coefficient is less than 0.08, the horizontal distance between two openings shall not be less than 1/4 x height of shorter Opening.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 594,
+    "question_scan": "scan4/1_31_question.png",
+    "solution_scan": "scan4/1_31_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "32",
+    "question_text": "Consider the following statements. regarding bands to be provided for strengthening masonry work in masOnry for buildings constructed in zonelll, IV and V. Lintel band is provided at lintel level on partition walls. (ii) Gable band is provided at top of gable masonry below the purlins. (iii) The bands shall be to full width of the wall and not less than 7.5 cm in depth. (iv) The bands shall be made of reinforced concrete only. Of these statements, the correct statements are.",
+    "options": {
+      "a": "(i) and (ii)",
+      "b": "(i) and (iii)",
+      "c": "(ii) and (iv)",
+      "d": "(ii) and (iii)"
+    },
+    "correct_answer": "d",
+    "solution": "Lintel band is provided at lintel level on all longitudinal and cross walls except panel and partition walls. The band shall be made of reinforced concrete of grade not leaner than M15 or reinforced brick-work in cement mortar not leaner than 1:3. The bands shall be of the full width of the wall, not less than 7.5 cm in depth and reinforced with steel (IS 4326:1993). 2 5 5 I. Lintel band 4. Door 2. RooflPloorBaod 5. Window 3. Vertical bar Gable band is a band provided at the top of gable masonry below the purlins. This band shall be made continuous with the roof band at the eaves level.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 594,
+    "question_scan": "scan4/1_32_question.png",
+    "solution_scan": "scan4/1_32_solution.png",
+    "diagram_bbox": [
+      667,
+      491,
+      830,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_32_p594_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_32_p594_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "33",
+    "question_text": "Match the wall types in List I to their definitions in List II. Choose the code in order A, B, C.",
+    "options": {
+      "a": "1 2 3",
+      "b": "2 3 1",
+      "c": "3 1 2",
+      "d": "3 2 1"
+    },
+    "correct_answer": "d",
+    "solution": "A faced wall has a facing and backing bonded for common action under load. A veneered wall has an attached facing without common action. A shear wall carries horizontal forces in its plane.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 595,
+    "question_scan": "scan4/1_33_question.png",
+    "solution_scan": "scan4/1_33_solution.png",
+    "diagram_bbox": [
+      378,
+      46,
+      832,
+      479
+    ],
+    "local_diagram_path": "masonry_structures_images/q_33_p595_question.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_33_p595_question.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "34",
+    "question_text": "A joint parallel to the face of the masonry wall is called",
+    "options": {
+      "a": "bed joint",
+      "b": "cross joint",
+      "c": "wall joint",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Head joints -Collar joints Bed joints Bed Joint: A horizontal mortar joint upon which masonry units are laid. Cross (Head) Joint: A vertical joint, normal to the face of the wall. Wall (Collar) Joint: A vertical joint parallel to the face of the wall.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 596,
+    "question_scan": "scan4/1_34_question.png",
+    "solution_scan": "scan4/1_34_solution.png",
+    "diagram_bbox": [
+      409,
+      46,
+      631,
+      479
+    ],
+    "local_diagram_path": "masonry_structures_images/q_34_p596_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_34_p596_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "35",
+    "question_text": "Assertion A: Limiting values of slenderness ratio are less for masonry built in lime mortar as compared to that built in cement mortar. Reason R: Masonry built in lime mortar is weaker in tension and is more liable to buckling. Select your answer according to the codes given below:",
+    "options": {
+      "a": "Both A and R are true and R is the correct explanation of A.",
+      "b": "Both A and R are true but R is not the correct explanation of A.",
+      "c": "A is true but R is false.",
+      "d": "A is false but R is true."
+    },
+    "correct_answer": "a",
+    "solution": "Limiting values of slenderness ratio are less for masonry built in lime mortar as compared to that built in cement mortar as masonry built in lime mortar is weaker in tension and is more liable to buckling.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 596,
+    "question_scan": "scan4/1_35_question.png",
+    "solution_scan": "scan4/1_35_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "36",
+    "question_text": "Minimum length of stiffening wall shall be",
+    "options": {
+      "a": "height/5",
+      "b": "height/4",
+      "c": "height/3",
+      "d": "height/2"
+    },
+    "correct_answer": "a",
+    "solution": "Where openings interrupt stiffening walls in a line, the length of solid wall in the zone to be stiffened must be at least one-fifth of the height of the opening.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 596,
+    "question_scan": "scan4/1_36_question.png",
+    "solution_scan": "scan4/1_36_solution.png",
+    "diagram_bbox": [
+      378,
+      491,
+      650,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_36_p596_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_36_p596_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "37",
+    "question_text": "As compared to a solid wall of same thickness as the combined thickness of two leaves of a cavity wall, the cavity wall is",
+    "options": {
+      "a": "10% weaker",
+      "b": "30% weaker",
+      "c": "50% weaker",
+      "d": "stronger"
+    },
+    "correct_answer": "b",
+    "solution": "It has been observed from tests that a cavity wall is 30 percent weaker than a solid wall of the same thickness as the combined thickness of two leaves of the cavity wall, because bonding action of ties cannot be as good as that of normal bond in a solid wall. That explains why effective thickness of a cavity wall is taken as two-thirds of the sum of the actual thickness of two leaves (when one leaf load bearing).",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 596,
+    "question_scan": "scan4/1_37_question.png",
+    "solution_scan": "scan4/1_37_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "38",
+    "question_text": "In a cavity wall, both leaves of which are load bearing, the effective thickness is taken as",
+    "options": {
+      "a": "sum of thickness of both leaves",
+      "b": "two-thirds of the sum of thickness of both leaves",
+      "c": "actual thickness of the stronger leaf",
+      "d": "larger of (b) and (c)"
+    },
+    "correct_answer": "d",
+    "solution": "In this type of wall either one leaf (inner) or both leaves could be load bearing. In the former case, effective thickness will be two-thirds the sum of the cavity wall. In the latter case (both leaves load bearing) effective thickness will be two-thirds of the sum of thickness of both the leaves, or the actual thickness of the stronger leaf, whichever is more.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 597,
+    "question_scan": "scan4/1_38_question.png",
+    "solution_scan": "scan4/1_38_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "39",
+    "question_text": "Assertion A: Limiting value of slenderness ratio for a column is less than that of a wall. Reason R: A column can buckle around either of the two horizontal axes while a wall can buckle around only one axis. Select your answer according to the codes given below:",
+    "options": {
+      "a": "Both A and R are true and R is the correct explanation of A.",
+      "b": "Both A and P are true but R is not the correct explanation of A.",
+      "c": "A is true but R is false.",
+      "d": "A is false but R is true."
+    },
+    "correct_answer": "a",
+    "solution": "Limiting value of slenderness ratio for a column is less than that of a wall as column can buckle around either of the two horizontal axes while a wall can buckle around only one axis.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 597,
+    "question_scan": "scan4/1_39_question.png",
+    "solution_scan": "scan4/1_39_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "40",
+    "question_text": "Consider the following statements regarding provision of chases in masonry. (i) No chase should be permitted in a half brick load-bearing wall. (ii) Vertical chases should not be closer than 2 m in any stretch of a wall. (iii) Chases should be provided near to bearings of beams and lintels. Of these statements",
+    "options": {
+      "a": "(i) and (ii) are correct",
+      "b": "(i) and (iii) are correct",
+      "c": "(ii) and (iii) are correct",
+      "d": "(i), (ii) and (iii) are correct"
+    },
+    "correct_answer": "a",
+    "solution": "As per IS 1905: 1987 (clause 6.5) Chases, recesses and holes are permissible in masonry only if these do not impair strength and stability of the structure. For load bearing walls, depth of vertical and horizontal chases shall not exceed one-third and one-sixth of the wall thickness respectively No chase, recess or hole shall be provided in half-brick load bearing wall, excepting the mrnimum number of holes needed for scaffolding. Holes for supporting put-logs of scaffolding shall be kept away from bearings of beams, lintels and other concentrated loads. If unavoidable, stresses in the affected area shall be checked to ensure that these are within safe limits. Vertical chases • shall not be closer than 2 m in any stretch of wall • shall not be located within 34.5 cm of an opening or within 23 cm of a cross wall that serves as a stiffening wall for stability. • Width of a vertical chase shall not exceed thickness of wall in which it occurs.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 597,
+    "question_scan": "scan4/1_40_question.png",
+    "solution_scan": "scan4/1_40_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "41",
+    "question_text": "Consider the following statements: The use of relatively weak mortar 1. will accommodate movements due to loads and, cracking if any, and will be distributed as thin hair cracks which are less noticeable or harmful. 2. will result in reduction of stresses due to differential expansion of masonry units. Of these statements",
+    "options": {
+      "a": "1 alone is correct",
+      "b": "2 alone is correct",
+      "c": "both I and 2 are correct",
+      "d": "neither 1 nor 2 is correct"
+    },
+    "correct_answer": "c",
+    "solution": "An unnecessarily strong mortar concentrates the effect of any differential movement of masonry in fewer and wider cracks while a weak mortar (mortar having more of lime and less of cement) will accommodate movements, and cracking will be distributed as thin hair cracks which are less noticeable. Also stresses due to expansion of masonry units are reduced, if a weak mortar is used.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 597,
+    "question_scan": "scan4/1_41_question.png",
+    "solution_scan": "scan4/1_41_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "42",
+    "question_text": "In the case of panel wall subjected to horizontal loads at right angles to the plane of the wall, with the mortar not leaner than MI type, tensile stress in bending in the vertical direction may: be allowed to the extent of",
+    "options": {
+      "a": "O.4 kg/cm2",
+      "b": "O.7 kg/cm2",
+      "c": "1.0 kg/cm2",
+      "d": "1.2 kg/cm?"
+    },
+    "correct_answer": "b",
+    "solution": "As per IS 1905: 1987 (clause 5.4.2) Permissible Tensile Stress: Grade MI or Better mortar • 0.07 MPa for bending in the vertical direction where tension developed is normal to bed joints. • 0.14 MPa for bending in the longitudinal direction where tension developed is parallel to bed joints provided crushing strength of masonry units is not less than 10 MPa. Grade M2 mortar • 0.05 MPa for bending in the vertical direction where tension developed is normal to bed joints. 0.10 MPa for bending in the longitudinal direction where tension developed is parallel to bed joints provided crushing strength of masonry units is not less than 7.5 MPa Note: No tensile stress is permitted in masonry in case of water-retaining structures in view of water in contact with masonry. Also no tensile stress is permitted in earth- retaining structures in view of the possibility of presence of water at the back of such walls.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 598,
+    "question_scan": "scan4/1_42_question.png",
+    "solution_scan": "scan4/1_42_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "43",
+    "question_text": "For strengthening a 50 m long and 5 m high straight compound wall built in brick work, which one of the following would be most suitable?",
+    "options": {
+      "a": "providing buttresses at certain intervals",
+      "b": "providing a deeper foundation",
+      "c": "using a richer mortar",
+      "d": "using stronger bricks"
+    },
+    "correct_answer": "a",
+    "solution": "Given compound wall built in brick work should be strengthened by providing buttresses at certain intervals.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 598,
+    "question_scan": "scan4/1_43_question.png",
+    "solution_scan": "scan4/1_43_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "44",
+    "question_text": "Consider the following statements: Sand in mortar is needed for 1. decreasing the quantity of cement. 2. reducing shrinkage. 3. decreasing the surface area of the binding material. 4. increasing the strength. Of these statements:",
+    "options": {
+      "a": "2, 3 and 4 are correct",
+      "b": "1, 2 and 3 are correct",
+      "c": "1, 3 and 4 are correct",
+      "d": "1, 2 and 4 are correct"
+    },
+    "correct_answer": "b",
+    "solution": "Sand in mortar is needed for • decreasing the quantity of cement. • reducing shrinkage. • decreasing the surface area of the binding material. • It does not increase the strength of mortar but acts as adulterant. Hence the bulk volume of mortar is increased which results in reduction of cost.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 598,
+    "question_scan": "scan4/1_44_question.png",
+    "solution_scan": "scan4/1_44_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "45",
+    "question_text": "Consider the following statements: A high lime content in a composite cement-lime mortar results in 1. slow hardening. 2. quick setting. 3. weaker mortar. Of these statements",
+    "options": {
+      "a": "2 and 3 are correct",
+      "b": "I and 2 are correct",
+      "c": "1 and 3 are correct",
+      "d": "1, 2 and 3 are correct 94"
+    },
+    "correct_answer": "c",
+    "solution": "Composite Mortar: A mortar containing cement and lime in addition to other ingredients. A high lime content in a composite cement- lime mortar results in slow hardening and weaker mortar. Lime have plasticity and placability, good cohesion with other surfacing and little shrinkage but It harden and develop strength very slowly continuously gaining strength over long period.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 599,
+    "question_scan": "scan4/1_45_question.png",
+    "solution_scan": "scan4/1_45_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "46",
+    "question_text": "The mortars used for masonry construction are classified based on strength in IS 2250 and IS 1905 according to their designations LI, L2, HI, H2, MI, M2. The correct sequence of increasing order of their strengths is",
+    "options": {
+      "a": "LI, 12, HI, H2, MI, M2",
+      "b": "L2, Li, M2, MI, H2, HI",
+      "c": "MI, M2, HI, H2, LI, L2",
+      "d": "L2, LI, MI, M2, HI, H2"
+    },
+    "correct_answer": "b",
+    "solution": "Grade of Minimum compresswe mortar strength at 28 days in N/mm2 HI 10 6 to 7.5 3 to 5 M2 1.5 0.7 0.5",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 599,
+    "question_scan": "scan4/1_46_question.png",
+    "solution_scan": "scan4/1_46_solution.png",
+    "diagram_bbox": [
+      31,
+      491,
+      253,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_46_p599_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_46_p599_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "47",
+    "question_text": "Direct load carrying capacity of a brick masonry wall standing freely as against when it supports RC slab will be",
+    "options": {
+      "a": "more",
+      "b": "less",
+      "c": "the same in both the cases",
+      "d": "100%"
+    },
+    "correct_answer": "b",
+    "solution": "Direct load carrying capacity of a brick masonry wall standing freely as against when it supports RC slab will be less because slenderness ratio of free standing wall is more than the wall supporting RC slab. Therefore, there are more chances of buckling of free standing wall and hence direct load carrying capacity will be less.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 599,
+    "question_scan": "scan4/1_47_question.png",
+    "solution_scan": "scan4/1_47_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "48",
+    "question_text": "Match List I with List 11 and select the correct answer using the codes given below the lists. (L = the length of wall between centers of piers, buttresses or cross walls) List I (condition of support) A. Wall is continuous and supported by cross walls or buttresses and there is no opening within one eighth of the wall height B. Wall is supported by a buttress or cross wall at one end and continues with buttress or cross wall supports at other end. C. Wall is supported at each end by a buttress or a cross wall D. Wall is free at one end and supported by a buttress or cross wall at the other end. List 11 (Effective length of load bearing wall) 1. 2.0 L 2. 0.8 L 3. 0.9 L 4. 1.0 L Codes: B c",
+    "options": {
+      "a": "3 2 1 4",
+      "b": "2 3 4 1",
+      "c": "3 2 4 1",
+      "d": "2 3 1 4"
+    },
+    "correct_answer": "b",
+    "solution": "As per IS 1905: 1987 Support condition ffective length Where a wall is continuous and is supported by cross wall, and there is no opening within a distance of o.8L H/8 from the face of cross wall or Where a wall is continuous and is supported by piers/butlresses Where a wall is supported by a cross wall at one end and continuous with cross wall at other end. OR 0.9L Where a wall is supported by a pier/buttress at one end and continuous with pier/buttress at other end. Where a wall is supported at each end by cross wall OR I.OL Where a wall is supported at each end by a pier/buttress Where a wall is free at one end and is continuous with a cross wall at the other end 1.5L OR Where a wall is free at one end and continuous with a pier/buttress at the other end Where a wall is free at one end and supported at the other end by a cross wall 2.OL OR Where a wall is free at one end and supported at the other end by a pier/buttress",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 600,
+    "question_scan": "scan4/1_48_question.png",
+    "solution_scan": "scan4/1_48_solution.png",
+    "diagram_bbox": [
+      38,
+      46,
+      380,
+      479
+    ],
+    "local_diagram_path": "masonry_structures_images/q_48_p600_question.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_48_p600_question.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "49",
+    "question_text": "A brick masonry wall of nominal thickness 200 mm carries an axial load of 26 kN/m and another load of 19 .kN/m acting at an eccentricity of 45 mm. The resultant eccentricity and eccentricity ratio are respectively.",
+    "options": {
+      "a": "19 mm, 0.095",
+      "b": "19 mm, 0.10",
+      "c": "22 mm, 0.11",
+      "d": "24 mm, 0.12"
+    },
+    "correct_answer": "b",
+    "solution": "Resultant eccentricity is given by W2e 19 x 45 = 19mm WI + W2 26 + 19 e 19 eccentricity ratL0 — 190 I = actual thickness = 100mm",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 600,
+    "question_scan": "scan4/1_49_question.png",
+    "solution_scan": "scan4/1_49_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "50",
+    "question_text": "Which one of Fig. shows the permitted dispersion of concentrated load in masonry structures?",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "b",
+    "solution": "As per IS 1905: 1987 The angle of dispersion of vertical load on walls shall be taken as not more than 300 from the vertical. In concrete, angle of dispersion of concentrated load is taken to be 450 to the vertical.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 601,
+    "question_scan": "scan4/1_50_question.png",
+    "solution_scan": "scan4/1_50_solution.png",
+    "diagram_bbox": [
+      50,
+      46,
+      285,
+      479
+    ],
+    "local_diagram_path": "masonry_structures_images/q_50_p601_question.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_50_p601_question.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "51",
+    "question_text": "A 200 mm thick wall made of modular bricks is 5 m long between cross walls and 3.8 in clear height between RCC slabs at top and bottom. The slenderness ratio of the wall is",
+    "options": {
+      "a": "15",
+      "b": "19",
+      "c": "18",
+      "d": "16"
+    },
+    "correct_answer": "a",
+    "solution": "slenderness ratio = min. (—,-) Effective height for the above case is 0.75H= 2850 mm Effective thickness will be t =190 mm for 200 mm modular brick. As Effective length will be more than effective height. Therefore, slenderness ratio will be governed by effective height 2850 slenderness ratio — 190",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 601,
+    "question_scan": "scan4/1_51_question.png",
+    "solution_scan": "scan4/1_51_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "52",
+    "question_text": "A 200 mm thick brick masonry wall made of modular bricks carries an axial load of 30 kN/m from wall above and an eccentric load of 20 kN/m from RCC floor acting at a distance of 47.5 mm from the centre line of the wall. The resultant eccentricity ratio is",
+    "options": {
+      "a": "0.090",
+      "b": "0.095",
+      "c": "0.100",
+      "d": "0.105 J"
+    },
+    "correct_answer": "c",
+    "solution": "Resultant eccentricity is given by 1112 e 20 x 47 5 = 19mm WI + W2 20+30 • e 19 eccentricity ratL0 = - = — = 0.1 t 190 t = actual thickness = 190mm",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 601,
+    "question_scan": "scan4/1_52_question.png",
+    "solution_scan": "scan4/1_52_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "53",
+    "question_text": "The basic stress in masonry units having height to width ratio of 1.5 may be increased by a factor of",
+    "options": {
+      "a": "1.2",
+      "b": "1.4",
+      "c": "1.6",
+      "d": "2.0"
+    },
+    "correct_answer": "a",
+    "solution": "As per IS 1905: 1987 Table Shape Modification Factor For Masonry Units (Clause 5.6.2.3 ) Height to Shape modification factor (kp) for idth ratio units having crushing strength in f units(as MPa laid) 5.0 7.5 10.0 15.0 (2) (3) (4) (5) Up to 0.75 1.0 1.0 1.0 1.0 1.2 1.1 1.1 1.0 1.5 1.5 1.3 1.2 1.1 2.0 to 4.0 1.8 1.5 1.3 1.2",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 601,
+    "question_scan": "scan4/1_53_question.png",
+    "solution_scan": "scan4/1_53_solution.png",
+    "diagram_bbox": [
+      350,
+      491,
+      584,
+      925
+    ],
+    "local_diagram_path": "masonry_structures_images/q_53_p601_solution.png",
+    "diagram_url": "/diagrams/masonry_structures_images/q_53_p601_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "54",
+    "question_text": "Assertion A : For identical strength, a composite cement-lime mortar is preferred , over cement mortar. Reason R : Composite cement-lime mortar has higher drying shrinkage than cement mortar. Select your answer based on the codes given below. Codes:",
+    "options": {
+      "a": "Both A and R are true and R is the correct explanation of A.",
+      "b": "Both A and R are true but R is not a correct explanation of A.",
+      "c": "A is true but R is false.",
+      "d": "A is false but R is true. 98]"
+    },
+    "correct_answer": "c",
+    "solution": "Composite cement-lime mortar has lower drying shrinkage than cement mortar.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 601,
+    "question_scan": "scan4/1_54_question.png",
+    "solution_scan": "scan4/1_54_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "55",
+    "question_text": "Consider the following statements; 1. Masonry in rich cement mortar though having good strength with high shrinkage is much liable for surface cracks. 2. Lime mortar possesses poor workability and poor water retentivity and also suffers high shrinkage. 3. Masonry in lime mortar has better resistance against rain penetration and is less liable to crack when compared to masonry in cement mortar. Which of these statements are correct?",
+    "options": {
+      "a": "l, 2 and 3",
+      "b": "l and 2",
+      "c": "2 and 3",
+      "d": "l and 3"
+    },
+    "correct_answer": "d",
+    "solution": "Lime mortar have plasticity and placability, good cohesion with other surfacings and little shrinkage but It harden and develop strength very slowly continuously gaining strength over period. Lime mortar: Improves workability and water retention Promotes economy in use Enables good workmanship Improves quality of bond to substrates • Reduces potential for water penetration Enhances general durability",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 602,
+    "question_scan": "scan4/1_55_question.png",
+    "solution_scan": "scan4/1_55_solution.png"
+  },
+  {
+    "subject": "Design of Masonry Structures",
+    "chapter_name": "Design of Masonry Structures",
+    "question_number": "56",
+    "question_text": "For masonry built in 1:1:6 cement- lime. sand mix mortar or equivalent, the horizontal shear stress permissible on the area of a mortar bed joint is",
+    "options": {
+      "a": "0.15 MPa",
+      "b": "0.125 MPa",
+      "c": "0.1 MPa",
+      "d": "0.075 MPa"
+    },
+    "correct_answer": "c",
+    "solution": "As per IS 1905: 1987 = 0.1 0.5MPa fs = permissible shear stress in N/mm2 fd = compressive stress due to dead loads in N/mm2 As no height of wall is given, therefore, fd=o isa 0.1 Td + — 0.1 MPa",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 602,
+    "question_scan": "scan4/1_56_question.png",
+    "solution_scan": "scan4/1_56_solution.png"
+  }
+]

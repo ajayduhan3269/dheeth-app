@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const SavedQuestion = require('../models/SavedQuestion');
+const Question = require('../models/Question');
+const { isObjectIdOrHexString } = require('mongoose');
 const verifyToken = require('../middleware/auth');
 
 router.post('/', verifyToken, async (req, res) => {
@@ -14,7 +16,12 @@ router.post('/', verifyToken, async (req, res) => {
       }
     }
 
+    // Read the figures from the original, including bookmarks made at round reveal.
+    const figures = isObjectIdOrHexString(questionId)
+      ? await Question.findById(questionId).select('diagramUrl solutionDiagramUrls -_id').lean()
+      : null;
     const savedQuestion = new SavedQuestion({
+      ...figures,
       userId: req.user.id,
       questionId,
       questionText,

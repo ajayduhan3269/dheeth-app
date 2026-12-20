@@ -9,19 +9,23 @@ const {
 
 exports.getRandomQuestions = async (req, res) => {
   try {
-    const { topic, category, examTrack } = req.query;
+    const { topic, category, examTrack, subject } = req.query;
+    if (subject !== undefined && (typeof subject !== 'string' || !subject.trim())) {
+      return res.status(400).json({ success: false, message: 'Invalid subject.' });
+    }
     if (category && !VALID_CATEGORIES.includes(category)) {
       return res.status(400).json({ success: false, message: 'Invalid category.' });
     }
 
-    const matchStage = buildQuestionFilter({ category, examTrack });
+    const matchStage = buildQuestionFilter({ category, examTrack, subject });
     if (topic) {
       matchStage.topic = { $regex: new RegExp(`^${topic}$`, 'i') };
     }
 
     const selectedQuestions = await Question.aggregate([
       { $match: matchStage },
-      { $sample: { size: 5 } }
+      { $sample: { size: 5 } },
+      { $project: { seedKey: 0 } }
     ]);
 
     res.status(200).json({
@@ -118,7 +122,7 @@ exports.getSoloPracticeQuestions = async (req, res) => {
     }
 
     // ── Legacy topic-based random mode (for non-journey callers) ──
-    const matchStage = buildQuestionFilter({ category, examTrack: resolvedTrack });
+    const matchStage = buildQuestionFilter({ category, subject, examTrack: resolvedTrack });
     if (topic) matchStage.topic = { $regex: new RegExp(`^${topic}$`, 'i') };
 
     const wrongIds = user.wrongQuestions || [];

@@ -1,0 +1,3455 @@
+[
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "1",
+    "question_text": "PERT technique of network analysis is mainly useful for",
+    "options": {
+      "a": "small projects",
+      "b": "large and complex projects",
+      "c": "research and development projects",
+      "d": "deterministic activities"
+    },
+    "correct_answer": "c",
+    "solution": "PERT stands for program evaluation and review technique. PERT method characteristics: Probabilistic approach Concept of Slack is used Three-time estimates Event oriented Used for research and development projects PERT activities follows beta distribution CPM method characteristics: Activity oriented Deterministic approach Single time estimate Concept of float is used Used for repetitive activitie Follows Normal dislribü",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 516,
+    "question_scan": "gupta1_scans/1_1_question.png",
+    "solution_scan": "gupta1_scans/1_1_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "2",
+    "question_text": "Select the correct statement.",
+    "options": {
+      "a": "Activity arrows in a CPM network are drawn to scale.",
+      "b": "The tail of an arrow represents the finish of an activity.",
+      "c": "Arrowhead represents the start of an activity.",
+      "d": "none of the above"
+    },
+    "correct_answer": "d",
+    "solution": "Activity is denoted by an arrow. Tail of arrow signifies the start of activity and head signifies its termination. It consumes time and resources. Length of arrow has no significance.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 516,
+    "question_scan": "gupta1_scans/1_2_question.png",
+    "solution_scan": "gupta1_scans/1_2_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "3",
+    "question_text": "Which of the following is a weakness of bar chart?",
+    "options": {
+      "a": "interdependencies of activities",
+      "b": "project progress",
+      "c": "uncertainties",
+      "d": "all of the above"
+    },
+    "correct_answer": "d",
+    "solution": "Main disadvantages of bar chart: Lack of details Does not show the progress of work. Does not show activity inter-relationship No cost optimisation Uncertainties are involved",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 516,
+    "question_scan": "gupta1_scans/1_3_question.png",
+    "solution_scan": "gupta1_scans/1_3_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "4",
+    "question_text": "In the network shown in Fig. activity 4- dan be started only when 7",
+    "options": {
+      "a": "activity 3-4 is completed",
+      "b": "activity 2-4 is completed",
+      "c": "activity 2-3 is completed",
+      "d": "activity 2-4 and 3-4 both are completed"
+    },
+    "correct_answer": "d",
+    "solution": "activity 4-5 can be started only when activity 2-4 and 3-4 both are completed as the start of activity 4-5 depends upon the completion of activity 2-4 and 3-4.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 516,
+    "question_scan": "gupta1_scans/1_4_question.png",
+    "solution_scan": "gupta1_scans/1_4_solution.png",
+    "diagram_bbox": [
+      340,
+      498,
+      598,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_4_p516_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788012/ocr_diagrams/gupta1/8e4d9a76b2a8894439450114c652d392.png",
+    "diagram_page_index": 516
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "5",
+    "question_text": "Which of the following is not a PERT event?",
+    "options": {
+      "a": "site investigation started",
+      "b": "sessional work completed",
+      "c": "bus starts from Jaipur",
+      "d": "class is being attended"
+    },
+    "correct_answer": "d",
+    "solution": "Class is being attended is an activity whereas all others are event.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 516,
+    "question_scan": "gupta1_scans/1_5_question.png",
+    "solution_scan": "gupta1_scans/1_5_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "6",
+    "question_text": "In PERT analysis, the time estimates of activities and probability of their occurrence follow",
+    "options": {
+      "a": "normal distribution curve",
+      "b": "Poisson's distribution curve",
+      "c": "ß - distribution curve",
+      "d": "binomial distribution curve"
+    },
+    "correct_answer": "c",
+    "solution": "In PERT analysis the time estimates of activities and probability of their occurrence follow ß-distribution curve. ß-distribution curve is not symmetrical about its apex. c Time Duraüon (a)",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 517,
+    "question_scan": "gupta1_scans/1_6_question.png",
+    "solution_scan": "gupta1_scans/1_6_solution.png",
+    "diagram_bbox": [
+      244,
+      38,
+      499,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_6_p517_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788013/ocr_diagrams/gupta1/0f9b0bf79d376f991160a252955f1170.png",
+    "diagram_page_index": 517
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "7",
+    "question_text": "Expected project duration generaliy follows",
+    "options": {
+      "a": "normal distribution curve",
+      "b": "Poisson's distribution curve",
+      "c": "- distribution curve",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "Expected project duration generally follows normal distribution curve. In PERT network, individual activity may follow ß distribution which can be left or right skewed, if large no. of activities is taken together then skewedness will die out and total project duration follows normal distribution curve.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 517,
+    "question_scan": "gupta1_scans/1_7_question.png",
+    "solution_scan": "gupta1_scans/1_7_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "8",
+    "question_text": "The area under the ß - distribution curve is divided into two equal parts by",
+    "options": {
+      "a": "most likely time",
+      "b": "optimistic time",
+      "c": "pessimistic time",
+      "d": "expected time"
+    },
+    "correct_answer": "d",
+    "solution": "The supplied PERT solution takes the expected time as the 50% probability estimate. The most likely time represents the mode of the distribution.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 517,
+    "question_scan": "gupta1_scans/1_8_question.png",
+    "solution_scan": "gupta1_scans/1_8_solution.png",
+    "diagram_bbox": [
+      98,
+      498,
+      362,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_8_p517_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788013/ocr_diagrams/gupta1/f8804ed6d70d759ebe48c37ceb5b3e61.png",
+    "diagram_page_index": 517
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "9",
+    "question_text": "According to Fulkerson’s rule, what are the correct event numbers corresponding to events A, B, C, D, E, F and G of the network shown in the figure? When two events become eligible together, number them in alphabetical order.",
+    "options": {
+      "a": "1, 2, 3, 4, 5, 6 and 7 respectively",
+      "b": "1, 3, 2, 4, 5, 6 and 7 respectively",
+      "c": "1, 2, 3, 5, 6, 4 and 7 respectively",
+      "d": "1, 3, 2, 5, 6, 4 and 7 respectively"
+    },
+    "correct_answer": "a",
+    "solution": "Number A first. B and C become eligible together. With alphabetical tie-breaking, assign B = 2 and C = 3. The remaining event numbers are D = 4, E = 5, F = 6 and G = 7.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 517,
+    "question_scan": "gupta1_scans/1_9_question.png",
+    "solution_scan": "gupta1_scans/1_9_solution.png",
+    "diagram_bbox": [
+      362,
+      498,
+      673,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_9_p517_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788013/ocr_diagrams/gupta1/0c391ab23c43dc3787154c78424980bb.png",
+    "diagram_page_index": 517,
+    "editor_note": "The source accepts (a) and (b). An explicit tie-break makes the quiz single-answer."
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "10",
+    "question_text": "With reference to the network shown in Fig. which statement is incorrect?",
+    "options": {
+      "a": "Event 3 and 4 occur after event 2.",
+      "b": "Event 7 can occur after event 4.",
+      "c": "Event 7 precedes event 6.",
+      "d": "Event 5 follows event 3."
+    },
+    "correct_answer": "b",
+    "solution": "The dummy link from event 3 to event 7 imposes a dependency on event 3. Event 4 alone does not establish that event 7 can occur.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 518,
+    "question_scan": "gupta1_scans/1_10_question.png",
+    "solution_scan": "gupta1_scans/1_10_solution.png",
+    "diagram_bbox": [
+      222,
+      38,
+      489,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_10_p518_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788013/ocr_diagrams/gupta1/a085f46b119de0b6204bedf7f679f8c6.png",
+    "diagram_page_index": 518
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "11",
+    "question_text": "In the network shown vin Fig. the concurrent and preceding activities corresponding to activity 2-4 are respectively 5 3 4",
+    "options": {
+      "a": "1-2 and 4-7",
+      "b": "2-3 and 1-2",
+      "c": "2-3 and 4-7",
+      "d": "1-2 and 3-6"
+    },
+    "correct_answer": "b",
+    "solution": "the concurrent and preceding activities corresponding to activity 2-4 are 2-3 and 1-2 respectively. Concurrent activity: Activities which can be accomplished concurrently are known as concurrent activities. Predecessor activity: Activities that must be completed immediately prior to the start of another activity are called predecessor activities Successor activity: Activities that cannot be started until one or more of other activities are completed but immediately succeed them are called successor activities.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 518,
+    "question_scan": "gupta1_scans/1_11_question.png",
+    "solution_scan": "gupta1_scans/1_11_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_11_p518_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788013/ocr_diagrams/gupta1/f2b7c15bf3ff8beb5a89327e8575d723.png",
+    "diagram_page_index": 518
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "12",
+    "question_text": "Which of the following does not represent an activity?",
+    "options": {
+      "a": "site located",
+      "b": "foundation is being dug",
+      "c": "the office area is being cleaned",
+      "d": "the invitations are being sent"
+    },
+    "correct_answer": "a",
+    "solution": "site located is an event as it shows instant of time. Whereas others are activities as they are being conducted.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 518,
+    "question_scan": "gupta1_scans/1_12_question.png",
+    "solution_scan": "gupta1_scans/1_12_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "13",
+    "question_text": "Earliest finish of an activity is always",
+    "options": {
+      "a": "greater than earliest event time of the following node",
+      "b": "less than earliest event time of the following node",
+      "c": "less than or equal to earliest event time of the following node",
+      "d": "greater than or equal to earliest event time of the following node"
+    },
+    "correct_answer": "c",
+    "solution": "Earliest finish for activity i→j is Eᵢ + tᵢⱼ. The earliest time at node j is the maximum of these finish times over incoming activities.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 518,
+    "question_scan": "gupta1_scans/1_13_question.png",
+    "solution_scan": "gupta1_scans/1_13_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_13_p518_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788013/ocr_diagrams/gupta1/e913bc553f365b8fb09d65b79d2fe91a.png",
+    "diagram_page_index": 518
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "14",
+    "question_text": "Select the incorrect statement.",
+    "options": {
+      "a": "Earliest start of an activity is the early event time of the node it leaves.",
+      "b": "Latest finish of an activity is the late event time of the node it enters.",
+      "c": "Latest start of an activity is its latest finish minus its duration.",
+      "d": "none of the above"
+    },
+    "correct_answer": "d",
+    "solution": "Earliest start = Eᵢ. Latest finish = Lⱼ. Latest start = Lⱼ − tᵢⱼ. All three statements are correct.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 519,
+    "question_scan": "gupta1_scans/1_14_question.png",
+    "solution_scan": "gupta1_scans/1_14_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_14_p519_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788013/ocr_diagrams/gupta1/20a2e482a00a8d25301ef610d276c60b.png",
+    "diagram_page_index": 519
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "15",
+    "question_text": "In the network shown in the figure, the earliest start time of activity 5-6 is (the number on the arrow shows the duration of the activity)",
+    "options": {
+      "a": "7",
+      "b": "8",
+      "c": "9",
+      "d": "5"
+    },
+    "correct_answer": "c",
+    "solution": "The forward pass gives E₅ = max(4 + 5, 4 + 4) = 9. Activity 5→6 starts at the earliest at time 9.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 519,
+    "question_scan": "gupta1_scans/1_15_question.png",
+    "solution_scan": "gupta1_scans/1_15_solution.png",
+    "diagram_bbox": [
+      90,
+      498,
+      319,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_15_p519_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788014/ocr_diagrams/gupta1/166f43f01122df8d764e1d25dfa7fa3b.png",
+    "diagram_page_index": 519
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "16",
+    "question_text": "Latest start of an activity is always",
+    "options": {
+      "a": "greater than or equal to latest event time of preceding node",
+      "b": "less than or equal to latest event time of preceding node",
+      "c": "equal to latest event time of preceding node",
+      "d": "less than latest event time of preceding node"
+    },
+    "correct_answer": "a",
+    "solution": "Lᵢ is the minimum of Lⱼ − tᵢⱼ across outgoing activities. Each individual latest start Lⱼ − tᵢⱼ is therefore at least Lᵢ.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 519,
+    "question_scan": "gupta1_scans/1_16_question.png",
+    "solution_scan": "gupta1_scans/1_16_solution.png",
+    "diagram_bbox": [
+      28,
+      38,
+      365,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_16_p520_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788014/ocr_diagrams/gupta1/da9f85e13489b7ae4eb73f4d3e4542e2.png",
+    "diagram_page_index": 520
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "17",
+    "question_text": "In the network shown in the figure, the latest start time of activity 4-5 is",
+    "options": {
+      "a": "2",
+      "b": "4",
+      "c": "8",
+      "d": "7"
+    },
+    "correct_answer": "b",
+    "solution": "For activity 4→5, latest start = latest finish − duration = 9 − 5 = 4.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 520,
+    "question_scan": "gupta1_scans/1_17_question.png",
+    "solution_scan": "gupta1_scans/1_17_solution.png",
+    "diagram_bbox": [
+      365,
+      38,
+      562,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_17_p520_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788014/ocr_diagrams/gupta1/2091c0aae4138f8af1cdc269919e0a29.png",
+    "diagram_page_index": 520
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "18",
+    "question_text": "In the network shown in Fig. the activity 6-8 can be started only when",
+    "options": {
+      "a": "activity 4-6 is completed",
+      "b": "activity 3-5 is completed",
+      "c": "activity 2-3 is completed",
+      "d": "both activities 2-3 and 4-6 are completed"
+    },
+    "correct_answer": "d",
+    "solution": "Activities 2→3 and 4→6 must both finish before activity 6→8 can start.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 520,
+    "question_scan": "gupta1_scans/1_18_question.png",
+    "solution_scan": "gupta1_scans/1_18_solution.png",
+    "diagram_bbox": [
+      32,
+      498,
+      297,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_18_p520_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788014/ocr_diagrams/gupta1/709731e7cfd0b1d6f824d435318140fa.png",
+    "diagram_page_index": 520
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "19",
+    "question_text": "If the optimistic time, most likely time and pessimistic time for activity A are 4, 6 and 8 respectively and for activity B are 5, 5.5 and 9 respectively, then",
+    "options": {
+      "a": "expected time of activity A is greater than the expected time of activity B",
+      "b": "expected time of activity B is greater than the expected time of activity A",
+      "c": "expected time of both activities A and B are same",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "PERT expected time = (tₒ + 4tₘ + tₚ)/6. A: (4 + 4 × 6 + 8)/6 = 6. B: (5 + 4 × 5.5 + 9)/6 = 6.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 520,
+    "question_scan": "gupta1_scans/1_19_question.png",
+    "solution_scan": "gupta1_scans/1_19_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "20",
+    "question_text": "If an activity has its optimistic, most likely and pessimistic times as 2, 3 and 7 respectively, then its expected time and variance are respectively",
+    "options": {
+      "a": "3.5 and 5/6",
+      "b": "5 and 25/36",
+      "c": "3.5 and 25/36",
+      "d": "4 and 5/6"
+    },
+    "correct_answer": "c",
+    "solution": "PERT expected time = (tₒ + 4tₘ + tₚ)/6. Expected time = (2 + 4 × 3 + 7)/6 = 3.5. Variance = ((7 − 2)/6)² = 25/36.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 520,
+    "question_scan": "gupta1_scans/1_20_question.png",
+    "solution_scan": "gupta1_scans/1_20_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "21",
+    "question_text": "Select the incorrect statement.",
+    "options": {
+      "a": "Start float and finish float are always equal.",
+      "b": "Total float can be either start float or finish float.",
+      "c": "Start float and finish float need not be equal.",
+      "d": "Start float and finish floa! are the differences between activity times and not event times,"
+    },
+    "correct_answer": "c",
+    "solution": "Start float and finish float need not be equal.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 521,
+    "question_scan": "gupta1_scans/1_21_question.png",
+    "solution_scan": "gupta1_scans/1_21_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "22",
+    "question_text": "Free float is mainly used to",
+    "options": {
+      "a": "identify the activities which can be delayed without affecting the total float of preceding activity",
+      "b": "identify the activities, which can be delayed without affecting the total float of succeeding activity",
+      "c": "establish priorities",
+      "d": "identify the activities which can be delayed without affecting the total float of either the preceding or succeeding activities"
+    },
+    "correct_answer": "b",
+    "solution": "Free float can be used without delaying the earliest start of successors. For activity i→j of duration t, E and L denote earliest and latest event times. Total float = Lⱼ − Eᵢ − t. Free float = Eⱼ − Eᵢ − t. Independent float = max(0, Eⱼ − Lᵢ − t). Interfering float = total float − free float = Lⱼ − Eⱼ.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 521,
+    "question_scan": "gupta1_scans/1_22_question.png",
+    "solution_scan": "gupta1_scans/1_22_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "23",
+    "question_text": "Whenever an activity has zero total float, then",
+    "options": {
+      "a": "free float of the activity must be zero but independent float need not be zero",
+      "b": "independent float must be zero but free float need not be zero",
+      "c": "free float and independent float both must be zero",
+      "d": "free float and independent float both need not be zero"
+    },
+    "correct_answer": "c",
+    "solution": "Whenever an activity has zero total float, then free float and independent float both must be zero.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 521,
+    "question_scan": "gupta1_scans/1_23_question.png",
+    "solution_scan": "gupta1_scans/1_23_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "24",
+    "question_text": "Total float for any activity is defined as the difference between",
+    "options": {
+      "a": "its latest finish time and earliest stat time for its successor activity",
+      "b": "its latest start time and earliest start time",
+      "c": "its latest start time and earliest finish time",
+      "d": "its earliest finish time and earliest start time for its successor activity"
+    },
+    "correct_answer": "b",
+    "solution": "Total float = LST − EST = LFT − EFT. It is the delay allowed without delaying project completion.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 522,
+    "question_scan": "gupta1_scans/1_24_question.png",
+    "solution_scan": "gupta1_scans/1_24_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "25",
+    "question_text": "In the network shown in the figure, independent float for the activity 3-5 will be (the number on the arrow shows the duration of the activity)",
+    "options": {
+      "a": "0",
+      "b": "1",
+      "c": "2",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "Independent float for 3→5 = max(0, 10 − 5 − 4) = 1.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 522,
+    "question_scan": "gupta1_scans/1_25_question.png",
+    "solution_scan": "gupta1_scans/1_25_solution.png",
+    "diagram_bbox": [
+      481,
+      38,
+      762,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_25_p522_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788014/ocr_diagrams/gupta1/164c4cf0e2e3077dc7d66aea8bb5993a.png",
+    "diagram_page_index": 522
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "26",
+    "question_text": "In the network shown in the figure, the critical path is",
+    "options": {
+      "a": "1-2-3-4-5-6",
+      "b": "1-2-4-5-6",
+      "c": "1-2-3-5-6",
+      "d": "1-2-4-3-5-6"
+    },
+    "correct_answer": "a",
+    "solution": "The longest path through the network is 1→2→3→4→5→6. The activities on this path have zero total float.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 522,
+    "question_scan": "gupta1_scans/1_26_question.png",
+    "solution_scan": "gupta1_scans/1_26_solution.png",
+    "diagram_bbox": [
+      231,
+      498,
+      477,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_26_p522_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788015/ocr_diagrams/gupta1/c553d3158c8cfdfb50c5a5c5ca34282c.png",
+    "diagram_page_index": 522
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "27",
+    "question_text": "Select the incorrect statement.",
+    "options": {
+      "a": "A critical path always begins at the very first event.",
+      "b": "A critical path always terminates at the last event.",
+      "c": "Critical activities control the project duration.",
+      "d": "Critical activity is the one for which free float is zero."
+    },
+    "correct_answer": "d",
+    "solution": "Critical path: The sequence of critical activities in a network is called critical path. The critical path is the longest path in the network from the starting event to ending event. Critical activity is the one for which total float is zero. The critical path: • The longest path in the network diagram, or • The shortest duration in which the project can be completed.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 523,
+    "question_scan": "gupta1_scans/1_27_question.png",
+    "solution_scan": "gupta1_scans/1_27_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "28",
+    "question_text": "Free float for any activity is defined as the difference between",
+    "options": {
+      "a": "its earliest finish time and earliest start time for its successor activity",
+      "b": "its latest start time and earliest start time",
+      "c": "its latest finish time and earliest start time for its successor activity",
+      "d": "its earliest finish time and latest start time for its successor activity"
+    },
+    "correct_answer": "a",
+    "solution": "Free float = earliest start of the successor − earliest finish of the activity = Eⱼ − Eᵢ − t.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 523,
+    "question_scan": "gupta1_scans/1_28_question.png",
+    "solution_scan": "gupta1_scans/1_28_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_28_p523_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788014/ocr_diagrams/gupta1/994931065c2feb0b583c37d54934cdf1.png",
+    "diagram_page_index": 523
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "29",
+    "question_text": "Critical path",
+    "options": {
+      "a": "is always longest",
+      "b": "is always shortest",
+      "c": "may be longest",
+      "d": "may be shortest"
+    },
+    "correct_answer": "a",
+    "solution": "Critical path: The sequence of critical activities in a network is called critical path. The critical path is the longest path in the network from the starting event to ending event. The critical path: • The longest path in the network diagram, or • The shortest duration in which the project can be completed.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 523,
+    "question_scan": "gupta1_scans/1_29_question.png",
+    "solution_scan": "gupta1_scans/1_29_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "30",
+    "question_text": "Following are the activities and their total floats Activity Total floats 1-2 2 2-3 3 3-4 4 4-5 5 Which is the most critical activity?",
+    "options": {
+      "a": "1-2",
+      "b": "2-3",
+      "c": "3-4",
+      "d": "4-5"
+    },
+    "correct_answer": "a",
+    "solution": "most critical activity is the one having the least total float. Therefore. Activity 1-2 is most critical",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 523,
+    "question_scan": "gupta1_scans/1_30_question.png",
+    "solution_scan": "gupta1_scans/1_30_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_30_p523_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788015/ocr_diagrams/gupta1/a891d5d36513b671f6bce1d8abcdc426.png",
+    "diagram_page_index": 523
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "31",
+    "question_text": "The independent float affects only",
+    "options": {
+      "a": "preceding activities",
+      "b": "succeeding activities",
+      "c": "the particular activity involved",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Independent float is available even when predecessors finish late and successors start early. For activity i→j of duration t, E and L denote earliest and latest event times. Total float = Lⱼ − Eᵢ − t. Free float = Eⱼ − Eᵢ − t. Independent float = max(0, Eⱼ − Lᵢ − t). Interfering float = total float − free float = Lⱼ − Eⱼ.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 524,
+    "question_scan": "gupta1_scans/1_31_question.png",
+    "solution_scan": "gupta1_scans/1_31_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "32",
+    "question_text": "A father notes that when his teenage daughter uses the telephone, she takes not less than 6 minutes for a call and sometimes as much as an hour. Fifteen minutes call are more frequent than calls of any other duration. If these phone calls were an activity in PERT project, then phone calls expected duration will be",
+    "options": {
+      "a": "15 minutes",
+      "b": "20.143 minutes",
+      "c": "21 minutes",
+      "d": "27 minutes"
+    },
+    "correct_answer": "c",
+    "solution": "PERT expected time = (tₒ + 4tₘ + tₚ)/6. (6 + 4 × 15 + 60)/6 = 21 minutes.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 524,
+    "question_scan": "gupta1_scans/1_32_question.png",
+    "solution_scan": "gupta1_scans/1_32_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "33",
+    "question_text": "A PERT activity has optimistic, most likely and pessimistic times of 6, 15 and 60 minutes. What is the variance of its duration in minutes squared?",
+    "options": {
+      "a": "81",
+      "b": "54",
+      "c": "36",
+      "d": "9"
+    },
+    "correct_answer": "a",
+    "solution": "Variance = ((tₚ − tₒ)/6)² = ((60 − 6)/6)² = 81.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 524,
+    "question_scan": "gupta1_scans/1_33_question.png",
+    "solution_scan": "gupta1_scans/1_33_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "34",
+    "question_text": "Which of the following Fig represents correct oriented activity arrows",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "c",
+    "solution": "Figure (b) has looping error Figure (a) and (d) has two starting nodes i.e. 1 and 3 nodes. Errors in network diagram: a) Looping/cycling error: Loops should not be formed c c Looping Error b) Dangling error: Project is complete only when all its activities are complete but the duration of activity 'R' has no effect on the project time 3 p s 4 u 5 2 6 Dangling Error c) Wagon wheel error: As shown in figure, each of the activities or: P, Qand R cannot start until all the three activities A, B and C are completed. But in reality, this may not be the situation. There isno error visible in the construction of diagram but logical error has crept into it.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 524,
+    "question_scan": "gupta1_scans/1_34_question.png",
+    "solution_scan": "gupta1_scans/1_34_solution.png",
+    "diagram_bbox": [
+      506,
+      498,
+      759,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_34_p524_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788015/ocr_diagrams/gupta1/4b6f94d605a78e4ef8f11b76daf58181.png",
+    "diagram_page_index": 524
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "35",
+    "question_text": "The time by which a particular activity can be delayed without affecting the preceding and succeeding activities is known as",
+    "options": {
+      "a": "total float",
+      "b": "free float",
+      "c": "interfering float",
+      "d": "independent float"
+    },
+    "correct_answer": "d",
+    "solution": "Independent float is available even when predecessors finish late and successors start early. For activity i→j of duration t, E and L denote earliest and latest event times. Total float = Lⱼ − Eᵢ − t. Free float = Eⱼ − Eᵢ − t. Independent float = max(0, Eⱼ − Lᵢ − t). Interfering float = total float − free float = Lⱼ − Eⱼ.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 525,
+    "question_scan": "gupta1_scans/1_35_question.png",
+    "solution_scan": "gupta1_scans/1_35_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "36",
+    "question_text": "The time with which direct cost does not reduce with the increase in time is known as",
+    "options": {
+      "a": "crash time",
+      "b": "normal time",
+      "c": "optimistic time",
+      "d": "standard time"
+    },
+    "correct_answer": "b",
+    "solution": "The time with which direct cost does not reduce with the increase in time is known as normal time. Crash time — it is the minimum time in which an activity can be completed by deploying infinite number of resources that is an activity cannot be ompre ed before crash time.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 525,
+    "question_scan": "gupta1_scans/1_36_question.png",
+    "solution_scan": "gupta1_scans/1_36_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "37",
+    "question_text": "The ime corresponding to minimum totaiproject cost is",
+    "options": {
+      "a": "crash time",
+      "b": "normal time",
+      "c": "optimistic time",
+      "d": "between normal time and crash time"
+    },
+    "correct_answer": "d",
+    "solution": "The time corresponding to minimum total project cost is between normal time and crash time and is called as optimum time. Cost rises if project iS crashed Time-Cost Curve Cost rise if project is Minirnum prolonged cost Optimum Duration Duration VARIATION OF TOTAL PROJECT COST WITH DURATION.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 525,
+    "question_scan": "gupta1_scans/1_37_question.png",
+    "solution_scan": "gupta1_scans/1_37_solution.png",
+    "diagram_bbox": [
+      518,
+      498,
+      827,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_37_p525_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788015/ocr_diagrams/gupta1/a46517710bcb6ab0119939ccb8785114.png",
+    "diagram_page_index": 525
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "38",
+    "question_text": "The cost slope is defined as",
+    "options": {
+      "a": "(crash cost − normal cost)/crash time",
+      "b": "crash cost/(normal time − crash time)",
+      "c": "(crash cost − normal cost)/normal time",
+      "d": "(crash cost − normal cost)/(normal time − crash time)"
+    },
+    "correct_answer": "d",
+    "solution": "Cost slope = (crash cost − normal cost)/(normal time − crash time). To shorten a project, consider critical activities in ascending order of cost slope and recheck the critical path after each reduction.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 525,
+    "question_scan": "gupta1_scans/1_38_question.png",
+    "solution_scan": "gupta1_scans/1_38_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "39",
+    "question_text": "The direct cost of a project with respect to normal time is",
+    "options": {
+      "a": "minimum",
+      "b": "maximum",
+      "c": "zero",
+      "d": "infinite"
+    },
+    "correct_answer": "a",
+    "solution": "Direct project cost are those expenditures which are directly chargeable to and can be identified specifically with the activities of project. These include material cost, material cost, equipment cost etc. Direct cost decreases with increase in duration. Therefore, direct cost of a project wittyespect to normal time is minimurn Crash Duraticm Duration GENERALISED DIRE,cr COST-TIME CURVE.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 526,
+    "question_scan": "gupta1_scans/1_39_question.png",
+    "solution_scan": "gupta1_scans/1_39_solution.png",
+    "diagram_bbox": [
+      429,
+      38,
+      850,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_39_p526_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788017/ocr_diagrams/gupta1/242e18268a0457fba9a5f6247bd64bc3.png",
+    "diagram_page_index": 526
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "40",
+    "question_text": "The reduction in project time normally results in",
+    "options": {
+      "a": "decreasing the direct cost and increasing indirect cost",
+      "b": "increasing the direct cost and decreasing the indirect cost",
+      "c": "increasing the direct cost and indirect cost both",
+      "d": "decreasing the direct cost and indirect cost both 98"
+    },
+    "correct_answer": "b",
+    "solution": "The reduction in project time normally results in increasing the direct cost and decreasing the indirect cost. TOTAL DIRECT cosr INDIRECT COST LOBS COMPONENTs or PROJECT (DOT. Direct project cost are those expenditures which are directly chargeable to and can be identified specifically with the activities of project. These include material cost, material cost, equipment cost etc. Direct cost decreases with increase in duration. Crash Duration Duration Durajon GENERALISED DIRECT COST-TIME CURVE. Indirect cost are those expenditures which cannot be clearly allocated to the individual activities of project. Indirect cost increases with increase in duration. outage LOSS Over Heads Project Duration Indirect Cost (Overhead + Loss)",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 526,
+    "question_scan": "gupta1_scans/1_40_question.png",
+    "solution_scan": "gupta1_scans/1_40_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_40_p526_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788015/ocr_diagrams/gupta1/852d8d26a893a1e8b235451ac33fc1f9.png",
+    "diagram_page_index": 526
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "41",
+    "question_text": "Economic saving of time results by crashing",
+    "options": {
+      "a": "cheapest critical activity",
+      "b": "cheapest non-critical activity",
+      "c": "costliest critical activity",
+      "d": "costliest non-critical activity"
+    },
+    "correct_answer": "a",
+    "solution": "Economic saving of time b crashing cheapest critical activity. Steps for crashing: 1) Obtain the critical pathb Gri the normal network. Determine the roject duration and direct cost. 2) Examine the cost time slope of activities on the critical path obtained and crash the activity which has the least slope. 3) Construct the new critical path after crashing. Determine project duration and cost. 4) Repeat steps 2 and 3 till activities on the critical path (which may change every time) are crashed.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 527,
+    "question_scan": "gupta1_scans/1_41_question.png",
+    "solution_scan": "gupta1_scans/1_41_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "42",
+    "question_text": "The process of incorporating changes and rescheduling or re-planning is called",
+    "options": {
+      "a": "resource levelling",
+      "b": "resource smoothening",
+      "c": "updating",
+      "d": "critical path scheduling"
+    },
+    "correct_answer": "c",
+    "solution": "The process of incorporating changes and rescheduling or re-planning is called updating. Resource smoothening: In this, resources are considered unlimited. The project duration does not change but activities having float are rescheduled such that a uniform demand for the resource achieved. Resource levelling: In resource levelling, activities are escheduled such that maximum demand of resource does not exceed å0ailability of resource as resources are considered limited.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 527,
+    "question_scan": "gupta1_scans/1_42_question.png",
+    "solution_scan": "gupta1_scans/1_42_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "43",
+    "question_text": "Slack time refers to",
+    "options": {
+      "a": "an activity",
+      "b": "an event",
+      "c": "both event and activity",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "Slack time refers to an event. Slack of any event is defined as the difference between the latest allowable occurrence time and earliest expected occurrence time of the event. S = TL-TE Slack can be positive, zero and negative depending on the value of TL and TE",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 527,
+    "question_scan": "gupta1_scans/1_43_question.png",
+    "solution_scan": "gupta1_scans/1_43_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "44",
+    "question_text": "For each activity, the normal and crash times in days are 1→2 (3, 2), 2→3 (4, 2), 2→4 (5, 4) and 3→4 (7, 5). What is the minimum project duration?",
+    "options": {
+      "a": "9 days",
+      "b": "13 days",
+      "c": "14 days",
+      "d": "19 days"
+    },
+    "correct_answer": "a",
+    "solution": "Critical path 1→2→3→4 takes 14 days. Reduce 2→3 and 3→4 by two days each and 1→2 by one day. Minimum duration = 2 + 2 + 5 = 9 days.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 527,
+    "question_scan": "gupta1_scans/1_44_question.png",
+    "solution_scan": "gupta1_scans/1_44_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_44_p527_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788015/ocr_diagrams/gupta1/9d61c2e0be6f771a142bd3c8bb7891bf.png",
+    "diagram_page_index": 527
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "45",
+    "question_text": "The normal durations in days are 1→2 = 3, 2→3 = 4, 2→4 = 5 and 3→4 = 7. What is the normal project duration?",
+    "options": {
+      "a": "9 days",
+      "b": "13 days",
+      "c": "14 days",
+      "d": "19 days"
+    },
+    "correct_answer": "c",
+    "solution": "The paths take 3 + 4 + 7 = 14 days and 3 + 5 = 8 days. The longer path governs.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 528,
+    "question_scan": "gupta1_scans/1_45_question.png",
+    "solution_scan": "gupta1_scans/1_45_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "46",
+    "question_text": "The constraints in case of resource smoothening operation would be",
+    "options": {
+      "a": "resources",
+      "b": "project duration time",
+      "c": "both resources and project duration time",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "Resource smoothening: In this, resources are considered unlimited. The project duration does not change but activities having float are rescheduled such that a uniform demand for the resource achieved.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 528,
+    "question_scan": "gupta1_scans/1_46_question.png",
+    "solution_scan": "gupta1_scans/1_46_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "47",
+    "question_text": "Updating may result in",
+    "options": {
+      "a": "change of critical path",
+      "b": "decrease of project completion time",
+      "c": "increase of project completion time",
+      "d": "all of the above"
+    },
+    "correct_answer": "d",
+    "solution": "Updating may result in • change of critical path • decrease of project completion time • increase of project completion time",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 528,
+    "question_scan": "gupta1_scans/1_47_question.png",
+    "solution_scan": "gupta1_scans/1_47_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "48",
+    "question_text": "Crash project duration is obtained by summing the",
+    "options": {
+      "a": "normal durations for all the activities",
+      "b": "crash durations for all activities",
+      "c": "crash durations for all the activities along the critical path obtained by taking into account the normal duration for all the activities",
+      "d": "crash durations for all the activities along the critical path obtained by taking into account the crash duration for all the activities"
+    },
+    "correct_answer": "d",
+    "solution": "Crash project duration is obtained by summing the crash durations for all the activities along the critical path obtained by taking into account the crash duration for all the activities.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 528,
+    "question_scan": "gupta1_scans/1_48_question.png",
+    "solution_scan": "gupta1_scans/1_48_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "49",
+    "question_text": "The network has activities with normal and crash costs in rupees as follows: 1→2 (400, 460), 2→3 (330, 380), 3→4 (dummy), 2→4 (260, 280), 4→5 (560, 740). Find the normal and crash costs of the project respectively.",
+    "options": {
+      "a": "Rs. 1550 and Rs. 1860",
+      "b": "Rs. 1290 and Rs. 1580",
+      "c": "Rs. 1860 and Rs. 1550",
+      "d": "Rs. 1580 and Rs. 1290"
+    },
+    "correct_answer": "a",
+    "solution": "Normal cost = 400 + 330 + 260 + 560 = ₹1,550. Crash cost = 460 + 380 + 280 + 740 = ₹1,860.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 529,
+    "question_scan": "gupta1_scans/1_49_question.png",
+    "solution_scan": "gupta1_scans/1_49_solution.png",
+    "diagram_bbox": [
+      93,
+      38,
+      863,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_49_p529_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788015/ocr_diagrams/gupta1/66b7a5b9d603509cc40e7e18c889c512.png",
+    "diagram_page_index": 529
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "50",
+    "question_text": "A project takes 14 days and has critical path 1→2→3→4→5. Activity 3→4 is a dummy. The crash cost per day and maximum reduction in days are 1→2 (₹30, 2), 2→3 (₹50, 1), 2→4 (₹20, 1) and 4→5 (₹60, 3). Which choice achieves 12 days at the least extra cost?",
+    "options": {
+      "a": "activity 1-2 by 2 days",
+      "b": "activity 2-4 by 1 day and activity 1-2 by 1 day",
+      "c": "activity 2-3 by 1 day and activity 1-2 by 1 day",
+      "d": "activity 4-5 by 2 days"
+    },
+    "correct_answer": "a",
+    "solution": "Activity 1→2 has the lowest critical cost slope, ₹30 per day. Crashing by two days gives 14 − 2 = 12 days and ₹1,550 + 2 × ₹30 = ₹1,610.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 529,
+    "question_scan": "gupta1_scans/1_50_question.png",
+    "solution_scan": "gupta1_scans/1_50_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "51",
+    "question_text": "Slack time in PERT analysis",
+    "options": {
+      "a": "can never be greater than zero",
+      "b": "is always zero for critical activities",
+      "c": "can never be less than zero",
+      "d": "is minimum for critical events"
+    },
+    "correct_answer": "d",
+    "solution": "Critical events have the minimum slack in the network. Slack is zero when the required completion time equals the earliest project completion time.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 530,
+    "question_scan": "gupta1_scans/1_51_question.png",
+    "solution_scan": "gupta1_scans/1_51_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "52",
+    "question_text": "If the completion time for a particular project is 20 weeks and 'its earliest expected time is 22 weeks, then the slack time for the project is",
+    "options": {
+      "a": "2 weeks",
+      "b": "0",
+      "c": "-2 weeks",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Slack = scheduled completion − earliest completion = 20 − 22 = −2 weeks.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 530,
+    "question_scan": "gupta1_scans/1_52_question.png",
+    "solution_scan": "gupta1_scans/1_52_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "53",
+    "question_text": "Study the network given in Fig. and the following statements: 2 3 Dummy (i) Activity A must precede B and C. (ii) Activity B must precede D and F. (iii) Activity C must precede D and E. The correct answer is",
+    "options": {
+      "a": "only (i)",
+      "b": "both (i) and (ii)",
+      "c": "both (i) and (iii)",
+      "d": "(i), (ii) and (iii)"
+    },
+    "correct_answer": "a",
+    "solution": "A precedes B and C. B precedes D and E, while C precedes E. Only statement (i) holds.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 530,
+    "question_scan": "gupta1_scans/1_53_question.png",
+    "solution_scan": "gupta1_scans/1_53_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_53_p530_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788016/ocr_diagrams/gupta1/a60a4263593fa6adfa36d652c33ab76f.png",
+    "diagram_page_index": 530
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "54",
+    "question_text": "Interfering float is the difference between",
+    "options": {
+      "a": "total float and free float",
+      "b": "total float and independent float",
+      "c": "free float and independent float",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "Interfering float = total float − free float = slack at the head event.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 530,
+    "question_scan": "gupta1_scans/1_54_question.png",
+    "solution_scan": "gupta1_scans/1_54_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "55",
+    "question_text": "Any delay in starting, that involves consumption of any of the interfering floats of an activity, will result in",
+    "options": {
+      "a": "retarding of some following activity",
+      "b": "delaying the overall project time",
+      "c": "both (a) and (b)",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "Any delay in starting, that involves consumption of any of the interfering floats of an activity will result in retarding of some of the following activities as the project duration cannot be prolonged unless delay in excess of total floats occurs.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 530,
+    "question_scan": "gupta1_scans/1_55_question.png",
+    "solution_scan": "gupta1_scans/1_55_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "56",
+    "question_text": "In the network shown in Fig. the correct critical path iS",
+    "options": {
+      "a": "1-2-4-7-9",
+      "b": "1-2-4-5-9",
+      "c": "1-2-4-5-7-9",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Nodes having minimum or zero slack (critical nodes) are: 1,2,4,5,7 and 9 therefore Possible critical paths: 1-2-4-5-7-9 (duration = 56 days) 1-2-4-7-9 (duration = 54 days) 1-2-4-5-9 (duration = 53 days) But path 1-2-4-5-7-9 is longest duration path, therefore it will be critical path.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 531,
+    "question_scan": "gupta1_scans/1_56_question.png",
+    "solution_scan": "gupta1_scans/1_56_solution.png",
+    "diagram_bbox": [
+      220,
+      38,
+      541,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_56_p531_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788016/ocr_diagrams/gupta1/a29fb313bd65aafa3a502d8cf711c18c.png",
+    "diagram_page_index": 531
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "57",
+    "question_text": "The number of critical activities in the network shown in fig is",
+    "options": {
+      "a": "4",
+      "b": "5",
+      "c": "6",
+      "d": "7"
+    },
+    "correct_answer": "b",
+    "solution": "Path 1-2-4-5-7-9 is critical path. Critical activities are (1-2), (2-4), (4-5), (5-7), (7-9). Therefore total 5 critical activities.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 531,
+    "question_scan": "gupta1_scans/1_57_question.png",
+    "solution_scan": "gupta1_scans/1_57_solution.png",
+    "diagram_bbox": [
+      220,
+      38,
+      541,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_57_p531_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788016/ocr_diagrams/gupta1/a29fb313bd65aafa3a502d8cf711c18c.png",
+    "diagram_page_index": 531
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "58",
+    "question_text": "In which of the following activities of the network shown in Fig. the total float is maximum?",
+    "options": {
+      "a": "activity 6-7",
+      "b": "activity 2-6",
+      "c": "activities 6-8 and 8-9",
+      "d": "activities 2-6 and 6-7"
+    },
+    "correct_answer": "c",
+    "solution": "For activity i→j of duration t, E and L denote earliest and latest event times. Total float = Lⱼ − Eᵢ − t. Free float = Eⱼ − Eᵢ − t. Independent float = max(0, Eⱼ − Lᵢ − t). Interfering float = total float − free float = Lⱼ − Eⱼ. The maximum total float is shared by 6→8 and 8→9.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 531,
+    "question_scan": "gupta1_scans/1_58_question.png",
+    "solution_scan": "gupta1_scans/1_58_solution.png",
+    "diagram_bbox": [
+      220,
+      38,
+      541,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_58_p531_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788016/ocr_diagrams/gupta1/a29fb313bd65aafa3a502d8cf711c18c.png",
+    "diagram_page_index": 531
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "59",
+    "question_text": "Assertion (A) Activity 5-7 is critical. Reason (R) Earliest finish time and latest finish time for events 5-7 are same. Select the correct answer.",
+    "options": {
+      "a": "A is correct but R is not correct",
+      "b": "R is correct but A is not correct",
+      "c": "both A and R are correct",
+      "d": "both A and R are incorrect"
+    },
+    "correct_answer": "c",
+    "solution": "Activity 5→7 has total float = LFT − EFT = 47 − 47 = 0, so the activity is critical.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 532,
+    "question_scan": "gupta1_scans/1_59_question.png",
+    "solution_scan": "gupta1_scans/1_59_solution.png",
+    "diagram_bbox": [
+      220,
+      38,
+      541,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_59_p531_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788016/ocr_diagrams/gupta1/a29fb313bd65aafa3a502d8cf711c18c.png",
+    "diagram_page_index": 531
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "60",
+    "question_text": "A tractor whose weight is 20 tonnes has a drawbar pull of 2500 kg., when operated on a level road having a rolling resistance of 30 kg per tonne. If this tractor is operated on a level road having a rolling resistance of 40 kg per tonne, then the drawbar pull of the tractor will",
+    "options": {
+      "a": "reduce by 200 kg",
+      "b": "increase by 200 kg",
+      "c": "increase by 250 kg",
+      "d": "reduce by 250 kgs"
+    },
+    "correct_answer": "a",
+    "solution": "Rolling resistance increases by 40 − 30 = 10 kg/t. Drawbar pull decreases by 20 × 10 = 200 kg.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 532,
+    "question_scan": "gupta1_scans/1_60_question.png",
+    "solution_scan": "gupta1_scans/1_60_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "61",
+    "question_text": "Which of the following earth moving machines has the shortest cycle time ?",
+    "options": {
+      "a": "Drag line",
+      "b": "Hoe",
+      "c": "Clam shell",
+      "d": "Dipper shovel"
+    },
+    "correct_answer": "d",
+    "solution": "The printed key gives (d), Dipper shovel.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 532,
+    "question_scan": "gupta1_scans/1_61_question.png",
+    "solution_scan": "gupta1_scans/1_61_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "62",
+    "question_text": "Which of the following excavators is most suitable for digging under water?",
+    "options": {
+      "a": "Drag line",
+      "b": "Hoe",
+      "c": "Clam shell",
+      "d": "Dipper shovel"
+    },
+    "correct_answer": "a",
+    "solution": "Dragline excavator is heavy equipment which is generally used for larger depth excavations. It consists a long length boom and digging bucket is suspended from the top of the boom using cable. Hoist Dragline bucket Drag coupler Drag rope A large bucket is attached with dragline boom. Bucket is controlled with the help of number of ropes and chains. It is used for the construction of ports, for excavations under water, sediment removal in water bodies etc.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 532,
+    "question_scan": "gupta1_scans/1_62_question.png",
+    "solution_scan": "gupta1_scans/1_62_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_62_p533_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788017/ocr_diagrams/gupta1/11f48c66a141e56680ff6a68a0160d44.png",
+    "diagram_page_index": 533
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "63",
+    "question_text": "The part of a derrick crane includes (i) Mast (ii) Boom (iii) Bull wheel (iv) Jack Of these statements",
+    "options": {
+      "a": "(i), (ii) and (iv) are correct",
+      "b": "(ii), (iii) and (iv) are correct",
+      "c": "(i), (iii) and (iv) are correct",
+      "d": "(i), (ii), and (iii) are correct"
+    },
+    "correct_answer": "d",
+    "solution": "A derrick crane is a specific style of lifting machine. It is usually a fixed crane, meaning it is assembled and disassembled in the location where it is used, although there are some very small mobile styles. Generally, the crane is characterized by its long, fixed length tower. Guy Point Guy Load Derrick Crane. These cranes are typically used in locations where items need to be moved from a common initial point to single nearby location, like on shipping platforms and construction sites.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 533,
+    "question_scan": "gupta1_scans/1_63_question.png",
+    "solution_scan": "gupta1_scans/1_63_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_63_p533_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788017/ocr_diagrams/gupta1/65db83a63f5e466bc5821e1ab0e55689.png",
+    "diagram_page_index": 533
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "64",
+    "question_text": "For which of the following materials is the output of a power shovel of fixed size greatest?",
+    "options": {
+      "a": "Moist loam",
+      "b": "Good common earth",
+      "c": "Well blasted rock",
+      "d": "Wet sticky clay"
+    },
+    "correct_answer": "a",
+    "solution": "For the fixed shovel size in this comparison, moist loam gives the highest output.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 533,
+    "question_scan": "gupta1_scans/1_64_question.png",
+    "solution_scan": "gupta1_scans/1_64_solution.png",
+    "diagram_bbox": [
+      514,
+      498,
+      896,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_64_p533_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788017/ocr_diagrams/gupta1/aae46383d77d7a20be90490319069ec2.png",
+    "diagram_page_index": 533
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "65",
+    "question_text": "For a given size of bucket, the ideal output of a dragline will be least in",
+    "options": {
+      "a": "Moist loam",
+      "b": "Sand and gravel",
+      "c": "Good common earth",
+      "d": "Wet sticky clay"
+    },
+    "correct_answer": "d",
+    "solution": "For a given size of dragline bucket, Output of dragline Moist loam > Sand and gravel > Good common earth > Wet sticky clay",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 534,
+    "question_scan": "gupta1_scans/1_65_question.png",
+    "solution_scan": "gupta1_scans/1_65_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "66",
+    "question_text": "Consider the following statements for a power shovel: (i) Output can be increased by reducing the angle of swing for a given depth of cut. (ii) For a given angle of swing, output will be maximum at optimum depth of cut. (iii) Output can be increased by keeping the depth of cut less than optimum depth. (iv) Output can be increased by increasing the size of shovel Of these statements",
+    "options": {
+      "a": "(ii), (iii) and (iv) are correct",
+      "b": "(i), (ii) and (iv) are correct",
+      "c": "(i), (iii) and (iv) are correct",
+      "d": "(i) and (iv) ure correct"
+    },
+    "correct_answer": "b",
+    "solution": "Angle of swing: The horizontal angle in degrees between the position of the bucket when it is digging and its position when it discharges its load is the angle of swing. If the angle of swing is increqsed, the digging and dumping cycle time is increased, thus reducing production and increasing cost. Optimum depth of cut: most economical operation is achieved when the equipment excavates at the optimum depth of cut for that size of motor, blade or bucket, and soil type. For optimum depth of cut, the bucket should be filled when it reaches the top of the face in one pass. This depends on the type of material and the size of the bucket. Output can also be increased by increasing the size of shovel.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 534,
+    "question_scan": "gupta1_scans/1_66_question.png",
+    "solution_scan": "gupta1_scans/1_66_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "67",
+    "question_text": "Assertion A: For a given depth of cut, the output of a power shovel can be increased by decreasing the angle of swing. Reason R: If the angle of swing is decreased, the cycle time will be decreased.",
+    "options": {
+      "a": "Both A and R are true and R is the correct explanation of A.",
+      "b": "Both A and R are true but R is not the correct explanation of A.",
+      "c": "A is true but R is false.",
+      "d": "A is false but R is true."
+    },
+    "correct_answer": "a",
+    "solution": "For a given depth of cut, the output of a power shovel can be increased by decreasing the angle of swing as the angle of swing is decreased, the cycle time will be decreased. Cycle lirne includes digging, swinging, dumping and returning to digging position.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 534,
+    "question_scan": "gupta1_scans/1_67_question.png",
+    "solution_scan": "gupta1_scans/1_67_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "68",
+    "question_text": "If the output of a dragline for 90° angle of swing at optimum depth of cut is X, then the output for 120° angle of swing at 120% of optimum depth of cut will be",
+    "options": {
+      "a": "equal to X",
+      "b": "more than X",
+      "c": "less than X",
+      "d": "any of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Increasing the angle of swing increases cycle time. Moving away from the optimum depth also reduces output. The result is less than X.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 534,
+    "question_scan": "gupta1_scans/1_68_question.png",
+    "solution_scan": "gupta1_scans/1_68_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "69",
+    "question_text": "Output of a bulldozer is (i) increased if drawbar HP of the tractor is increased for a given hauling distance (ii) decreased if drawbar HP of the tractor is increased for a given hauling distance (iii) increased if the hauling distance is increased for a given drawbar HP of the tractor (iv) decreased if the hauling distance is increased for a given drawbar HP of the tractor Of these statement",
+    "options": {
+      "a": "(i) and (iii) are correct",
+      "b": "(i) and (iv) are correct",
+      "c": "(ii) and (iii) are correct",
+      "d": "(ii) and (iv) are correct"
+    },
+    "correct_answer": "b",
+    "solution": "At a fixed haul distance, greater drawbar power increases output. At fixed power, a longer haul reduces output.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 535,
+    "question_scan": "gupta1_scans/1_69_question.png",
+    "solution_scan": "gupta1_scans/1_69_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_69_p535_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788018/ocr_diagrams/gupta1/ab04ca5ca2aa3dabf57519305105f0ad.png",
+    "diagram_page_index": 535
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "70",
+    "question_text": "A machine costs ₹10,00,000, lasts 10 years and has a salvage value of ₹1,50,000. Find its book value after 5 years using straight-line depreciation.",
+    "options": {
+      "a": "₹4,75,000",
+      "b": "₹5,75,000",
+      "c": "₹6,50,000",
+      "d": "₹8,50,000"
+    },
+    "correct_answer": "b",
+    "solution": "Straight-line book value Bₘ = Cᵢ − m(Cᵢ − Cₛ)/n. B₅ = 1,000,000 − 5(1,000,000 − 150,000)/10 = ₹575,000.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 536,
+    "question_scan": "gupta1_scans/1_70_question.png",
+    "solution_scan": "gupta1_scans/1_70_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "71",
+    "question_text": "An excavator costs ₹20,00,000, lasts eight years and has zero salvage value. What is its book value after three years using the double declining balance method?",
+    "options": {
+      "a": "₹8,43,750",
+      "b": "₹8,75,000",
+      "c": "₹10,50,000",
+      "d": "₹11,56,250"
+    },
+    "correct_answer": "a",
+    "solution": "Double declining balance gives Bₘ = Cᵢ(1 − 2/n)ᵐ. B₃ = 2,000,000(1 − 2/8)³ = ₹843,750.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 536,
+    "question_scan": "gupta1_scans/1_71_question.png",
+    "solution_scan": "gupta1_scans/1_71_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "72",
+    "question_text": "Manual excavation costs Rs. 10 per cubic metre. A machine can excavate at a fixed cost of Rs. 4000 plus a variable cost of Rs. 2 per cubic metre. For what quantity of earth will the two costs be equal?",
+    "options": {
+      "a": "500 cum",
+      "b": "1000 cum",
+      "c": "1500 cum",
+      "d": "2000 cum"
+    },
+    "correct_answer": "a",
+    "solution": "For x cubic metres, 10x = 4000 + 2x. Hence x = 4000/8 = 500 m³.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 536,
+    "question_scan": "gupta1_scans/1_72_question.png",
+    "solution_scan": "gupta1_scans/1_72_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "73",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists: List I (Material) A. Loose sand B. Concrete C. Ice D. Loose earth List II (Coeff. of traction for wheeled tractors) 1. 0.45 2. 0.25 3. 0.12 4. 0.90 Codes:",
+    "options": {
+      "a": "B c 2 3 4 1",
+      "b": "A B c 1 4 2 3",
+      "c": "B c D 2 4 3 1",
+      "d": "B c 1 4 3 2"
+    },
+    "correct_answer": "c",
+    "solution": "Usable force available to perform work depends on the coefficient of traction of the work surface and the weight carried by the running gear or wheels. Coefficients of traction for rubber-tired vehicles range from 0.90 for a concrete surface, 0.45 for loose earth, 0.25 for Loose sand, 0.20 for dry sand, 0.12 for ice. COEFFICIENT OFTRACTION FACTORS TRACTION FACTORS MATERIAL Rubber Tires Tracks Concrete 0.90 0.45 Clav loam, dry. 0.65 0.90 Clay loam, wet 0.45 0.70 Rutted clay loam.... 0.40 0.70 Dry sand 0.20 0.30 Wet sand . 0.40 0.50 Quarry pit 0.65 0.55 Gravel road (loose not hard) 0.36 0.50 Packed snow , 0.20 0.27 Ice 0.12 0.12 Semi-skeleton shoes Firm earth . 0.55 0.90 Loose earth 0.45 0.60 Coal, st • led. 0.45 0.60",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 536,
+    "question_scan": "gupta1_scans/1_73_question.png",
+    "solution_scan": "gupta1_scans/1_73_solution.png",
+    "diagram_bbox": [
+      304,
+      38,
+      665,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_73_p537_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788018/ocr_diagrams/gupta1/7c27cd34437825cc6832f380c8d8eef0.png",
+    "diagram_page_index": 537
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "74",
+    "question_text": "Which one of the following surfaces will give highest coefficient of traction while using crawler track tractors?",
+    "options": {
+      "a": "Ice",
+      "b": "Concrete",
+      "c": "Loose sand",
+      "d": "Earth"
+    },
+    "correct_answer": "d",
+    "solution": "The value of coefficient of traction for crawler track tractors are 0.12 for ice, 0.45 for concrete, 0.3 for loose sand, 0.6 for loose earth and 0.90 for firm earth. COEFFICIENT OFTRACTION FACTORS TRACTION FACTORS MATERIAL Rubber Tires Tracks Concrete 0.90 0.45 Clay loam. dry.. 0.55 0.90 Clay loam, wet . 0.45 0.70 Rutted clay loam... 0.40 0.70 Dry sand . 0.20 0.30 Wet sand 0.40 0.50 Quarry pit 0.65 0.55 Gravel road (loose not hard) 0.36 0.50 Packed snow 0.20 0.27 Ice 0.12 0.12 Semi-skeleton shoes Firm earth 0.55 0.90 Loose earth 0.45 0.60 Coal. st iled.. - , . 0.45 0.60 Therefore, earth will give highest coefficient of traction.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 537,
+    "question_scan": "gupta1_scans/1_74_question.png",
+    "solution_scan": "gupta1_scans/1_74_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_74_p537_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788019/ocr_diagrams/gupta1/0f5ae66058eb4aebeaf2c44475d4d787.png",
+    "diagram_page_index": 537
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "75",
+    "question_text": "Rolling resistance of a wheel depends upon (i) Vehicle load (ii) Grade (iii) Ground conditions Of these statements",
+    "options": {
+      "a": "only (i) is correct",
+      "b": "(i) and (ii) are correct",
+      "c": "(i) and (iii) are correct",
+      "d": "(ii) and (iii) are correct"
+    },
+    "correct_answer": "c",
+    "solution": "Rolling resistance is the resistance of a level surface to a uniform velocity motion across it. It is the force required to shear through or over a surface and is also termed wheel resistance. Rolling resistance depends upon (a) vehicle load (b) ground condition (a) vehicle load: The rolling resistance is greater for a loaded piece of equipment than when it is unloaded. (b) ground condition: Soft surfaces have higher resistance than hard surfaces. On a hard surface, a highly inflated tire has less rolling resistance than a less inflated tire, primarily because of less tire surface area coming in contact with the road surface. A highly inflated tire has greater rolling resistance in sand than a less inflated tire because it will sink deeper into the rolling surface. Grade resistance: is the force-opposing movement of a vehicle up a frictionless slope (does not include rolling resistance). The effort required to move a vehicle up a sloping surface increases approximately in proportion to the slope of the surface. The effort required to move a vehicle down a sloping surface decreases approximately in proportion to the slope of the surface. Total Resistance = ( Rolling Resistance ± Grade Resistance)",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 537,
+    "question_scan": "gupta1_scans/1_75_question.png",
+    "solution_scan": "gupta1_scans/1_75_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "76",
+    "question_text": "Which of the following surfaces will give highest rolling resistance for a rubber-tired vehicle?",
+    "options": {
+      "a": "Concrete",
+      "b": "Loose sand",
+      "c": "Asphalt",
+      "d": "Firm earth"
+    },
+    "correct_answer": "b",
+    "solution": "Loose sand gives the highest rolling resistance among the surfaces listed.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 538,
+    "question_scan": "gupta1_scans/1_76_question.png",
+    "solution_scan": "gupta1_scans/1_76_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "77",
+    "question_text": "If the gross vehicle weight Of a truck is 30 t and rolling resistance is 30 kg/tonne, then thc tractivc effort required to keep the truck moving at a uniform speed is",
+    "options": {
+      "a": "30 kg",
+      "b": "300 kg",
+      "c": "900 kg",
+      "d": "1000 kg"
+    },
+    "correct_answer": "c",
+    "solution": "Required tractive effort = 30 kg/t × 30 t = 900 kg.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 538,
+    "question_scan": "gupta1_scans/1_77_question.png",
+    "solution_scan": "gupta1_scans/1_77_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "78",
+    "question_text": "The grade resistance factor for an earth moving machine can be obtained by multiplying grade percentage by a factor approximately equal to",
+    "options": {
+      "a": "2 kg/tonne",
+      "b": "6 kg/tonne",
+      "c": "9 kg/tonne",
+      "d": "20 kg/tonne"
+    },
+    "correct_answer": "c",
+    "solution": "Grade resistance is approximately 10 kg per tonne per percentage point of grade. The closest listed factor is 9 kg/t.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 538,
+    "question_scan": "gupta1_scans/1_78_question.png",
+    "solution_scan": "gupta1_scans/1_78_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "79",
+    "question_text": "A wheeled tractor hauling unit is working on firm earth. The total loaded weight distribution of this unit is: privt'ee s 25000 kg c aper wheels 20000 kg If the coefficient of traction for wheeled tractor on firm earth is 0.5, the Rimpull which this tractor can exert without slipping is",
+    "options": {
+      "a": "10000 kg",
+      "b": "12500 kg",
+      "c": "22500 kg",
+      "d": "5000 kg"
+    },
+    "correct_answer": "b",
+    "solution": "Rimpull = traction coefficient × weight on drive wheels = 0.5 × 25,000 = 12,500 kg.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 538,
+    "question_scan": "gupta1_scans/1_79_question.png",
+    "solution_scan": "gupta1_scans/1_79_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "80",
+    "question_text": "A four wheel tractor whose operating weight is 12000 kg is pulled along a road having a rising slope of 2% al d uniform speed. Assume grade resistance factor = 10 kg/tonne. The tension in the tow cable is 720 kg. The rolling resistance of the road will be",
+    "options": {
+      "a": "20 kg/tonne",
+      "b": "30 kg/tonne",
+      "c": "40 kg/tonne",
+      "d": "50 kg/tonne"
+    },
+    "correct_answer": "c",
+    "solution": "Grade resistance = 10 × 12 × 2 = 240 kg. Rolling resistance per tonne = (720 − 240)/12 = 40 kg/t.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 538,
+    "question_scan": "gupta1_scans/1_80_question.png",
+    "solution_scan": "gupta1_scans/1_80_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "81",
+    "question_text": "An earth moving equipment costs Rs. 5,00,000/- and has an estimated life of 10 years and a salvage value of Rs. 50,000/-. What uniform annual amount must be set aside at the end of each of the 10 years for replacement if the interest rate is 8% per annum and if the sinking fund factor at 8% per annum interest rate for 10 years if 0.069?",
+    "options": {
+      "a": "Rs. 31050",
+      "b": "Rs 34500",
+      "c": "Rs. 37950",
+      "d": "Rs. 50000"
+    },
+    "correct_answer": "a",
+    "solution": "Sinking fund factor A/F = i/((1+i)ⁿ − 1). Annual deposit = (500,000 − 50,000) × 0.069 = ₹31,050.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 539,
+    "question_scan": "gupta1_scans/1_81_question.png",
+    "solution_scan": "gupta1_scans/1_81_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "82",
+    "question_text": "A machine costs Rs. 20000 and its useful life is 8 years. The money is borrowed at 8% per annum. The capital recovery factor at 8% interest per annum for 8 years is 0.174. The annual equipment cost of the machine will be",
+    "options": {
+      "a": "Rs.1740",
+      "b": "Rs3480",
+      "c": "Rs. 5220",
+      "d": "Rs. 6960"
+    },
+    "correct_answer": "b",
+    "solution": "Capital recovery factor A/P = i(1+i)ⁿ/((1+i)ⁿ − 1). Annual cost = 20,000 × 0.174 = ₹3,480.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 539,
+    "question_scan": "gupta1_scans/1_82_question.png",
+    "solution_scan": "gupta1_scans/1_82_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "83",
+    "question_text": "The probability of completion of any activity within its expected time is",
+    "options": {
+      "a": "50%",
+      "b": "84.1%",
+      "c": "99.9%",
+      "d": "100%"
+    },
+    "correct_answer": "a",
+    "solution": "In the normal approximation, half of the distribution lies at or below the mean, so the probability is 50%.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 539,
+    "question_scan": "gupta1_scans/1_83_question.png",
+    "solution_scan": "gupta1_scans/1_83_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "84",
+    "question_text": "If the scheduled completion time of a project is more than the earliest expected time for completion of the project, then the probability of completion of the project within the scheduled completion time will be",
+    "options": {
+      "a": "50%",
+      "b": "less than 50%",
+      "c": "more than 50%",
+      "d": "100%"
+    },
+    "correct_answer": "c",
+    "solution": "Z = (scheduled time − expected time)/σ. When scheduled time exceeds expected time, Z > 0 and completion probability exceeds 50% under the normal approximation.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 539,
+    "question_scan": "gupta1_scans/1_84_question.png",
+    "solution_scan": "gupta1_scans/1_84_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_84_p539_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788018/ocr_diagrams/gupta1/90d60ec5167d817ac51cf7fe7901557a.png",
+    "diagram_page_index": 539
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "85",
+    "question_text": "If the expected time for completion of a project is 10 days with a standard deviation of 2 days, the expected time of completion of the project with 99.9% probability is",
+    "options": {
+      "a": "4 days",
+      "b": "6 days",
+      "c": "10 days",
+      "d": "16 days"
+    },
+    "correct_answer": "d",
+    "solution": "Using the book’s approximation Z ≈ 3, scheduled time ≈ 10 + 3 × 2 = 16 days. For a one-sided 99.9% probability, Z ≈ 3.09 gives about 16.18 days. The nearest option is 16.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 540,
+    "question_scan": "gupta1_scans/1_85_question.png",
+    "solution_scan": "gupta1_scans/1_85_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "86",
+    "question_text": "A project has expected duration 60 weeks and standard deviation 5 weeks. What are the completion probabilities by 50 and 65 weeks respectively?",
+    "options": {
+      "a": "2.3% and 84.1%",
+      "b": "97.7% and 84.1%",
+      "c": "97.7% and 15.9%",
+      "d": "15.9% and 97.7%"
+    },
+    "correct_answer": "a",
+    "solution": "Z = (T − 60)/5. For 50 weeks, Z = −2 and probability ≈ 2.3%. For 65 weeks, Z = 1 and probability ≈ 84.1%.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 540,
+    "question_scan": "gupta1_scans/1_86_question.png",
+    "solution_scan": "gupta1_scans/1_86_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_86_p540_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788018/ocr_diagrams/gupta1/25185f15eacc8395dfa1f30d20bc83e1.png",
+    "diagram_page_index": 540
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "87",
+    "question_text": "With the usual notations, capital recovery factor is given by",
+    "options": {
+      "a": "(1+i)ⁿ",
+      "b": "i/((1+i)ⁿ−1)",
+      "c": "i/(1+i)ⁿ",
+      "d": "i(1+i)ⁿ/((1+i)ⁿ−1)"
+    },
+    "correct_answer": "d",
+    "solution": "Capital recovery factor A/P = i(1+i)ⁿ/((1+i)ⁿ − 1). Sinking fund factor A/F = i/((1+i)ⁿ − 1).",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 540,
+    "question_scan": "gupta1_scans/1_87_question.png",
+    "solution_scan": "gupta1_scans/1_87_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "88",
+    "question_text": "Which arrangement represents a merge event?",
+    "options": {
+      "a": "Three incoming arrows and one outgoing arrow",
+      "b": "One incoming arrow and three outgoing arrows",
+      "c": "One incoming arrow and one outgoing arrow",
+      "d": "No incoming arrows and three outgoing arrows"
+    },
+    "correct_answer": "a",
+    "solution": "A merge event has multiple incoming activities. They must finish before the event can occur.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 541,
+    "question_scan": "gupta1_scans/1_88_question.png",
+    "solution_scan": "gupta1_scans/1_88_solution.png",
+    "diagram_bbox": [
+      155,
+      38,
+      489,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_88_p541_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788018/ocr_diagrams/gupta1/bc425e36e0508dba1ead869c4a1eeb9b.png",
+    "diagram_page_index": 541,
+    "editor_note": "Converted the figure choices to text and supplied two missing distractors."
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "89",
+    "question_text": "A tractor shovel has purchase price of Rs. 4.7 lacs and could save the organization an amount of rupees one Iac per year on operating costs. The salvage value after the amortization peno< is 10% of the purchase price. The capital recovery period will be",
+    "options": {
+      "a": "3.7 years",
+      "b": "4.23 years",
+      "c": "5 years",
+      "d": "7.87 years"
+    },
+    "correct_answer": "b",
+    "solution": "Net cost = 4.7 × (1 − 0.10) = ₹4.23 lakh. Annual savings of ₹1 lakh give a recovery period of 4.23 years.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 541,
+    "question_scan": "gupta1_scans/1_89_question.png",
+    "solution_scan": "gupta1_scans/1_89_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "90",
+    "question_text": "Consider the following statements: In the bar chart planning 1. interdependence of the operations cannot be portrayed. 2. progress of work can be measured. 3. spare time of the activities can be determined 4. schedule cannot be updated. Of these statements",
+    "options": {
+      "a": "1,2 and 3 are correct",
+      "b": "1 and 4 are correct",
+      "c": "2, 3 and 4 are correct",
+      "d": "1, 2 and 4 are correct"
+    },
+    "correct_answer": "b",
+    "solution": "Main disadvantages of bar chart: Lack of details Does not show the progress of work. Does not show activity inter-relationship No cost optimisation spare time of the activities cannot be determined Uncertainties are involved",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 541,
+    "question_scan": "gupta1_scans/1_90_question.png",
+    "solution_scan": "gupta1_scans/1_90_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "91",
+    "question_text": "Activities A and B can be started independently. Activity E can be started only when A and B have been completed. Activity D follows A and precedes F. Activities E and F merge at the objective event. Which network plan represents this?",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "c",
+    "solution": "All the statements are followed by only option (c)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 542,
+    "question_scan": "gupta1_scans/1_91_question.png",
+    "solution_scan": "gupta1_scans/1_91_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_91_p542_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788019/ocr_diagrams/gupta1/3f25da847e0ca37f019d33ec991135c6.png",
+    "diagram_page_index": 542
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "92",
+    "question_text": "Consider the following statements: In the critical path method of construction planning, Free Float can be. 1. greater than Total Float. 2. greater than Independent Float 3. equal to Total Float. 4. less than Independent Float. Of these statements",
+    "options": {
+      "a": "1 and 4 are correct",
+      "b": "2 and 3 are correct",
+      "c": "3 and 4 are correct",
+      "d": "Iburååre correct"
+    },
+    "correct_answer": "b",
+    "solution": "Generally, TF ≥ FF ≥ IF. Therefore, only statements 2 and 3 follow.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 542,
+    "question_scan": "gupta1_scans/1_92_question.png",
+    "solution_scan": "gupta1_scans/1_92_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "93",
+    "question_text": "Which point on a project cost–duration graph identifies the least-cost duration?",
+    "options": {
+      "a": "The lowest point on the direct cost curve",
+      "b": "The lowest point on the total cost curve",
+      "c": "The lowest point on the indirect cost curve",
+      "d": "The intersection of direct and indirect cost curves"
+    },
+    "correct_answer": "b",
+    "solution": "The total cost is the sum of direct and indirect costs. Its lowest point gives the least-cost project duration.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 542,
+    "question_scan": "gupta1_scans/1_93_question.png",
+    "solution_scan": "gupta1_scans/1_93_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_93_p542_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788019/ocr_diagrams/gupta1/1f521a8f3e45bd04407d455ff9c9d49d.png",
+    "diagram_page_index": 542,
+    "editor_note": "Reworded as a text question because the figure choices were incomplete."
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "94",
+    "question_text": "In time-cost optimization of a project, crashing is done.",
+    "options": {
+      "a": "on all the activities",
+      "b": "on all the activities lying on the critical path",
+      "c": "only on activities lying on the original critical path and having flatter cost slopes",
+      "d": "on original critical activities and those that become critical at any stage of crashing in the order of ascending cost slope"
+    },
+    "correct_answer": "d",
+    "solution": "Crash the critical activities in ascending order of cost slope, checking for new critical paths after each reduction.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 543,
+    "question_scan": "gupta1_scans/1_94_question.png",
+    "solution_scan": "gupta1_scans/1_94_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "95",
+    "question_text": "For successive activities with (optimistic, most likely, pessimistic) durations (3,5,10), (0,0,0), (3,6,9) and (4,9,11), find the expected path time and standard deviation respectively.",
+    "options": {
+      "a": "15 and 1.5",
+      "b": "20 and 1.75",
+      "c": "15 and 1.62",
+      "d": "20 and 1.93"
+    },
+    "correct_answer": "d",
+    "solution": "Expected time = 5.5 + 0 + 6 + 8.5 = 20. Standard deviation = √((7/6)² + 0 + 1² + (7/6)²) ≈ 1.93.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 543,
+    "question_scan": "gupta1_scans/1_95_question.png",
+    "solution_scan": "gupta1_scans/1_95_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_95_p543_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788019/ocr_diagrams/gupta1/8e9002d31b4c70c39387dafef991e100.png",
+    "diagram_page_index": 543
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "96",
+    "question_text": "Consider the following statements: The critical path in a network plan of a project 1. helps in planning efficient time schedule. 2. indicates the shortest path in time. 3. helps in crashing the project judiciously 4. helps in encouraging discipline in execution Of these statements",
+    "options": {
+      "a": "1, 3, and 4 are correct",
+      "b": "1, 2, 3 and 4 are correct",
+      "c": "1 and 4 are correct",
+      "d": "2 and 3 are correct"
+    },
+    "correct_answer": "a",
+    "solution": "The critical path is the longest path by duration. It guides scheduling, crashing and execution. Statement 2 is incorrect.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 544,
+    "question_scan": "gupta1_scans/1_96_question.png",
+    "solution_scan": "gupta1_scans/1_96_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "97",
+    "question_text": "Site order book is used for recording",
+    "options": {
+      "a": "instructions of the executive engineer",
+      "b": "construction measurements",
+      "c": "requisition of plants and equipment",
+      "d": "indents for materials to be ordered"
+    },
+    "correct_answer": "a",
+    "solution": "Every work site should have a site order book in the prescribed format so as to record the comments of the higher official while inspecting the work.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 544,
+    "question_scan": "gupta1_scans/1_97_question.png",
+    "solution_scan": "gupta1_scans/1_97_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "98",
+    "question_text": "The system of organization introduced by F.W. Taylor is known as",
+    "options": {
+      "a": "Effective Organization",
+      "b": "Functional Organization",
+      "c": "Line and Staff Organization",
+      "d": "Line Organization"
+    },
+    "correct_answer": "b",
+    "solution": "F.W. Taylor, father of scientific management, developed the concept of functional organisation. He recommended functional organisation even at the shop level where workers have to produce goods. various organizational structure: Line organization structure is the oldest and simplest form of organization. In these organizations, a supervisor exercises direct supervision over a subordinate. Also, authority flows from the top-most person in the organization to the person in the lowest rung• Line and staff organization is a modification of line organization and it is more complex than line organization. Functional organization has been divided to put the specialists in the—top position throughout the enterprise. This is an organization in which we can define as a system in which functional department are created to deal with the problems of business at various levels.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 545,
+    "question_scan": "gupta1_scans/1_98_question.png",
+    "solution_scan": "gupta1_scans/1_98_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "99",
+    "question_text": "Figure shows the arrow diagram for a particular project. The arrow A' is known as 2 c Days 6 Days A' o 1 4 5 3 8 Days Days",
+    "options": {
+      "a": "critical activity",
+      "b": "sub-critical activity",
+      "c": "logic arrow",
+      "d": "dummy activity"
+    },
+    "correct_answer": "d",
+    "solution": "As arrow A' has time duration: O. Hence it is a dummy activity.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 545,
+    "question_scan": "gupta1_scans/1_99_question.png",
+    "solution_scan": "gupta1_scans/1_99_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_99_p545_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788019/ocr_diagrams/gupta1/cf48b725d4dd44f1c8a2d5e798e7e2e2.png",
+    "diagram_page_index": 545
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "100",
+    "question_text": "During the construction period, price variation clause in contracts caters to",
+    "options": {
+      "a": "increase in rates of only important materials",
+      "b": "variation in cost in materials element, labour element and petrol-oil-lubricant element",
+      "c": "variation in total cost of the project on an ad hoc basis",
+      "d": "rate of inflation"
+    },
+    "correct_answer": "b",
+    "solution": "Components of CEMENT, STEEL, materials, labour, P.O.L., etc. shall be pre- determined for every work and incorporated in the special conditions of contract attached (SCC). The compensation for escalation for CEMENT, STEEL, materials and P.O.L. shall be worked upon if any variation occurs during construction period. Here P.O.L. means petrol-oil-lubricants.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 545,
+    "question_scan": "gupta1_scans/1_100_question.png",
+    "solution_scan": "gupta1_scans/1_100_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "101",
+    "question_text": "At a work site, statistical quality control of concrete means",
+    "options": {
+      "a": "measurement of risks to eliminate failures",
+      "b": "applying the theory of probability to sample testing or inspection",
+      "c": "reduction in wastage of inspection costs",
+      "d": "reduction in costs for the removal of defects"
+    },
+    "correct_answer": "b",
+    "solution": "At a work site, statistical quality control of concrete means applying the theory of probability to sample testing or inspection. statistical quality control is applied which helps us in understanding the variations in the strength and durability property of resulting concrete and guides us to account them in the mix design.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 545,
+    "question_scan": "gupta1_scans/1_101_question.png",
+    "solution_scan": "gupta1_scans/1_101_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "102",
+    "question_text": "In India, are prefabricated components costlier than those of traditional cast- in-situ items that the prefabricated components replace?",
+    "options": {
+      "a": "Yes, because of heavier overheads and handling cost",
+      "b": "Yes, because of the very high order of quality control for the factory made components",
+      "c": "No, because of repetitive manufacture of a number of elements",
+      "d": "No, because of savings in site labou"
+    },
+    "correct_answer": "c",
+    "solution": "In India, prefabricated component'a e not costlier than those of traditiOnål cast-in- situ items because of repetitivg#nqryfäcture of a number of elements. In conventional construction, time spent due to bad weather or hazardous environments at the construction site increases the construction cost and project completion time. In case of prefab structures, cost is analysed at the stage of design itself and therefore chances of fluctuation of cost are very less. However, the construction cost of conventional structure depends upon time and market fluctuations. Advantages of prefabrication: • Construction time is reduced and buildings are completed sooner, allowing an earlier return of the capital invested. Ready-made components are used, so the need for formwork, shuttering and scaffolding is greatly reduced. More accuracy in construction as the fabrication of the structure is done in workshop by the skilled workers • Time spent due to bad weather or hazardous environments at the construction site is minimized. On-site construction and congestion of site is minimized. Better quality control can be achieved in a factory assembly line setting than at the constr Less„Wa of construction material DtsadVantages of prefabrication: T sportation costs may be higher for oluminous prefabricated sections. Large prefabricated sections require heavy-duty cranes and precision measurement from handling to place in position. Local jobs may be lost Larger groups of buildings from the same type of prefabricated elements tend to look drab and monotonous.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 546,
+    "question_scan": "gupta1_scans/1_102_question.png",
+    "solution_scan": "gupta1_scans/1_102_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "103",
+    "question_text": "Mobilization advance up to 10% of the cost of work is given to a contractor",
+    "options": {
+      "a": "on commencement of work at site for payment of loan taken by him",
+      "b": "for the purchase of construction materials",
+      "c": "for the payment of advances to labour and other staff",
+      "d": "for all activities required to start the work at site on finalization of the contract document"
+    },
+    "correct_answer": "d",
+    "solution": "Mobilization advance not exceeding 10% of the tendered value may be given, if requested by the contractor in writing within one month of the order to commence the work. In such a case, the contractor shall execute a Bank Guarantee Bond from a Schedule Bank as specified by the Engineer-in-Charge for the full amount of mobilization advance before such advance is released. Such advance shall be in two or more instalments to be determined by the Engineer-in-Charge at his sole absolute discretion.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 546,
+    "question_scan": "gupta1_scans/1_103_question.png",
+    "solution_scan": "gupta1_scans/1_103_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "104",
+    "question_text": "Security deposit deducted at 5% from contractor's bills is",
+    "options": {
+      "a": "refunded when the contractor has completed the work",
+      "b": "refunded even before the completion of the work provided good progress has been established",
+      "c": "retained for the expected life of the structure and spent on maintenance",
+      "d": "refunded after six months or one monsoon, whichever is later"
+    },
+    "correct_answer": "d",
+    "solution": "Under the terms given in this question, the refund follows the later of the two specified periods.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 547,
+    "question_scan": "gupta1_scans/1_104_question.png",
+    "solution_scan": "gupta1_scans/1_104_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "105",
+    "question_text": "Sinking fund is",
+    "options": {
+      "a": "the fund for rebuilding a structure when its economic life is over",
+      "b": "raised to meet maintenance costs",
+      "c": "the total sum to be paid to the municipal authorities by the tenants",
+      "d": "a part of the money kept in reserve for providing additional structures and structural modifications"
+    },
+    "correct_answer": "a",
+    "solution": "A sinking fund accumulates money to rebuild or replace a structure at the end of its economic life.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 547,
+    "question_scan": "gupta1_scans/1_105_question.png",
+    "solution_scan": "gupta1_scans/1_105_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "106",
+    "question_text": "A contractor has two options; (l) : Invest his money in project A or (11) : Invest his money in project B. If he decides to invest in A, for every rupee invested, he is assured of doubling his money in ten years. If he decides to invest in B, he is assured of making his money 1.5 times in 5 years. If the contractor values his money at 10% interest rate, he",
+    "options": {
+      "a": "should invest in neither of the two projects",
+      "b": "could invest in either of the two projects",
+      "c": "should invest in project A",
+      "d": "should invest in project B"
+    },
+    "correct_answer": "a",
+    "solution": "Future value = P(1 + i)ⁿ. At 10%, the alternatives are 1.1⁵P ≈ 1.61P and 1.1¹⁰P ≈ 2.59P, exceeding 1.5P and 2P respectively. Neither project is preferable.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 547,
+    "question_scan": "gupta1_scans/1_106_question.png",
+    "solution_scan": "gupta1_scans/1_106_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "107",
+    "question_text": "There are three parallel paths in a part of a network between a bursting node and the next merging node with only one activity in each path. The minimum number of dummy arrows needed will be",
+    "options": {
+      "a": "zero",
+      "b": "1",
+      "c": "2",
+      "d": "3"
+    },
+    "correct_answer": "c",
+    "solution": "The minimum number ot do arrows needed will be 2.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 548,
+    "question_scan": "gupta1_scans/1_107_question.png",
+    "solution_scan": "gupta1_scans/1_107_solution.png",
+    "diagram_bbox": [
+      500,
+      38,
+      697,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_107_p548_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788019/ocr_diagrams/gupta1/4f3e65f6251c7b0bf2db42427dfd38b6.png",
+    "diagram_page_index": 548
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "108",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the Lists: List I (Activity types) A. Critical activity to be crashed first to reduce project duration B. Critical activity C. Dummy activity D. Subcritical activity List II (Property of activity) 1. It has float 2. It has least cost slope 3. It maintains logic of network 4. It has no float",
+    "options": {
+      "a": "1,2,3,4",
+      "b": "3,1,2,4",
+      "c": "2,4,3,1",
+      "d": "4,3,1,2"
+    },
+    "correct_answer": "c",
+    "solution": "The least cost slope identifies the first critical activity to crash. A critical activity has zero float, a dummy preserves network logic and a subcritical activity has float. The order is 2, 4, 3, 1.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 548,
+    "question_scan": "gupta1_scans/1_108_question.png",
+    "solution_scan": "gupta1_scans/1_108_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "109",
+    "question_text": "Figure indicates a project network, the number above each activity represents its normal duration in days: 3 4 8 2 5 G 10 1 7 8 1 6 9 4 7 5 The critical path is along:",
+    "options": {
+      "a": "1→2→3→6→7→8",
+      "b": "1→2→4→5→7→8",
+      "c": "1→2→3→5→7→8",
+      "d": "1→2→4→6→7→8"
+    },
+    "correct_answer": "b",
+    "solution": "Values after forward pass and backward pass are given in below diagram: 3 4 10 9 3 2 B 5 126 20 10 30 1 7 8 1 119 H 30 4 20 1 c 4 5 4 11 Nodes with minimum slack = 1,2,4,5,7,8 Only single path is formed by connecting these nodes. Therefore, critical path is 1-2-4-5-7-8",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 549,
+    "question_scan": "gupta1_scans/1_109_question.png",
+    "solution_scan": "gupta1_scans/1_109_solution.png",
+    "diagram_bbox": [
+      123,
+      38,
+      435,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_109_p549_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788019/ocr_diagrams/gupta1/b56cce2365fd3ac9fa2ef8ec6eb64b23.png",
+    "diagram_page_index": 549
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "110",
+    "question_text": "For activity i→j, Eᵢ = 5, Lᵢ = 9, Eⱼ = 24, Lⱼ = 29 and duration = 6. Match A. Free float, B. Total float, C. Interfering float, D. Independent float with 1. 5, 2. 9, 3. 13, 4. 18.",
+    "options": {
+      "a": "4,3,1,2",
+      "b": "3,4,1,2",
+      "c": "3,4,2,1",
+      "d": "4,3,2,1"
+    },
+    "correct_answer": "b",
+    "solution": "Free float = 24 − 5 − 6 = 13. Total float = 29 − 5 − 6 = 18. Interfering float = 29 − 24 = 5. Independent float = 24 − 9 − 6 = 9.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 549,
+    "question_scan": "gupta1_scans/1_110_question.png",
+    "solution_scan": "gupta1_scans/1_110_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "111",
+    "question_text": "Consider the following statements: CPM network helps an engineer to 1. concentrate his attention on critical activities 2. divert the resources from non- critical advanced activities to critical activities 3. be cautious in avoiding any delay in the critical activities in order to avoid delay of the whole project Of these statements",
+    "options": {
+      "a": "1 and 2 are correct",
+      "b": "2 and 3 are correct",
+      "c": "1 and 3 are correct",
+      "d": "1, 2 and 3 are correct 04"
+    },
+    "correct_answer": "d",
+    "solution": "The critical path in afrietwork p an of a project helps: • helps in planning efficient time schedule. To concentrate the attention on critical activities • To be cautious for avoiding any delay in the critical activities to avoid delay of the whole project To divert the resources from noncritical advanced activities to critical activities • helps in crashing the project judiciously • helps in encouraging discipline in execution",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 550,
+    "question_scan": "gupta1_scans/1_111_question.png",
+    "solution_scan": "gupta1_scans/1_111_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "112",
+    "question_text": "Consider the following statements: PERT 1) takes care of uncertainties in the completion time. 2) requires single time estimate. 3) is useful for research and development oriented problems 4) uses beta distribution probability curve Of these statements",
+    "options": {
+      "a": "1 and 2 are correct",
+      "b": "1, 3 and 4 are correct",
+      "c": "3 and 4 are correct",
+      "d": "1, 2, 3 and 4 are correct"
+    },
+    "correct_answer": "b",
+    "solution": "PERT stands for program evaluation and review technique. PERT method characteristics: Probabilistic approach Concept of Slack is used Three-time estimates • Event oriented Used for research and development projects PERT activities follows beta distribution",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 550,
+    "question_scan": "gupta1_scans/1_112_question.png",
+    "solution_scan": "gupta1_scans/1_112_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "113",
+    "question_text": "Functional organization system of working was introduced by",
+    "options": {
+      "a": "F.W. Taylor",
+      "b": "Henry Gantt",
+      "c": "M.R. Walker",
+      "d": "J.E. Kelley 9"
+    },
+    "correct_answer": "a",
+    "solution": "F.W. Taylor, father of scientific management, developed the concept of functional organisation.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 550,
+    "question_scan": "gupta1_scans/1_113_question.png",
+    "solution_scan": "gupta1_scans/1_113_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "114",
+    "question_text": "In resources levelling",
+    "options": {
+      "a": "total duration of project is reduced",
+      "b": "total duration of project is increased",
+      "c": "uniform demand of resources is achieved",
+      "d": "cost of project is controlled."
+    },
+    "correct_answer": "c",
+    "solution": "Resource levelling: In resource levelling, activities are rescheduled such that maximum demand of resource does not exceed availability of resource as resources are considered limited. • Project duration might be changed • Resources are limited • Critical path may get changed Due to resource constraint, completion of project might get delayed. Therefore, resource levelling may increase the project duration. First, we try to get uniform demand mof resources. But due to resource conscräin project duration may change. Ther fore khost appropriate answer is (c)",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 551,
+    "question_scan": "gupta1_scans/1_114_question.png",
+    "solution_scan": "gupta1_scans/1_114_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "115",
+    "question_text": "The original cost of an equipment is Rs. 10,000/-. Its salvage value at the end of its total useful life of five years is Rs. 1,000/-. Its book value at the end of two years of its useful life (as per straight line method of evaluation of depreciation) will be",
+    "options": {
+      "a": "Rs. 8,800/-",
+      "b": "Rs. 7,600/-",
+      "c": "Rs. 6,400/-",
+      "d": "Rs. 5,000/-"
+    },
+    "correct_answer": "c",
+    "solution": "Straight-line book value B₂ = 10,000 − 2(10,000 − 1,000)/5 = ₹6,400.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 551,
+    "question_scan": "gupta1_scans/1_115_question.png",
+    "solution_scan": "gupta1_scans/1_115_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "116",
+    "question_text": "Consider the following features/factors: 1. Projects are of the non-repetitive type. 2. Time required need not be known. 3. Time required is known precisely. 4. Events.have been established for plånnipg• 5 etmpkasis is given to activities of roject. PERT is preferred for planning because of",
+    "options": {
+      "a": "1, 2 and 4",
+      "b": "3, 4 and 5",
+      "c": "1, 3 and 4",
+      "d": "1, 2 and 5"
+    },
+    "correct_answer": "a",
+    "solution": "PERT method characteristics: Probabilistic approach Concept of Slack is used Three-time estimates Event oriented Used for research and development projects (i.e. non-repetitive projects) PERT activities follows beta distribution",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 551,
+    "question_scan": "gupta1_scans/1_116_question.png",
+    "solution_scan": "gupta1_scans/1_116_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "117",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists: List I (Description of activity floats) A. Earlier start time of its successors activity minus earliest finish time of the activity in question minus the duration B. Time available for an activity performance minus the duration of the activity C. Excess of minimum available time over the required activity duration D. Difference between total float and free float an activity List II (Names of the floats) 1. Total 2. Free 3. Interfering 4. Independent Codes: 4 B c",
+    "options": {
+      "a": "1 2 3 4",
+      "b": "1 2 4",
+      "c": "2 1",
+      "d": "2"
+    },
+    "correct_answer": "d",
+    "solution": "For activity i→j of duration t, E and L denote earliest and latest event times. Total float = Lⱼ − Eᵢ − t. Free float = Eⱼ − Eᵢ − t. Independent float = max(0, Eⱼ − Lᵢ − t). Interfering float = total float − free float = Lⱼ − Eⱼ.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 551,
+    "question_scan": "gupta1_scans/1_117_question.png",
+    "solution_scan": "gupta1_scans/1_117_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_117_p552_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788020/ocr_diagrams/gupta1/11c46b7fa8aa237596a765bd7bad4a85.png",
+    "diagram_page_index": 552
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "118",
+    "question_text": "The standard deviation is given by",
+    "options": {
+      "a": "Σt/n",
+      "b": "t−tₘ",
+      "c": "Σ(t−tₘ)²/n",
+      "d": "√(Σ(t−tₘ)²/n)"
+    },
+    "correct_answer": "d",
+    "solution": "Population standard deviation σ = √(Σ(t − tₘ)²/n), where tₘ is the mean.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 552,
+    "question_scan": "gupta1_scans/1_118_question.png",
+    "solution_scan": "gupta1_scans/1_118_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "119",
+    "question_text": "The flow net of activities of a project is given in Fig. The duration of activities are indicated along the arrows. 2 4 6 9 14 1 8 3 5 7 12 14 9 6 8 15 10 13 The critical path of the activities is along",
+    "options": {
+      "a": "1-2-4-7-9",
+      "b": "1-3-5-7-9",
+      "c": "1-3-6-8-9",
+      "d": "1-3-5-6-8-9"
+    },
+    "correct_answer": "c",
+    "solution": "Values after forward pass and backward pass are given in below diagram: 2 4 6 11 9 14 o 1 31 o 8 17 8 3 5 7 12 46 9 14 4 8 18 9 18 31 46 6 8 15 10 18 13 31 Nodes with minimum slack or zero slack = 13689 Only single path is formed by connecting these nodes. Therefore, critical path is 1-3-6-8-9",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 552,
+    "question_scan": "gupta1_scans/1_119_question.png",
+    "solution_scan": "gupta1_scans/1_119_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_119_p552_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788021/ocr_diagrams/gupta1/2799998aa5448ac01ab31a6810fb9671.png",
+    "diagram_page_index": 552
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "120",
+    "question_text": "Consider the following activities in a building construction• 1. Concreting of roof siabS 2. Brick-jelly lime concrete terracing 3. Erection of formwork for slab 4. Construction of parapet wall in terrace The correct sequence of these activities is",
+    "options": {
+      "a": "1,3,2,4",
+      "b": "3,1,4,2",
+      "c": "3,1,2,4",
+      "d": "1,3,4,2"
+    },
+    "correct_answer": "c",
+    "solution": "First formwork is erected steel is placed over formwork, then concrete is poured and compacted. After that brick-jelly lime concrete is provided over casted slab for water proofing and thermal insulation. At last parapet wall is constructed.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 553,
+    "question_scan": "gupta1_scans/1_120_question.png",
+    "solution_scan": "gupta1_scans/1_120_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "121",
+    "question_text": "Match A. Activity, B. Event, C. Dummy and D. Float with 1. Resourceless element, 2. Resource-consuming element, 3. Spare time and 4. Instantaneous occurrence.",
+    "options": {
+      "a": "1, 3, 4, 2",
+      "b": "2, 1, 4, 3",
+      "c": "2, 4, 1, 3",
+      "d": "3, 4, 1, 2"
+    },
+    "correct_answer": "c",
+    "solution": "An activity consumes resources, an event is instantaneous, a dummy consumes no resources and float is spare time. The sequence is 2, 4, 1, 3.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 553,
+    "question_scan": "gupta1_scans/1_121_question.png",
+    "solution_scan": "gupta1_scans/1_121_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "122",
+    "question_text": "Consider the following operations: 1. Drilling 2. Blasting 3. Mucking 4. Placing steel 5. Placing concrete The correct sequence of these operations in tunnel construction is",
+    "options": {
+      "a": "1,2,4,3,5",
+      "b": "1,3,2,4,5",
+      "c": "1,2,3,4,5",
+      "d": "1,3,4,2,5"
+    },
+    "correct_answer": "c",
+    "solution": "correct sequence of these operations in tunnel construction: 1. Drilling 2. Blasting 3. Mucking 4. Placing steel 5. Placing concrete",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 554,
+    "question_scan": "gupta1_scans/1_122_question.png",
+    "solution_scan": "gupta1_scans/1_122_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "123",
+    "question_text": "For a given activity, the optimistic time, pessimistic time and the most probable estimates are 5, 17 and 8 days respectively. The expected timc is",
+    "options": {
+      "a": "8 days",
+      "b": "9 days",
+      "c": "10 days",
+      "d": "15 days"
+    },
+    "correct_answer": "b",
+    "solution": "PERT expected time = (tₒ + 4tₘ + tₚ)/6. (5 + 4 × 8 + 17)/6 = 9 days.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 554,
+    "question_scan": "gupta1_scans/1_123_question.png",
+    "solution_scan": "gupta1_scans/1_123_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "124",
+    "question_text": "The following table contains data on four activities, A, B, C and D: Starts Ends Resource With Yeded;t Activit Weeh Weew per week Number. Number 9th 16th 6 11th 20th 4 c 15th 22nd 3 13th 24th 7 The maximum total resource load in any week will be",
+    "options": {
+      "a": "20",
+      "b": "17",
+      "c": "16",
+      "d": "14"
+    },
+    "correct_answer": "a",
+    "solution": "The maximum total resource requirement is 20 in the 15th and 16th weeks. See the weekly resource table in the solution scan.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 554,
+    "question_scan": "gupta1_scans/1_124_question.png",
+    "solution_scan": "gupta1_scans/1_124_solution.png",
+    "diagram_bbox": [
+      34,
+      498,
+      404,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_124_p554_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788022/ocr_diagrams/gupta1/f2792288fcc359633a8965dc7b1a30ab.png",
+    "diagram_page_index": 554
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "125",
+    "question_text": "Three parallel activities have these (days, direct cost) choices. A: (10,800), (9,900), (8,1000). B: (11,1200), (10,1350), (9,1500). C: (7,500), (6,700), (5,900). What is the range of minimum direct costs over feasible project durations?",
+    "options": {
+      "a": "2500 to 3400 units",
+      "b": "2650 to 3200 units",
+      "c": "2500 to 2900 units",
+      "d": "2600 to 3100 units"
+    },
+    "correct_answer": "c",
+    "solution": "For durations 11, 10 and 9 days the minimum direct costs are 800 + 1200 + 500 = 2500, 800 + 1350 + 500 = 2650 and 900 + 1500 + 500 = 2900 units respectively. B needs at least 9 days.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 555,
+    "question_scan": "gupta1_scans/1_125_question.png",
+    "solution_scan": "gupta1_scans/1_125_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "126",
+    "question_text": "Which path is critical in the CPM network shown?",
+    "options": {
+      "a": "1→2→3→5→6",
+      "b": "1→2→3→4→5→6",
+      "c": "1→2→4→5→6",
+      "d": "1→2→4→3→5→6"
+    },
+    "correct_answer": "b",
+    "solution": "The longest path 1→2→3→4→5→6 takes 1 + 6 + 4 + 5 + 2 = 18. Each activity on it has zero total float.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 555,
+    "question_scan": "gupta1_scans/1_126_question.png",
+    "solution_scan": "gupta1_scans/1_126_solution.png",
+    "diagram_bbox": [
+      286,
+      498,
+      658,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_126_p555_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788020/ocr_diagrams/gupta1/36e5179a4bd882d085638403b3a99064.png",
+    "diagram_page_index": 555
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "127",
+    "question_text": "The maximum rimpull in the first gear of a tractor while towing a load is 6300 kg. The tractor weighs 12.5 tonnes and is operating along a 2 percent upgrade and the rolling resistance is 45 kg/tonne. Pull available for towing the load is",
+    "options": {
+      "a": "3425 kg",
+      "b": "5487.5 kg",
+      "c": "4350 kg",
+      "d": "2975 kg"
+    },
+    "correct_answer": "b",
+    "solution": "Rolling resistance = 45 × 12.5 = 562.5 kg. Grade resistance = 10 × 2 × 12.5 = 250 kg. Available pull = 6300 − 562.5 − 250 = 5487.5 kg.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 556,
+    "question_scan": "gupta1_scans/1_127_question.png",
+    "solution_scan": "gupta1_scans/1_127_solution.png",
+    "editor_note": "Replaced the nearest choice with the exact calculated value.",
+    "source_note": "No exact option matches 5487.5 kg. The printed key selects (b)."
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "128",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below this lists: List I(lndications of terms) A. Used for recording instructions given by the Executive Engineer at site B. Used widely for civil engineering construction C. One of the principles of organisation D. One of the functions of management List II (Terms) 1. Co-ordination 2. Unity of command 3. Line organization 4. Site order book Codes: B c",
+    "options": {
+      "a": "4 3 2 1",
+      "b": "4 2 3 1",
+      "c": "4 1 3",
+      "d": "z4gv 1 2 3"
+    },
+    "correct_answer": "a",
+    "solution": "Line organization is widely used for civil engineering construction. A site order book is used for recording instructions given by the Executive Engineer at site.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 556,
+    "question_scan": "gupta1_scans/1_128_question.png",
+    "solution_scan": "gupta1_scans/1_128_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "129",
+    "question_text": "Weigh-batching proceeds on",
+    "options": {
+      "a": "the assumption of the declared weight in each bag of cement",
+      "b": "weighing the contents of each bag",
+      "c": "accurately estimating the weight of each material to be used in each batch",
+      "d": "the assumption of correct dry weight of each size range of each material and the weight of water"
+    },
+    "correct_answer": "c",
+    "solution": "Weigh-batching proceeds on accurately estimating the weight of each material to be used in each batch.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 556,
+    "question_scan": "gupta1_scans/1_129_question.png",
+    "solution_scan": "gupta1_scans/1_129_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "130",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists: List I A. Derick B. Claw-hammer C. Chain-Lewis D. Drop-hammer List II I. Stone masonry work 2. Woodwork 3. Steel work 4. Concrete compaction 5. Pile foundation Codes: B c",
+    "options": {
+      "a": "1 3 5 4",
+      "b": "2 3 4 5",
+      "c": "3 1 5 2",
+      "d": "3 2 1 5"
+    },
+    "correct_answer": "d",
+    "solution": "Drop hammer is used to drive the Pile Hammer Cushions Leads Pile Crane Template Claw hammer is used to drive nails in wood Chain Lewis is used for lifting stone blocks",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 556,
+    "question_scan": "gupta1_scans/1_130_question.png",
+    "solution_scan": "gupta1_scans/1_130_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_130_p557_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788020/ocr_diagrams/gupta1/d4869132ca5e5ac21d9ac3264c1bed07.png",
+    "diagram_page_index": 557
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "131",
+    "question_text": "Cost-benefit studies are essential to",
+    "options": {
+      "a": "assess the total cost of the work",
+      "b": "ascertain the relevant escalation in prices",
+      "c": "monitor the expenditures",
+      "d": "evaluate the viability and worth whileness of taking up the project"
+    },
+    "correct_answer": "d",
+    "solution": "Cost-benefit studies are essential to evaluate the viability and worthwhileness of taking up the project. Equivalent benefits BC ratio cost Equivalent In evaluating alternatives of an organizations, the criterion is to select the alternative with the maximum profit. The profit maximization is the main goal of private organizations.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 557,
+    "question_scan": "gupta1_scans/1_131_question.png",
+    "solution_scan": "gupta1_scans/1_131_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "132",
+    "question_text": "Which of the following types of pumps can be used for concreting? 1) Piston operated. 2) Pneumatically operated. 3) Centrifugally operated, with straight blades 4) Screw type. Select the correct answer using the codes given below. Codes:",
+    "options": {
+      "a": "1 and 3",
+      "b": "1 and 2",
+      "c": "1, 3 and 4",
+      "d": "2 and 4"
+    },
+    "correct_answer": "b",
+    "solution": "There are generally three types of concrete pumps namely piston pump, squeeze pressure pump and pneumatic pump. Most piston pumps contain two pistons with one retracting during the the other to give a continuou flow of concrete. Pneumatic pumps generally use reblending discharge box at the discharge end to bleed off the air and to prevent fiogrcgation and spraying. Squeeze pressure pump are hydraulically powered roller rotates on flexible hose within the drum and squeeze the concrete out at the top.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 558,
+    "question_scan": "gupta1_scans/1_132_question.png",
+    "solution_scan": "gupta1_scans/1_132_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "133",
+    "question_text": "Grader is used mainly for",
+    "options": {
+      "a": "trimming and finishing",
+      "b": "shaping and trimming",
+      "c": "finishing and shaping",
+      "d": "finishing, shaping and trimming"
+    },
+    "correct_answer": "d",
+    "solution": "A grader, also known as a road grader, a blade, a maintainer or a motor grader. This is a construction machine with a long blade used to create a flat surface. Graders can produce inclined surfaces, to give cant (camber) to roads. Graders are multi-purpose machines used for finishing, shaping, trimming, bank sloping and ditching.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 558,
+    "question_scan": "gupta1_scans/1_133_question.png",
+    "solution_scan": "gupta1_scans/1_133_solution.png",
+    "diagram_bbox": [
+      32,
+      498,
+      381,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_133_p558_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788020/ocr_diagrams/gupta1/a31571f6c8220697a3a960d8b09ca097.png",
+    "diagram_page_index": 558
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "134",
+    "question_text": "Which one of the following is not an excavating and moving type of equipment?",
+    "options": {
+      "a": "Bulldozer",
+      "b": "Clam shell",
+      "c": "Scraper",
+      "d": "Dump truck"
+    },
+    "correct_answer": "d",
+    "solution": "Dump truck is a hauling (moving) equipment and it does not excavate.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 558,
+    "question_scan": "gupta1_scans/1_134_question.png",
+    "solution_scan": "gupta1_scans/1_134_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "135",
+    "question_text": "The most suitable type of equipment for compaction of cohesive soils is",
+    "options": {
+      "a": "Smooth-wheeled rollers",
+      "b": "Vibratory rollers",
+      "c": "Sheep foot rollers",
+      "d": "Tampers"
+    },
+    "correct_answer": "c",
+    "solution": "Compaction equipment can be grouped generally into the following classifications: Sheepsfoot roller Vibratory roller Pneumatic Smooth wheeled roller high speed tamping Sheepsfoot rollers are most effective in compacting clayey soils. Vibratory rollers are very efficient in compacting granular soils. Hand-held vibrating plates can be used for effective compaction of granular soils over a limited area. Smooth-wheel rollers are suitable for finishing operation of fills with sandy and clayey soils.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 558,
+    "question_scan": "gupta1_scans/1_135_question.png",
+    "solution_scan": "gupta1_scans/1_135_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "136",
+    "question_text": "For excavating utility trenches with precise control of depth, the excavation equipment used is",
+    "options": {
+      "a": "Hoe",
+      "b": "Shovel",
+      "c": "Dragline",
+      "d": "None of the above"
+    },
+    "correct_answer": "a",
+    "solution": "A backhoe excavates below ground level and permits precise control of trench dimensions.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 559,
+    "question_scan": "gupta1_scans/1_136_question.png",
+    "solution_scan": "gupta1_scans/1_136_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_136_p559_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788022/ocr_diagrams/gupta1/00a8b0f8e445d1afdd7cfdcef3cddbe7.png",
+    "diagram_page_index": 559
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "137",
+    "question_text": "The basic action involved in sheep foot rolling is",
+    "options": {
+      "a": "Kneading",
+      "b": "Pressing",
+      "c": "Tamping",
+      "d": "Vibration"
+    },
+    "correct_answer": "a",
+    "solution": "Sheep foot rollers are suitable for compacting fine grained materials such as clays. They cannO€09act granular soils such as sand arf4gave! kneådin åction is involved in compaction by shee foot roller. th of layer of soil to be compacted is limited to approximately the length of feet.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 559,
+    "question_scan": "gupta1_scans/1_137_question.png",
+    "solution_scan": "gupta1_scans/1_137_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "138",
+    "question_text": "The profits and the associated probability of making the profits are given below in respect of four projects: Project Profit Probability of making the profit 1 15% 0.5 2 10% 0.8 3 12% 0.7 4 11% 0.6 When the motive is maximisation of expected profit, the correct order of preference of these projects would be",
+    "options": {
+      "a": "1,3,4,2",
+      "b": "2,3,4,1",
+      "c": "3,2,1,4",
+      "d": "3,4,2,1"
+    },
+    "correct_answer": "c",
+    "solution": "Profit × probability gives 7.5%, 8%, 8.4% and 6.6% for projects 1–4 respectively. Descending order: 3, 2, 1, 4.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 559,
+    "question_scan": "gupta1_scans/1_138_question.png",
+    "solution_scan": "gupta1_scans/1_138_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_138_p559_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788020/ocr_diagrams/gupta1/97ac71bdd6058ba209b74cf21ffdd256.png",
+    "diagram_page_index": 559
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "139",
+    "question_text": "Consider the following statements: Resource levelling means 1. economical utilisation of resources 2. gradual increase in resources 3. adjustment of resources to have the least variations. 4. complete revamping of resources to suit the requirements. 5. validating network depending resource constraints. Of these statements",
+    "options": {
+      "a": "1 and 2 are corre",
+      "b": "2, 3 and 4 are cofreci",
+      "c": "3 and 5 are correct",
+      "d": "1, 2, 3, 4 and 5 are correct IVS97j"
+    },
+    "correct_answer": "c",
+    "solution": "Resource levelling: In resource levelling, activities are rescheduled such that maximum demand of resource does not exceed availability of resource as resources are considered limited. Thus, in resource levelling the main constraint is on resources. However, the resources cannot be less than the maximum amount needed for any activity of the project.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 560,
+    "question_scan": "gupta1_scans/1_139_question.png",
+    "solution_scan": "gupta1_scans/1_139_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "140",
+    "question_text": "1 4 3 5 6 1 2 4 2 4 For the network shown in Fig. (the number on each arrow denotes the time duration of activity in days), the earliest start time, in days for activity 5-6 is",
+    "options": {
+      "a": "8",
+      "b": "7",
+      "c": "9",
+      "d": "11"
+    },
+    "correct_answer": "c",
+    "solution": "Earliest start of activity 5→6 = max(4 + 5, 4 + 4) = 9 days.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 560,
+    "question_scan": "gupta1_scans/1_140_question.png",
+    "solution_scan": "gupta1_scans/1_140_solution.png",
+    "diagram_bbox": [
+      32,
+      498,
+      342,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_140_p560_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788020/ocr_diagrams/gupta1/e63ab424e8fda155575e11e25e655dcf.png",
+    "diagram_page_index": 560
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "141",
+    "question_text": "Optimistic, most likely and pessimistic times are P (5,10,13), Q (6,9,12), R (5,10,14), S (4,10,13). Which contractor is most certain about completing the job in time?",
+    "options": {
+      "a": "P",
+      "b": "Q",
+      "c": "R",
+      "d": "S"
+    },
+    "correct_answer": "b",
+    "solution": "Variance = ((tₚ − tₒ)/6)². For P, Q, R and S the values are 1.78, 1, 2.25 and 2.25 respectively. Q has the least uncertainty.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 560,
+    "question_scan": "gupta1_scans/1_141_question.png",
+    "solution_scan": "gupta1_scans/1_141_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_141_p560_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788021/ocr_diagrams/gupta1/d3e3b6aefcda1a15d3f111120e22c865.png",
+    "diagram_page_index": 560
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "142",
+    "question_text": "Batching refers to",
+    "options": {
+      "a": "controlling the total quantity at each batch",
+      "b": "weighting accurately€thé quantity of each material fora Gefore mixing",
+      "c": "controlling the quantity of each material into each batch",
+      "d": "adjusting the water to be added in each batch according to the moisture content of the materials being mixed in the batch"
+    },
+    "correct_answer": "c",
+    "solution": "Batching is the process of measurement and controlling the quantity of different materials for each batch of concrete mixing. The term 'weight' is used for weigh batching.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 561,
+    "question_scan": "gupta1_scans/1_142_question.png",
+    "solution_scan": "gupta1_scans/1_142_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "143",
+    "question_text": "Consider the following statements: Wheeled tractors are replacing crawler tractor because 1. wheeled tractors travel faster. 2. crawler tractors are more expensive. 3. track parts of a crawler wear out quickly 4. crawler tractors have stick control. Of these statements",
+    "options": {
+      "a": "1, 3 and 4 are correct",
+      "b": "2, 3 and 4 are correct",
+      "c": "1, 2 and 3 are correct",
+      "d": "1, 2 and 4 are correct"
+    },
+    "correct_answer": "c",
+    "solution": "The crawler equipment is a tracked vehicle that moves upon crawler tracks. Whereas wheeled equipment is moved upon wheels Wheeled tractor: Wheeled tractor features high flexibility, which can travel rapidly among different jobsites. Capital costs of purchasing and renting wheeled machinery are lower than acquiring equivalent equipment with tracks, due to the expensive undercarriage that track machinery requires. Maintenance is less with rubber-tired equipment. There are fewer moving parts, which translates to less wear and tear. Lifecycles are longer with wheeled equipment. Repairs and replacements are required less often. Crawler tractor: • Wheeled equipment is suitable for firm ground operation without harm to the road surface. • The advantage of a crawler equipment is that it can dig or excavate without much set-up. • It can realize 3600free rotation. Crawler Equipment is capable of working in mining project or muddy area with stronger grade ability. • Tracked (crawler) machines have a much greater ground contact area than wheeled equipment.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 561,
+    "question_scan": "gupta1_scans/1_143_question.png",
+    "solution_scan": "gupta1_scans/1_143_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "144",
+    "question_text": "Match List I (Nature of work) with List II (Machine require",
+    "options": {
+      "a": "1 3 2 4",
+      "b": "3 4 2 1",
+      "c": "4 3 2 1",
+      "d": "4 3 1 2"
+    },
+    "correct_answer": "b",
+    "solution": "Excavating equipment — Bulldozer, shovel, hoe, trencher, dragline. Transporting equipment- Tractor, trucks, belt conveyor. Hoisting equipment- Chain hoist, Derrick crane, mobile crane.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 562,
+    "question_scan": "gupta1_scans/1_144_question.png",
+    "solution_scan": "gupta1_scans/1_144_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "145",
+    "question_text": "The rated loads of lifting cranes, as percentage of tipping load at specified radius, for crawler-mounted, and pneumatic tyre-mounted machines would be respectively",
+    "options": {
+      "a": "80 and 90",
+      "b": "90 and 80",
+      "c": "85 and 75",
+      "d": "75 and 85"
+    },
+    "correct_answer": "d",
+    "solution": "The percentages in the chapter are 75% for crawler-mounted and 85% for pneumatic tyre-mounted machines.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 562,
+    "question_scan": "gupta1_scans/1_145_question.png",
+    "solution_scan": "gupta1_scans/1_145_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_145_p562_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788021/ocr_diagrams/gupta1/ef5030d24770aae91b4bf65b60d3cbd9.png",
+    "diagram_page_index": 562
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "146",
+    "question_text": "Events 3 and 10 have earliest times of 20 and 40 weeks and latest times of 25 and 45 weeks respectively. Find the independent float of the 10-week activity 3→10.",
+    "options": {
+      "a": "5 weeks",
+      "b": "10 weeks",
+      "c": "15 weeks",
+      "d": "20 weeks"
+    },
+    "correct_answer": "a",
+    "solution": "Independent float = max(0, 40 − 25 − 10) = 5 weeks.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 563,
+    "question_scan": "gupta1_scans/1_146_question.png",
+    "solution_scan": "gupta1_scans/1_146_solution.png",
+    "diagram_bbox": [
+      50,
+      38,
+      359,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_146_p563_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788023/ocr_diagrams/gupta1/8b8e068c5b5edd4f76f9b632d88b1329.png",
+    "diagram_page_index": 563
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "147",
+    "question_text": "The network rules are common to all activity-on-arrow networking systems. The use of computers for making computations may impose certain rules. Which of the following Pasic rules of network logic are correct? 1. Before an activity may begin, all the activities preceding it may be complete. 2. Any two events may be directly connected by no more than one activity. 3. Event numbers must not be duplicated in a network. Select the correct answer using the codes given below: Codes",
+    "options": {
+      "a": "land 2",
+      "b": "2 and 3",
+      "c": "1 and 3",
+      "d": "1, 2 and 3"
+    },
+    "correct_answer": "d",
+    "solution": "Any two events cannot be directly connected by more than one activity as due to grammatical purpose. If two such activities are connected to same nodes then both will be having the same numbering. Before an activity may begin, all the activities preceding it must be complete. Event numbers must not be duplicated in a network for correct identification of activities.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 563,
+    "question_scan": "gupta1_scans/1_147_question.png",
+    "solution_scan": "gupta1_scans/1_147_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "148",
+    "question_text": "3 3 4 8 G 10 7 7 8 1 3 4 5 8 4 The how net of the activities of a peoject are shown in the network given in Fig. indicating the duration of the activities along their arrows. The critical path of the activities is along",
+    "options": {
+      "a": "1→2→4→5→7→8",
+      "b": "1→2→3→6→7→8",
+      "c": "1→2→3→5→7→8",
+      "d": "1→2→4→5→3→6→7→8"
+    },
+    "correct_answer": "c",
+    "solution": "Values after forward pass and backward pass are given in below diagram: 15 3 18 3 8 1 G 2310 33 O 7 7 8 1 723 10 15 F 23 33 0 7 c D 5 8 4 11 4 15 Minimum or zero slack events are 1,2,3,5,7,8. Only single path is formed by connecting these nodes. Therefore, critical path is 1-2-3-5-7-8",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 563,
+    "question_scan": "gupta1_scans/1_148_question.png",
+    "solution_scan": "gupta1_scans/1_148_solution.png",
+    "diagram_bbox": [
+      234,
+      498,
+      588,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_148_p563_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788021/ocr_diagrams/gupta1/30674e51a1fca64877c3c85692836d57.png",
+    "diagram_page_index": 563
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "149",
+    "question_text": "Cost of owning an equipment would include",
+    "options": {
+      "a": "cost of depreciation, maintenance and repair of fuel",
+      "b": "cost of investment, wages of the crew and fuel",
+      "c": "cost of fuel, lubricating oil, investment and depreciation",
+      "d": "cost of investment, major repairs and depreciation"
+    },
+    "correct_answer": "d",
+    "solution": "Owning Cost: It is made of up of following cost: 1. Investment Cost. 2. Depreciation Cost. 3. Major Repair Cost Investment Cost: It is a kind of fixed cost and continues to be incurred whether the equipment is used or not. Depreciation Cost: Whenever any machine or equipmen performs useful work its wear bound to occur. Its efficiency a150 reduces with time and at one Fomes uneconomical to be us dÅDt&» replacement by new units. his amount is deducted yearly from the profits and kept separately to have sufficient money for replacement at end of useful life. Major Repair Costs: Major repairs and overhauls are the replacement of major parts of the equipment Since these repairs require a heavy amount of expenditure, they are met from the major repair fund. The major repair cost is spread out during the entire life span of equipment.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 564,
+    "question_scan": "gupta1_scans/1_149_question.png",
+    "solution_scan": "gupta1_scans/1_149_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "150",
+    "question_text": "Sensitivity analysis is a study of",
+    "options": {
+      "a": "comparison of profit and loss",
+      "b": "comparison of assets and liabilities",
+      "c": "change in output due to change in input",
+      "d": "economics of cost and benefits of the project"
+    },
+    "correct_answer": "c",
+    "solution": "Sensitivity analysis measures the change in output when an input changes.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 564,
+    "question_scan": "gupta1_scans/1_150_question.png",
+    "solution_scan": "gupta1_scans/1_150_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "151",
+    "question_text": "With the usual notations, sinking fund factor is given by",
+    "options": {
+      "a": "(1+i)ⁿ",
+      "b": "i/((1+i)ⁿ−1)",
+      "c": "i/(1+i)ⁿ",
+      "d": "i(1+i)ⁿ/((1+i)ⁿ−1)"
+    },
+    "correct_answer": "b",
+    "solution": "Sinking fund factor A/F = i/((1+i)ⁿ − 1).",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 564,
+    "question_scan": "gupta1_scans/1_151_question.png",
+    "solution_scan": "gupta1_scans/1_151_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "152",
+    "question_text": "In the time-cost optimisation, using CPM method for network analysis, the crashing of the activities along the critical path is done starting with the activity having",
+    "options": {
+      "a": "longest duration",
+      "b": "highest cost slope",
+      "c": "least cost slope",
+      "d": "shortest duration"
+    },
+    "correct_answer": "c",
+    "solution": "Cost slope = (crash cost − normal cost)/(normal time − crash time). To shorten a project, consider critical activities in ascending order of cost slope and recheck the critical path after each reduction.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 564,
+    "question_scan": "gupta1_scans/1_152_question.png",
+    "solution_scan": "gupta1_scans/1_152_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "153",
+    "question_text": "Preliminary project report for a road project must contain",
+    "options": {
+      "a": "the detailed estimated cost based on detailed design",
+      "b": "the several alternatives of the project that have been considered",
+      "c": "the soil survey, traffic survey, concept design and approximate cost",
+      "d": "the contract documents for inviting tenders"
+    },
+    "correct_answer": "c",
+    "solution": "Preliminary project report for a road project must contain the soil survey traffic survey, concept design and approximate cost.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 565,
+    "question_scan": "gupta1_scans/1_153_question.png",
+    "solution_scan": "gupta1_scans/1_153_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "155",
+    "question_text": "A centrifugal pump lifts 2.8 m³/s of water to a height of 7.5 m. Head loss is 0.25 m and efficiency is 80%. Which expression gives the brake horsepower using metric hp?",
+    "options": {
+      "a": "(1000×2.8×7.5×0.8)/(0.8×75)",
+      "b": "(1000×2.8×7.75)/0.8",
+      "c": "(1000×2.8×7.75)/(0.8×75)",
+      "d": "(1000×2.8×7.5)/0.8"
+    },
+    "correct_answer": "c",
+    "solution": "Total head H = 7.5 + 0.25 = 7.75 m. Using metric horsepower, input power = 1000QH/(75η) = (1000 × 2.8 × 7.75)/(75 × 0.8) ≈ 361.67 metric hp.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 565,
+    "question_scan": "gupta1_scans/1_155_question.png",
+    "solution_scan": "gupta1_scans/1_155_solution.png",
+    "source_note": "The printed solution mixes mechanical and metric horsepower. Option (c) uses metric horsepower."
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "156",
+    "question_text": "A contractor charges ₹1,000/m³ of concrete. The month’s consumption is 527 bags of cement of 50 kg each. Mix proportion is 1:1.4:2.75 and water/cement ratio is 0.52. What is the approximate bill? Use a rounded concrete yield of 0.12 m³ per bag.",
+    "options": {
+      "a": "₹5,27,000",
+      "b": "₹1,49,404",
+      "c": "₹63,240",
+      "d": "₹26,350"
+    },
+    "correct_answer": "c",
+    "solution": "Using the stated yield, volume = 527 × 0.12 = 63.24 m³. The bill is 63.24 × ₹1,000 = ₹63,240.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 565,
+    "question_scan": "gupta1_scans/1_156_question.png",
+    "solution_scan": "gupta1_scans/1_156_solution.png",
+    "editor_note": "The yield assumption is now explicit and the answer matches the rounded yield.",
+    "source_note": "The worked amount is ₹63,240. The key selects the closest option."
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "157",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists: List I A. Translates policy into a method of achieving the objective set out B. Consists of defining the responsibilities of employees C. Transmits all the information to the supervising staff D. The organisational set up is aided to operate efficiently with flow of information, decisions and results in all directions. List II 1. Coordinating 2. Planning 3. Organising 4. Directing",
+    "options": {
+      "a": "3,2,1,4",
+      "b": "2,3,1,4",
+      "c": "3,2,4,1",
+      "d": "2,3,4,1"
+    },
+    "correct_answer": "d",
+    "solution": "Planning translates policy into a method of achieving the objective. Organising defines responsibilities. Directing communicates instructions to supervisors. Coordinating links the units through information flow. Hence A–2, B–3, C–4, D–1.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 565,
+    "question_scan": "gupta1_scans/1_157_question.png",
+    "solution_scan": "gupta1_scans/1_157_solution.png",
+    "source_note": "The book prints key (d) followed by “Options are missing”."
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "158",
+    "question_text": "Consider the following pairs : 1. Difference between total float and free float: Interfering float 2. Sum of independent float and tail slack : Free float 3. Sum of independent float tail slack and interfering float: Total float Which of these pairs are correctly matched ?",
+    "options": {
+      "a": "1, 2 and 3",
+      "b": "1 and 2",
+      "c": "2 and 3",
+      "d": "1 and 3"
+    },
+    "correct_answer": "a",
+    "solution": "For activity i→j of duration t, E and L denote earliest and latest event times. Total float = Lⱼ − Eᵢ − t. Free float = Eⱼ − Eᵢ − t. Independent float = max(0, Eⱼ − Lᵢ − t). Interfering float = total float − free float = Lⱼ − Eⱼ.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 566,
+    "question_scan": "gupta1_scans/1_158_question.png",
+    "solution_scan": "gupta1_scans/1_158_solution.png",
+    "diagram_bbox": [
+      31,
+      498,
+      554,
+      954
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_158_p566_solution.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788021/ocr_diagrams/gupta1/e82019470e1fb897a8de10f30300e5ac.png",
+    "diagram_page_index": 566
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "159",
+    "question_text": "Consider the AOA network of a project shown Fig. (activities designated by alphabets and durations are shown around the stem of the arrow) 3 2 7 3 7 7 8 1 4 4 3 The critical path will be",
+    "options": {
+      "a": "1-2-3-6-7-8",
+      "b": "1-2-3-5-7-8",
+      "c": "1-2-4-5-7-8",
+      "d": "1-2-4-6-7-8"
+    },
+    "correct_answer": "b",
+    "solution": "Values after forward pass and backward pass are given in below diagram: 13 2 3 7 17 7 24 4 7 8 1 7 IIF 17 24 E 5 6 4 8 3 11 Minimum or zero slack events are 1,2,3,5,7,8. Only single path is formed by connecting these nodes. Therefore, critical path is 1-2-3-5-7-8",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 566,
+    "question_scan": "gupta1_scans/1_159_question.png",
+    "solution_scan": "gupta1_scans/1_159_solution.png",
+    "local_diagram_path": "construction_planning_and_management_images/q_159_p566_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788022/ocr_diagrams/gupta1/09daac20436e52a872fbea1bdbdf5e06.png",
+    "diagram_page_index": 566
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "160",
+    "question_text": "Activities P, Q and R are sequential. Choices (days, cost in ₹1,000) are P: (7,12), (6,14), (5,15). Q: (8,20), (7,23), (6,27). R: (9,40), (8,42), (7,45). Find the minimum direct cost for 21 days.",
+    "options": {
+      "a": "Rs. 81,000",
+      "b": "Rs. 79,000",
+      "c": "Rs. 78,000",
+      "d": "Rs. 77,000"
+    },
+    "correct_answer": "d",
+    "solution": "Normal duration = 7 + 8 + 9 = 24 days. Shorten P by two days and R by one day. Duration = 5 + 8 + 8 = 21 days. Cost = 15,000 + 20,000 + 42,000 = ₹77,000.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 567,
+    "question_scan": "gupta1_scans/1_160_question.png",
+    "solution_scan": "gupta1_scans/1_160_solution.png",
+    "diagram_bbox": [
+      319,
+      38,
+      723,
+      494
+    ],
+    "local_diagram_path": "construction_planning_and_management_images/q_160_p567_question.png",
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1797788022/ocr_diagrams/gupta1/db24ec977bca37f084439d675b4c3fb5.png",
+    "diagram_page_index": 567
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "161",
+    "question_text": "The four-year capital recovery factor at 15% annual compounding is given as 0.35. A deposit of ₹10,000 earns 15% per year. What amount can be withdrawn every four years in perpetuity?",
+    "options": {
+      "a": "₹7,500",
+      "b": "₹6,666⅔",
+      "c": "₹6,000",
+      "d": "₹5,000"
+    },
+    "correct_answer": "a",
+    "solution": "SFF = CRF − i = 0.35 − 0.15 = 0.20. X = Pi/SFF = 10,000 × 0.15/0.20 = ₹7,500.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 567,
+    "question_scan": "gupta1_scans/1_161_question.png",
+    "solution_scan": "gupta1_scans/1_161_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "162",
+    "question_text": "A machine costs Rs. 16,000. By constant rate of declining balance method of depreciation, its salvage value after an expected life of 3 years is Rs. 2,000. The rate of depreciation is",
+    "options": {
+      "a": "0.25",
+      "b": "0.40",
+      "c": "0.30",
+      "d": "0.50"
+    },
+    "correct_answer": "d",
+    "solution": "Depreciation rate = 1 − (salvage value/initial cost)^(1/n) = 1 − (2000/16000)^(1/3) = 0.5.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 568,
+    "question_scan": "gupta1_scans/1_162_question.png",
+    "solution_scan": "gupta1_scans/1_162_solution.png"
+  },
+  {
+    "subject": "Construction Planning and Management",
+    "chapter_name": "Construction Planning and Management",
+    "question_number": "163",
+    "question_text": "Initial investment is 2000 and the annual discount rate is 6%. Rank these annual receipts over years 1–5 by investor preference. 1: (600,600,600,600,600). 2: (800,700,600,500,400). 3: (400,500,600,700,800). 4: (400,400,600,800,800).",
+    "options": {
+      "a": "2,1,3,4",
+      "b": "2,4,3,1",
+      "c": "3,4,2,1",
+      "d": "3,1,2,4"
+    },
+    "correct_answer": "a",
+    "solution": "For each alternative, NPV = Σ(Cₜ/(1.06)^t) − 2000 for years 1 to 5. NPVs for alternatives 1–4 are 527.42, 576.44, 478.40 and 468.61. Ranking: 2, 1, 3, 4.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 568,
+    "question_scan": "gupta1_scans/1_163_question.png",
+    "solution_scan": "gupta1_scans/1_163_solution.png"
+  }
+]

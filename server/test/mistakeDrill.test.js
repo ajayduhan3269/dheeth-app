@@ -35,7 +35,7 @@ test('all drill scopes select only the learner’s active mistakes before rankin
     const projection = pipeline.find(stage => stage.$project).$project;
     assert.equal(projection.questionText, '$question.questionText');
     assert.equal(projection.options, '$question.options');
-    for (const field of ['question', 'correctOption', 'correctAnswerSnapshot', 'explanation', 'occurrences']) {
+    for (const field of ['question', 'correctOption', 'correctAnswerSnapshot', 'explanation', 'solutionDiagramUrls', 'occurrences']) {
       assert.equal(Object.hasOwn(projection, field), false);
     }
   }

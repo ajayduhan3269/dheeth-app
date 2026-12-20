@@ -281,7 +281,7 @@ const CreateDuelModal = ({ isOpen, onClose, onDuelCreated }) => {
                       }`}
                     >
                       <span className="text-lg">{sub.emoji}</span>
-                      <span className="text-xs font-heading font-bold truncate flex-1">
+                      <span className={`text-xs font-heading font-bold flex-1 min-w-0 ${selectedCategory === 'tech' ? 'wrap-anywhere' : 'truncate'}`}>
                         {sub.name}
                       </span>
                       {!sub.available && (

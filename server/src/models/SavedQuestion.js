@@ -7,6 +7,8 @@ const savedQuestionSchema = new mongoose.Schema({
   options: { type: mongoose.Schema.Types.Mixed, required: true },
   correctOption: { type: String, required: true },
   explanation: { type: String },
+  diagramUrl: String,
+  solutionDiagramUrls: { type: [String], default: undefined },
   subject: { type: String, required: true },
   savedAt: { type: Date, default: Date.now }
 });

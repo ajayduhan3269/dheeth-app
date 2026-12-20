@@ -1,0 +1,4137 @@
+[
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "1",
+    "question_text": "The number of independent equations to be satisfied for static equilibrium of a plane structure is",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "d": "6"
+    },
+    "correct_answer": "c",
+    "solution": "The number of independent equations to be satisfied for static equilibrium in a plane structure is 3. Fx=o Fy The number of independent equations to be satisfied for static equilibrium in a space structure is 6. EMx=o EMz=o",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 364,
+    "question_scan": "scan4/2_1_question.png",
+    "solution_scan": "scan4/2_1_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "2",
+    "question_text": "If there are m unknown member forces, r unknown reaction components and j number of joints, then the degree of static indeterminacy of a pin-jointed plane frame is given by",
+    "options": {
+      "a": "m+r+2j",
+      "b": "m-r+2j",
+      "c": "m+r-2j",
+      "d": "m+r-3j"
+    },
+    "correct_answer": "c",
+    "solution": "For pin jointed plane frame (plane truss): Ds = m + r 2j For space truss: Ds = m + r — 3j",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 364,
+    "question_scan": "scan4/2_2_question.png",
+    "solution_scan": "scan4/2_2_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "3",
+    "question_text": "Number of unknown internal forces in each member of a rigid jointed plane frame is",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "d": "6"
+    },
+    "correct_answer": "c",
+    "solution": "a rigid joint is capable of transmitting two force components and a couple, a hinged joint can transmit two force components, and a roller joint can transmit only one force component. C Rey Resists horizontal and vertieat forces and moment",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 364,
+    "question_scan": "scan4/2_3_question.png",
+    "solution_scan": "scan4/2_3_solution.png",
+    "diagram_bbox": [
+      771,
+      46,
+      860,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_3_p364_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_3_p364_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "4",
+    "question_text": "Degree of static indeterminacy of a rigid-jointed plane frame having 15 members, 3 reaction components and 14 joints is",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "6",
+      "d": "8"
+    },
+    "correct_answer": "c",
+    "solution": "For rigid jointed plane frame Ds = 3n1 + r — 3j mportant formulas [Remember]: Foh rigid frame: Ds = 6m + r — 6j plane truss: Ds = m + r — 2j For space truss: Ds = m + r — 3j",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 364,
+    "question_scan": "scan4/2_4_question.png",
+    "solution_scan": "scan4/2_4_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "5",
+    "question_text": "Degree of kinematic indeterminacy of a pin-jointed plane frame is given by",
+    "options": {
+      "a": "2j-r",
+      "b": "j-2r",
+      "c": "3j-r",
+      "d": "2j+r"
+    },
+    "correct_answer": "a",
+    "solution": "Degree of kinematic indeterminacy of pin jointed plane frarne (2D truss), Note: [Bemember] hor space truss (3D), DK —3j r Degree of kinematic indeterminacy of rigid jointed plane frame (2D), DK = 3j —r rigid jointed space frame (3D), DK = 6j— r where, j = Number of joints r = number of reactions Note: In above analysis, all members are considered axially inextensible.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 364,
+    "question_scan": "scan4/2_5_question.png",
+    "solution_scan": "scan4/2_5_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "6",
+    "question_text": "Independent displacement components at each joint of a rigid- jointed plane frame are",
+    "options": {
+      "a": "three linear movements",
+      "b": "two linear movements and one rotation",
+      "c": "one linear movement and two rotation",
+      "d": "three rotations"
+    },
+    "correct_answer": "b",
+    "solution": "Two linear movements and one rotation is possible at each joint of a rigid jointed plane frame.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 364,
+    "question_scan": "scan4/2_6_question.png",
+    "solution_scan": "scan4/2_6_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "7",
+    "question_text": "If in a pin-jointed plane frame (m +r) > 2j, then the frame is",
+    "options": {
+      "a": "stable and statically determinate",
+      "b": "stable and statically indeterminate",
+      "c": "unstable",
+      "d": "none of the above where m is number of members, r is reaction components and j is number of joints"
+    },
+    "correct_answer": "b",
+    "solution": "For pin jointed plane frame (plane truss): Ds = m + r — 2j when Ds > 0 Statically indeterminate frame Note: [Remember] m + r < 2j statically unstable truss m + r = 2j statically determinate truss m + r > 2j statically indeterminate truss",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 365,
+    "question_scan": "scan4/2_7_question.png",
+    "solution_scan": "scan4/2_7_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "8",
+    "question_text": "A pin-jointed plane frame is unstable if",
+    "options": {
+      "a": "m+r<2j",
+      "b": "m+r=2j",
+      "c": "m+r>2j",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "m + r < 2j statically unstable truss / pin jointed plane frame.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 365,
+    "question_scan": "scan4/2_8_question.png",
+    "solution_scan": "scan4/2_8_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "9",
+    "question_text": "A rigid-jointed plane frame is stable and statically determinate if",
+    "options": {
+      "a": "(m + r) = 2j",
+      "b": "(m + r) = 3j",
+      "c": "(3m +r) = 3j",
+      "d": "(m + 3r) = 3j where m is number of members, r is reaction components and j is number of joints"
+    },
+    "correct_answer": "c",
+    "solution": "3m + r = 3j statically determinate plane frame Statically determinate: if the bending moments, shears, and axial forces in all its members, as well as all the external reactions, can be determined by using the equations of equilibrium. Note: [Remember] 3m + r < 3j statically unstable frame 3m + r = 3j statically determinate frame 3m + r > 3j statically indeterminate frame",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 365,
+    "question_scan": "scan4/2_9_question.png",
+    "solution_scan": "scan4/2_9_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "10",
+    "question_text": "Which of the beams shown in Fig. is unstable?",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "a",
+    "solution": "for truss(a) Ds -2-2=0, — it is determinate, but three hinges are collinear (2 given in span and one at right support), mechanism condition forms for these three hinges. Hence it is internally unstable. Note: [Aerpemberl For External stability of 2D structure following conditions must be satisfied: • There should be at least 3 externally independent support reactions. • All reactions should not be parallel, otherwise it will be linearly unstable. All reactions should not be linearly concurrent, otherwise it will be rotationally unstable. Reactions should be non-trivial i.e. they should have enough magnitude. For internal stability: For this, no part of structure should move rigidly relative to other part. Hence to preserve geometric stability, (i) No condition of mechanism should form i.e., there should not be three collinear hinges. (ii) Minimum number of members needed for geometric stability are: m = 2j — 3(2D truss) m = 3j — 6 (for 3D truss)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 365,
+    "question_scan": "scan4/2_10_question.png",
+    "solution_scan": "scan4/2_10_solution.png",
+    "diagram_bbox": [
+      402,
+      491,
+      581,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_10_p365_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_10_p365_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "11",
+    "question_text": "Degree of kinematic indeterminacy of the bearn shown in rig. is",
+    "options": {
+      "a": "4",
+      "b": "6",
+      "c": "8",
+      "d": "10"
+    },
+    "correct_answer": "d",
+    "solution": "— (no. of inextensible members) Note: (m-1) is for internal hinge + — 1) -5 = 10",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 366,
+    "question_scan": "scan4/2_11_question.png",
+    "solution_scan": "scan4/2_11_solution.png",
+    "diagram_bbox": [
+      481,
+      46,
+      597,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_11_p366_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_11_p366_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "12",
+    "question_text": "The rigid-jointed frame shown in fig. is",
+    "options": {
+      "a": "Unstable",
+      "b": "Stable and statically determinate",
+      "c": "Stable and statically indeterminate by one degree",
+      "d": "Stable and statically indeterminate by two degree"
+    },
+    "correct_answer": "b",
+    "solution": "Ds = 3(cuts) — restrained added (for open tree structure) Determinate Stable because there is a horizontal reaction at hinged support which is not concurrent.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 366,
+    "question_scan": "scan4/2_12_question.png",
+    "solution_scan": "scan4/2_12_solution.png",
+    "diagram_bbox": [
+      737,
+      46,
+      892,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_12_p366_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_12_p366_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "13",
+    "question_text": "The degree of kinematic indeterminacy of The pin-jointed frame shown in fig is",
+    "options": {
+      "a": "0",
+      "b": "1",
+      "c": "2",
+      "d": "4"
+    },
+    "correct_answer": "d",
+    "solution": "= 3j —re + (m — 1) — ne",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 366,
+    "question_scan": "scan4/2_13_question.png",
+    "solution_scan": "scan4/2_13_solution.png",
+    "diagram_bbox": [
+      307,
+      491,
+      519,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_13_p366_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_13_p366_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "14",
+    "question_text": "The number of independent equations to be satisfied for static equilibrium in a space structure is",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "4",
+      "d": "6"
+    },
+    "correct_answer": "d",
+    "solution": "The number of independent equations to be satisfied for static equilibrium in a space structure is 6. EMx=o EMz=o",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 366,
+    "question_scan": "scan4/2_14_question.png",
+    "solution_scan": "scan4/2_14_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "15",
+    "question_text": "The degree of static indeterminacy of a pin-jointed space frame is given by",
+    "options": {
+      "a": "m + r—2j",
+      "b": "m + r—3j",
+      "c": "3m +r—3j",
+      "d": "m + r + 3j where m is number of unknown member forces, r is unknown reaction components and j is number of joints"
+    },
+    "correct_answer": "b",
+    "solution": "For space truss: Ds = m + r — 3j For pin jointed plane frame (plane truss): Ds = m + r — 2j",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 366,
+    "question_scan": "scan4/2_15_question.png",
+    "solution_scan": "scan4/2_15_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "16",
+    "question_text": "The degree of static indeterminacy of a rigid-jointed space frame is",
+    "options": {
+      "a": "m + r—2j",
+      "b": "m + r—3j",
+      "c": "3m +r—3j",
+      "d": "6m + r—6j where m, r and j have their usual meanings"
+    },
+    "correct_answer": "d",
+    "solution": "For 3D rigid frame (space frame): Ds = 6m + r — 6j For rigid jointed plane frame Ds = 3m + r — 3j",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 367,
+    "question_scan": "scan4/2_16_question.png",
+    "solution_scan": "scan4/2_16_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "17",
+    "question_text": "The degree of kinematic indeterminacy of a pin-jointed space frame is",
+    "options": {
+      "a": "2j-r",
+      "b": "3j-r",
+      "c": "j-2r",
+      "d": "j-3r"
+    },
+    "correct_answer": "b",
+    "solution": "Degree of kinematic indeterminacy of pin jointed space frame (3D truss), DK = 3j-r Degree of kinematic indeterminacy of pin jointed plane frame (2D truss),",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 367,
+    "question_scan": "scan4/2_17_question.png",
+    "solution_scan": "scan4/2_17_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "18",
+    "question_text": "The number of independent displacement components at each joint of a rigid-jointed space frame is",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "d": "6"
+    },
+    "correct_answer": "d",
+    "solution": "There are six independent displacement components at each joint of a rigid-jointed space frame i.e. A A A and",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 367,
+    "question_scan": "scan4/2_18_question.png",
+    "solution_scan": "scan4/2_18_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "19",
+    "question_text": "If in a rigid-jointed space frame (6m + r) < 6j, then the frame is",
+    "options": {
+      "a": "unstable",
+      "b": "stable and statically determinate",
+      "c": "stable and statically indeterminate",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "For rigid jointed space frame: 6m + r <6j statically unstable frame 6m + r = 6j statically determinate frame 6m + r >6j statically indeterminate frame",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 367,
+    "question_scan": "scan4/2_19_question.png",
+    "solution_scan": "scan4/2_19_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "20",
+    "question_text": "The principle of virtual work can be applied to elastic system by considering the virtual work of",
+    "options": {
+      "a": "internal forces only",
+      "b": "external forces only",
+      "c": "internal as well as external forces",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "The principle of virtual work can be applied to elastic system by considering the virgual work of internal as well as external forces,",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 367,
+    "question_scan": "scan4/2_20_question.png",
+    "solution_scan": "scan4/2_20_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "21",
+    "question_text": "Castigliano's first theorem is applicable",
+    "options": {
+      "a": "for statically determinate structures only",
+      "b": "when the system behaves elastically.",
+      "c": "only when principle of superposition is valid",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "This method, which can be applied only to linearly elastic structures. Castigliano's first theorem: The first partial derivative of the total internal energy (strain energy) in a structure with respect to any particular defection componént at a point is equal to the force applied at that point and in the direction corresponding to that deflection component. _ = p or Castigliano's second theorem: The first partial derivative of the total internal energy in a structure with respect to the force applied at any point is equal to the deflection at the point of application of that force in the direction of its line of action. — = A or",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 367,
+    "question_scan": "scan4/2_21_question.png",
+    "solution_scan": "scan4/2_21_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "22",
+    "question_text": "Principle of superposition is applicable when",
+    "options": {
+      "a": "deflections are linear functions of applied forces",
+      "b": "material obeys Hooke's law",
+      "c": "the action of applied forces will be affected by small deformations of the structure",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "The principle of superposition simply states that for a linear elastic structure, the combined effect of several loads acting simultaneously is equal to the algebraic sum of the effects of each load acting individually.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 368,
+    "question_scan": "scan4/2_22_question.png",
+    "solution_scan": "scan4/2_22_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "23",
+    "question_text": "In moment distribution method, the sum of distribution factors of all the members meeting at any joint is always",
+    "options": {
+      "a": "Zero",
+      "b": "less than 1",
+      "c": "1",
+      "d": "greater than 1"
+    },
+    "correct_answer": "c",
+    "solution": "the sum of distribution factors of all the members meeting at any joint is always Equal to 1.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 368,
+    "question_scan": "scan4/2_23_question.png",
+    "solution_scan": "scan4/2_23_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "24",
+    "question_text": "The carryover factor in a prismatic member whose far end is fixed is",
+    "options": {
+      "a": "0",
+      "b": "1/2",
+      "c": "3/4",
+      "d": "1"
+    },
+    "correct_answer": "b",
+    "solution": "1 By compatibility of support A: Net deflection at A = 0 RAP MP 3E1 2E1 3M 21 -MB+M- — 21 2 (clockwise direction) 'i.e. in the same sense as the applied moment is 1 carry over moment = — 2",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 368,
+    "question_scan": "scan4/2_24_question.png",
+    "solution_scan": "scan4/2_24_solution.png",
+    "diagram_bbox": [
+      706,
+      46,
+      876,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_24_p368_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_24_p368_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "25",
+    "question_text": "The carryover factor in a prismatic member whose far end is hinged is",
+    "options": {
+      "a": "0",
+      "b": "1/2",
+      "c": "3/4",
+      "d": "1"
+    },
+    "correct_answer": "a",
+    "solution": "when far end is hinged, like simply supported beam. Simply supported beam M When a moment M is applied at B, then moment generated at end MA = 0",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 368,
+    "question_scan": "scan4/2_25_question.png",
+    "solution_scan": "scan4/2_25_solution.png",
+    "diagram_bbox": [
+      578,
+      491,
+      750,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_25_p368_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_25_p368_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "26",
+    "question_text": "The moment required to rotate the near end of a prismatic beam through a unit angle without translation, the far end being simply supported, is given by Where El flexural rigidity and L is Span of beam",
+    "options": {
+      "a": "3EI/L",
+      "b": "4EI/L",
+      "c": "2EI/L",
+      "d": "EI/L"
+    },
+    "correct_answer": "a",
+    "solution": "M = applied moment El = constant When unit rotation is given, then moment required is called as stiffness. If far end of member is hinged, K = 3El/L If far end of member is fixed, K = 4El/L",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 369,
+    "question_scan": "scan4/2_26_question.png",
+    "solution_scan": "scan4/2_26_solution.png",
+    "diagram_bbox": [
+      114,
+      46,
+      310,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_26_p369_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_26_p369_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "27",
+    "question_text": "The moment required to rotate the near end of a prismatic beam through unit angle without translation (the far end being fixed) is given by",
+    "options": {
+      "a": "EI/L",
+      "b": "2EI/L",
+      "c": "3EI/L",
+      "d": "4EI/L"
+    },
+    "correct_answer": "d",
+    "solution": "M = applied MBA = carryover moment moment El = constant Beam with Far End Fixed If far end of member is fixed, M = K = 4E1/L",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 369,
+    "question_scan": "scan4/2_27_question.png",
+    "solution_scan": "scan4/2_27_solution.png",
+    "diagram_bbox": [
+      509,
+      46,
+      701,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_27_p369_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_27_p369_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "28",
+    "question_text": "If M is the external moment which rotates the near end of a prismatic beam without translation (the far end being fixed), then the moment induced at the far end is",
+    "options": {
+      "a": "M/2 in same direction as M",
+      "b": "M/2 in opposite direction as M",
+      "c": "M in opposite direction",
+      "d": "0"
+    },
+    "correct_answer": "a",
+    "solution": "By compatibility of support A: Net deflection at A = 0 R M12 3E1 2E1 3M 21 3 2 3M x 1=0 21 -M 2 2 (clockwise direction) i.e. in the same sense as the applied moment is",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 369,
+    "question_scan": "scan4/2_28_question.png",
+    "solution_scan": "scan4/2_28_solution.png",
+    "diagram_bbox": [
+      45,
+      491,
+      457,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_28_p369_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_28_p369_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "29",
+    "question_text": "The principle of superposition is not applicable when (i) the material des not obey Hooke's law (ii) the effects of temperature changes are taken into consideration (iii) the structure is being analysed for the effect of support settlement The correct answer is",
+    "options": {
+      "a": "only (i)",
+      "b": "both (i) and (ii)",
+      "c": "both (ii) and (iii)",
+      "d": "(i). (ii) and (iii)"
+    },
+    "correct_answer": "a",
+    "solution": "The principle is valid for structures that satisfy the following two conditions: (1) the deformations of the structure must be so small that the equations of equilibrium can be based on the undeformed geometry of the structure. (2) the structure must be composed of linearly elastic material; that is, the stress strain relationship for the structural material must follow Hooke's law. The structures that satisfy these two conditions respond linearly to applied loads.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 369,
+    "question_scan": "scan4/2_29_question.png",
+    "solution_scan": "scan4/2_29_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "30",
+    "question_text": "If the displacement at coordinate i due to unit force at coordinate j is öij and displacement at coordinate j due to unit force at coordinate i is öij then according to Maxwell's Reciprocal theorem",
+    "options": {
+      "a": "δij=δji",
+      "b": "δij>δji",
+      "c": "δij<δji",
+      "d": "δij≠δji"
+    },
+    "correct_answer": "a",
+    "solution": "1 Using Maxwell reciprocal theorem: öji x 1 = x1 öji",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 370,
+    "question_scan": "scan4/2_30_question.png",
+    "solution_scan": "scan4/2_30_solution.png",
+    "diagram_bbox": [
+      464,
+      46,
+      749,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_30_p370_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_30_p370_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "31",
+    "question_text": "The ordinates of influence line diagram for bending moment always have the dimensions of",
+    "options": {
+      "a": "Force",
+      "b": "length",
+      "c": "Force x length",
+      "d": "Force / length"
+    },
+    "correct_answer": "b",
+    "solution": "Dimensions of ILD ordinate: For bending moment = length For Shear force = Dimensionless For reactions = Dimensionless",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 370,
+    "question_scan": "scan4/2_31_question.png",
+    "solution_scan": "scan4/2_31_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "32",
+    "question_text": "If one end of a prismatic beam AB with Fixed ends is given a transverse displace- mentA without any rotation, then the transverse reactions at A or B due to displacement is 6EIA 6EIA 12 13 12EIA 12EIA where / is span of beam AB and El is flexural rigidity",
+    "options": {
+      "a": "6EIΔ/l²",
+      "b": "6EIΔ/l³",
+      "c": "12EIΔ/l²",
+      "d": "12EIΔ/l³"
+    },
+    "correct_answer": "d",
+    "solution": "(b) Configuration éEIA 6EIA (5 6EIA 12 6EIA Fixed end moment for support settlement 6EIA 12 Taking moment about A, E M 6EIA 6EIA 0 12 12EIA IRBI 13 12EIA Similarly, IRAI = 13",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 370,
+    "question_scan": "scan4/2_32_question.png",
+    "solution_scan": "scan4/2_32_solution.png",
+    "diagram_bbox": [
+      356,
+      491,
+      865,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_32_p370_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_32_p370_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "33",
+    "question_text": "If the sinking of a support of a fixed beam causes the beam to rotate in the clockwise direction, then the moments induced at both the ends of the beam will be",
+    "options": {
+      "a": "in anticlockwise direction and of equal magnitude",
+      "b": "in clockwise direction and of different magnitudes",
+      "c": "in opposite directions and of equal magnitude",
+      "d": "in opposite directions and of different magnitude"
+    },
+    "correct_answer": "a",
+    "solution": "6EIA (5 12 6EIA 12 In the figure given above, as support B is clockwise to support A or we can say support A is clockwise to support B and hence here moment generated are in anti-clockwise direction (equal magnitude) at both ends.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 371,
+    "question_scan": "scan4/2_33_question.png",
+    "solution_scan": "scan4/2_33_solution.png",
+    "diagram_bbox": [
+      463,
+      46,
+      633,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_33_p371_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_33_p371_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "34",
+    "question_text": "In column analogy method, the area of an analogous column for a fixed beam of span L and flexural rigidity El is taken as",
+    "options": {
+      "a": "L/EI",
+      "b": "L/(2EI)",
+      "c": "L/(3EI)",
+      "d": "L/(4EI)"
+    },
+    "correct_answer": "a",
+    "solution": "Column analogy method is a powerful technique to analyse the beams with fixed supports, fixed ended gable frames, closed frames & fixed arches etc., These members may be of uniform or variable moment of inertia throughout their lengths but the method is ideally suited to the calculation of the stiffness factor and the carryover factor for the members having variable moment of inertia. This method is essentially an indirect application of the consistent deformation method. The method is strictly applicable to a maximum of 3rd degree of indeterminacy. The loads on analogous column is usually is the BMD due to applied loads.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 371,
+    "question_scan": "scan4/2_34_question.png",
+    "solution_scan": "scan4/2_34_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "35",
+    "question_text": "The degree of static indeterminacy up to which column analogy method can be used is",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "4",
+      "d": "Unrestricted"
+    },
+    "correct_answer": "b",
+    "solution": "The method is strictly applicable to a maximum of 3rd degree of indeterminacy.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 371,
+    "question_scan": "scan4/2_35_question.png",
+    "solution_scan": "scan4/2_35_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "36",
+    "question_text": "The deflection at any point of a perfect frame can be obtained by applying a unit load at the joint in",
+    "options": {
+      "a": "vertical direction.",
+      "b": "horizontal direction",
+      "c": "inclined direction",
+      "d": "the direction in which the deflection is required"
+    },
+    "correct_answer": "d",
+    "solution": "The deflection at any point of a perfect frame can be obtained by applying a unit load at the joint in the direction in which the deflection is required.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 371,
+    "question_scan": "scan4/2_36_question.png",
+    "solution_scan": "scan4/2_36_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "37",
+    "question_text": "In the slope deflection equations, the deformations are considered to be caused by (i) Bending moment (ii) Shear force (iii) Axial force The correct answer is",
+    "options": {
+      "a": "only (i)",
+      "b": "(i) and (ii)",
+      "c": "(ii) and (iii)",
+      "d": "(i), (ii) and (iii)"
+    },
+    "correct_answer": "a",
+    "solution": "The slope-deflection equations relate the moments at the ends of a member to the rotations and displacements of its ends and the external loads applied to the member. Hence effect of only bending moments is considered. Slope deflection equation is written as: 2E1 36 MAB = FEMAB + —(20A + 0B",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 371,
+    "question_scan": "scan4/2_37_question.png",
+    "solution_scan": "scan4/2_37_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "38",
+    "question_text": "The three moments equation is applicable only when",
+    "options": {
+      "a": "the beam is prismatic",
+      "b": "there is no settlement of supports",
+      "c": "there is no discontinuity such as hinges within the span",
+      "d": "the spans are equal"
+    },
+    "correct_answer": "c",
+    "solution": "Three moment equation is written as: 2 MAII 11 12 Mc12 11 1 2 12 6141 x1 6142Xå 1212 It relates three support moments ML, Mc and MR wilh the appliéd loading on two adjacent spans. From this equation, it considers*effect due to • Moment of inertia (l), hence it can also be applied to non-prismatic beam • It also considers spans (L) between different supports. Hence it can be used for spans with unequal lengths. • It also considers settlement of different support (if it is there). Hence it can be applied to supports with settlement.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 372,
+    "question_scan": "scan4/2_38_question.png",
+    "solution_scan": "scan4/2_38_solution.png",
+    "diagram_bbox": [
+      356,
+      46,
+      765,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_38_p372_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_38_p372_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "39",
+    "question_text": "While using three moments equation, a fixed end of a continuous beam is replaced by an additional span of",
+    "options": {
+      "a": "zero length",
+      "b": "infinite length",
+      "c": "Zero moment of inertia",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "A fixed end of a continuous beam is solved by replacing the fixed support by an imaginary interior roller support with an adjoining end span of zero length simply supported at its outer end. ummi D Actual Beam with Fixed Supports Equivalent Beam",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 372,
+    "question_scan": "scan4/2_39_question.png",
+    "solution_scan": "scan4/2_39_solution.png",
+    "diagram_bbox": [
+      64,
+      491,
+      341,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_39_p372_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_39_p372_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "40",
+    "question_text": "The Castigliano's second theorem can be usea to compute deflections (a lt€statically determinate structures b) for any type of structure",
+    "options": {
+      "a": "in statically determinate structures only",
+      "b": "for any type of structure",
+      "c": "at the point under the load only",
+      "d": "for beams and frames only"
+    },
+    "correct_answer": "b",
+    "solution": "Castigliano's second theorem can be used to compute deflection for any type of structure. And, deflection can also be computed at any point by assuming an imaginary load P at that point in that direction. Castigliano's second theorem: The first partial derivative of the total internal energy in a structure with respect to the force applied at any point is equal to the deflection at the point of application of that force in the direction of its line of action.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 372,
+    "question_scan": "scan4/2_40_question.png",
+    "solution_scan": "scan4/2_40_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "41",
+    "question_text": "Bending moment at any section in a conjugate beam gives in the actual beam",
+    "options": {
+      "a": "Slope",
+      "b": "curvature",
+      "c": "deflection",
+      "d": "bending moment"
+    },
+    "correct_answer": "c",
+    "solution": "Bending moment in conjugate beam gives deflection in actual beam. Shear force in conjugate beam gives rotation in actual beam. Real beam to conjugate beam transformation is given below: Real Beam Conjugate Beam 9 pin pin 9 roller roller free fixed 8 internal pin MZO hinge 9 internal roller hinge hinge internal roller",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 373,
+    "question_scan": "scan4/2_41_question.png",
+    "solution_scan": "scan4/2_41_solution.png",
+    "diagram_bbox": [
+      165,
+      46,
+      528,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_41_p373_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_41_p373_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "42",
+    "question_text": "For a two-hinged arch if one of the supports settles down vertically then the horizontal thrust",
+    "options": {
+      "a": "is increased",
+      "b": "is decreased",
+      "c": "remains unchanged",
+      "d": "becomes zero"
+    },
+    "correct_answer": "c",
+    "solution": "There will be no change in horizontal reaction due to settlement in vertical direction.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 373,
+    "question_scan": "scan4/2_42_question.png",
+    "solution_scan": "scan4/2_42_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "43",
+    "question_text": "For a symmetrical two hinged parabolic arch, if one of the supports settles horizontally then the horizontally thrust.",
+    "options": {
+      "a": "is increased",
+      "b": "is decreased",
+      "c": "remains unchanged",
+      "d": "becomes zero"
+    },
+    "correct_answer": "b",
+    "solution": "For a symmetrical two hinged parabolic arch, if one of the supports settles horizontally then the horizontally thrust is decreased. And there will be no change in horizontal reaction (horizontal thrust) due to settlement in vertical direction.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 373,
+    "question_scan": "scan4/2_43_question.png",
+    "solution_scan": "scan4/2_43_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "44",
+    "question_text": "A single rolling load of 8 kN rolls along a girder of 15 m span. The absolute maxi mum bending moment will be",
+    "options": {
+      "a": "8 kN·m",
+      "b": "15 kN·m",
+      "c": "30 kN·m",
+      "d": "60 kN·m"
+    },
+    "correct_answer": "c",
+    "solution": "B Absolute maximum bending moment for a single point load for simply supported beam will occur at imid span when load is at center of span. IRA = RB 2 when load at center of span maximum bending moment due to moving load — RAI = WI = 2 4 — —-2 30kNm 4",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 373,
+    "question_scan": "scan4/2_44_question.png",
+    "solution_scan": "scan4/2_44_solution.png",
+    "diagram_bbox": [
+      265,
+      491,
+      542,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_44_p373_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_44_p373_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "45",
+    "question_text": "The maximum bending moment due to a train of wheel loads on a simply supported girder",
+    "options": {
+      "a": "always occurs at centre of span",
+      "b": "always occurs under a wheel load",
+      "c": "never occurs under a wheel load",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "The maximum bending moment due to a train of wheel loads on a simply supported girder always occurs under the wheel load.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 373,
+    "question_scan": "scan4/2_45_question.png",
+    "solution_scan": "scan4/2_45_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "46",
+    "question_text": "When a uniformly distributed load, longer than the span of the girder, moves from left to right, then the maximum bending moment at midsection of span occurs when the uniformly distributed load occupies",
+    "options": {
+      "a": "less than the left half span",
+      "b": "whole of left half span",
+      "c": "more than the left half span",
+      "d": "whole span"
+    },
+    "correct_answer": "d",
+    "solution": "w kN/m Maximum bending moment = area of ILD * w",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 374,
+    "question_scan": "scan4/2_46_question.png",
+    "solution_scan": "scan4/2_46_solution.png",
+    "diagram_bbox": [
+      127,
+      46,
+      429,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_46_p374_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_46_p374_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "47",
+    "question_text": "When a uniformly distributed load, shorter than the span of the girder, moves from left to right then the conditions for maximum bending moment at a section is that",
+    "options": {
+      "a": "The head of the load reaches the section",
+      "b": "the tail of the load reaches the section",
+      "c": "the load position should be such that the section divides it equally on both sides",
+      "d": "the load position should be such that the section divides the load in the same ratio as it divides the span"
+    },
+    "correct_answer": "d",
+    "solution": "a b For maximum bending moment, for load length shorter than span will be when ¯ b YI",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 374,
+    "question_scan": "scan4/2_47_question.png",
+    "solution_scan": "scan4/2_47_solution.png",
+    "diagram_bbox": [
+      714,
+      46,
+      880,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_47_p374_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_47_p374_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "48",
+    "question_text": "When a series of wheel loads crosses a simply supported girder, the maximum bending moment under any given wheel load occurs when",
+    "options": {
+      "a": "the centre of gravity of the load system is midway between the centre of span and wheel load under consideration",
+      "b": "the centre of span is midway between the centre of gravity of the load system and the wheel load under consideration",
+      "c": "the wheel load under consideration is midway between the centre of span and the centre of gravity of the load system",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "Let R be the center of gravity of load system. Absolute maximum bending moment occurs when position of load is such that centre of span is mid-way between CG of load group and load under consideration. 1 2 2",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 374,
+    "question_scan": "scan4/2_48_question.png",
+    "solution_scan": "scan4/2_48_solution.png",
+    "diagram_bbox": [
+      439,
+      491,
+      757,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_48_p374_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_48_p374_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "49",
+    "question_text": "Which of the following is not the displacement method",
+    "options": {
+      "a": "Equilibrium method",
+      "b": "Column analogy method",
+      "c": "Moment distribution method",
+      "d": "Kani's method"
+    },
+    "correct_answer": "b",
+    "solution": "Force method Displacement method Also called Also called stiffness compatibility method, method (Equilibrium method of consistent method) deformation, Flexibility method Unknowns are forces Unknowns are joint and reactions displacement Suitable when Ds < Suitable when Dk < Ds D Castigliano's method Slope deflection Strain energy method method Unit load method Moment distribution Flexibility matrix method method Stiffness method, Three moment Kani's method equation Column analogy method",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 375,
+    "question_scan": "scan4/2_49_question.png",
+    "solution_scan": "scan4/2_49_solution.png",
+    "diagram_bbox": [
+      45,
+      46,
+      397,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_49_p375_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_49_p375_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "50",
+    "question_text": "The Muller-Breslau principle can be used to (i) determine the shape of the influence line (ii) indicate the parts of the structure to be loaded to obtain the maximum effect (iii) calculate the ordinates of the influence lines, The correct answer is",
+    "options": {
+      "a": "only (i)",
+      "b": "both (i) and (ii)",
+      "c": "both (ii) and (iii)",
+      "d": "all (i), (ii) and (iii)"
+    },
+    "correct_answer": "d",
+    "solution": "Muller-Breslau principle: The influence line for a stress function (reaction, shear, moment) in a structure is represented by its deflected shape obtained by removing the restraint offered by that stress function and introducing a unit displacement. It can be used to: • Determine the shape of ILD. For maximum effect, which part is to be loaded so that we can maximum value of Shear force, bending moment etc for design purpose. Also used to calculate the ordinates of ILD.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 375,
+    "question_scan": "scan4/2_50_question.png",
+    "solution_scan": "scan4/2_50_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "51",
+    "question_text": "The correct shear force diagram for the Beam shown below is IO t IO cm IO m It It",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "a",
+    "solution": "10 cm IO t IO t 1 tm 10 tRA I-RB x 10=0 = O.It iFv — o -R A =-o.lt I tm 10t +0.1t SFD CZZÄZZZ]O.1t In answer It is given in SFD, whereas it is coming out to be O.It in actual.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 375,
+    "question_scan": "scan4/2_51_question.png",
+    "solution_scan": "scan4/2_51_solution.png",
+    "diagram_bbox": [
+      166,
+      491,
+      432,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_51_p375_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_51_p375_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "52",
+    "question_text": "The correct bending moment diagram for the middle column of the frame shown below is /unit length",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "d",
+    "solution": "Since the frame given above is symmetric about vertical axis so, there will not be any bending moment in the middle column. OR Since Load is non-eccentric about middle column so there will only be vertical reaction and no moment.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 375,
+    "question_scan": "scan4/2_52_question.png",
+    "solution_scan": "scan4/2_52_solution.png",
+    "diagram_bbox": [
+      824,
+      491,
+      875,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_52_p375_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_52_p375_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "53",
+    "question_text": "The reaction at support A of the propped cantilever beam shown in Fig. is It",
+    "options": {
+      "a": "0",
+      "b": "1 t",
+      "c": "0.5 t",
+      "d": "2 t"
+    },
+    "correct_answer": "a",
+    "solution": "As the load is directly applied at propped end B. so RB = -It = It (in upward direction) OR Calculating reaction at B (RB) by using compatibility condition at joint B Deflection at B = 0 Deflection due to RB v_RBL3 (öB1/-iFF Deflectionduetoexternalload It(ÖB2) 3E1 Applying compatibility condition 3E1 3E1 RB = It (in upward direction)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 376,
+    "question_scan": "scan4/2_53_question.png",
+    "solution_scan": "scan4/2_53_solution.png",
+    "diagram_bbox": [
+      462,
+      46,
+      670,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_53_p376_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_53_p376_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "54",
+    "question_text": "For unyielding supports, the slope deflec -tion. equation for part BC of the beam shown in Fig. is c LI 11 1-2, 12",
+    "options": {
+      "a": "NTÅ&MFBc (29B + Oc) L2",
+      "b": "BC =MFBC (29C + 9B 2",
+      "c": "MBC =MFBC ZE12 (29B -F + 2 EMFBC",
+      "d": "MBC =MFBc 2E12 + Oc)MFBC where symbols have their usual meanings"
+    },
+    "correct_answer": "a",
+    "solution": "MBC 29B + OC 12) For unyielding support, ö = 0 2E12 BC = M FBC + — (20B -F Oc)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 376,
+    "question_scan": "scan4/2_54_question.png",
+    "solution_scan": "scan4/2_54_solution.png",
+    "diagram_bbox": [
+      242,
+      491,
+      515,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_54_p376_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_54_p376_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "55",
+    "question_text": "What is the degree of static indeterminacy of the structure shown in Fig",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "d": "4"
+    },
+    "correct_answer": "c",
+    "solution": "For rigid jointed plane frame Or we can use loop method or tree method for calculating degree of static indeterminacy.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 376,
+    "question_scan": "scan4/2_55_question.png",
+    "solution_scan": "scan4/2_55_solution.png",
+    "diagram_bbox": [
+      672,
+      491,
+      889,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_55_p376_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_55_p376_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "56",
+    "question_text": "What is the degree of kinematic indeterminacy of the beam shown in Fig. ?",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "4",
+      "d": "5"
+    },
+    "correct_answer": "d",
+    "solution": "Dk = 3j —re (when all members are extensible) j = no. of joints re = no. of external reactions = 3 x 3 - (2+1+1) = 5",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 377,
+    "question_scan": "scan4/2_56_question.png",
+    "solution_scan": "scan4/2_56_solution.png",
+    "diagram_bbox": [
+      200,
+      46,
+      338,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_56_p377_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_56_p377_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "57",
+    "question_text": "What is the degree of kinematic indeterminacy of the beam shown in Fig. if the axial deformation is ignored?",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "4",
+      "d": "5"
+    },
+    "correct_answer": "b",
+    "solution": "When all members are •inextensible, then degree of freedom decreases as members are not deforming. And kinematic indeterminacy is given by: Dk = 3j — re — m +1+1) -2=3 Note: Degree of kinematic indeterminacy also changes in case, when internal hinges are provided in the structure. In such situation's degree of freedom due to hinges are to be added.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 377,
+    "question_scan": "scan4/2_57_question.png",
+    "solution_scan": "scan4/2_57_solution.png",
+    "diagram_bbox": [
+      456,
+      46,
+      574,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_57_p377_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_57_p377_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "58",
+    "question_text": "What is the degree of kinematic indeterminacy of the Frame shown in Fig. if the axial deformation is ignored?",
+    "options": {
+      "a": "8",
+      "b": "10",
+      "c": "12",
+      "d": "14"
+    },
+    "correct_answer": "a",
+    "solution": "Dk = 3j — re — m (when axial deformation is not considered) No. of joints(j) = 6 No. of external reactions (re) =2+2=4 No. of members (m) = 6",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 377,
+    "question_scan": "scan4/2_58_question.png",
+    "solution_scan": "scan4/2_58_solution.png",
+    "diagram_bbox": [
+      799,
+      46,
+      871,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_58_p377_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_58_p377_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "59",
+    "question_text": "What is the degree of static indeterminacy of the beam shown in Fig. ?",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "d": "4"
+    },
+    "correct_answer": "c",
+    "solution": "Ds = 3m + re — 3j (when no internal hinges are there) Ds = 3m + re —3j —r Here r: 1 (i.e. 1 more equation is available for hinge) + (1 +2+1 + 3) Other shortcut method (for beam Ds): (No. of external reactions removed- restrained added) for making the beam a cantilever. External reaction to be removed for cantilever = (1+2+1) =4 Restrained added for making the beam a cantilever: 1 (due to hinge) Ds = 4-1=3",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 377,
+    "question_scan": "scan4/2_59_question.png",
+    "solution_scan": "scan4/2_59_solution.png",
+    "diagram_bbox": [
+      373,
+      491,
+      520,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_59_p377_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_59_p377_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "60",
+    "question_text": "The portal frame shown in will w",
+    "options": {
+      "a": "not sway",
+      "b": "sway towards left",
+      "c": "sway towards right",
+      "d": "sway either to left or right"
+    },
+    "correct_answer": "c",
+    "solution": "ln the above portal frame, frame is symmetric, but loading is not symmetric. Loading is eccentric towards right, therefore it will sway towards right.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 378,
+    "question_scan": "scan4/2_60_question.png",
+    "solution_scan": "scan4/2_60_solution.png",
+    "diagram_bbox": [
+      38,
+      46,
+      275,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_60_p378_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_60_p378_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "61",
+    "question_text": "Due to uniformly distributed load, maximum reaction at support B for the beam shown in Fig. will be when c",
+    "options": {
+      "a": "only AB is loaded",
+      "b": "only BC is loaded",
+      "c": "entire span is loaded",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "lLD for support reaction at B is shown below. From ILD we can conclude that entire area of ILD should be covered to get maximum value of support reaction B. 1",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 378,
+    "question_scan": "scan4/2_61_question.png",
+    "solution_scan": "scan4/2_61_solution.png",
+    "diagram_bbox": [
+      381,
+      46,
+      572,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_61_p378_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_61_p378_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "62",
+    "question_text": "The influence line for force in member DC of the truss, shown below will be",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "b",
+    "solution": "Force in member DC will always be zero until the force directly acts at C because: If three members, two of which are collinear(FC and CG), are connected to a joint that has no external loads or reactions applied to it, then the force in the member that is not sollihear(DC) is zero. And when the force directly acts at C, then, Force ain DC Will be equal to that force. Hence an ILD given in option (b) forms.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 378,
+    "question_scan": "scan4/2_62_question.png",
+    "solution_scan": "scan4/2_62_solution.png",
+    "diagram_bbox": [
+      43,
+      491,
+      209,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_62_p378_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_62_p378_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "63",
+    "question_text": "In the beam shown in the figure, if the displacement at C due to load W at B is 5 mm, then the displacement at B due to a load of 0.2 W at C will be",
+    "options": {
+      "a": "1 mm",
+      "b": "2 mm",
+      "c": "5 mm",
+      "d": "25 mm"
+    },
+    "correct_answer": "a",
+    "solution": "By Maxwell?s reciprocal theorem, the displacement is 0.2 ? 5 mm = 1 mm.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 378,
+    "question_scan": "scan4/2_63_question.png",
+    "solution_scan": "scan4/2_63_solution.png",
+    "diagram_bbox": [
+      390,
+      491,
+      627,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_63_p378_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_63_p378_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "64",
+    "question_text": "The flexibility matrix corresponding to coordinates 1 and 2 for the structure shown in Fig. is 2 c 1 1 El = Constant L 4 L 3 2",
+    "options": {
+      "a": "L/(3EI) [[4,1],[1,2]]",
+      "b": "L/(2EI) [[3,2],[2,4]]",
+      "c": "L/(6EI) [[4,1],[1,2]]",
+      "d": "L/(3EI) [[3,2],[2,4]]"
+    },
+    "correct_answer": "c",
+    "solution": "First column of matrix: 1 1 L L fil = A 3E1 3E1 3E1 B c 1 f21 = Second column of matrix: c 2 f12 = f21 ¯ 6E1 f22 = fil f 12 Since, f = f 21 f 22 L 11 6E1 1 2",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 379,
+    "question_scan": "scan4/2_64_question.png",
+    "solution_scan": "scan4/2_64_solution.png",
+    "diagram_bbox": [
+      83,
+      46,
+      327,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_64_p379_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_64_p379_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "65",
+    "question_text": "The elements of flexibility matrix of a structure",
+    "options": {
+      "a": "are dependent on the choice of coordinates",
+      "b": "are independent of the choice of coordinates",
+      "c": "are always dimensionally homogeneous",
+      "d": "both (a) and (c)"
+    },
+    "correct_answer": "a",
+    "solution": "The elements of flexibility matrix are not necessarily dimensionally homogeneous as they may represent either translation or rotation which themselves have different dimensions. The flexibility matrix depends upon choice of coordinates. if coordinates are taken different then matrix will also change.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 379,
+    "question_scan": "scan4/2_65_question.png",
+    "solution_scan": "scan4/2_65_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "66",
+    "question_text": "Study the following statements. The displacement method is more useful when degree of kinematic indeterminacy is greater indeterminacy is greater than the degree of static indeterminacy. The displacement method is more useful when degree of kinematic indeterminacy is less than the degree of static indeterminacy. (iii) The force method is more useful when degree of static indeterminacy is greater than the degree of kinematic indeterminacy The force method is more useful when degree of static indeterminacy is less than the degree of kinematic indeterminacy. The correct answer is",
+    "options": {
+      "a": "(i) and (iii)",
+      "b": "(ii) and (iii)",
+      "c": "(i) and (iv)",
+      "d": "(ii) and (iv)"
+    },
+    "correct_answer": "d",
+    "solution": "As displacement method solves unknown degree of freedoms, for that we should have lesser kinematic indeterminacy so that it can be easily solved. Hence it is used when Dk < Ds. And force method solves unknown forces, for that we should have lesser static indeterminacy so that it can be easily solved. Hence it is used when Ds < Dk. Look at table given in question no. 49 for the differences in Force and displacement method.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 379,
+    "question_scan": "scan4/2_66_question.png",
+    "solution_scan": "scan4/2_66_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "67",
+    "question_text": "Select the correct statement",
+    "options": {
+      "a": "Flexibility matrix is a square symmetrical matrix",
+      "b": "Stiffness matrix is a square symmetrical matrix",
+      "c": "both (a) and (b)",
+      "d": "none of the above"
+    },
+    "correct_answer": "c",
+    "solution": "Properties of flexibility and stiffness matrix. • These are always symmetrical matrix means that their transpose is same as matrix. • These are always square matrix. • Their diagonals are non-zero and non- negative",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 380,
+    "question_scan": "scan4/2_67_question.png",
+    "solution_scan": "scan4/2_67_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "68",
+    "question_text": "To generate the j the column of the flexibility matrix",
+    "options": {
+      "a": "a unit force is applicd at coordinate j dnd lhe displacements are calculated at all co-ordinates",
+      "b": "a unit displacement is applied at coordinate j and the force are calculated at all co-ordinates",
+      "c": "a unit force is applied at coordinate j and the forces are calculated at all co-ordinates",
+      "d": "a unit displacement is applied coordinate j and the displacements are calculated at all co-ordinates"
+    },
+    "correct_answer": "a",
+    "solution": "The elements of flexibility matrix represent displacement at any coordinate produced by unit force in the direction of chosen coordinates. If there are m coordinates, then flexibility matrix will be m x m size square matrix. Similarly, the elements of stiffness matrix represent forces at any coord inate produced by unit displacement in the direction of chosen coordinates.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 380,
+    "question_scan": "scan4/2_68_question.png",
+    "solution_scan": "scan4/2_68_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "69",
+    "question_text": "For stable structures, one of the important properties of flexibility and stiffness matrices is that the elements on the main diagonal (i) of a stiffness matrix must be positive (ii) of a stiffness matrix must be negative (iii) pf åLflexibiIity matrix must be ositive Gf a flexibility matrix must be negative The correct answer is",
+    "options": {
+      "a": "(i) and (iii)",
+      "b": "(ii) and (iii)",
+      "c": "(i) and (iv)",
+      "d": "(ii) and (iv)"
+    },
+    "correct_answer": "a",
+    "solution": "The elements of main diagonal must be positive for both flexibility and stiffness matrices for stable structure. For unstable structure, these diagonals become negative. For e.g., a column subjected to an axial force approaching the buckling load.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 380,
+    "question_scan": "scan4/2_69_question.png",
+    "solution_scan": "scan4/2_69_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "70",
+    "question_text": "The strain energy of a structure due to bending is given by 1 M2dx El 2M2dx 1 M2dx El",
+    "options": {
+      "a": "∫M²dx/EI",
+      "b": "½∫M²dx/EI",
+      "c": "∫2M²dx/EI",
+      "d": "⅓∫M²dx/EI"
+    },
+    "correct_answer": "b",
+    "solution": "Strain energy stored in a member in member in bending = (Remember] Deformation Strain energy Axial p2dx Jo 2AE Shear kV2dx JO 2GA Bending M 2 dx Jo 2E1 Torsional L T2dX moment 26]",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 381,
+    "question_scan": "scan4/2_70_question.png",
+    "solution_scan": "scan4/2_70_solution.png",
+    "diagram_bbox": [
+      40,
+      46,
+      263,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_70_p381_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_70_p381_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "71",
+    "question_text": "Effects of shear force and axial force on plastic moment capacity of a structure are respectively to",
+    "options": {
+      "a": "increase and decrease",
+      "b": "increase and increase",
+      "c": "decrease and increase",
+      "d": "decrease and decrease"
+    },
+    "correct_answer": "d",
+    "solution": "Shear force and axial force both decreases the plastic moment capacity",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 381,
+    "question_scan": "scan4/2_71_question.png",
+    "solution_scan": "scan4/2_71_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "72",
+    "question_text": "For the structure shown in Fig. the ratio of relative stiffness for AB and AC is c",
+    "options": {
+      "a": "1/2",
+      "b": "3/4",
+      "c": "4/3",
+      "d": "2"
+    },
+    "correct_answer": "c",
+    "solution": "The relative stiffness (K') of a member is obtained by dividing its bending stiffness (K) by 4E. Stiffness KAB = — 4LEl) -9 ¯ — Stiffness KAC = ¯ 3LEl) 31 1 AB 4 AC",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 381,
+    "question_scan": "scan4/2_72_question.png",
+    "solution_scan": "scan4/2_72_solution.png",
+    "diagram_bbox": [
+      464,
+      46,
+      788,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_72_p381_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_72_p381_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "73",
+    "question_text": "When a unit rotation s given at end A of. the beam shown in Fig. the moment produced at end B will be B",
+    "options": {
+      "a": "0",
+      "b": "2EI/L",
+      "c": "4EI/L",
+      "d": "6EI/L"
+    },
+    "correct_answer": "b",
+    "solution": "Assuming applied rotation at A is MA for unit rotation. Using compatibility condition at A Peflection at A = 0 Deflection due to 3E1 Deflectionduetoapplied moment(öA2) 2E1 Applying compatibility condition MA RAL3 2E1 3E1 By both MA and RA, rotation at A MA XL RAL2 El 2E1 Putting the value of RA = — 21 3MAL El 4E1 MAL 4E1 4E10A For OA = 1 unit 4E1 AB = — [Remember] 1 2E1 2",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 381,
+    "question_scan": "scan4/2_73_question.png",
+    "solution_scan": "scan4/2_73_solution.png",
+    "diagram_bbox": [
+      173,
+      491,
+      346,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_73_p381_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_73_p381_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "74",
+    "question_text": "Which of the following methods of structural analysis is a force method ?",
+    "options": {
+      "a": "slope deflection method",
+      "b": "column analogy method",
+      "c": "moment distribution method",
+      "d": "none of the above"
+    },
+    "correct_answer": "b",
+    "solution": "Following are force methods: Castigliano's method Strain energy method • Unit load method Flexibility matrix method Three moment equation Column analogy method Look at table given in question no. 49 for the differences in Force and displacement method.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 382,
+    "question_scan": "scan4/2_74_question.png",
+    "solution_scan": "scan4/2_74_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "75",
+    "question_text": "Which of the following methods of struc- tural analysis is a displacement method ?",
+    "options": {
+      "a": "moment distribution mephod",
+      "b": "column analogy methdi",
+      "c": "three moment equatiom",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "following are displacement method: • Slope deflection method • Moment distribution method • Stiffness method, • Kani's method",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 382,
+    "question_scan": "scan4/2_75_question.png",
+    "solution_scan": "scan4/2_75_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "76",
+    "question_text": "In the displacement method of structural analysis, the basic unknowns are",
+    "options": {
+      "a": "displacements",
+      "b": "force",
+      "c": "displacements and forces",
+      "d": "none of the above"
+    },
+    "correct_answer": "a",
+    "solution": "In the displacement method of structural analysis, the basic unknowns are displacements (0 and ö). In the force method of structural analysis, the basic unknowns are forces (Reactions and moments).",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 382,
+    "question_scan": "scan4/2_76_question.png",
+    "solution_scan": "scan4/2_76_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "77",
+    "question_text": "The fixed support in a real beam becomes in the conjugate beam a",
+    "options": {
+      "a": "roller support",
+      "b": "hinged support",
+      "c": "fixed support",
+      "d": "free end"
+    },
+    "correct_answer": "d",
+    "solution": "Real beam to conjugate beam transformation is given below: Real Beam Conjugate Beam pin pin 9 roller roller fixed free 9 free fixed 9 internal pin hinge 9 internal hlnge hinge internal roller",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 382,
+    "question_scan": "scan4/2_77_question.png",
+    "solution_scan": "scan4/2_77_solution.png",
+    "diagram_bbox": [
+      282,
+      491,
+      688,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_77_p382_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_77_p382_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "78",
+    "question_text": "The width of the analogous column in the method of column analogy is",
+    "options": {
+      "a": "2/El",
+      "b": "I/EI",
+      "c": "1/2 El",
+      "d": "1/4 El"
+    },
+    "correct_answer": "b",
+    "solution": "Column analogy method is particularly useful to determine the fixed end moments and carry over factors for non- prismatic members. 1 El",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 383,
+    "question_scan": "scan4/2_78_question.png",
+    "solution_scan": "scan4/2_78_solution.png",
+    "diagram_bbox": [
+      47,
+      46,
+      217,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_78_p383_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_78_p383_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "79",
+    "question_text": "A simply supported beam deflects by 5 mm when it is subjected to a concentrated load of 10 kN at its centre. What will be deflection in a 1/10 model of the beam if the model is subjected to a 1 kN load at Its centre?",
+    "options": {
+      "a": "5 mm",
+      "b": "0.5 mm",
+      "c": "0.05 mm",
+      "d": "0.005mm"
+    },
+    "correct_answer": "a",
+    "solution": "p 11 13 10 x G = 5mm 3E11 3E11 As 1/10 model 11 12 ¯ 10' 2 10 10 s = — 12 = 104 12 p 13 1104) 10 x 1? 3E11 = 5mm",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 383,
+    "question_scan": "scan4/2_79_question.png",
+    "solution_scan": "scan4/2_79_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "80",
+    "question_text": "The deformation of a spring produced by unit load is called",
+    "options": {
+      "a": "stiffness",
+      "b": "flexibility",
+      "c": "influence coefficient",
+      "d": "unit strain"
+    },
+    "correct_answer": "b",
+    "solution": "Flexibility is the deformation produced by unit load, it is denoted by f. Whereas Stiffness is the force required for unit deflection/deformation, it is denoted by k.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 383,
+    "question_scan": "scan4/2_80_question.png",
+    "solution_scan": "scan4/2_80_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "81",
+    "question_text": "A force P is applied at the support B of the model (scale 1/10) of a two hinged arch as shown in Fig. This force causes B to move through 100 mm and raises the crown C of the arch by 50 mm. c c B' B In the Årototype structure if a load of 10 KN [is applied at the crown, the horizontal thrust produced will be",
+    "options": {
+      "a": "20 kN",
+      "b": "10 kN",
+      "c": "5 kN",
+      "d": "1 kN"
+    },
+    "correct_answer": "c",
+    "solution": "In model, Force applied is P at B and = 50mm = 100mm In prototype load at crown = Pcp = 10kN Therefore, by Maxwell reciprocal theorem: öCm X Pcp = öBm X 50 X 10 = 100 X PBP",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 383,
+    "question_scan": "scan4/2_81_question.png",
+    "solution_scan": "scan4/2_81_solution.png",
+    "diagram_bbox": [
+      100,
+      491,
+      452,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_81_p383_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_81_p383_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "82",
+    "question_text": "A fixed beam of span L is carrying a point load P at its midspan. If the moment of inertia of the middle half- length is two times that of the remaining length, then the fixed end moments will be 48 3PL",
+    "options": {
+      "a": "PL/32",
+      "b": "5PL/48",
+      "c": "3PL/32",
+      "d": "5PL/32"
+    },
+    "correct_answer": "b",
+    "solution": "Using Mohr's first moment area theorem p 21 1/4 1/4 1/4 1/4 8E1 Free BMD M/EI diagram M/EI M/EI Area of freee BMD 2 4 BEI 2 16E1 8E1 4 - 64 Tn Area of fixed BMD M 3ML 51 = 2E1 4E1 Since, OAB O O Of free B M D = Area of fixed BMD 5 PL2 3ML 64 El 4E1 5PL 48",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 384,
+    "question_scan": "scan4/2_82_question.png",
+    "solution_scan": "scan4/2_82_solution.png",
+    "diagram_bbox": [
+      47,
+      46,
+      725,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_82_p384_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_82_p384_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "83",
+    "question_text": "A fixed beam AB of span L is subjected to a clockwise moment M at a distance 'a' from end A. Fixed end moment at end A will be",
+    "options": {
+      "a": "M(L-a)(L-3a)/L²",
+      "b": "Ma(2L-3a)/L²",
+      "c": "Ma(L-a)/L²",
+      "d": "M(L-a)(2L-a)/L²"
+    },
+    "correct_answer": "a",
+    "solution": "a b Mb(L - 3a) MAB L2",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 384,
+    "question_scan": "scan4/2_83_question.png",
+    "solution_scan": "scan4/2_83_solution.png",
+    "diagram_bbox": [
+      71,
+      491,
+      316,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_83_p384_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_83_p384_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "84",
+    "question_text": "Consider the following statements. (i) 4Conjugate beam can be used to determine slopes and deflection non-prismatic beam. (li Conjugate beam may be statically indeterminate. (iii) Conjugate beam method gives absolute slope and deflection. The correct answer is",
+    "options": {
+      "a": "(i) and (iii)",
+      "b": "(i) and (ii)",
+      "c": "(ii) and (iii)",
+      "d": "(i), (ii ) and (iii)"
+    },
+    "correct_answer": "d",
+    "solution": "In conjugate beam method, M/EI diagram is drawn which consist of moment of inertia (l) which takes care of non-prismatic property of beam. Ilence it can be used for nnn-prismalic beam also. It is applied only for statically determinate beams. as in case of fixed beams, both the ends will be free for conjugate beam which is unstable.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 384,
+    "question_scan": "scan4/2_84_question.png",
+    "solution_scan": "scan4/2_84_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "85",
+    "question_text": "In a three hinged arch, influence line for horizontal thrust is parabolic. maximum horizontal thrust occurs when the unit load is at the crown (iii) maximum sagging moment occurs when the unit load is at the section itself. The correct answer is",
+    "options": {
+      "a": "(i) and (ii)",
+      "b": "(i) and (iii)",
+      "c": "(ii) and (iii)",
+      "d": "(i), (ii) and (iii)"
+    },
+    "correct_answer": "c",
+    "solution": "ILD for horizontal thrust is triangular with maximum ordinate = L/4h L/4h",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 385,
+    "question_scan": "scan4/2_85_question.png",
+    "solution_scan": "scan4/2_85_solution.png",
+    "diagram_bbox": [
+      109,
+      46,
+      207,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_85_p385_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_85_p385_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "86",
+    "question_text": "Influence line for horizontal thrust in a two hinged parabolic arch is",
+    "options": {
+      "a": "parabolic.",
+      "b": "cubic",
+      "c": "triangular",
+      "d": "rectangle"
+    },
+    "correct_answer": "a",
+    "solution": "ILD for horizontal thrust is 4thdegree parabola curve having equation 2X2 x 3 25L Maximum ordinate = at x 128h",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 385,
+    "question_scan": "scan4/2_86_question.png",
+    "solution_scan": "scan4/2_86_solution.png",
+    "diagram_bbox": [
+      291,
+      46,
+      533,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_86_p385_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_86_p385_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "87",
+    "question_text": "For a single point load W moving on a symmetrical three hinged parabolic arch of span L, the maximum sagging moment occurs at a distance x from ends. The value of x is",
+    "options": {
+      "a": "0.211 L",
+      "b": "0.25 L",
+      "c": "0.234 L",
+      "d": "0.5 L"
+    },
+    "correct_answer": "a",
+    "solution": "When a concentrated load acts on a three hinged parabolic arch, maximum positive (sagging) moment occurs at distance 0.21 IL from either end.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 385,
+    "question_scan": "scan4/2_87_question.png",
+    "solution_scan": "scan4/2_87_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "88",
+    "question_text": "Muller Breslau's principle for obtaining influence lines is applicable to (i) trusses (ii) statically determinate beams and frames (iii) statically indeterminate structures, the material of which is elastic and follows Hooke's law (iv) any statically indeterminate structure The correct answer is",
+    "options": {
+      "a": "(i), (ii) and (iii)",
+      "b": "(i), (ii) and (iv)",
+      "c": "(i) and (ii)",
+      "d": "only (i)"
+    },
+    "correct_answer": "a",
+    "solution": "Muller Breslau's principle for obtaining influence lines is applicable to the structure • Trusses • Statically determinate beams and frames • statically indeterminate structures, the material pf which is elastic and follows Hooke's law.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 385,
+    "question_scan": "scan4/2_88_question.png",
+    "solution_scan": "scan4/2_88_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "89",
+    "question_text": "Consider the following statements in regard to finding stresses in truss members due to moving loads. The stress in a web member is given by the influence line of shear force for the panel containing the member. (ii) The stress in a web member is given by the influence line of bending moment for the node point opposite to the member. (iii) The stress in a chord member is given by the influence line of shear force for the panel containing the member. (iv) The stress in a chord member is given by the influence line of bending moment for the node point opposite to the member. The correct answers",
+    "options": {
+      "a": "(i) and (iii)",
+      "b": "(i) and (iv)",
+      "c": "(ii) and (iii)",
+      "d": "(ii) and (iv)"
+    },
+    "correct_answer": "b",
+    "solution": "1-4 For web member: ZV=O (shear force) For member UIL2 shear force is considered For chord member EM=O For member UlU2, while considering method of section, moment will be taken around point L 2, so the forces in member LIL2and UIL2is zero. Similarly, for member LIL2,while considering method of section, moment will be taken around point Ul, so the forces in member UlU2 and UIL2 is zero",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 386,
+    "question_scan": "scan4/2_89_question.png",
+    "solution_scan": "scan4/2_89_solution.png",
+    "diagram_bbox": [
+      43,
+      46,
+      228,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_89_p386_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_89_p386_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "90",
+    "question_text": "In which truss members do stresses depend on whether the load moves along the top chord or the bottom chord?",
+    "options": {
+      "a": "top chord and bottom. chord",
+      "b": "verticals",
+      "c": "diagonals",
+      "d": "verticals and diagonals"
+    },
+    "correct_answer": "b",
+    "solution": "Stresses in vertical members depend on whether the load moves along the top chord or the bottom chord.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 386,
+    "question_scan": "scan4/2_90_question.png",
+    "solution_scan": "scan4/2_90_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "91",
+    "question_text": "For approximatc analysis of building frames under vertical loads, the point of inflection is assumed at",
+    "options": {
+      "a": "centre of each beam",
+      "b": "centre of each column",
+      "c": "one-tenth of the span length from each end of the beam",
+      "d": "both (a) and (b)"
+    },
+    "correct_answer": "c",
+    "solution": "The analysis of statically indeterminate structures using the force and displacement methods can be considered as exact in the sense that the compatibility and equilibrium conditions of the structure are exactly satisfied in such an analysis. Approximate analysis: in which the internal forces are estimated by making certain assumptions about the deformations and the distribution of forces between the members of structures, thereby avoiding the necessity of computing deflections. In the approximate analysis of a rectangular frame subjected to vertical loads the following assumptions are made for each girder of the frame: • The inflection points are located at one- tenth of the span from each end of the girder. • The girder axial force is zero. For lateral loads approximate analysis: the point of inflection is assumed at i) centre oféach beam centre of each column",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 386,
+    "question_scan": "scan4/2_91_question.png",
+    "solution_scan": "scan4/2_91_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "92",
+    "question_text": "Irvthe cantilever method of lateral oad analysis, which of the following assumptions are made ?- (i) The axial force in the beam is zero. (ii) The intensity of axial stress in each column of a storey is proportional to the horizontal distance of that column from the centre of gravity of all columns of the storey under consideration. (iii) The total horizontal shear on each storey is divided between the columns of that storey so that each interior column carries twice as much shear as each exterior column. The correct answer is",
+    "options": {
+      "a": "(i) and (ii)",
+      "b": "(i) and (iii)",
+      "c": "only (ii)",
+      "d": "only (iii)"
+    },
+    "correct_answer": "c",
+    "solution": "Two methods are commonly used for approximate analysis of rectangular frames subjected to lateral loads. These are: (1) the portal method and (2) the cantilever method. Assumptions made in the cantilever method can be stated as follows: 1. An inflection point is located at the middle of each member of the frame. 2. On each story of the frame, the axial forces in columns are linearly proportional to their distances from the centroid of the cross sectional areas of all the columns on that story.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 386,
+    "question_scan": "scan4/2_92_question.png",
+    "solution_scan": "scan4/2_92_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "93",
+    "question_text": "The factor method of analysing building frames is (i) more accurate than cither the portal or the cantilever method. (ii) based upon the slope-deflection method of analysis (iii) used for lateral as well as vertical load analysis. The correct answer is",
+    "options": {
+      "a": "only (i)",
+      "b": "(i) and (ii)",
+      "c": "only (ii)",
+      "d": "(i), (ii) and (iii)"
+    },
+    "correct_answer": "b",
+    "solution": "The factor method is more accurate than either the portal method or the cantilever method as the portal method and cantilever method depend on assumed location of hinges and column shears whereas the factor method is based on assumptions regarding the elastic action of the structure. • For the application of Factor method, the relative stiffness, for each beam and column should be known or assumed. • It is based upon slope deflection method of analysis. • It is used for lateral load analysis. The following methods can be employed for lateral load analysis of rigidly jointed frames: • The Portal method • The Cantilever method The Factor method",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 387,
+    "question_scan": "scan4/2_93_question.png",
+    "solution_scan": "scan4/2_93_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "94",
+    "question_text": "h El Constant throughout the frame c A rigid cantilever frame ABC is fixed at C, as shown in Fig. It carries a point load Pat A. Neglecting the axial deformation, the horizontal deflection AHA0f the point A will be Pih2 2E1 3E1",
+    "options": {
+      "a": "Plh²/(2EI)",
+      "b": "Pl²h/(3EI)",
+      "c": "Pl²(h+l/3)/EI",
+      "d": "Pl²(h+l/2)/EI"
+    },
+    "correct_answer": "a",
+    "solution": "The horizontal deflection at A will be equal to the horizontal deflection at point B in column BC. Column BC is subjected to moment M throughout its length. M=PI Mh2 (Pl)h2 AHA- 2E1 ¯ 2E1",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 387,
+    "question_scan": "scan4/2_94_question.png",
+    "solution_scan": "scan4/2_94_solution.png",
+    "diagram_bbox": [
+      44,
+      491,
+      287,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_94_p387_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_94_p387_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "95",
+    "question_text": "Consider the following assumptions in the analysis of a plane truss: 1. The individual members are straight. 2. The individual members are connected by frictionless hinges. 3. The loads and reactions act only at the joints. Of these assumptions",
+    "options": {
+      "a": "1 and 2 are valid",
+      "b": "1 and 3 are valid",
+      "c": "2 and 3 are valid",
+      "d": "1, 2 and 3 are valid ICS 93j"
+    },
+    "correct_answer": "d",
+    "solution": "The analysis of trusses is usually based on the following simplifying assumptions: • All members are connected only at their ends by frictionless hinges in plane trusses and by frictionless ball-and-socket joints in space trusses. • All loads and support reactions are applied only at the joints. • The centroidal axis of each member coincides with the line connecting the centres of the adjacent joints. • The individual members are straight",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 387,
+    "question_scan": "scan4/2_95_question.png",
+    "solution_scan": "scan4/2_95_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "96",
+    "question_text": "Two bars AO and BO arc of uniform area 'A' each and are hinged at O as shown in A load W is applied at O. 45 The vertical deflection of will be 2AE 2AE",
+    "options": {
+      "a": "Wl/AE",
+      "b": "Wl/(2AE)",
+      "c": "W²l/AE",
+      "d": "W²l/(2AE)"
+    },
+    "correct_answer": "a",
+    "solution": "Let the forces in member Aé and BO 2Psin450 W Total strain energy stored in both members = 2 21•v21 vv21 (U) 2AE Using Castigliano's second theorem: O W21 WI OW 2AE -ÄE",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 388,
+    "question_scan": "scan4/2_96_question.png",
+    "solution_scan": "scan4/2_96_solution.png",
+    "diagram_bbox": [
+      272,
+      46,
+      516,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_96_p388_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_96_p388_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "97",
+    "question_text": "The influence line for bending moment at section X (Mx), at a distance of 4m from the left support of a simply supported girder AB is shown in Fig. A uniformly distributed load of intensity 2 t/m longer than the span crosses the girder from left to right. x x 12 m 3.0 Influence line for Mx The maximum bending moment at section X is equal to",
+    "options": {
+      "a": "12 tm",
+      "b": "24 tm",
+      "c": "48 tm",
+      "d": "96 tm"
+    },
+    "correct_answer": "c",
+    "solution": "Maximum bending moment = Area of 11,D * w 1 (2) = 48 tm 2",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 388,
+    "question_scan": "scan4/2_97_question.png",
+    "solution_scan": "scan4/2_97_solution.png",
+    "diagram_bbox": [
+      45,
+      491,
+      344,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_97_p388_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_97_p388_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "98",
+    "question_text": "A one-storeyed rigid portal frame, ABCD carries loads P and Q as shown in Fig 12.24. It is hinged at the two supports A and D. c El Constant Q G The structure is statically",
+    "options": {
+      "a": "determinate",
+      "b": "indeterminate to the first degree",
+      "c": "indeterminate to the second degree",
+      "d": "indeterminate to the third degree"
+    },
+    "correct_answer": "b",
+    "solution": "For rigid jointed plane frame Ds = 3m + re - 3j OR Ds = 3(no. of cuts) — restrained added",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 388,
+    "question_scan": "scan4/2_98_question.png",
+    "solution_scan": "scan4/2_98_solution.png",
+    "diagram_bbox": [
+      606,
+      491,
+      882,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_98_p388_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_98_p388_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "99",
+    "question_text": "The influence line for shear at section X(Fx) at a distance of 4 m from the let support of a simply supported girder AB is shown in Fig. x B x 12 m 3/4 1/4 The shear force at section X due to a uniformly distributed dead load of intensity 2- t/m covering the entire span will be",
+    "options": {
+      "a": "8 t",
+      "b": "4 t",
+      "c": "2 t",
+      "d": "1 t"
+    },
+    "correct_answer": "a",
+    "solution": "2t/m 3/4 + 1/4 Shear force = Area * w 3 0.5 *12* — - 0.5 4",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 389,
+    "question_scan": "scan4/2_99_question.png",
+    "solution_scan": "scan4/2_99_solution.png",
+    "diagram_bbox": [
+      321,
+      46,
+      641,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_99_p389_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_99_p389_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "100",
+    "question_text": "Consider the propped cantilever shown in Fig. and the fixed beam shown in 2 t/m 6m t/m Consider the following statements regarding the two figures. Statement l: The fixed end moment (FEM) at A of the propped cantilever is 12 tm Statement 11 : The FEM at A of the fixed beam is 6 tm. Of these statements",
+    "options": {
+      "a": "both I and 11 are false",
+      "b": "I is correct but 11 is false",
+      "c": "both I and 11 are correct",
+      "d": "I is false but 11 is correct lcS99j"
+    },
+    "correct_answer": "d",
+    "solution": "W 12 WI 2 12 12 For propped cantilever: w12 1 w12 W 12 62 12 2 12 8 8 = 9 tm For fixed beam: wi2 2 = 6 tm 12 12",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 389,
+    "question_scan": "scan4/2_100_question.png",
+    "solution_scan": "scan4/2_100_solution.png",
+    "diagram_bbox": [
+      117,
+      491,
+      424,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_100_p389_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_100_p389_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "101",
+    "question_text": "Which of the structures of Fig. will experience sway w 21 O O",
+    "options": {
+      "a": "A and B",
+      "b": "A and C",
+      "c": "C and D",
+      "d": "BandD"
+    },
+    "correct_answer": "b",
+    "solution": "Figure given in option (a) will sway as a horizontal force W is acting and there is no restrainment from horizontal sway. Figure given in option (b) will not sway as frame and loading are symmetrical about vertical axis. Figure given in option (c) will sway as frame is symmetrical, but loading is not symmetrical about vertical axis. Figure given in option (d) will not sway as horizontal restrainment will prevent sway.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 390,
+    "question_scan": "scan4/2_101_question.png",
+    "solution_scan": "scan4/2_101_solution.png",
+    "diagram_bbox": [
+      183,
+      46,
+      889,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_101_p390_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_101_p390_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "102",
+    "question_text": "A symmetrical two-hinged parabolic arch when subjected to a uniformly distributed load on the entire horizontal span, is subject to",
+    "options": {
+      "a": "radial shear alone",
+      "b": "normal thrust alone",
+      "c": "normal thrust and bending moment",
+      "d": "normal thrust, radial shear and bending moment"
+    },
+    "correct_answer": "b",
+    "solution": "A symmetrical two-hinged parabolic arch when subjected to a uniformly distributed load on the entire horizontal span, is subject to normal thrust only. As two hinged or thrcc hinged parabolic arches subjected to udl over entire span is free frorn banding moment and radial shear.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 390,
+    "question_scan": "scan4/2_102_question.png",
+    "solution_scan": "scan4/2_102_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "103",
+    "question_text": "A two-span continuous beam ABC is simply supported at A and C and is continuous over support B. Span AB = 6 m, BC= 6m. The beam carries a udl of 2 t/m over both the spans. El is constant for the entire beam. The fixed end moment at B in span BA or BC would be",
+    "options": {
+      "a": "12 t.m",
+      "b": "9 t.m",
+      "c": "8 t.m",
+      "d": "6 t.m 94"
+    },
+    "correct_answer": "b",
+    "solution": "/m c w12 1 w12 FEMBA = FEM 12 2 12 W 12 62 8 8 Note:1/2(w12/12) is due to carry over moment from hinged end to support B.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 391,
+    "question_scan": "scan4/2_103_question.png",
+    "solution_scan": "scan4/2_103_solution.png",
+    "diagram_bbox": [
+      55,
+      46,
+      244,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_103_p391_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_103_p391_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "104",
+    "question_text": "A beam with a cantilevered arm BC supporting a freely supported end span CD is shown in Fig. Which one of represents the influence line diagram for shear force at A? c D -0.25",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "a",
+    "solution": "Using Muller Breslau principle, for shear force at A (equal to reaction at A), lifting end A by 1 unit. B point will have O ordinate as beam will not lift at B. Due to continuity of beam from B to C, Shear at A when unit load at C 11 - * - = -0.25 Therefore, the ILD will look like given in option (a)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 391,
+    "question_scan": "scan4/2_104_question.png",
+    "solution_scan": "scan4/2_104_solution.png",
+    "diagram_bbox": [
+      41,
+      491,
+      161,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_104_p391_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_104_p391_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "105",
+    "question_text": "What is the strain energy in a simply supported beam of span $L$ and flexural rigidity $EI$ under a central concentrated load $W$?",
+    "options": {
+      "a": "$\\frac{W^2 L^2}{48 EI}$",
+      "b": "$\\frac{W^2 L^3}{48 EI}$",
+      "c": "$\\frac{W^2 L^2}{96 EI}$",
+      "d": "$\\frac{W^2 L^3}{96 EI}$"
+    },
+    "correct_answer": "d",
+    "solution": "The central deflection is $\\delta=\\frac{WL^3}{48EI}$. Thus $U=\\frac{1}{2}W\\delta=\\frac{W^2L^3}{96EI}$.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 391,
+    "question_scan": "scan4/2_105_question.png",
+    "solution_scan": "scan4/2_105_solution.png",
+    "editor_note": "Corrected the duplicate distractor (b) and restored the formula notation."
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "106",
+    "question_text": "In a two hinged arch an increase in temperature induces",
+    "options": {
+      "a": "no bending moment in the arch rib",
+      "b": "uniform bending moment in the arch rib",
+      "c": "maximum bending moment at the crown",
+      "d": "minimum bending moment at the at the crown"
+    },
+    "correct_answer": "c",
+    "solution": "Bending moment due to temperature rise: BM = Horizontal thrust * (y) BM y Therefore, maximum BM will occur at crown. Rise Maximum Bending moment due to temperature rise: = Horizontal thrust * (rise) Value of H thrust for two hinged arches: 4E1aAT 2 For semicircular arch IT R 15E10aAT For parabolic arch.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 392,
+    "question_scan": "scan4/2_106_question.png",
+    "solution_scan": "scan4/2_106_solution.png",
+    "diagram_bbox": [
+      38,
+      46,
+      644,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_106_p392_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_106_p392_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "107",
+    "question_text": "The following methods are used for structural analysis: 1. Macaulay method 2. Column analogy method 3. Kani's method 4. Method of sections Those used for indeterminate structural analysis would include",
+    "options": {
+      "a": "1 and 2",
+      "b": "1 and 3",
+      "c": "2 and 3",
+      "d": "2,3 and 4"
+    },
+    "correct_answer": "c",
+    "solution": "Column analogy method and Kani's method are used for indeterminate structures.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 392,
+    "question_scan": "scan4/2_107_question.png",
+    "solution_scan": "scan4/2_107_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "108",
+    "question_text": "Figure shows a frame to be analyzed by moment distribution method. 21 w/unit I gth 1 1 21 1 1 1 c 1.5L The distribution factors for members, GF GHand GD will be respectively 1 b) and 1 2 3",
+    "options": {
+      "a": "¼,¼,½",
+      "b": "⅓,⅓,⅓",
+      "c": "½,¼,¼",
+      "d": "⅔,0,¼"
+    },
+    "correct_answer": "b",
+    "solution": "Stiffness of members GF GH and GD are given below: 4E1 KGF = KGH = 4E(21) 21, 1, Since DF = — (4E1 1 3 (4fI",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 392,
+    "question_scan": "scan4/2_108_question.png",
+    "solution_scan": "scan4/2_108_solution.png",
+    "diagram_bbox": [
+      97,
+      491,
+      397,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_108_p392_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_108_p392_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "109",
+    "question_text": "w/m p The frame shown in Fig. has",
+    "options": {
+      "a": "One unknown reaction component",
+      "b": "two unknown reaction components",
+      "c": "three unknown reaction components",
+      "d": "six unknown reaction components"
+    },
+    "correct_answer": "d",
+    "solution": "Total unknowns are: For left support: VI, HI, MI For right support: 14, Hr, Mr Therefore, there are six unknown reaction components in above figure.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 392,
+    "question_scan": "scan4/2_109_question.png",
+    "solution_scan": "scan4/2_109_solution.png",
+    "diagram_bbox": [
+      679,
+      491,
+      883,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_109_p392_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_109_p392_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "110",
+    "question_text": "The absolute maximum Bending Moment in a simply supported beam of span 20 m due to a moving udi of 4 t/m spanning over 5 m is",
+    "options": {
+      "a": "87.5 t-m at the support",
+      "b": "87.5t-m near the midpoint",
+      "c": "3.5 t-m at the midpoint",
+      "d": "87.5 t-m at the midpoint"
+    },
+    "correct_answer": "d",
+    "solution": "20 m 4t/m 3.75 3.7 Maximum ordinate of ILD for bending moment at mid-point of beam: ab 10 20 Absolute max. bending moment 1 -(5 + 3.75) * 2.5 2 = 87.5 tm",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 393,
+    "question_scan": "scan4/2_110_question.png",
+    "solution_scan": "scan4/2_110_solution.png",
+    "diagram_bbox": [
+      478,
+      46,
+      778,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_110_p393_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_110_p393_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "111",
+    "question_text": "The influence line for horizontal thrust of a two- hinged parabolic arch of span 'l' and rise 'h' will be shown in 25 /128Ä",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "None of the above"
+    },
+    "correct_answer": "b",
+    "solution": "lLD for horizontal thrust: 2x2 x 3 2Wi23h 25L Maximum ordinate = at x 128h 2",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 393,
+    "question_scan": "scan4/2_111_question.png",
+    "solution_scan": "scan4/2_111_solution.png",
+    "diagram_bbox": [
+      47,
+      491,
+      247,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_111_p393_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_111_p393_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "112",
+    "question_text": "Force in the member BC of the truss shown in the given figure is: 600 600 c",
+    "options": {
+      "a": "5t, tensile",
+      "b": "zero",
+      "c": "2.88t, compressive",
+      "d": "5t, compressive lcsß8J"
+    },
+    "correct_answer": "d",
+    "solution": "600 5t 60 600 2 Taking joint B Pisin600 = —P2sin600 5 - Plcos600 + = O 5 + 2P2cos600 = o -9 force in member BC — 5t compressive",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 393,
+    "question_scan": "scan4/2_112_question.png",
+    "solution_scan": "scan4/2_112_solution.png",
+    "diagram_bbox": [
+      585,
+      491,
+      784,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_112_p393_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_112_p393_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "113",
+    "question_text": "In respect of the beam and the given loading shown in the figure, match List-I (Span fixed-end moments) with List-ll (Values) and select the correct answer using the codes given below the lists: at IO t 4 t/m It/ m m m List-I List-ll A. =-MFAB 1. 21 t.m B =-MFRO 2. 12 t.m C. MRD 3. 13.3 t.m 4.-6.67 t.m Codes: B c",
+    "options": {
+      "a": "1 2 3 4",
+      "b": "2 1 3 3",
+      "c": "1 2 4 3",
+      "d": "2 1 4 3"
+    },
+    "correct_answer": "d",
+    "solution": "W 12 12 12 12 tm M = -Mnc 12 122 122 = 21 tm 10*32 —6.67 92 = tm 92 = 13.33 tm",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 394,
+    "question_scan": "scan4/2_113_question.png",
+    "solution_scan": "scan4/2_113_solution.png",
+    "diagram_bbox": [
+      308,
+      46,
+      837,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_113_p394_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_113_p394_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "114",
+    "question_text": "The slope deflection equation of the member BC of the frame shown in the figure is given by 15 kN/m El Constant",
+    "options": {
+      "a": "YVO.25E1(20B+Oc",
+      "b": "0080",
+      "c": "+200-40",
+      "d": "+00) -40"
+    },
+    "correct_answer": "a",
+    "solution": "2E1 36 = FEMBc + (29B + BC ¯ T) 15 * 82 2E1 ) + (29B -F 9C) 12 = -80 + 0.25E1(20B + oc)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 394,
+    "question_scan": "scan4/2_114_question.png",
+    "solution_scan": "scan4/2_114_solution.png",
+    "diagram_bbox": [
+      254,
+      491,
+      575,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_114_p394_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_114_p394_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "115",
+    "question_text": "Which one of the following represents the correct influence line for bending moment at point C for the beam shown in figure: c A c B D",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "d",
+    "solution": "Using Muller Breslau principle, we remove the restraint corresponding to Mc by inserting a hinge at C, and then Lifting point C by 1 unit. The shape which will form will represent the ILD of bending moments at point C. Ordinate at C =1 Ordinate at D = —x 2 = 0.33 3",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 395,
+    "question_scan": "scan4/2_115_question.png",
+    "solution_scan": "scan4/2_115_solution.png",
+    "diagram_bbox": [
+      57,
+      46,
+      415,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_115_p395_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_115_p395_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "116",
+    "question_text": "Consider the following statements with respect to arches 1. The normal thrust at any section of the arch is the component of interacting forces of the section along the tangent to the center line of the arch. 2. The radial shear at any section of the arch is the component of the interacting forces on the section along the normal to the centre line of the arch 3. The intercept between a given arch and the linear arch at a section is proportional to the bending moment at the section. Of these statements",
+    "options": {
+      "a": "1, 2 and 3 are correct",
+      "b": "1 and 2 are correct",
+      "c": "2 and 3 are correct",
+      "d": "1 and 3 are correct"
+    },
+    "correct_answer": "a",
+    "solution": "In the above figure, Radial shear, Normal thrust and moment is represented by Q, N and M respectively. Eddy's theorem: Eddy's theorem states that the bending moment at any section of an arch is proportional to the vertical intercept between the linear arch and the center line of the actual arch i.e. BMX 0203 Actual arch ; 03 nieotetical arch x",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 395,
+    "question_scan": "scan4/2_116_question.png",
+    "solution_scan": "scan4/2_116_solution.png",
+    "diagram_bbox": [
+      200,
+      491,
+      712,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_116_p395_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_116_p395_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "117",
+    "question_text": "A symmetrical parabolic arch of span 20 meters and rise 5 meters is hinged at the springing. It supports a uniformly distributed load of 2 tonnes per meter run of the span. The horizontal thrust in tonnes at each of the springing is:",
+    "options": {
+      "a": "8t",
+      "b": "16 t",
+      "c": "20t",
+      "d": "zero LCS€99j"
+    },
+    "correct_answer": "c",
+    "solution": "Horizontal thrust for 2 hinged parabolic arch with udl 2t/m 20 m wi2 2 x 202 = 20t",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 396,
+    "question_scan": "scan4/2_117_question.png",
+    "solution_scan": "scan4/2_117_solution.png",
+    "diagram_bbox": [
+      63,
+      46,
+      317,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_117_p396_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_117_p396_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "118",
+    "question_text": "A beam AB is fixed at both ends and carries a uniformly distributed load of intensity per unit length run over its entire length. Due to some constructional defects, the end B is now reduced to a simple support. The percentage increase in bending moment at A is",
+    "options": {
+      "a": "25",
+      "b": "50",
+      "c": "75",
+      "d": "100"
+    },
+    "correct_answer": "b",
+    "solution": "W 12 WI 2 12 12 Moment when both ends fixed w 12 FEMAB = — 12 When one end is hinged, now it will act as propped cantilever beam, therefore 12 WI 2 FEMAB 8 w12 w12 % increase = x 100 W 12 12 = 50",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 396,
+    "question_scan": "scan4/2_118_question.png",
+    "solution_scan": "scan4/2_118_solution.png",
+    "diagram_bbox": [
+      522,
+      46,
+      857,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_118_p396_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_118_p396_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "119",
+    "question_text": "Match List-I (Structure) with List-ll (Degree of static indeterminacy) and select the correct answer using the codes given below the lists: List-I List-ll",
+    "options": {
+      "a": "1 3 2 4",
+      "b": "3 1 4 2",
+      "c": "3 4 1 2",
+      "d": "1 3 4 2 9"
+    },
+    "correct_answer": "d",
+    "solution": "Figure(a) Ds=3x(no. of cut)-(restrained added) for making an open tree structure Fig.(b) (No. of external reactions removed- restrained added) for making the beam a cantilever. It is a beam so it can be said that it is subjected to vertical loads only. External reaction to be removed for cantilever = (1+1+1) =3 Restrained added for making the beam a cantilever: 1 (due to hinge) Fig.(c) Ds = 3 x (no. of cut) — (restrained added) Fig.(d) Ds = 3 x (no. of cut) — (restrained added) = 3 x 2 — 0",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 396,
+    "question_scan": "scan4/2_119_question.png",
+    "solution_scan": "scan4/2_119_solution.png",
+    "diagram_bbox": [
+      250,
+      491,
+      622,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_119_p396_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_119_p396_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "120",
+    "question_text": "A fixed beam AB is subjected to a triangular load varying from zero at end A tow per unit length at end B. The ratio of fixed end moment at B to A will be: 1 1 2 3 2 3",
+    "options": {
+      "a": "1/2",
+      "b": "1/3",
+      "c": "2/3",
+      "d": "3/2"
+    },
+    "correct_answer": "d",
+    "solution": "(FFM) wL2 FEMA = 30 vvL2 FEMB = — 20 FEMB 3 WL2 — ¯ FEMA 2 Remember the given below Fixed end moments: 1. nnnnnnn wL2 12 nmn Ilw1.2",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 397,
+    "question_scan": "scan4/2_120_question.png",
+    "solution_scan": "scan4/2_120_solution.png",
+    "diagram_bbox": [
+      46,
+      491,
+      756,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_120_p397_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_120_p397_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "121",
+    "question_text": "L = 61 The influence line diagram for force in member \"XY\" of the truss shown in fig. will be 5/6",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "c",
+    "solution": "Considering unit load at distance x from left support A x R = and RA = When unit load at A, Then force in member XY -O When unit load at B, then RB = 5 6 Then by Y = 0 Fxy 5 Fy 6 When unit load at C, then RB = 2 3 Then by EFy = 0 Fxy = —2 3 therefore, ILD will be as given in option (c)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 398,
+    "question_scan": "scan4/2_121_question.png",
+    "solution_scan": "scan4/2_121_solution.png",
+    "diagram_bbox": [
+      47,
+      46,
+      512,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_121_p398_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_121_p398_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "122",
+    "question_text": "A truss is shown in Fig. The cross- sectional area of each member is A and the modulus of elasticity of the material is E. The strain energy in the member XY is given by p x",
+    "options": {
+      "a": "P²L/(2AE)",
+      "b": "P²L/(6AE)",
+      "c": "P²L/(3AE)",
+      "d": "Zero"
+    },
+    "correct_answer": "d",
+    "solution": "Since force in member XY is zero strain energy = —PA = 0 Identification of Zero-Force Members: Two common types of member arrangements that result in zero-force members are the following: 1) If only two noncollinear members are connected to a joint that has no external loads or reactions applied to it, then the force in both members IS zero I.e., In tig (a) FAB = (a) 2) If three members, two of which are collinear, are connected to a joint that has no external loads or reactions applied to it, then the force in the member that is not collinear is zero i.e., in fig (b) FAC = O",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 398,
+    "question_scan": "scan4/2_122_question.png",
+    "solution_scan": "scan4/2_122_solution.png",
+    "diagram_bbox": [
+      141,
+      491,
+      433,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_122_p398_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_122_p398_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "123",
+    "question_text": "El constant h throughout the c Fig. Neglecting axial deformation, the vertical deflection of the point A IS given by",
+    "options": {
+      "a": "Plh²/(2EI)",
+      "b": "Pl²h/(3EI)",
+      "c": "Pl²(3h+l)/(3EI)",
+      "d": "Pl²(2h+l)/(2EI)"
+    },
+    "correct_answer": "c",
+    "solution": "p 1 h PP Pih p 12 3E1 El 3E1",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 399,
+    "question_scan": "scan4/2_123_question.png",
+    "solution_scan": "scan4/2_123_solution.png",
+    "diagram_bbox": [
+      257,
+      46,
+      530,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_123_p399_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_123_p399_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "124",
+    "question_text": "The horizontal thrust due to rise in temperature in a semi-circular two hinged arch of radius R is proportional to 1",
+    "options": {
+      "a": "R",
+      "b": "R²",
+      "c": "1/R",
+      "d": "1/R²"
+    },
+    "correct_answer": "d",
+    "solution": "Value of H thrust for two hinged arches: 4E1aAT For semicircular arch 15E10aAT arch For parabolic 8112",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 399,
+    "question_scan": "scan4/2_124_question.png",
+    "solution_scan": "scan4/2_124_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "125",
+    "question_text": "w w c For the continuous beam (El constant) loaded as shown in Fig. the moment at 'B' is",
+    "options": {
+      "a": "0.75 times free moment at mid- span",
+      "b": "same as the free moment at mid- span of AB",
+      "c": "1.50 times free moment at mid- span of AB",
+      "d": "2.00 times free moment at mid- span of AB"
+    },
+    "correct_answer": "a",
+    "solution": "Using three moment equation 6Ax MAI + 2MB(21) + Mcl WL/4 WL/4 2 I + 2MB(21) 1 W 12 1 3 16 WL Free moment at mid span = 4 = 0.75 times the free moment at mid span",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 399,
+    "question_scan": "scan4/2_125_question.png",
+    "solution_scan": "scan4/2_125_solution.png",
+    "diagram_bbox": [
+      513,
+      491,
+      700,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_125_p399_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_125_p399_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "126",
+    "question_text": "A fixed beam AB of length 'l' having constant flexural rigidity El carries two loads P at its third points C and D as shown in Fig. p 1/3 1/3 1/3 c Numerically maximum bending moment will occur",
+    "options": {
+      "a": "at C and at D and will be equal to 2P1/9",
+      "b": "between C and D and will be equal to Pl/9",
+      "c": "at A and at B and will be equal to 2P1/9",
+      "d": "between A and C and also between B and D and will be equal to Pl/9"
+    },
+    "correct_answer": "c",
+    "solution": "3 2 2 —pl -m 9 9 1 —--PI = -Pl 9 2 —pl 9 Final BMD=Free BMD + Fixed BMD",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 400,
+    "question_scan": "scan4/2_126_question.png",
+    "solution_scan": "scan4/2_126_solution.png",
+    "diagram_bbox": [
+      439,
+      46,
+      681,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_126_p400_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_126_p400_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "127",
+    "question_text": "±7e Consider the following statements: Sinking of an intermediate support of a continuous beam 1. reduces the negative moment at support. 2. increases the negative moment at support. 3. reduces the positive moment at support. 4. increases the positive moment at the centre of span. Of these statements",
+    "options": {
+      "a": "1 and 4 are correct",
+      "b": "1 and 3 are correct",
+      "c": "2 and 3 are correct",
+      "d": "2 and 4 are correct"
+    },
+    "correct_answer": "a",
+    "solution": "Sinking of an intermediate support of a continuous beam reduces the negative moment at support and increases the positive moment at the centre of span as the load which was taken by intermediate support will partially be transferred to end supports.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 400,
+    "question_scan": "scan4/2_127_question.png",
+    "solution_scan": "scan4/2_127_solution.png",
+    "diagram_bbox": [
+      395,
+      491,
+      741,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_127_p400_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_127_p400_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "128",
+    "question_text": "A number of wheel loads 3t, 4t, 5t and 6t spaced 2m, 3m and 4m respectively move on a simply supported beam AB of span 24 m with the 3t load leading from left to right. To find the maximum bending moment at 18m from A, the load that must be placed at the section is",
+    "options": {
+      "a": "3 t",
+      "b": "4 t",
+      "c": "5 t",
+      "d": "6 t"
+    },
+    "correct_answer": "b",
+    "solution": "c 24 m 18 m I I I I YI 11 m 4m 3m 2m Load Average Average crossing load on load on Remarks c AC BC (WlaO (W2åv) 15/18 3/6 W I av>W2av 11/18 7/6 Wlav<W2av Therefore, Keeping a-ton load at C Calculating maximum bending moment Max BM = 6 x Yi +5 x + 4 x h 4.5 = —x 11 = 2.75 18 4.5 = —x 15 = 3.75 18 4.5 = —x 18 = 4.5 18 4.5 6 MaxBM 2.75+5 x 3.75+4 x 4.5 Max BM = 62.25 tm",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 401,
+    "question_scan": "scan4/2_128_question.png",
+    "solution_scan": "scan4/2_128_solution.png",
+    "diagram_bbox": [
+      257,
+      46,
+      717,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_128_p401_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_128_p401_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "129",
+    "question_text": "A load 'W' is moving from left to right support on a simply supported beam of span 'I'. The maximum bending moment at 0.41 from the left support is",
+    "options": {
+      "a": "0.16 WI",
+      "b": "0.20 WI",
+      "c": "0.24 WI",
+      "d": "0.25 WI"
+    },
+    "correct_answer": "c",
+    "solution": "0.41 w 0.41 * 0 • 61 0.241 = Maximum bending moment = 0.241 x W",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 401,
+    "question_scan": "scan4/2_129_question.png",
+    "solution_scan": "scan4/2_129_solution.png",
+    "diagram_bbox": [
+      298,
+      491,
+      486,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_129_p401_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_129_p401_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "130",
+    "question_text": "Consider the following statement regarding the beam and their loading shown in fig",
+    "options": {
+      "a": "1 and 3 are true.",
+      "b": "1 and 2 are true.",
+      "c": "2 alone is true",
+      "d": "3 alone is true"
+    },
+    "correct_answer": "d",
+    "solution": "Loading in fig(b) is same as bending moment diagram of fig.(a). And beam B is conjugate to beam (a). Therefore, using conjugate beam method B,bearnA = (I/EI) x BM at B of beam in Fig(b) Now using Mohr's 2nd moment area theorem for deflection at B for beam (a) A BA,beamA =",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 401,
+    "question_scan": "scan4/2_130_question.png",
+    "solution_scan": "scan4/2_130_solution.png",
+    "diagram_bbox": [
+      611,
+      491,
+      870,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_130_p401_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_130_p401_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "131",
+    "question_text": "Which of the following pairs of a given. beam and its conjugate beam are correctly matched? 1 2 3 c 4, Select the correct answer using the codes given below: Codes:",
+    "options": {
+      "a": "2, 3 and 4",
+      "b": "1, 3 and 4",
+      "c": "1, 2 and 4",
+      "d": "1,2 and 3"
+    },
+    "correct_answer": "c",
+    "solution": "Only 1, 2 and 4 are correct 3rdcondition is not correct because the free end will convert into fixed end. 2ndcondition is not correct because the free end (A) will convert into fixed end (A), but in conjugate beam given in option free end (A) remains as free end (A).",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 402,
+    "question_scan": "scan4/2_131_question.png",
+    "solution_scan": "scan4/2_131_solution.png",
+    "diagram_bbox": [
+      382,
+      46,
+      776,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_131_p402_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_131_p402_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "132",
+    "question_text": "A cantilever beam AB, fixed at A and carrying a load W at the free end B, is found to deflect by ö at the mid-point of AB. The deflection of B due to a load W/ 2 at the mid-point will be",
+    "options": {
+      "a": "2δ",
+      "b": "δ",
+      "c": "δ/2",
+      "d": "δ/4"
+    },
+    "correct_answer": "c",
+    "solution": "Using Maxwell reciprocal theorem, w 2 2 2",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 402,
+    "question_scan": "scan4/2_132_question.png",
+    "solution_scan": "scan4/2_132_solution.png",
+    "diagram_bbox": [
+      333,
+      491,
+      615,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_132_p402_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_132_p402_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "133",
+    "question_text": "10 kN El Constant The frame shown in Fig. is subjected to loads as indicated. The intensity of lateral load is 2 kN/m. The shape of the bending moment diagram for this frame will be",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "c",
+    "solution": "Final BMD will be combination of free and fixed BMD. Free BMD of horizontal span will be triangular due to point load and fixed BMD will be linear. Thus option (c) is correct.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 402,
+    "question_scan": "scan4/2_133_question.png",
+    "solution_scan": "scan4/2_133_solution.png",
+    "diagram_bbox": [
+      640,
+      491,
+      875,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_133_p402_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_133_p402_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "134",
+    "question_text": "In the frame shown in Fig. support 4 settles by 6. 2 3 El Constant 4 1 The fixed end moment in the horizontal member of the frame will be (other symbols have the usual meaning) Elö 6 Elö",
+    "options": {
+      "a": "EIδ/8",
+      "b": "5EIδ/16",
+      "c": "3EIδ/16",
+      "d": "EIδ/16"
+    },
+    "correct_answer": "b",
+    "solution": "Fixed end moment due to due to ö 6E1ö 6E1ö 12 42 6E1ö 16",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 403,
+    "question_scan": "scan4/2_134_question.png",
+    "solution_scan": "scan4/2_134_solution.png",
+    "diagram_bbox": [
+      693,
+      46,
+      893,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_134_p403_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_134_p403_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "135",
+    "question_text": "A plane frame is loaded as shown in fig. AAAAAAAAAAAA c 1 For the given frame which one of the following statements is correct? — Oc; Ais present",
+    "options": {
+      "a": "θB=θC, Δ present",
+      "b": "θB=−θC, Δ present",
+      "c": "θB=θC, Δ absent",
+      "d": "θB=−θC, Δ absent"
+    },
+    "correct_answer": "b",
+    "solution": "structure is not symmetric about vertical, but loading is symmetrical about vertical. Therefore, it will sway i.e. A will be present The structure is antisymmetric. Therefore,",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 403,
+    "question_scan": "scan4/2_135_question.png",
+    "solution_scan": "scan4/2_135_solution.png",
+    "diagram_bbox": [
+      308,
+      491,
+      660,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_135_p403_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_135_p403_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "136",
+    "question_text": "For the plane frame shown in Fig. Static and kinematic degrees of indeterminacy are respectively",
+    "options": {
+      "a": "12 and 27",
+      "b": "12 and 24",
+      "c": "9 and 24",
+      "d": "9 and 27"
+    },
+    "correct_answer": "c",
+    "solution": "For rigid jointed plane frame Ds = 3m + re - 3j Curved portion is taken as single member No. of members = m =11 No. of external reaction = 3+2+1=6 No. of JOInts = j = 10 OR Ds = 3(no. of cuts) — restrained added Degree of kinematic indeterminacy of rigid jointed plane frame (2D), - (3 +2+ 1) = 24",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 404,
+    "question_scan": "scan4/2_136_question.png",
+    "solution_scan": "scan4/2_136_solution.png",
+    "diagram_bbox": [
+      44,
+      46,
+      343,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_136_p404_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_136_p404_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "137",
+    "question_text": "A truss of panel dimensions 3 m x 4 m is Shown in fig. L3 The influence line diagram for the force in the member U2 L3 is c",
+    "options": {
+      "a": "1.25 1.25",
+      "b": "1.25 1.25 c",
+      "c": "100 c c",
+      "d": "100 100"
+    },
+    "correct_answer": "a",
+    "solution": "the angle between U2L3 and vertical member FU2L3COS0 V U2L3 U2L3 • = - VA = 1.25% For maximum value, VA 1 U2L3 ¯ - 1.25 Compressive force will develop when unit load is left of L3 and tensile force will develop when unit load is right of L3.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 404,
+    "question_scan": "scan4/2_137_question.png",
+    "solution_scan": "scan4/2_137_solution.png",
+    "diagram_bbox": [
+      688,
+      46,
+      866,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_137_p404_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_137_p404_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "138",
+    "question_text": "Whal is lhe horizontal defection at free end C of the frame shown in fig. c El = Constant 2 El 3M12 ZYL 2 2E1",
+    "options": {
+      "a": "Ml²/(2EI)",
+      "b": "Ml²/EI",
+      "c": "3Ml²/(2EI)",
+      "d": "2Ml²/EI"
+    },
+    "correct_answer": "a",
+    "solution": "The horizontal deflection at C will be equal to the horizontal deflection at point B in column AB. Column AB is subjected to moment M throughout its length. 1 M 12 2E1",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 404,
+    "question_scan": "scan4/2_138_question.png",
+    "solution_scan": "scan4/2_138_solution.png",
+    "diagram_bbox": [
+      606,
+      491,
+      866,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_138_p404_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_138_p404_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "139",
+    "question_text": "Which one the following gives the distribution factors for members AE and AC of box section shown in the given figure 100 N c 21 2.5 m 21 20 kN/m",
+    "options": {
+      "a": "0.5 and 0.5",
+      "b": "0.33 and 0.67",
+      "c": "0.67 and 0.33",
+      "d": "zero and 1"
+    },
+    "correct_answer": "a",
+    "solution": "Stiffness of AE and AC 4E1 4E1 BEI 1 2.5 5 4E1 4E(21) 8E1 5 5 BEI = 0.5 8E1 8E1",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 405,
+    "question_scan": "scan4/2_139_question.png",
+    "solution_scan": "scan4/2_139_solution.png",
+    "diagram_bbox": [
+      296,
+      46,
+      619,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_139_p405_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_139_p405_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "140",
+    "question_text": "For the fixed beam shown in the given figure the influence line diagram of the bending moment at the mid-span of the beam is the best represented as c 1/2 1/2 c O 1/8 B c",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "a",
+    "solution": "Using Muller Breslau's principle, introducing a pinned connection at mid span and giving unit rotation at that point. The deflected shape will be curved (indeterminate structure) as shown in fig (a).",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 405,
+    "question_scan": "scan4/2_140_question.png",
+    "solution_scan": "scan4/2_140_solution.png",
+    "diagram_bbox": [
+      842,
+      46,
+      879,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_140_p405_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_140_p405_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "141",
+    "question_text": "For the continuous beam shown in figure, the influence line diagram for support reaction at D is best represented as B c Hinge L/2 L/2 3/4 1/2 1",
+    "options": {
+      "a": "c 1/2",
+      "b": "c",
+      "c": "1",
+      "d": "1 o B"
+    },
+    "correct_answer": "c",
+    "solution": "Using Muller Breslau's principle, the ILD for support reaction at D can be obtained by giving unit displacement in the.posifiv& direction of reaction. As ILD for determinate structu e is linear, therefore there will not be any curved portion between A and C, and it will become zero. The deflected shape of beam will represent ILD as shown in fig (c).",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 405,
+    "question_scan": "scan4/2_141_question.png",
+    "solution_scan": "scan4/2_141_solution.png",
+    "diagram_bbox": [
+      699,
+      491,
+      871,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_141_p405_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_141_p405_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "142",
+    "question_text": "The given figure shows a portal frame with one end fixed and other hinged. The ratio of the fixed end moments MBA/McD due to side sway will be p B c 0.5 1 L/2 D",
+    "options": {
+      "a": "1.0",
+      "b": "2.0",
+      "c": "2.5",
+      "d": "3.0"
+    },
+    "correct_answer": "a",
+    "solution": "The force is applied at joint B, the beam will sway to right. Assuming a horizontal deflection 6. Fixed end 6E1ö momentMFBA — 12 of CD (far end D is hinged) FCD — 12 2 2 2 2 6E1ö 12 6E1ö Therefore MFBA M FCD 6E1ö —r",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 406,
+    "question_scan": "scan4/2_142_question.png",
+    "solution_scan": "scan4/2_142_solution.png",
+    "diagram_bbox": [
+      46,
+      491,
+      301,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_142_p406_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_142_p406_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "143",
+    "question_text": "The given figure shows a portal frame with loads nnu 21 21 El constant The bending moment diagram for this frame will be",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "d",
+    "solution": "Final BMD will be combination of free and fixed BMD. Free BMD of horizontal span will be parabolic due to uniformly distributed load and fixed BMD will be linear. Combining both free and fixed BMD will result in option (d)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 407,
+    "question_scan": "scan4/2_143_question.png",
+    "solution_scan": "scan4/2_143_solution.png",
+    "diagram_bbox": [
+      61,
+      46,
+      274,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_143_p407_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_143_p407_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "144",
+    "question_text": "The given figure shows a Pratt truss c D The influence line for force in member BC will be 1/3 1/2",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "c",
+    "solution": "Member BC is a zero-force member until a force directly acts at nodal point C. Therefore, at all other nodal points force in member BC will be zero except point C. When a unit load acts at C, force in member BC will be equal to 1 unit. Therefore, ILD will be like given in option (c).",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 407,
+    "question_scan": "scan4/2_144_question.png",
+    "solution_scan": "scan4/2_144_solution.png",
+    "diagram_bbox": [
+      391,
+      46,
+      876,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_144_p407_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_144_p407_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "145",
+    "question_text": "A two-hinged semi circular arch of radius R carries a concentrated load W at the crown. The horizontal thrust is",
+    "options": {
+      "a": "W/(2π)",
+      "b": "W/π",
+      "c": "2W/(3π)",
+      "d": "4W/(3π)"
+    },
+    "correct_answer": "b",
+    "solution": "Two hinged Semi circular arch with point load at crown: Important formula: (Point load = W, udl=w) Three hinged arches: Semi circular arch with point load at crown: Semi circular arch with udl over whole span: 2 Parabolic arch with point load at crown: WI Parabolic arch with udl over whole span: W12 Two hinged arches: Semi circular arch with point load at crown: Semi circular arch with udl over whole span: 4RW 37T Parabolic arch with point load at crown: 25Wl 128h Parabolic arch with udl over whole span: WI 2 8h",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 407,
+    "question_scan": "scan4/2_145_question.png",
+    "solution_scan": "scan4/2_145_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "146",
+    "question_text": "The rigid frame shown in the given figure will not have any side sway if 1 LI the moment of inertia of the column cross-section the moment of inertia of the beam cross-section",
+    "options": {
+      "a": "It is subjected to vertical loading only",
+      "b": "12=211",
+      "c": "The loading is symmetrical about its centre line",
+      "d": "Loaded in any manner"
+    },
+    "correct_answer": "c",
+    "solution": "frame, in general, will undergo sidesway if its joints are not restrained against translation, unless it is a sytmmetric frame subjected to synunetric loading. As the figure given is symmetric. For no sway condition in the given figure, loading should also be symmetric.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 408,
+    "question_scan": "scan4/2_146_question.png",
+    "solution_scan": "scan4/2_146_solution.png",
+    "diagram_bbox": [
+      104,
+      46,
+      335,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_146_p408_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_146_p408_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "147",
+    "question_text": "For the portal frame shown in the given figure the shear equation is p B c El—Constant Hinge D",
+    "options": {
+      "a": "(MBC+MCB)/4+P=0",
+      "b": "(MBA+MAB)/4+P=0",
+      "c": "(MBA+MAB)/4+MCD/4+P=0",
+      "d": "MCD/4+P=0"
+    },
+    "correct_answer": "c",
+    "solution": "Shear equation: MAB + MBA MCD + MDC Since, end D is hinged, therefore MDc=0 MAB + MBA 4 4",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 408,
+    "question_scan": "scan4/2_147_question.png",
+    "solution_scan": "scan4/2_147_solution.png",
+    "diagram_bbox": [
+      596,
+      46,
+      881,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_147_p408_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_147_p408_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "148",
+    "question_text": "Due to some point load anywhere on a fixed beam, the maximum free bending moment is M . The sum of fixed end moments is",
+    "options": {
+      "a": "M",
+      "b": "1.5M",
+      "c": "2.0M",
+      "d": "3.0M"
+    },
+    "correct_answer": "a",
+    "solution": "AssUmink fixed bending moments as MI and M2Jbue to point load, free bending moment diagram will be triangle. The fixed end moments MI and M2 can be imposed on it. Free BMD ixed BMD As the slope at the ends of fixed beam is zero. Therefore, using Mohr's first moment area theorem Total BMD (fixed+ free) will be zero. 1 1 -ML (MI + M2) x L 2",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 408,
+    "question_scan": "scan4/2_148_question.png",
+    "solution_scan": "scan4/2_148_solution.png",
+    "diagram_bbox": [
+      362,
+      491,
+      794,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_148_p408_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_148_p408_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "149",
+    "question_text": "A steel frame is shown in the given figure. L/2 o c El = Constant If joint O of the frame is rigid, the rotational stiffness of the frame at point O is given by IIEI IOEI",
+    "options": {
+      "a": "11EI/L",
+      "b": "10EI/L",
+      "c": "8EI/L",
+      "d": "6EI/L"
+    },
+    "correct_answer": "a",
+    "solution": "Rotational stiffness at a point will be equal to the sum of rotational stiffnesses of all connecting members at that point. 4E1 KOA = — 4E1 Koc = — 3E1 0B = KOD = O Rotational stiffness: 4E1 4E1 3E1 IIEI L L",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 409,
+    "question_scan": "scan4/2_149_question.png",
+    "solution_scan": "scan4/2_149_solution.png",
+    "diagram_bbox": [
+      48,
+      46,
+      314,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_149_p409_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_149_p409_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "150",
+    "question_text": "Consider the following statements: In the beam shown in the given figure, for all positions of load W (except x = 0) w 1. bending moment is maximum at B. 2. bending moment is maximum under load 3. deflection is zero at A. 4. deflection is zero at B.",
+    "options": {
+      "a": "1 and 3 are correct",
+      "b": "2 and 4 are correct",
+      "c": "1 and 4 are correct",
+      "d": "1, 3 and 4 are correct S"
+    },
+    "correct_answer": "d",
+    "solution": "Due to supports at end A and B, the propped cantilever beam shown in figure will have zero deflection at points A and B. The slope will also be zero at end B. The bending moment will be zero at point A due to simple support. The BMD of beam can be obtained by super imposing free BMD with fixed BMD on the beam end w x ree BMD Fixed BMD Final BMD Free moment under the load wx(L - x) From final BMD, Maximum B.M occurs at support B",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 409,
+    "question_scan": "scan4/2_150_question.png",
+    "solution_scan": "scan4/2_150_solution.png",
+    "diagram_bbox": [
+      662,
+      46,
+      884,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_150_p409_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_150_p409_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "151",
+    "question_text": "A fixed beam of uniform section is carrying a point load at its mid-span. If the moment of inertia of the middle half-length is now reduced to half its previous value, then the fixed end moments will",
+    "options": {
+      "a": "increase",
+      "b": "decrease",
+      "c": "remain constant",
+      "d": "change their directions"
+    },
+    "correct_answer": "a",
+    "solution": "Since the moment of inertia of middle half is reduced, so the redistribution of moment will occur in such a manner that less strong portion is subjected to less moment and more strong portion is subjected to more moment. From this argument, the fixed end moment will increase.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 409,
+    "question_scan": "scan4/2_151_question.png",
+    "solution_scan": "scan4/2_151_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "152",
+    "question_text": "The maximum bending moment at the left quarter point of a simple beam due to crossing of UDL of length shorter than the span in the direction left to right , would occur after the load had just crossed the section by",
+    "options": {
+      "a": "one- fourth of its length",
+      "b": "half of its length",
+      "c": "three —fourth of its length",
+      "d": "its full length -9"
+    },
+    "correct_answer": "c",
+    "solution": "For maximum bending moment, the section divides the moving load in the same ratio as it divides the span. At the left quarter point the ratio is $1:3$, so $3/4$ of the load length has crossed the section.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 410,
+    "question_scan": "scan4/2_152_question.png",
+    "solution_scan": "scan4/2_152_solution.png",
+    "diagram_bbox": [
+      496,
+      46,
+      800,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_152_p410_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_152_p410_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "153",
+    "question_text": "When a load crosses a through type Pratt truss in the direction left to right, the nature of force in any diagonal member in the left half of the span would.",
+    "options": {
+      "a": "Change from compression to tension",
+      "b": "Change from tension to compression",
+      "c": "Always be compression",
+      "d": "Always be tension"
+    },
+    "correct_answer": "a",
+    "solution": "91 U 1 U 2 U 3 U 5 L L L L 6 1 2 4 5 When load is at LI, then force in member UIL2 will be compressive and when load is at L2 then force in member UIL2 will be tensile, this will happen for all diagonal members in left half portion. Therefore, force Changes from compression to tension for above case. Reverse will be the case for diagonal members in right half portion.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 410,
+    "question_scan": "scan4/2_153_question.png",
+    "solution_scan": "scan4/2_153_solution.png",
+    "diagram_bbox": [
+      355,
+      491,
+      544,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_153_p410_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_153_p410_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "154",
+    "question_text": "The moment at the indeterminate support of a two-span continuous beam of 6 m each with simple support at the ends carrying a udl of 20 kN/m over only the left span is (flexural rigidity is the same for both the spans)",
+    "options": {
+      "a": "90 KN-m hogging",
+      "b": "45 kN-m hogging",
+      "c": "45kN-m sagging",
+      "d": "zero"
+    },
+    "correct_answer": "b",
+    "solution": "Using three moment equation 20 kN/m c El is constant A1 1 Free BMD M All + 2MB(11 + 12) + Mc12 11 12 A1 and A2 are areas of free BMD and x1 and are CGS of area of free BMD. 2 w12 2 20 x 62 3 8 3 8 = 360 x1 = 3m (0)11 + 2MB(6 + 6) + (0)12 6 x 360X1 11 6 x 360 x 3 2MB(6 + 6) = 6 = 45 kNm (Hogging at support)",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 411,
+    "question_scan": "scan4/2_154_question.png",
+    "solution_scan": "scan4/2_154_solution.png",
+    "diagram_bbox": [
+      46,
+      46,
+      624,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_154_p411_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_154_p411_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "155",
+    "question_text": "In the figures shown, x, y and z are deflections under A, B and C due to loads P and Q. x′, y′ and z′ are deflections under A, B and C due to a unit load at C. The deflection z would equal",
+    "options": {
+      "a": "Px + Qy",
+      "b": "Px′ + Qy′",
+      "c": "Py + Qx",
+      "d": "Py′ + Qx′"
+    },
+    "correct_answer": "b",
+    "solution": "Using Maxwell's reciprocal theorem: p x",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 411,
+    "question_scan": "scan4/2_155_question.png",
+    "solution_scan": "scan4/2_155_solution.png",
+    "diagram_bbox": [
+      627,
+      46,
+      880,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_155_p411_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_155_p411_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "156",
+    "question_text": "The influence line Rc for the beam shown in figure will be as in A L/2 B 1/2 C D Hinge L L 1.0",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "b",
+    "solution": "The beam given above is determinate. Using Muller Breslau principle, for reaction at C, lifting point C by 1 unit. A and D points will have O ordinate as beam will not lift at these points. Ordinate at B: 3 2 Ordinate at E: 1 Therefore, the ILD will look like given in option (b)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 411,
+    "question_scan": "scan4/2_156_question.png",
+    "solution_scan": "scan4/2_156_solution.png",
+    "diagram_bbox": [
+      488,
+      491,
+      878,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_156_p411_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_156_p411_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "157",
+    "question_text": "B 00 El For the rigid frame shown in the above figure, the force required for moving thc girder AB through a horizontal displacement A is given by",
+    "options": {
+      "a": "6 El A/L3",
+      "b": "8 EIA/Ü",
+      "c": "9El A/",
+      "d": "15El AiL3"
+    },
+    "correct_answer": "d",
+    "solution": "Due to displacement A, moment will be generated at A, B and fixed support (let C) Let hinged support be D. El El c D 6EIA MAC = 3EIA MBD (as D is hinged) L2 MAC + MBD + O IDI = Force required Pl + P2 MAC +MCA MBD+O 15EIA L3",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 412,
+    "question_scan": "scan4/2_157_question.png",
+    "solution_scan": "scan4/2_157_solution.png",
+    "diagram_bbox": [
+      309,
+      46,
+      532,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_157_p412_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_157_p412_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "158",
+    "question_text": "For the portal frame shown in the given figure, the final end moments are: MAB=15kNm, MBA=10kN.m Mo=20kN.m. The end moment at MDC will be c 10 kN 10m",
+    "options": {
+      "a": "10kN.m",
+      "b": "20kN.m",
+      "c": "30 kN.m",
+      "d": "40kN.m"
+    },
+    "correct_answer": "b",
+    "solution": "Shear equation: MAD + MDA + 1 0 X 2.5 MCD + MDC 1 15 + 10+ 10 X 2.5 20+MDG -10=0 5 5 - 20 kNm",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 412,
+    "question_scan": "scan4/2_158_question.png",
+    "solution_scan": "scan4/2_158_solution.png",
+    "diagram_bbox": [
+      233,
+      491,
+      535,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_158_p412_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_158_p412_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "159",
+    "question_text": "The slope deflection equation at the end B of member BC for the frame shown in the given figure will be 100 kN B c 2El 6m El D 4Ei (20C — 0B) 8 = % (20B - OC) = 4EI (29B -F O C)",
+    "options": {
+      "a": "MBC=4EI(2θC-θB)/8",
+      "b": "MBC=4EI(2θB-θC)/8",
+      "c": "MBC=4EI(2θB+θC)/8",
+      "d": "MBC=4EI(θB+2θC)/8"
+    },
+    "correct_answer": "c",
+    "solution": "2E1 = FEMBc + OC 35 T) FEMBc = O, 2(2E1) (20B + OC) 8 4E1 = — (20B -F O C) 8",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 412,
+    "question_scan": "scan4/2_159_question.png",
+    "solution_scan": "scan4/2_159_solution.png",
+    "diagram_bbox": [
+      677,
+      491,
+      873,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_159_p412_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_159_p412_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "160",
+    "question_text": "Total degree of indeterminacy (both internal and external) of the plane frame shown in the Given figure is Hinge",
+    "options": {
+      "a": "10",
+      "b": "11",
+      "c": "12",
+      "d": ".15 tES-99j"
+    },
+    "correct_answer": "c",
+    "solution": "Ds = 3 * (no. of cuts) — restrained added Hinge no. of cuts for open tree structure (C) restrained added for hinge (r) DS = 3 = 12",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 413,
+    "question_scan": "scan4/2_160_question.png",
+    "solution_scan": "scan4/2_160_solution.png",
+    "diagram_bbox": [
+      363,
+      46,
+      608,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_160_p413_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_160_p413_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "161",
+    "question_text": "For beam shown in figure-I an influence line diagram is shown in figure —11. This refers to x c D x Fig.i c D E Fig.ii",
+    "options": {
+      "a": "Reaction RA",
+      "b": "Shear force at support D",
+      "c": "BM at süpport B",
+      "d": "Shear force at section XX"
+    },
+    "correct_answer": "d",
+    "solution": "ILD shown in above figure is for shear at section XX.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 413,
+    "question_scan": "scan4/2_161_question.png",
+    "solution_scan": "scan4/2_161_solution.png",
+    "diagram_bbox": [
+      66,
+      491,
+      362,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_161_p413_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_161_p413_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "162",
+    "question_text": "Match List —l (Beam) with List —11 (influence line for BM) and select the correct answer List-I p B. 1/4 c. /2 1/2 D. 1/2 1/2 1 List-ll 16 1/4 16 1/2 Code",
+    "options": {
+      "a": "2,1,4,3",
+      "b": "3,1,4,5",
+      "c": "2,5,3,4",
+      "d": "1,3,5,4"
+    },
+    "correct_answer": "a",
+    "solution": "A) Maximum value of ILD for cantilever beam when a unit rotation is given at fixed end = lxi B) Maximum value of ILD for simply supported beam at— 1 31 16 16 C) Maximum value of ILD for simply supported be a mat— 1 1/4 D) Maximum value of ILD for cantilever beam when a unit rotation is given at mid span = 1/2",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 414,
+    "question_scan": "scan4/2_162_question.png",
+    "solution_scan": "scan4/2_162_solution.png",
+    "diagram_bbox": [
+      48,
+      46,
+      413,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_162_p414_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_162_p414_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "163",
+    "question_text": "The beam shown in the given figure carries loads of 20 kN and 40kN at points 'X' and 'Y' respectively and produces deflection of 6 mm at point o produce deflections of 8 mm and 5 mm at 'X' and 'Y' respectively , the load required at Z would be",
+    "options": {
+      "a": "10 KN",
+      "b": "40",
+      "c": "60 kN",
+      "d": "80 kN És-9"
+    },
+    "correct_answer": "c",
+    "solution": "Using Maxwell's reciprocal theorem 20 kN 40 kN 6 mm : 8mm 5 mm 20(8mm) + 40(5mm) = Pz x (6mm)",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 414,
+    "question_scan": "scan4/2_163_question.png",
+    "solution_scan": "scan4/2_163_solution.png",
+    "diagram_bbox": [
+      263,
+      491,
+      537,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_163_p414_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_163_p414_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "164",
+    "question_text": "A portal frame is shown in figure below. For El constant, the deflection shape of the frame will be as in p",
+    "options": {
+      "a": "Figure (a)",
+      "b": "Figure (b)",
+      "c": "Figure (c)",
+      "d": "Figure (d)"
+    },
+    "correct_answer": "a",
+    "solution": "Direction: Select your answer for the questions from 165 to 170 according to the coding system given below (e) Both A and R are true and R is the correct explanation of A (f) Both A and R are true and R is the correct explanation of A (g) A is true but R is false (h) A is false but R is true",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 415,
+    "question_scan": "scan4/2_164_question.png",
+    "solution_scan": "scan4/2_164_solution.png",
+    "diagram_bbox": [
+      44,
+      46,
+      474,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_164_p415_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_164_p415_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "165",
+    "question_text": "Assertion A: Strain energy can be used to analyse a statically indeterminate structure.\nReason R: There is a direct relationship between the strain energy of a structure and the slopes and deflections caused in it.",
+    "options": {
+      "a": "Both A and R are true and R correctly explains A.",
+      "b": "Both A and R are true but R does not correctly explain A.",
+      "c": "A is true and R is false.",
+      "d": "A is false and R is true."
+    },
+    "correct_answer": "a",
+    "solution": "The concept of strain energy can be used to analyses a statically indeterminate structure as by Castigliano's second theorem The first partial derivative of the total internal energy in a structure with respect to the force applied at any point is equal to the deflection at the point of application of that force in the direction of its line of action. — or",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 415,
+    "question_scan": "scan4/2_165_question.png",
+    "solution_scan": "scan4/2_165_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "166",
+    "question_text": "Assertion A : When the system of loads shown in Fig. crosses a simple span of any length, the absolute maximum bending moment occurs at the mid-span when the middle load stays at mid-span. w w d d Reason R: The resultant load of the system coincides. with the middle load.",
+    "options": {
+      "a": "Both A and R are true and R correctly explains A.",
+      "b": "Both A and R are true but R does not correctly explain A.",
+      "c": "A is true and R is false.",
+      "d": "A is false and R is true."
+    },
+    "correct_answer": "a",
+    "solution": "Absolute maximum bending moment occurs when position of load is such that center of span is mid-way between CG of load group and load under consideration. For above question, CG of load system coincides with the middle load 2W due to symmetry. Therefore, the absolute maximum bending moment occurs at the mid-span when the middle load stays at mid- span.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 415,
+    "question_scan": "scan4/2_166_question.png",
+    "solution_scan": "scan4/2_166_solution.png",
+    "diagram_bbox": [
+      350,
+      491,
+      622,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_166_p415_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_166_p415_question.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "167",
+    "question_text": "Assertion A: In the analysis of rigid frames, the usual practice is to consider the strain energy due to flexure only. Reason R: The strain energies due to axial and shear forces are usually quite small compared to that of flexure.",
+    "options": {
+      "a": "Both A and R are true and R correctly explains A.",
+      "b": "Both A and R are true but R does not correctly explain A.",
+      "c": "A is true and R is false.",
+      "d": "A is false and R is true."
+    },
+    "correct_answer": "a",
+    "solution": "The strain energies due to axial and shear forces are usually quite small compared to that of flexure. Therefore, for the analysis of beams and frames these are usually not considered.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 416,
+    "question_scan": "scan4/2_167_question.png",
+    "solution_scan": "scan4/2_167_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "168",
+    "question_text": "Assertion (A): Whether it is maximum BM at a section or absolute maximum BM , the moving UDL should cover the entire span of a simple beam if span is less than load length . Reason (R) : Whether it is maximum BM at a section or absolute maximum BM, the moving UDL should be divided by thc section in the same ratio jn which thc section divides the span, 'it the span is greater than load length.",
+    "options": {
+      "a": "Both A and R are true and R correctly explains A.",
+      "b": "Both A and R are true but R does not correctly explain A.",
+      "c": "A is true and R is false.",
+      "d": "A is false and R is true."
+    },
+    "correct_answer": "b",
+    "solution": "When the span length is less than load length, then for maximum BM at a section or dbsolule rnaximum BM , the moving UDL should cover the entire span. For span length more than load length, maximum BM at a section or absolute maximum BM, the moving UDL should be divided by the section in the same ratio in which the section divides the span. Both the assertion and reason are individually correct.",
+    "has_diagram": false,
+    "diagram_location": "none",
+    "page_index": 416,
+    "question_scan": "scan4/2_168_question.png",
+    "solution_scan": "scan4/2_168_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "169",
+    "question_text": "Assertion A: Influence Line Diagram (ILD) for S.F. at the fixed end of a cantilever and SFD due to unit load at the free end are same Reason R: ILD for BM at the fixed end of a cantilever and BMD due to unit load at the free end are same.",
+    "options": {
+      "a": "Both A and R are true and R correctly explains A.",
+      "b": "Both A and R are true but R does not correctly explain A.",
+      "c": "A is true and R is false.",
+      "d": "A is false and R is true."
+    },
+    "correct_answer": "c",
+    "solution": "ILD for bending moment at fixed end of a cantilever is given below p 1 BMD due to unit load at free end is given below: BMD From above, it can be seen that both have different shapes.",
+    "has_diagram": true,
+    "diagram_location": "solution",
+    "page_index": 416,
+    "question_scan": "scan4/2_169_question.png",
+    "solution_scan": "scan4/2_169_solution.png",
+    "diagram_bbox": [
+      229,
+      491,
+      715,
+      925
+    ],
+    "local_diagram_path": "structural_analysis_images/q_169_p416_solution.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_169_p416_solution.png"
+  },
+  {
+    "subject": "Structural Analysis",
+    "chapter_name": "Structural Analysis",
+    "question_number": "170",
+    "question_text": "Assertion (A): When a single load crosses a simple span of any length the shear force under the load to the right for all spans is constant so long as the load maintains the same a/l ratio (see figure given) w a Reason (R): When the load maintains the same a/l ratio in all spans the reaction at the right-hand support remains the same",
+    "options": {
+      "a": "Both A and R are true and R correctly explains A.",
+      "b": "Both A and R are true but R does not correctly explain A.",
+      "c": "A is true and R is false.",
+      "d": "A is false and R is true."
+    },
+    "correct_answer": "a",
+    "solution": "a w 1 (l 1 Reaction at right support for above figure = — a Which is equal to shear force under the load to the right for whole span.",
+    "has_diagram": true,
+    "diagram_location": "question",
+    "page_index": 417,
+    "question_scan": "scan4/2_170_question.png",
+    "solution_scan": "scan4/2_170_solution.png",
+    "diagram_bbox": [
+      48,
+      46,
+      238,
+      479
+    ],
+    "local_diagram_path": "structural_analysis_images/q_170_p417_question.png",
+    "diagram_url": "/diagrams/structural_analysis_images/q_170_p417_question.png"
+  }
+]
