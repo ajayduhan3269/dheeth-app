@@ -38,7 +38,7 @@
       "d": "$\\text{cm}^2/\\text{sec}$"
     },
     "correct_answer": "d",
-    "solution": "Kinematic viscosity = $\\frac{\\text{dynamic viscosity}}{\\text{Density of fluid}}$. SI unit is the ($\\text{m}^2/\\text{sec}$) and CGS unit is the stokes. 1 stokes = $0.01 \\text{ cm}^2/\\text{sec} = 0.0001 \\text{ m}^2/\\text{sec}$.",
+    "solution": "Kinematic viscosity = $\\frac{\\text{dynamic viscosity}}{\\text{Density of fluid}}$. SI unit is the ($\\text{m}^2/\\text{sec}$) and CGS unit is the stokes. 1 stoke = $1 \\text{ cm}^2/\\text{sec} = 0.0001 \\text{ m}^2/\\text{sec}$.",
     "has_diagram": false
   },
   {
@@ -86,7 +86,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "7",
-    "question_text": "The rise of specific weight $\\gamma$ in a capillary tube of radius r is given by Where $\\sigma$ is the surface tension of the liquid?",
+    "question_text": "A liquid of specific weight $\\gamma$ and surface tension $\\sigma$ completely wets a capillary tube of radius $r$. What is the capillary rise?",
     "options": {
       "a": "$\\frac{\\sigma}{2r\\gamma}$",
       "b": "$\\frac{2\\sigma}{r}$",
@@ -94,7 +94,7 @@
       "d": "$\\frac{\\gamma\\sigma}{2r}$"
     },
     "correct_answer": "c",
-    "solution": "For a liquid in a capillary tube, the upward force due to surface tension is balanced by the downward weight of the liquid column. The upward force is $F_T = (2\\pi r) \\sigma \\cos \\theta$, where $\\theta$ is the contact angle. The downward force (weight) of the liquid column is $F_W = (\\pi r^2) h \\gamma$, where h is the height of capillary rise and $\\gamma$ is the specific weight of the liquid. At equilibrium, $F_T = F_W$. So, $2\\pi r \\sigma \\cos \\theta = \\pi r^2 h \\gamma$. Solving for h, we get $h = \\frac{2\\sigma \\cos \\theta}{r\\gamma}$. For perfect wetting, $\\theta = 0$, so $\\cos \\theta = 1$. Thus, the height of capillary rise is $h = \\frac{2\\sigma}{r\\gamma}$. This matches option (c).",
+    "solution": "For complete wetting the upward force $2\\pi r\\sigma$ balances the weight $\\pi r^2 h\\gamma$. Thus $h=2\\sigma/(r\\gamma)$.",
     "has_diagram": true,
     "diagram_bbox": [
       320,
@@ -102,44 +102,8 @@
       490,
       920
     ],
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782921420/ocr_diagrams/a1kheywtfhcqzafy0nte.png"
-  },
-  {
-    "subject": "Fluid Mechanics",
-    "question_number": "6",
-    "question_text": "Newton's law of viscosity relates",
-    "options": {
-      "a": "Intensity of pressure and rate of angular deformation",
-      "b": "Shear stress and rate of angular de-formation",
-      "c": "Shear stress, viscosity and temperature",
-      "d": "Viscosity and rate of angular deformation"
-    },
-    "correct_answer": "b",
-    "solution": "Newton's law of viscosity states $\\tau \\propto \\frac{d\\theta}{dt}$\nWhere $\\tau = \\text{shear stress}$\n$\\frac{d\\theta}{dt} = \\text{rate of angular deformation}$",
-    "has_diagram": false,
-    "page_index": 1
-  },
-  {
-    "subject": "Fluid Mechanics",
-    "question_number": "7",
-    "question_text": "The rise of specific weight $\\gamma$ in a capillary tube of radius r is given by",
-    "options": {
-      "a": "$\\frac{\\sigma}{2r\\gamma}$",
-      "b": "$\\frac{2\\sigma}{r}$",
-      "c": "$\\frac{2\\sigma}{r\\gamma}$",
-      "d": "$\\frac{\\gamma\\sigma}{2r}$"
-    },
-    "correct_answer": "c",
-    "solution": "Let r is the capillary tube of radius\nAnd height of capillary rise is h\n$\\gamma = \\text{specific weight } \\sigma = \\text{surface tension}$\nso, from vertical equilibrium\n$(\\sigma \\cos \\theta) \\pi d = \\gamma \\times \\frac{\\pi}{4} d^2 \\times h$\nWhere d= dia. of capillary tube\n$(d = 2r)$\nTaking $\\theta = 0$, $\\cos \\theta = 1$\n$\\Rightarrow h = \\frac{2\\sigma}{\\gamma r}$",
-    "has_diagram": true,
-    "diagram_bbox": [
-      325,
-      545,
-      825,
-      925
-    ],
-    "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782926535/ocr_diagrams/wgaoa4qkv5wfnsiluh1n.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782921420/ocr_diagrams/a1kheywtfhcqzafy0nte.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -369,15 +333,15 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "23",
-    "question_text": "Metacentric height for small values of angel of heel is the distance between the",
+    "question_text": "For small angles of heel, the metacentric height is the distance between the",
     "options": {
-      "a": "Centre of gravity and centre of buoyancy",
-      "b": "",
-      "c": "",
-      "d": ""
+      "a": "centre of gravity and centre of buoyancy",
+      "b": "centre of gravity and metacentre",
+      "c": "centre of buoyancy and metacentre",
+      "d": "free surface and centre of buoyancy"
     },
-    "correct_answer": "",
-    "solution": "",
+    "correct_answer": "b",
+    "solution": "For a small angle of heel, the metacentric height $GM$ is the distance from the centre of gravity G to the metacentre M.",
     "has_diagram": false,
     "page_index": 5
   },
@@ -401,7 +365,8 @@
       475
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928150/ocr_diagrams/nzglkoauebmmllgxdmhs.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928150/ocr_diagrams/nzglkoauebmmllgxdmhs.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -423,7 +388,8 @@
       890
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928151/ocr_diagrams/ylmwyqhvd4nxbtqsvbl4.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928151/ocr_diagrams/ylmwyqhvd4nxbtqsvbl4.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -460,7 +426,8 @@
       510
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928152/ocr_diagrams/kwhnqjdeyhotf9ie1lpo.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928152/ocr_diagrams/kwhnqjdeyhotf9ie1lpo.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -482,7 +449,8 @@
       810
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928152/ocr_diagrams/vdb4fb76d8ntr2o5lkm0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928152/ocr_diagrams/vdb4fb76d8ntr2o5lkm0.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -519,7 +487,8 @@
       315
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928153/ocr_diagrams/bj4hltkyfa6asfzn9cuy.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928153/ocr_diagrams/bj4hltkyfa6asfzn9cuy.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -541,7 +510,8 @@
       880
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928155/ocr_diagrams/wkdsz9kj2ge04rbmf776.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928155/ocr_diagrams/wkdsz9kj2ge04rbmf776.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -563,7 +533,8 @@
       820
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928155/ocr_diagrams/idhjmoqgdk8uxbdjtvso.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928155/ocr_diagrams/idhjmoqgdk8uxbdjtvso.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -585,7 +556,8 @@
       355
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928156/ocr_diagrams/kgemoscupfvkye4u9ssr.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928156/ocr_diagrams/kgemoscupfvkye4u9ssr.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -609,8 +581,8 @@
     "options": {
       "a": "(i) and (ii)",
       "b": "(i) and (iv)",
-      "c": "(ii) and (iv)",
-      "d": "(ii) and (iv)"
+      "c": "(iii) and (ii)",
+      "d": "(iii) and (iv)"
     },
     "correct_answer": "b",
     "solution": "Sol.(b)\nSteady flow: flow in which the fluid characteristics do not change with time.\nUniform flow: flow in which velocity at given time does not change with respect to space.\nSince the cross section of pipe is not constant therefore the velocity change with change in position.",
@@ -622,7 +594,8 @@
       835
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928157/ocr_diagrams/nkwixmkq6079rmy1fxc2.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928157/ocr_diagrams/nkwixmkq6079rmy1fxc2.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -689,13 +662,13 @@
     "question_number": "40",
     "question_text": "If the velocity is zero over half of the cross-sectional area and is uniform over the remaining half, then the momentum correction factor is",
     "options": {
-      "a": "",
-      "b": "",
-      "c": "",
-      "d": ""
+      "a": "1",
+      "b": "$4/3$",
+      "c": "2",
+      "d": "4"
     },
-    "correct_answer": "",
-    "solution": "",
+    "correct_answer": "c",
+    "solution": "If the moving half has speed $V$, the mean speed is $V/2$. The momentum correction factor is $\\beta=\\frac{(A/2)V^2}{A(V/2)^2}=2$.",
     "has_diagram": false,
     "page_index": 5
   },
@@ -809,7 +782,8 @@
       490
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928216/ocr_diagrams/nidjfeweizokesqowdwg.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928216/ocr_diagrams/nidjfeweizokesqowdwg.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -861,7 +835,8 @@
       860
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928216/ocr_diagrams/ujr7b17b6umwxx5otaiw.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928216/ocr_diagrams/ujr7b17b6umwxx5otaiw.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
@@ -913,7 +888,8 @@
       865
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928217/ocr_diagrams/fnvrgkw3pxjsgxscajnt.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928217/ocr_diagrams/fnvrgkw3pxjsgxscajnt.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -965,7 +941,8 @@
       930
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928218/ocr_diagrams/ccr7acukmusvu3ijckbe.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928218/ocr_diagrams/ccr7acukmusvu3ijckbe.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -987,7 +964,8 @@
       935
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928219/ocr_diagrams/sf5jqulh2thnvdh0lqqb.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928219/ocr_diagrams/sf5jqulh2thnvdh0lqqb.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1009,7 +987,8 @@
       420
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928275/ocr_diagrams/jwekil4uqfpt5wexo7uh.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928275/ocr_diagrams/jwekil4uqfpt5wexo7uh.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1076,7 +1055,8 @@
       810
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928276/ocr_diagrams/ssxbrutfcbokwdsrhpd1.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928276/ocr_diagrams/ssxbrutfcbokwdsrhpd1.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1128,7 +1108,8 @@
       380
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928277/ocr_diagrams/qahlacfpvs3yz8zv98mo.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928277/ocr_diagrams/qahlacfpvs3yz8zv98mo.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1150,7 +1131,8 @@
       900
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928278/ocr_diagrams/j6yoyfcm8otrvseyu4m1.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928278/ocr_diagrams/j6yoyfcm8otrvseyu4m1.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1247,7 +1229,8 @@
       445
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928279/ocr_diagrams/i1edkbffebjopycxmhxh.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928279/ocr_diagrams/i1edkbffebjopycxmhxh.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1299,7 +1282,8 @@
       790
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928280/ocr_diagrams/yr5cdxsemk10go4pbg6t.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928280/ocr_diagrams/yr5cdxsemk10go4pbg6t.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1324,10 +1308,10 @@
       "a": "300",
       "b": "337.5",
       "c": "600",
-      "d": "675"
+      "d": "6750"
     },
-    "correct_answer": "none",
-    "solution": "No option is correct.\nGiven $\\mu = 0.8\\text{ poise} = 0.08\\text{ Ms/m}^2$\n$V = 2\\text{ m/sec}$\n$\\rho = 0.9 \\times 10^3 = 900\\text{ kg/m}^3$\n$d = 30\\text{ cm} = 0.3\\text{ m}$\nReynolds number is:\n$$R_e = \\left(\\frac{\\rho V D}{\\mu}\\right)$$\n$$R_e = \\left(\\frac{900 \\times 2 \\times 0.3}{0.08}\\right)$$\n$$R_e = 6750$$",
+    "correct_answer": "d",
+    "solution": "The characteristic length is the diameter, $D=0.30\\,\\mathrm{m}$. With $\\rho=900\\,\\mathrm{kg/m^3}$ and $\\mu=0.08\\,\\mathrm{Pa\\,s}$, $Re=\\rho VD/\\mu=900\\times2\\times0.30/0.08=6750$.",
     "has_diagram": false,
     "page_index": 1
   },
@@ -1351,7 +1335,8 @@
       475
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928340/ocr_diagrams/uginlfe3fobqmyzdvjjn.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928340/ocr_diagrams/uginlfe3fobqmyzdvjjn.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1388,7 +1373,8 @@
       895
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928341/ocr_diagrams/pyz6n8roc6bi5nujxek1.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928341/ocr_diagrams/pyz6n8roc6bi5nujxek1.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1515,7 +1501,8 @@
       905
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928342/ocr_diagrams/d04fq38twuw4k9zpq7jt.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928342/ocr_diagrams/d04fq38twuw4k9zpq7jt.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1762,7 +1749,8 @@
       510
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928791/ocr_diagrams/q484hciw6cxkfhkgd1gn.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928791/ocr_diagrams/q484hciw6cxkfhkgd1gn.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -1859,10 +1847,10 @@
     "question_number": "133",
     "question_text": "If '$f$' is the friction factor, then the Chezy's coefficient is proportional to",
     "options": {
-      "a": "f",
-      "b": "\\sqrt{f}",
-      "c": "1/f",
-      "d": "1/\\sqrt{f}"
+      "a": "$f$",
+      "b": "$\\sqrt{f}$",
+      "c": "$1/f$",
+      "d": "$1/\\sqrt{f}$"
     },
     "correct_answer": "d",
     "solution": "Since chezy's constant $C = \\sqrt{\\frac{8g}{f}} \\Rightarrow c \\propto \\frac{1}{\\sqrt{f}}$\nWhere f is friction factor.",
@@ -1874,10 +1862,10 @@
     "question_number": "134",
     "question_text": "The relationship between Manning's coefficient $n$ and Chezy's coefficient $c$ is given by",
     "options": {
-      "a": "c = \\frac{R^{2/3}}{n}",
-      "b": "c = \\frac{R^{1/6}}{n}",
-      "c": "c = \\frac{R^{1/3}}{n}",
-      "d": "c = \\frac{R^{1/4}}{n}"
+      "a": "$c = \\frac{R^{2/3}}{n}$",
+      "b": "$c = \\frac{R^{1/6}}{n}$",
+      "c": "$c = \\frac{R^{1/3}}{n}$",
+      "d": "$c = \\frac{R^{1/4}}{n}$"
     },
     "correct_answer": "b",
     "solution": "Since chezy's formula for velocity $v = c\\sqrt{RS}$ ... (1)\nAnd Manning's Formula for velocity $v = \\frac{1}{n} R^{2/3} S^{1/2}$ ... (2)\nUsing equations (1) & (2)\n$c = \\frac{R^{1/6}}{n}$\nWhere R is the hydraulic mean depth.",
@@ -1934,10 +1922,10 @@
     "question_number": "138",
     "question_text": "For a trapezoidal channel section to be most economical, its hydraulic radius must be equal to",
     "options": {
-      "a": "y/4",
-      "b": "y/2",
-      "c": "y/2\\sqrt{2}",
-      "d": "y/3\\sqrt{2}"
+      "a": "$y/4$",
+      "b": "$y/2$",
+      "c": "$y/2\\sqrt{2}$",
+      "d": "$y/3\\sqrt{2}$"
     },
     "correct_answer": "b",
     "solution": "Most efficient trapezoidal channel\nHydraulic Radius $R = \\frac{A}{P}$\n$A = \\text{Area} = (b + nd) d$\nPerimeter $P = b + (b + 2nd)$\nSo hydraulic radius $R = \\frac{A}{P} = \\frac{d}{2}$\nWhere y is the depth of flow.",
@@ -1970,7 +1958,7 @@
       "d": "$\\frac{Q^2}{g} = \\frac{A}{T^3}$"
     },
     "correct_answer": "b",
-    "solution": "Sol. (b) The critical state of flow in a non-rectangular channel is expressed by:\n\\[\\frac{Q^2 T}{g A^3} = 1\\]\n\\[\\frac{Q^2}{g} = \\frac{A^3}{T}\\]",
+    "solution": "Sol. (b) The critical state of flow in a non-rectangular channel is expressed by:\n$$\\frac{Q^2 T}{g A^3} = 1$$\n$$\\frac{Q^2}{g} = \\frac{A^3}{T}$$",
     "has_diagram": false,
     "page_index": 1
   },
@@ -1985,7 +1973,7 @@
       "d": "$\\left(\\frac{1}{4.9}\\right)^{\\frac{1}{3}}\\text{ metre}$"
     },
     "correct_answer": "c",
-    "solution": "Sol. (c) For critical state\n\\[\\frac{Q^2}{g} = \\frac{A^3}{T}\\]\n\\[\\frac{Q^2}{g} = \\frac{\\left[\\frac{1}{2}(2zy)y\\right]^3}{2zy}\\]\n\\[\\Rightarrow y = y_c = \\left(\\frac{2Q^2}{gz^2}\\right)^{\\frac{1}{5}}\\]\nFor most economical triangular section $z = 1$\nCritical depth $y_c = \\left(\\frac{2Q^2}{g}\\right)^{\\frac{1}{5}} = \\left(\\frac{2 \\times 1^2}{9.81}\\right)^{\\frac{1}{5}}$\n\\[y_c = \\left(\\frac{1}{4.9}\\right)^{\\frac{1}{5}}\\text{ m}\\]",
+    "solution": "Sol. (c) For critical state\n$$\\frac{Q^2}{g} = \\frac{A^3}{T}$$\n$$\\frac{Q^2}{g} = \\frac{\\left[\\frac{1}{2}(2zy)y\\right]^3}{2zy}$$\n$$\\Rightarrow y = y_c = \\left(\\frac{2Q^2}{gz^2}\\right)^{\\frac{1}{5}}$$\nFor most economical triangular section $z = 1$\nCritical depth $y_c = \\left(\\frac{2Q^2}{g}\\right)^{\\frac{1}{5}} = \\left(\\frac{2 \\times 1^2}{9.81}\\right)^{\\frac{1}{5}}$\n$$y_c = \\left(\\frac{1}{4.9}\\right)^{\\frac{1}{5}}\\text{ m}$$",
     "has_diagram": true,
     "diagram_bbox": [
       240,
@@ -1994,7 +1982,8 @@
       800
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928868/ocr_diagrams/jgjgmaxg4i1ixqps0vbs.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928868/ocr_diagrams/jgjgmaxg4i1ixqps0vbs.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics / Open Channel Flow",
@@ -2016,7 +2005,8 @@
       335
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928870/ocr_diagrams/npk9lrctfzgcux15vaec.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928870/ocr_diagrams/npk9lrctfzgcux15vaec.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics / Open Channel Flow",
@@ -2038,7 +2028,8 @@
       935
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928871/ocr_diagrams/c50b0rfpw3pihmtgu389.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928871/ocr_diagrams/c50b0rfpw3pihmtgu389.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics / Open Channel Flow",
@@ -2060,7 +2051,8 @@
       940
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928873/ocr_diagrams/avhtcb5vdv6tp8ilve85.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928873/ocr_diagrams/avhtcb5vdv6tp8ilve85.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics / Open Channel Flow",
@@ -2073,7 +2065,7 @@
       "d": "5.50 m"
     },
     "correct_answer": "a",
-    "solution": "Sol. (a) Maximum height of hump without causing afflux\n\\[\\Delta z = (E_1 - E_c)\\]\n\\[\\Delta z = (3 - 2.5)\\]\n\\[\\Delta z = 0.5\\text{ m}\\]",
+    "solution": "Sol. (a) Maximum height of hump without causing afflux\n$$\\Delta z = (E_1 - E_c)$$\n$$\\Delta z = (3 - 2.5)$$\n$$\\Delta z = 0.5\\text{ m}$$",
     "has_diagram": false,
     "page_index": 3
   },
@@ -2088,7 +2080,7 @@
       "d": "3 m"
     },
     "correct_answer": "a",
-    "solution": "Sol. (a) Maximum height of hump without causing afflux\n\\[\\Delta z = (E_1 - E_c)\\], Rectangular channel\nHere $E_1 = \\left(y_1 + \\frac{v_1^2}{2g}\\right) = 2 + \\frac{(\\sqrt{2g})^2}{2g} = 3\\text{ m}$\nAnd $y_c = \\left(\\frac{q^2}{g}\\right)^{\\frac{1}{3}} = \\left[\\frac{(2\\sqrt{2g})^2}{g}\\right]^{\\frac{1}{3}} = 2\\text{ m}$\n\\[E_c = \\frac{3}{2} y_c = \\frac{3}{2} \\times 2 = 3\\text{ m}\\]\nSo $\\Delta z = [3 - 3] = 0\\text{ m}$",
+    "solution": "Sol. (a) Maximum height of hump without causing afflux\n$$\\Delta z = (E_1 - E_c)$$, Rectangular channel\nHere $E_1 = \\left(y_1 + \\frac{v_1^2}{2g}\\right) = 2 + \\frac{(\\sqrt{2g})^2}{2g} = 3\\text{ m}$\nAnd $y_c = \\left(\\frac{q^2}{g}\\right)^{\\frac{1}{3}} = \\left[\\frac{(2\\sqrt{2g})^2}{g}\\right]^{\\frac{1}{3}} = 2\\text{ m}$\n$$E_c = \\frac{3}{2} y_c = \\frac{3}{2} \\times 2 = 3\\text{ m}$$\nSo $\\Delta z = [3 - 3] = 0\\text{ m}$",
     "has_diagram": false,
     "page_index": 3
   },
@@ -2118,7 +2110,7 @@
       "d": "(iii) and (iv)"
     },
     "correct_answer": "b",
-    "solution": "Sol. (b)",
+    "solution": "At fixed discharge, specific energy is minimum at critical depth. It rises as the depth increases on the subcritical branch or decreases on the supercritical branch.",
     "has_diagram": true,
     "diagram_bbox": [
       730,
@@ -2127,7 +2119,8 @@
       900
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928874/ocr_diagrams/jjjrlrwxsjdfbjze7uxd.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928874/ocr_diagrams/jjjrlrwxsjdfbjze7uxd.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics / Open Channel Flow",
@@ -2149,7 +2142,8 @@
       445
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928876/ocr_diagrams/xsen7q9vsywnvgxqybbv.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928876/ocr_diagrams/xsen7q9vsywnvgxqybbv.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics / Open Channel Flow",
@@ -2244,15 +2238,15 @@
   {
     "subject": "Fluid Mechanics / Open Channel Flow",
     "question_number": "156",
-    "question_text": "In case of flow through a triangular channel as shown in the Froude number is given by",
+    "question_text": "For the triangular channel shown, the mean velocity is $V$ and the depth is $y$. What is the Froude number?",
     "options": {
       "a": "$\\frac{V}{\\sqrt{gy}}$",
       "b": "$\\frac{V}{\\sqrt{gy/2}}$",
-      "c": "$\\frac{V}{\\sqrt{gy/2}}$",
-      "d": "$\\frac{V}{\\sqrt{gy/2}}$"
+      "c": "$\\frac{V}{\\sqrt{2gy}}$",
+      "d": "$\\frac{V}{\\sqrt{gy/3}}$"
     },
     "correct_answer": "b",
-    "solution": "Sol. (b) Froude Number:\n$$F_r = \\frac{V}{\\sqrt{g y_n}}$$",
+    "solution": "For a triangular section of top width $T$, $A=Ty/2$. The hydraulic depth is $A/T=y/2$, so $F_r=V/\\sqrt{gy/2}$.",
     "has_diagram": true,
     "diagram_bbox": [
       490,
@@ -2261,7 +2255,8 @@
       770
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928879/ocr_diagrams/ntoo4t96rj63x6hcgmzc.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928879/ocr_diagrams/ntoo4t96rj63x6hcgmzc.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
@@ -2283,12 +2278,13 @@
       845
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928970/ocr_diagrams/rlqmjmszqq7nrhx0cvuy.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928970/ocr_diagrams/rlqmjmszqq7nrhx0cvuy.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "158",
-    "question_text": "The flow profile under the gate as shown in is classified as",
+    "question_text": "How is the flow profile immediately downstream of the sluice gate on the horizontal bed classified?",
     "options": {
       "a": "$M_2$",
       "b": "$H_1$",
@@ -2305,7 +2301,8 @@
       815
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928971/ocr_diagrams/ulrcqyjcikamg4sxrdkx.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928971/ocr_diagrams/ulrcqyjcikamg4sxrdkx.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
@@ -2372,7 +2369,8 @@
       800
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928972/ocr_diagrams/svrru19hfmictwaqystr.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782928972/ocr_diagrams/svrru19hfmictwaqystr.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -2472,7 +2470,7 @@
       "a": "$M^1 L^{-1} T^{-2}$",
       "b": "$M^1 L^{-3} T^{-2}$",
       "c": "$M^1 L^{-2} T^{-2}$",
-      "d": "$M^1 L^{-3} T^{-2}$"
+      "d": "$M L^{-1} T^{-1}$"
     },
     "correct_answer": "c",
     "solution": "Sol. (c) Pressure gradient:\n$$\\frac{dp}{dx} \\rightarrow \\frac{\\text{Pascals}}{\\text{Meter}} = \\frac{F/A}{L} = \\frac{M^1 L^1 T^{-2} / L^2}{L} = M^1 L^{-2} T^{-2}$$",
@@ -2679,7 +2677,8 @@
       920
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929032/ocr_diagrams/prv1gkkxckzezqp8e9as.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929032/ocr_diagrams/prv1gkkxckzezqp8e9as.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -2838,7 +2837,7 @@
     "options": {
       "a": "Only (i) is correct",
       "b": "(i) and (ii) are correct",
-      "c": "(i) and (ii) are correct",
+      "c": "(ii) and (iii) are correct",
       "d": "(i), (ii) and (iii) are correct"
     },
     "correct_answer": "b",
@@ -2887,7 +2886,7 @@
       "d": "770 KW"
     },
     "correct_answer": "c",
-    "solution": "Sol. (c)",
+    "solution": "For equal elevations and negligible losses, the power is $Q[\\Delta p+\\rho(V_1^2-V_2^2)/2]$. Substituting gives $0.1[200000+1000(100^2-50^2)/2]=395000\\,\\mathrm{W}=395\\,\\mathrm{kW}$.",
     "has_diagram": false,
     "page_index": 5
   },
@@ -2924,7 +2923,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "200",
-    "question_text": "Match the following for isentropic flow of air\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Critical pressure ratio} & \\text{1. 0.833} \\\\\n  \\text{B. Critical temperature ratio} & \\text{2. 0.528} \\\\\n  \\text{C. Critical density ratio\n\n**} & \\text{3. 0.634} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match the following for isentropic flow of air\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Critical pressure ratio} & \\text{1. 0.833} \\\\\n  \\text{B. Critical temperature ratio} & \\text{2. 0.528} \\\\\n  \\text{C. Critical density ratio\n\n} & \\text{3. 0.634} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-2, C-2",
       "b": "A-2, B-1, C-3",
@@ -2954,7 +2953,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "202",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists :\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Subsonic flow through Converging a duct} & \\text{1. Velocity increases and pressure decreases} \\\\\n  \\text{B. Subsonic flow through a Diverging duct} & \\text{2. Velocity increases and density decreases} \\\\\n  \\text{C. Supersonic flow through a Converging duct} & \\text{3. Density increases and velocity decreases} \\\\\n  \\text{D. Supersonic flow through a Diverging duct\n\n**} & \\text{4. Velocity decreases and pressure, density, temperature increase} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists :\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Subsonic flow through Converging a duct} & \\text{1. Velocity increases and pressure decreases} \\\\\n  \\text{B. Subsonic flow through a Diverging duct} & \\text{2. Velocity increases and density decreases} \\\\\n  \\text{C. Supersonic flow through a Converging duct} & \\text{3. Density increases and velocity decreases} \\\\\n  \\text{D. Supersonic flow through a Diverging duct\n\n} & \\text{4. Velocity decreases and pressure, density, temperature increase} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-2, B-4, C-3, D-1",
       "b": "A-2, B-4, C-1, D-3",
@@ -3076,7 +3075,8 @@
       900
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929087/ocr_diagrams/p0iooznegr5inwvag75r.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929087/ocr_diagrams/p0iooznegr5inwvag75r.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3366,7 +3366,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "230",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists: ($y_0$ = Normal depth, $y_c$ = critical depth and $y$ = depth of gradually varied flow)\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  A. $y_c > y_0 > y$ & 1. $C_1$ \\\\\n  B. $y_c < y_0 < y$ & 2. $M_1$ \\\\\n  C. $y_0 > y > y_c$ & 3. $S_3$ \\\\\n  D. $y > y_c > y_0$ & 4. $M_2$ \\\\\n  \\text{} & 5. $S_1$ \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists: ($y_0$ = Normal depth, $y_c$ = critical depth and $y$ = depth of gradually varied flow)\n\nList I\nA. $y_c > y_0 > y$\nB. $y_c < y_0 < y$\nC. $y_0 > y > y_c$\nD. $y > y_c > y_0$\n\nList II\n1. $C_1$\n2. $M_1$\n3. $S_3$\n4. $M_2$\n5. $S_1$",
     "options": {
       "a": "A-1, B-2, C-3, D-4",
       "b": "A-3, B-4, C-5, D-2",
@@ -3383,7 +3383,8 @@
       512
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929198/ocr_diagrams/d4eh3pjimtxjpsfup6m5.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929198/ocr_diagrams/d4eh3pjimtxjpsfup6m5.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3508,7 +3509,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "239",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Boundary layer thickness} & \\text{1. Distance from the boundary where velocity is 99% of uniform velocity} \\\\\n  \\text{B. Displacement thickness} & \\text{2. Distance from the boundary by which the main flow can be assumed to be shifted} \\\\\n  \\text{C. Laminar boundary layer} & \\text{3. Distance from the boundary wherefrom the flow ceases to be laminar} \\\\\n  \\text{D. Turbulent boundary layer} & \\text{4. Region near the boundary where viscous stress is also present} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\nList I\nA. Boundary layer thickness\nB. Displacement thickness\nC. Laminar boundary layer\nD. Turbulent boundary layer\n\nList II\n1. Distance from the boundary where velocity is 99% of uniform velocity\n2. Distance from the boundary by which the main flow can be assumed to be shifted\n3. Distance from the boundary wherefrom the flow ceases to be laminar\n4. Region near the boundary where viscous stress is also present",
     "options": {
       "a": "A-1, B-2, C-3, D-4",
       "b": "A-2, B-1, C-3, D-4",
@@ -3525,7 +3526,8 @@
       940
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929255/ocr_diagrams/rkii4i5wp32kfgrupq0t.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929255/ocr_diagrams/rkii4i5wp32kfgrupq0t.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3592,7 +3594,8 @@
       490
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929256/ocr_diagrams/pmy0etq2kqldihdycraj.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929256/ocr_diagrams/pmy0etq2kqldihdycraj.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3629,7 +3632,8 @@
       930
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929257/ocr_diagrams/so10c7pep4ojk50rynv2.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929257/ocr_diagrams/so10c7pep4ojk50rynv2.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3666,7 +3670,8 @@
       900
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929258/ocr_diagrams/y19ugazz0j982uaownuu.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929258/ocr_diagrams/y19ugazz0j982uaownuu.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3688,7 +3693,8 @@
       520
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929259/ocr_diagrams/ruahsmiqc3redr6sas5f.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929259/ocr_diagrams/ruahsmiqc3redr6sas5f.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3815,7 +3821,8 @@
       840
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929408/ocr_diagrams/wxjtdxg1tpuo39xkvhut.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929408/ocr_diagrams/wxjtdxg1tpuo39xkvhut.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3852,7 +3859,8 @@
       925
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929408/ocr_diagrams/o4vvfq2b0e5utpvjtnxe.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929408/ocr_diagrams/o4vvfq2b0e5utpvjtnxe.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3889,7 +3897,8 @@
       475
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929409/ocr_diagrams/tiqbjiu4dozdedbeandq.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929409/ocr_diagrams/tiqbjiu4dozdedbeandq.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -4106,7 +4115,8 @@
       450
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929494/ocr_diagrams/ifn4lxyyxitferhdpf5a.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929494/ocr_diagrams/ifn4lxyyxitferhdpf5a.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -4128,7 +4138,8 @@
       400
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929495/ocr_diagrams/pthibktntkkmzgjnmucg.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929495/ocr_diagrams/pthibktntkkmzgjnmucg.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -4150,7 +4161,8 @@
       900
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929496/ocr_diagrams/evmy9zvxg7r0joa9y7ov.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782929496/ocr_diagrams/evmy9zvxg7r0joa9y7ov.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -4275,30 +4287,30 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "299",
-    "question_text": "Which one of the following pairs is not correctly matched? ($\\theta$ = bottom width, $y$ = depth of flow, $\\theta$ = side slope width respectively)",
+    "question_text": "Which pairing is incorrect? Here $b$ is the bottom width, $y$ is flow depth and $\\theta$ is the side slope angle from the vertical.",
     "options": {
-      "a": "For least perimeter $b=2y$ of rectangular canal section",
-      "b": "For least perimeter $b=2y (\\sec \\theta - \\tan \\theta)$ of trapezoidal canal tan $\\theta$) section",
-      "c": "For critical flow $v = \\sqrt{gy}$ through rectangular canal",
-      "d": "For critical flow $v = \\sqrt{\\frac{gy(b+2y\\tan\\theta)}{b+2y\\tan\\theta}}$ through trapezoidal Canal"
+      "a": "Most economical rectangular channel: $b=2y$",
+      "b": "Most economical trapezoidal channel: $b=2y(\\sec\\theta-\\tan\\theta)$",
+      "c": "Critical velocity in a rectangular channel: $V=gy$",
+      "d": "Critical velocity in a trapezoidal channel: $V=\\sqrt{gy(b+y\\tan\\theta)/(b+2y\\tan\\theta)}$"
     },
-    "correct_answer": "d",
-    "solution": "Sol.(c) For critical flow in rectangular channel $v = \\sqrt{gy}$",
+    "correct_answer": "c",
+    "solution": "At critical flow $V^2=gA/T$. A rectangular channel has $A/T=y$, so $V=\\sqrt{gy}$. Option (c) omits the square root.",
     "has_diagram": false,
     "page_index": 1
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "300",
-    "question_text": "Match List I (Curves labelled A, B, C and D in fig with List II (types of fluid)) and select the correct answer using the codes given below the lists: List-1 Velocity gradient Shear stress List-2 Ideal Plastic Ideal Now-Newtonian Pseudo-plastic Thixotropic Codes: (a) A-2, B-3, C-1, D-5 (b) A-3, B-2, C-5, D-1 (c) A-4, B-2, C-5, D-1 (d) A-2, B-3, C-5, D-1",
+    "question_text": "Match curves A to D on the shear stress versus velocity gradient plot with the fluid models.\n1. Ideal plastic\n2. Ideal fluid\n3. Dilatant non-Newtonian fluid\n4. Pseudoplastic fluid without yield stress\n5. Nonlinear fluid with yield stress",
     "options": {
       "a": "A-2, B-3, C-1, D-5",
-      "b": "A-3, B-2, C-5, D-1",
+      "b": "A-3, B-2, C-1, D-5",
       "c": "A-4, B-2, C-5, D-1",
       "d": "A-2, B-3, C-5, D-1"
     },
-    "correct_answer": "b",
-    "solution": "Sol.(d) The specific speed is given by $N_s = N \\sqrt{P} / H^{5/4} = 500 \\sqrt{10000} / 81^{5/4} = 205.4$. So, for this specific speed Francis turbine will be the answer.",
+    "correct_answer": "a",
+    "solution": "Curve A has zero shear stress. B curves upwards from the origin, C is linear after yield and D is nonlinear after yield. These correspond to 2, 3, 1 and 5.",
     "has_diagram": true,
     "diagram_bbox": [
       589,
@@ -4307,29 +4319,24 @@
       344
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930726/ocr_diagrams/v4eb5a32mkvlrjwmtodm.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930726/ocr_diagrams/v4eb5a32mkvlrjwmtodm.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "301",
-    "question_text": "In the set up shown in Fig. assuming the specific weight of water as $10,000 N/m^3$, the pressure difference between the points A and B will be",
+    "question_text": "An inverted U-tube connects points A (left) and B (right) at the same level in water. The oil has specific gravity 0.98. Its right interface is 50 mm above its left interface. If water has specific weight $10000\\,\\mathrm{N/m^3}$, find $p_A-p_B$.",
     "options": {
       "a": "$10 N/m^2$",
       "b": "$-10 N/m^2$",
       "c": "$20 N/m^2$",
       "d": "$-20 N/m^2$"
     },
-    "correct_answer": "d",
-    "solution": "Sol.(b) The equation for pressure at B is $P_A - \\rho_w g h - \\rho_{oil} g h + 2 \\rho_w g h = P_B$ $P_B - P_A = \\rho_{oil} g h - \\rho_w g h$ $= (0.98 - 1) \\times 10,000 \\times 0.05$ $= -10 N/m^2$",
+    "correct_answer": "b",
+    "solution": "Balancing the columns gives $p_A-p_B=(\\gamma_{oil}-\\gamma_w)h=(0.98-1)\\times10000\\times0.05=-10\\,\\mathrm{N/m^2}$.",
     "has_diagram": true,
-    "diagram_bbox": [
-      443,
-      608,
-      584,
-      800
-    ],
-    "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930727/ocr_diagrams/xbnwujmk9svmsdslkb0k.png"
+    "diagram_url": "/diagrams/legacy_civil/q_301_p87.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
@@ -4349,7 +4356,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "303",
-    "question_text": "Which one of the following can be a set of velocity components of a two-dimensional flow? (a) $u = x+y$ and $v = x^2+y^2$ (b) $u = x+y$ and $v = x-y$ (c) $u = xy$ and $v = x/y$ (d) $u = x^2+y^2$ and $v = x^2-y^2$",
+    "question_text": "Which one of the following can be a set of velocity components of a two-dimensional flow?",
     "options": {
       "a": "$u = x+y$ and $v = x^2+y^2$",
       "b": "$u = x+y$ and $v = x-y$",
@@ -4364,22 +4371,22 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "304",
-    "question_text": "Match list I with List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Pelton} & \\text{1. 25} \\\\\n  \\text{B. Propeller} & \\text{2. 75} \\\\\n  \\text{C. Kaplan} & \\text{3. 500} \\\\\n  \\text{D. Francis} & \\text{4. 800} \\\\\n  \\text{} & \\text{5. 900} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) A-1, B-4, C-5, D-2 (b) A-5, B-2, C-4, D-3 (c) A-4, B-1, C-5, D-2 (d) A-1, B-5, C-4, D-2",
+    "question_text": "Match the turbines in List I with the specific speeds in List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Pelton} & \\text{1. 25} \\\\\n  \\text{B. Propeller} & \\text{2. 75} \\\\\n  \\text{C. Kaplan} & \\text{3. 500} \\\\\n  \\text{D. Francis} & \\text{4. 800} \\\\\n  \\text{} & \\text{5. 900} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-4, C-5, D-2",
-      "b": "A-5, B-2, C-4, D-3",
-      "c": "A-4, B-1, C-5, D-2",
+      "b": "A-3, B-4, C-2, D-1",
+      "c": "A-4, B-1, C-5, D-3",
       "d": "A-1, B-5, C-4, D-2"
     },
     "correct_answer": "d",
-    "solution": "Sol.(d) At the same mean velocity, the ratio of head loss per unit length for a sewer pipe flowing full to that for the same pipe flowing half full would be 1.0.",
+    "solution": "The specific speeds in the list are 25 for Pelton, 900 for propeller, 800 for Kaplan and 75 for Francis. The sequence is 1, 5, 4, 2.",
     "has_diagram": false,
     "page_index": 2
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "305",
-    "question_text": "The hydraulic jump in a stilling pool was found to be 10 cm in a model with $L_m/L_p = 36$. The prototype jump height would be",
+    "question_text": "A hydraulic jump in a stilling basin is 10 cm high in a 1:36 scale model. What is its prototype height?",
     "options": {
       "a": "0.6 m",
       "b": "3.6 m",
@@ -4387,14 +4394,14 @@
       "d": "indeterminable for want of adequate data"
     },
     "correct_answer": "b",
-    "solution": "Sol.(b) Given, $L_m/L_p = 36$ $L_p/L_m = 1/36$ $L_p = 36 L_m$ $h_p = L_p = 36 \\times 0.1 = 3.6 m$",
+    "solution": "The prototype height is 36 times the model height, so $h_p=36\\times0.10=3.6\\,\\mathrm{m}$.",
     "has_diagram": false,
     "page_index": 3
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "306",
-    "question_text": "To generate 10,000 hp under a head of 81 m while working at a speed of 500 rpm, the turbine of choice would be (a) Pelton (b) Kaplan (c) Bulb (d) Francis",
+    "question_text": "To generate 10,000 hp under a head of 81 m while working at a speed of 500 rpm, the turbine of choice would be",
     "options": {
       "a": "Pelton",
       "b": "Kaplan",
@@ -4424,7 +4431,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "308",
-    "question_text": "A pressure increases of $200 N/cm^2$ increases the density of water by 0.1%. The bulk modulus of elasticity of water is equal to (a) $200 N/m^2$ (b) $20 N/m^2$ (c) $2 GN/m^2$ (d) $0.2 GN/m^2$",
+    "question_text": "A pressure increase of $200 N/cm^2$ increases the density of water by 0.1%. The bulk modulus of elasticity of water is equal to",
     "options": {
       "a": "$200 N/m^2$",
       "b": "$20 N/m^2$",
@@ -4439,7 +4446,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "309",
-    "question_text": "A Bourdon gauge measures the pressure at a point relative to (a) the standard atmospheric pressure and not relative to the absolute zero pressure (b) the absolute zero pressure and not relative to the local atmospheric pressure standard atmospheric pressure and not relative to the local atmospheric pressure (d) the local atmospheric pressure and Not relative to the standard atmospheric pressure",
+    "question_text": "A Bourdon gauge measures the pressure at a point relative to",
     "options": {
       "a": "the standard atmospheric pressure and not relative to the absolute zero pressure",
       "b": "the absolute zero pressure and not relative to the local atmospheric pressure",
@@ -4456,12 +4463,13 @@
       442
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930728/ocr_diagrams/ekijyymtj5fqojb2qal7.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930728/ocr_diagrams/ekijyymtj5fqojb2qal7.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "310",
-    "question_text": "A slab of wood 4 m by 4 m by 1 m a (height), specific gravity 0.50 floats in water with 400 kg mass on it. The volume of the slab submerged, in cubic metres, is (a) 1.6 (b) 6.4 (c) 8.4 (d) 10",
+    "question_text": "A slab of wood 4 m by 4 m by 1 m a (height), specific gravity 0.50 floats in water with 400 kg mass on it. The volume of the slab submerged, in cubic metres, is",
     "options": {
       "a": "1.6",
       "b": "6.4",
@@ -4476,7 +4484,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "311",
-    "question_text": "Two small circular orifices of diameters $d_1$ and $d_2$ respectively are placed on one side of a tank at depths of 25 cm and 1 m below a constant surface of water. If the discharges through the orifices are the same, then the ratio of the diameter $d_1$ and $d_2$ will be (a) 1:2 (b) 1:$\\sqrt{2}$ (c) 4:1 (d) $\\sqrt{2}:1$",
+    "question_text": "Two small circular orifices of diameters $d_1$ and $d_2$ respectively are placed on one side of a tank at depths of 25 cm and 1 m below a constant surface of water. If the discharges through the orifices are the same, then the ratio of the diameter $d_1$ and $d_2$ will be",
     "options": {
       "a": "1:2",
       "b": "1:$\\sqrt{2}$",
@@ -4491,7 +4499,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "312",
-    "question_text": "The streamlines of a flow net are concentric circles. If the velocity at a radius of 0.6 m is 2.7 m/s, the velocity at a radius of 0.9 m will be (a) 3.6 m/s (b) 2.7 m/s (c) 1.8 m/s (d) 1.2 m/s",
+    "question_text": "The streamlines of a flow net are concentric circles. If the velocity at a radius of 0.6 m is 2.7 m/s, the velocity at a radius of 0.9 m will be",
     "options": {
       "a": "3.6 m/s",
       "b": "2.7 m/s",
@@ -4506,22 +4514,22 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "313",
-    "question_text": "The following stream function $\\psi = \\frac{x^3}{3} - x^2y + y^2$ will represent/satisfy (a) rotational flow and Laplace equation (b) irrotational flow and Laplace equation (c) irrotational flow and equation of continuity (d) rotational flow, Laplace equation and equation of continuity",
+    "question_text": "Which statement describes the two-dimensional flow with stream function $\\psi=x^3/3-x^2-xy^2+y^2$?",
     "options": {
-      "a": "rotational flow and Laplace equation",
-      "b": "irrotational flow and Laplace equation",
-      "c": "irrotational flow and equation of continuity",
-      "d": "rotational flow, Laplace equation and equation of continuity"
+      "a": "It is rotational and satisfies Laplace’s equation.",
+      "b": "It is irrotational and violates continuity.",
+      "c": "It is irrotational and satisfies continuity.",
+      "d": "It is rotational and satisfies continuity."
     },
-    "correct_answer": "d",
-    "solution": "Sol.(d) For equation of continuity: $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} = 0$ For irrotational flow: $\\omega_z = \\frac{1}{2} (\\frac{\\partial v}{\\partial x} - \\frac{\\partial u}{\\partial y}) = 0$",
+    "correct_answer": "c",
+    "solution": "For the given stream function, $\\psi_{xx}=2x-2$ and $\\psi_{yy}=2-2x$. Their sum vanishes, so the flow is irrotational. The stream function also satisfies continuity.",
     "has_diagram": false,
     "page_index": 5
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "314",
-    "question_text": "Streamlines and equipotential lines (a) can be drawn graphically for viscous flow around any boundary (b) form meshes of perfect squares (c) are orthogonal wherever they meet (d) can be determined mathematically for all boundary conditions",
+    "question_text": "Streamlines and equipotential lines",
     "options": {
       "a": "can be drawn graphically for viscous flow around any boundary",
       "b": "form meshes of perfect squares",
@@ -4538,12 +4546,13 @@
       868
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930728/ocr_diagrams/d7pijxyioc9tpiztcu4y.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930728/ocr_diagrams/d7pijxyioc9tpiztcu4y.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "315",
-    "question_text": "The time required to empty a concrete tank through a rectangular weir at the side from a head of 16 cm to 8 cm over the crest was found to be 16 minutes. The time required to empty it further up to the crest will be (a) 16 minutes (b) 24 minutes (c) 256 minutes (d) infinite",
+    "question_text": "The time required to empty a concrete tank through a rectangular weir at the side from a head of 16 cm to 8 cm over the crest was found to be 16 minutes. The time required to empty it further up to the crest will be",
     "options": {
       "a": "16 minutes",
       "b": "24 minutes",
@@ -4558,7 +4567,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "316",
-    "question_text": "If two geometrically similar models having a scale ratio L, are operated in a given laboratory at the same Froude number, then all the corresponding accelerations will be in the ratio of (a) $L^{1.5}$ (b) L (c) $L^{0.5}$ (d) 1",
+    "question_text": "If two geometrically similar models having a scale ratio L, are operated in a given laboratory at the same Froude number, then all the corresponding accelerations will be in the ratio of",
     "options": {
       "a": "$L^{1.5}$",
       "b": "L",
@@ -4573,37 +4582,37 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "317",
-    "question_text": "In the distorted model of a river, the horizontal and vertical scale ratios are $L_h$ and $L_v$ respectively. The discharge ratio will be (a) $L_h^{1/2} L_v$ (b) $L_h L_v^{1/2}$ (c) $L_h^{1/2} L_v^{1/2}$ (d) $L_h L_v^{3/2}$",
+    "question_text": "In the distorted model of a river, the horizontal and vertical scale ratios are $L_h$ and $L_v$ respectively. The discharge ratio will be",
     "options": {
-      "a": "$L_h^{1/2} L_v$",
-      "b": "$L_h L_v^{1/2}$",
-      "c": "$L_h^{1/2} L_v^{1/2}$",
-      "d": "$L_h L_v^{3/2}$"
+      "a": "$L_h^{1/2}L_v^2$",
+      "b": "$L_h L_v^{3/2}$",
+      "c": "$L_h^2 L_v^{1/2}$",
+      "d": "$L_h^3 L_v^{-1/2}$"
     },
     "correct_answer": "b",
-    "solution": "Sol.(b) The discharge ratio will be $Q_r = L_h L_v^{3/2}$",
+    "solution": "The area ratio is $L_hL_v$ and the Froude velocity ratio is $\\sqrt{L_v}$. Their product gives $Q_r=L_h L_v^{3/2}$.",
     "has_diagram": false,
     "page_index": 6
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "318",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  A. Aerofoil (Re > $10^7$) & \\text{1. 240} \\\\\n  B. Sphere ($10^4$ < Re < $10^5$) & \\text{2. 1.90} \\\\\n  C. Flat plate $\\perp$ flow (Re > $10^3$) & \\text{3. 0.50} \\\\\n  D. Droplet (Re $\\approx$ 0.1) & \\text{4. 0.003} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) A-1, B-2, C-3, D-4 (b) A-3, B-2, C-1, D-5 (c) A-4, B-3, C-2, D-1 (d) A-4, B-3, C-5, D-1",
+    "question_text": "Match the bodies in List I to the drag coefficients in List II and select the correct answer using the codes given below the lists:\n\nList I\nA. Aerofoil (Re > $10^7$)\nB. Sphere ($10^4$ < Re < $10^5$)\nC. Flat plate $\\perp$ flow (Re > $10^3$)\nD. Droplet (Re $\\approx$ 0.1)\n\nList II\n1. 240\n2. 1.90\n3. 0.50\n4. 0.003",
     "options": {
       "a": "A-1, B-2, C-3, D-4",
-      "b": "A-3, B-2, C-1, D-5",
+      "b": "A-4, B-3, C-1, D-2",
       "c": "A-4, B-3, C-2, D-1",
-      "d": "A-4, B-3, C-5, D-1"
+      "d": "A-4, B-1, C-3, D-2"
     },
     "correct_answer": "c",
-    "solution": "Sol.(c) At the same mean velocity, the ratio of head loss per unit length for a sewer pipe flowing full to that for the same pipe flowing half full would be 1.0.",
+    "solution": "The drag coefficients are about 0.003 for the aerofoil, 0.50 for the sphere and 1.90 for the plate normal to the flow. For the droplet, $24/Re=240$.",
     "has_diagram": false,
     "page_index": 6
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "319",
-    "question_text": "At the same mean velocity, the ratio of head loss per unit length for a sewer pipe flowing full to that for the same pipe flowing half full would be (a) 2.0 (b) 1.63 (c) 1.0 (d) 0.61",
+    "question_text": "At the same mean velocity, the ratio of head loss per unit length for a sewer pipe flowing full to that for the same pipe flowing half full would be",
     "options": {
       "a": "2.0",
       "b": "1.63",
@@ -4618,22 +4627,22 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "320",
-    "question_text": "The velocity of a pressure wave in water hammer is equal to the velocity of sound in water. Is this statement correct? (a) No, because, the elasticity of the pipe reduces the velocity of the pressure wave (b) No, because, the elasticity of the pipe increases the velocity of the pressure wave",
+    "question_text": "In an elastic pipe, is the wave speed during water hammer equal to the speed of sound in the water alone?",
     "options": {
-      "a": "No, because, the elasticity of the pipe reduces the velocity of the pressure wave",
-      "b": "No, because, the elasticity of the pipe increases the velocity of the pressure wave",
-      "c": "",
-      "d": ""
+      "a": "No, pipe elasticity reduces the wave speed.",
+      "b": "No, pipe elasticity increases the wave speed.",
+      "c": "Yes, because the pipe is more rigid than water.",
+      "d": "Yes, pressure disturbances always travel at the sound speed in water alone."
     },
     "correct_answer": "a",
-    "solution": "Sol.(a) The velocity of a pressure wave in water hammer is equal to the velocity of sound in water. The water surface is open to the atmosphere, the pressure term between two points has the same value and is therefore ignored. Thus, if the specific energy and the velocity of the flow in the channel are known, the depth of flow in the channel can be determined. This relationship can be used to calculate changes in depth upstream or downstream of changes in the channel such as steps, constrictions, or control structures.",
+    "solution": "An elastic pipe expands under a pressure rise. This extra compliance reduces the pressure-wave speed below the sound speed in unconfined water.",
     "has_diagram": false,
     "page_index": 6
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "321",
-    "question_text": "Consider the following statements regarding specific energy of the flow in an open channel: 1. There is only one specific energy curve for a given channel. 2. Alternate depths are the depths of flow at which the specific energy is the same. 3. Critical flow occurs when the specific energy is minimum. Of these statements (a) 1 and 2 are correct (b) 1 and 3 are correct (c) 2 and 3 are correct (d) 1, 2 and 3 are correct",
+    "question_text": "Consider the following statements regarding specific energy of the flow in an open channel: 1. There is only one specific energy curve for a given channel. 2. Alternate depths are the depths of flow at which the specific energy is the same. 3. Critical flow occurs when the specific energy is minimum. Of these statements",
     "options": {
       "a": "1 and 2 are correct",
       "b": "1 and 3 are correct",
@@ -4650,12 +4659,13 @@
       908
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930729/ocr_diagrams/eqngwwlnucqmch7nq7t6.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930729/ocr_diagrams/eqngwwlnucqmch7nq7t6.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "322",
-    "question_text": "Which of the following equations are used for the derivation of the differential equation for water surface profile in open channel flow? 1. Continuity equation 2. Energy equation 3. Momentum equation Select the correct answer using the codes given below, (a) 1, 2 and 3 (b) 1 and 3 (c) 2 and 3 (d) 1 and 2",
+    "question_text": "Which of the following equations are used for the derivation of the differential equation for water surface profile in open channel flow? 1. Continuity equation 2. Energy equation 3. Momentum equation Select the correct answer using the codes given below,",
     "options": {
       "a": "1, 2 and 3",
       "b": "1 and 3",
@@ -4670,29 +4680,30 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "323",
-    "question_text": "$S_2$ profile can occur at (a) a break in slope from mild to steep (b) a break in slope from steep to mild (c) the downstream of a sluice gate on a steep slope. (d) a sudden drop in bed in a steep slope",
+    "question_text": "$S_2$ profile can occur at",
     "options": {
       "a": "a break in slope from mild to steep",
       "b": "a break in slope from steep to mild",
       "c": "the downstream of a sluice gate on a steep slope.",
       "d": "a sudden drop in bed in a steep slope"
     },
-    "correct_answer": "c",
-    "solution": "Sol.(a) This equation is known as the continuity equation. Incompressibility is a good assumption for water flowing in open channels, but density variations can occur due to non-uniform temperature, salt concentration, etc. Density variation is not considered here.",
+    "correct_answer": "a",
+    "solution": "At a change from mild to steep slope, flow can pass through critical depth. Downstream, the depth falls towards the lower normal depth, forming an $S_2$ profile.",
     "has_diagram": true,
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930731/ocr_diagrams/cq3f8ybqcvh9msqp4ylq.png",
     "diagram_bbox": [
-      198,
-      520,
-      358,
-      908
+      415,
+      70,
+      670,
+      480
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930730/ocr_diagrams/lz4gzhx0aahczbbo4qol.png"
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "324",
-    "question_text": "In a standing wave flume, the depth of flow in the throat region (a) should always be larger than the critical depth (b) can be less than the critical depth (c) should be equal to the critical depth (d) is affected by the downstream depth when a jump is formed",
+    "question_text": "In a standing wave flume, the depth of flow in the throat region",
     "options": {
       "a": "should always be larger than the critical depth",
       "b": "can be less than the critical depth",
@@ -4702,34 +4713,35 @@
     "correct_answer": "c",
     "solution": "Sol.(c) This is similar to the venturi flume, except that in this case a standing wave is formed in the flume. This means the depth of flow in the throat region will reach a value less than the critical depth h. Hence at some section in the throat the depth of flow will be equal to the critical depth $h_c$.",
     "has_diagram": true,
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930730/ocr_diagrams/lz4gzhx0aahczbbo4qol.png",
     "diagram_bbox": [
-      415,
-      70,
-      670,
-      480
+      198,
+      520,
+      358,
+      908
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930731/ocr_diagrams/cq3f8ybqcvh9msqp4ylq.png"
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "325",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Property which explains the spherical shape of the drop of a liquid} & \\text{1. Viscosity} \\\\\n  \\text{B. Property which explains the phenomenon of cavitation in a fluid flow} & \\text{2. Surface tension} \\\\\n  \\text{C. Property which explains the rise of sap in a tree} & \\text{3. Compressibility} \\\\\n  \\text{D. Property which explains the flow of a jet of oil in an unbroken stream} & \\text{4. Vapour pressure} \\\\\n  \\text{} & \\text{5. Capillarity} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) A-2, B-4, C-5, D-1 (b) A-4, B-2, C-5, D-1 (c) A-2, B-5, C-4, D-1 (d) A-5, B-4, C-2, D-1",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Property which explains the spherical shape of the drop of a liquid} & \\text{1. Viscosity} \\\\\n  \\text{B. Property which explains the phenomenon of cavitation in a fluid flow} & \\text{2. Surface tension} \\\\\n  \\text{C. Property which explains the rise of sap in a tree} & \\text{3. Compressibility} \\\\\n  \\text{D. Property which explains the flow of a jet of oil in an unbroken stream} & \\text{4. Vapour pressure} \\\\\n  \\text{} & \\text{5. Capillarity} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
-      "a": "A-2, B-4, C-5, D-1",
-      "b": "A-4, B-2, C-5, D-1",
-      "c": "A-2, B-5, C-4, D-1",
-      "d": "A-5, B-4, C-2, D-1"
+      "a": "A-1, B-2, C-3, D-5",
+      "b": "A-2, B-4, C-5, D-1",
+      "c": "A-4, B-2, C-5, D-1",
+      "d": "A-1, B-2, C-3, D-4"
     },
-    "correct_answer": "a",
-    "solution": "Sol.(c) Distance between centre of buoyancy (B) and center of gravity (G) Position of (G) $BG = 1.58 - \\frac{1.5}{20 \\times 5^3} = 1.05 m$ $BM = \\frac{L}{20 \\times 5 \\times 1.5} = 1.39 m$ $\\therefore GM = BM - BG = 1.39 - 1.05 m = 0.34 m$",
+    "correct_answer": "b",
+    "solution": "Surface tension gives a drop its shape. Cavitation depends on vapour pressure, capillarity explains the rise of sap in this model, and viscosity helps the oil jet remain continuous. The order is 2, 4, 5, 1.",
     "has_diagram": false,
     "page_index": 8
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "326",
-    "question_text": "An inclined plate 2 m long and 1 m wide lies with its length inclined at $45^\\circ$ to the surface of water and the nearest edge 1 m below it. If the specific weight of water is $1000 kg/m^3$, then the total pressure on the plate (in kg.) is approximately. (a) 2000 (b) 2500 (c) 3000 (d) 3420",
+    "question_text": "An inclined plate 2 m long and 1 m wide lies with its length inclined at $45^\\circ$ to the surface of water and the nearest edge 1 m below it. If the specific weight of water is $1000 kg/m^3$, then the total pressure on the plate (in kg.) is approximately.",
     "options": {
       "a": "2000",
       "b": "2500",
@@ -4744,7 +4756,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "327",
-    "question_text": "A rectangular floating body 20 m long is 5 m wide. The water line is 1.5 m above the bottom. If the centre of gravity is 1.8 m from the bottom, then its metacentric height will be approximately (a) 3.3 m (b) 1.65 m (c) 0.34 m (d) 0.30 m",
+    "question_text": "A rectangular floating body 20 m long is 5 m wide. The water line is 1.5 m above the bottom. If the centre of gravity is 1.8 m from the bottom, then its metacentric height will be approximately",
     "options": {
       "a": "3.3 m",
       "b": "1.65 m",
@@ -4752,14 +4764,14 @@
       "d": "0.30 m"
     },
     "correct_answer": "c",
-    "solution": "Sol.(c) Distance between centre of buoyancy (B) and center of gravity (G) Position of (G) $BG = 1.58 - \\frac{1.5}{20 \\times 5^3} = 1.05 m$ $BM = \\frac{L}{20 \\times 5 \\times 1.5} = 1.39 m$ $\\therefore GM = BM - BG = 1.39 - 1.05 m = 0.34 m$",
+    "solution": "The buoyancy centre is 0.75 m above the bottom, so $BG=1.8-0.75=1.05$ m. For transverse rotation, $BM=I/\\nabla=5^2/(12\\times1.5)=1.389$ m. Hence $GM=BM-BG\\approx0.34$ m.",
     "has_diagram": false,
     "page_index": 9
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "328",
-    "question_text": "The constant angular velocity at which a liquid rotates in a cylinder about a vertical axis such that the pressure at a point on the axis is the same as at a point 2 m higher at a radius 2 m is (a) $2g$ radians/sec (b) $g$ radians/sec (c) $\\sqrt{2g}$ radians/sec (d) $\\sqrt{g}$ radians/sec",
+    "question_text": "The constant angular velocity at which a liquid rotates in a cylinder about a vertical axis such that the pressure at a point on the axis is the same as at a point 2 m higher at a radius 2 m is",
     "options": {
       "a": "$2g$ radians/sec",
       "b": "$g$ radians/sec",
@@ -4776,12 +4788,13 @@
       930
     ],
     "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930732/ocr_diagrams/hghs7ob6ecznnafdme3w.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782930732/ocr_diagrams/hghs7ob6ecznnafdme3w.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "329",
-    "question_text": "Flow net is drawn for a two-dimensional boundary. The velocity of uniform flow at approach is 1.2 m/s. The size of the square is 1.2 cm side. The size of the square at another location in the stream tube is 0.52 cm. The velocity at this point is (a) 1.44 m/s (b) 2.4 m/s (c) 2.88 m/s (d) 3.4 m/s",
+    "question_text": "Flow net is drawn for a two-dimensional boundary. The velocity of uniform flow at approach is 1.2 m/s. The size of the square is 1.2 cm side. The size of the square at another location in the stream tube is 0.50 cm. The velocity at this point is",
     "options": {
       "a": "1.44 m/s",
       "b": "2.4 m/s",
@@ -4796,7 +4809,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "330",
-    "question_text": "If the velocity, bulk modulus of elasticity and the mass density of a fluid are denoted by U, K and $\\rho$ respectively, then the Mach number is given by (a) $U/\\sqrt{K/\\rho}$ (b) $U/\\sqrt{\\rho/K}$ (c) $\\rho/\\sqrt{K/U}$ (d) $K/\\sqrt{\\rho U}$",
+    "question_text": "If the velocity, bulk modulus of elasticity and the mass density of a fluid are denoted by U, K and $\\rho$ respectively, then the Mach number is given by",
     "options": {
       "a": "$U/\\sqrt{K/\\rho}$",
       "b": "$U/\\sqrt{\\rho/K}$",
@@ -4804,14 +4817,14 @@
       "d": "$K/\\sqrt{\\rho U}$"
     },
     "correct_answer": "a",
-    "solution": "Sol.(b) The local speed of sound, and hence the Mach number, depends on the temperature of the surrounding gas. The Mach number is primarily used to determine the approximation with which a flow can be treated as an incompressible flow. The medium can be a gas or a liquid. The boundary can be traveling in the medium, or it can be stationary while the medium flows along it, or they can both be moving, with different velocities: what matters is their relative velocity with respect to each other. The boundary can be the boundary of an object immersed in the fluid, or of a channel, such as a nozzle, diffuser or wind tunnel channeling the medium. As the Mach number is defined as the ratio of two speeds, it is a dimensionless number. If M < 0.2–0.3 and the flow is quasi-steady and isothermal, compressibility effects will be small and simplified incompressible flow equations can be used.",
+    "solution": "The speed of sound is $c=\\sqrt{K/\\rho}$. The Mach number is the ratio $U/c=U/\\sqrt{K/\\rho}$.",
     "has_diagram": false,
     "page_index": 10
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "331",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Rise of gas bubbles in liquid} & \\text{1. Euler number} \\\\\n  \\text{B. Flow of gas in a pipe} & \\text{2. Froude number} \\\\\n  \\text{C. Flow over a spillway dam} & \\text{3. Mach number} \\\\\n  \\text{D. Flight of supersonic jet} & \\text{4. Reynolds number} \\\\\n  \\text{} & \\text{5. Weber number} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) A-3, B-5, C-4, D-1 (b) A-3, B-4, C-2, D-1 (c) A-5, B-2, C-4, D-1 (d) A-5, B-4, C-2, D-3",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Rise of gas bubbles in liquid} & \\text{1. Euler number} \\\\\n  \\text{B. Flow of gas in a pipe} & \\text{2. Froude number} \\\\\n  \\text{C. Flow over a spillway dam} & \\text{3. Mach number} \\\\\n  \\text{D. Flight of supersonic jet} & \\text{4. Reynolds number} \\\\\n  \\text{} & \\text{5. Weber number} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-3, B-5, C-4, D-1",
       "b": "A-3, B-4, C-2, D-1",
@@ -4819,14 +4832,14 @@
       "d": "A-5, B-4, C-2, D-3"
     },
     "correct_answer": "d",
-    "solution": "Sol.(d) For boundary layer is laminar $\\delta = \\frac{5x}{\\sqrt{Re}}$",
+    "solution": "The relevant effects are surface tension for the bubbles (Weber), viscosity for pipe flow (Reynolds), gravity for the spillway (Froude) and compressibility for the jet (Mach). The order is 5, 4, 2, 3.",
     "has_diagram": false,
     "page_index": 10
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "332",
-    "question_text": "Assuming that the thrust T of a propeller depends on the diameter D, speed of advance V, angular velocity $\\omega$, dynamic viscosity $\\mu$ and mass density $\\rho$, which of the following non-dimensional parameters can be derived by Dimensional Analysis. 1. $T / \\rho D^2 V^2$ 2. $V D / \\mu$ 3. $D \\omega / V$ 4. $V D \\rho / \\mu$ Select the correct answer using the codes given below. (a) 1, 2 and 3 (b) 2, 3 and 4 (c) 1, 3 and 4 (d) 1, 2 and 4",
+    "question_text": "Assuming that the thrust T of a propeller depends on the diameter D, speed of advance V, angular velocity $\\omega$, dynamic viscosity $\\mu$ and mass density $\\rho$, which of the following non-dimensional parameters can be derived by Dimensional Analysis. 1. $T /(\\rho D^2 V^2)$ 2. $V D / \\mu$ 3. $D \\omega / V$ 4. $V D \\rho / \\mu$ Select the correct answer using the codes given below.",
     "options": {
       "a": "1, 2 and 3",
       "b": "2, 3 and 4",
@@ -4834,37 +4847,37 @@
       "d": "1, 2 and 4"
     },
     "correct_answer": "c",
-    "solution": "Sol.(b) Since Reynolds number is less than $2 \\times 10^5$ So, boundary layer is laminar $\\delta = \\frac{5x}{\\sqrt{Re}}$ $\\frac{\\delta_1}{\\delta_2} = \\sqrt{\\frac{Re_2}{Re_1}}$",
+    "solution": "Parameters 1, 3 and 4 are dimensionless. Parameter 2 lacks the density factor in the Reynolds number, so $VD/\\mu$ has dimensions $L^3/M$.",
     "has_diagram": false,
     "page_index": 11
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "333",
-    "question_text": "A river model is constructed to a horizontal scale of 1:1000 and a vertical scale of 1:100. If the model discharge were $0.1 \\text{ m}^3\\text{/s}$, then the discharge in the river (in $\\text{m}^3\\text{/s}$) would be (a) $10^3$ (b) $10^4$ (c) $10^5$ (d) $10^6$",
+    "question_text": "A river model is constructed to a horizontal scale of 1:1000 and a vertical scale of 1:100. If the model discharge were $0.1 \\text{ m}^3\\text{/s}$, then the discharge in the river (in $\\text{m}^3\\text{/s}$) would be",
     "options": {
       "a": "$10^3$",
       "b": "$10^4$",
       "c": "$10^5$",
       "d": "$10^6$"
     },
-    "correct_answer": "d",
-    "solution": "Sol.(c) Number of variables $= 6$. Number of dimensions $= 3$. Dimensional parameters $= 6-3 = 3$. Take D, V, and $\\rho$ as repeating variables. $VD/\\mu$ will not be dimensionless number.",
+    "correct_answer": "c",
+    "solution": "Using Froude similarity, the discharge scale is $L_hL_v^{3/2}$. The prototype discharge is $0.1\\times1000\\times100^{3/2}=10^5\\,\\mathrm{m^3/s}$.",
     "has_diagram": false,
     "page_index": 11
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "334",
-    "question_text": "The lift is given by $P_v T_v$, where $P_v T_v$ is the density of the fluid, $V_\\infty$ the free stream velocity and $r$, the circulation. Given the following conditions 1. two-dimensional steady flow 2. incompressible flow 3. incompressible flow 4. body of any shape The lift formula would be valid for condition(s) (a) 1 and 3 (b) 1, 2 and 4 (c) 1, 3 and 4 (d) 1, 2 and 4",
+    "question_text": "The lift per unit span is $L^{\\prime}=\\rho V_\\infty\\Gamma$, where $\\Gamma$ is the circulation. Which conditions apply to this formula in potential flow?\n1. Two-dimensional steady flow\n2. Compressible flow\n3. Incompressible flow\n4. Body of arbitrary cross-section",
     "options": {
-      "a": "1 and 3",
+      "a": "1 and 3 only",
       "b": "1, 2 and 4",
       "c": "1, 3 and 4",
-      "d": "1, 2 and 4"
+      "d": "4 only"
     },
-    "correct_answer": "b",
-    "solution": "Sol.(a) A fluid flowing around the surface of an object applies a force against it. It makes no",
+    "correct_answer": "c",
+    "solution": "The circulation formula for lift per unit span assumes steady, two-dimensional, incompressible potential flow outside the body. The cross-section need not have a particular shape. Conditions 1, 3 and 4 apply.",
     "has_diagram": false,
     "page_index": 11
   },
@@ -4878,8 +4891,8 @@
       "c": "60",
       "d": "100"
     },
-    "correct_answer": "c",
-    "solution": "Sol.(a) Let the earlier discharge was $Q$ then head loss $H_f = \\frac{f L Q^2}{D^5 2g}$. Now when new pipe is added the discharge increase by $x\\%$. So, new discharge $= Q(1+x)$. $H_f = \\frac{f}{D^5 2g} \\left[\\frac{L}{2} Q^2 + \\frac{L/2}{(1+x)^2} Q^2\\right]$. $1 = \\frac{1}{2} + \\frac{1}{2(1+x)^2}$. $(1+x)^2 = 1$. $1+x = 1$. $x = 0$.",
+    "correct_answer": "a",
+    "solution": "The added pipe halves the flow in each branch over half the length. For fixed head, $Q^2=(1/2+1/8)Q_{new}^2$. Thus $Q_{new}/Q=\\sqrt{8/5}\\approx1.265$, an increase of about 26%.",
     "has_diagram": false,
     "page_index": 12
   },
@@ -4961,15 +4974,15 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "342",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the Lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Positive surge travelling upstream} & \\text{1. Occurs on upstream of gate that is partly closed suddenly} \\\\\n  \\text{B. Positive surge travelling downstream} & \\text{2. Occurs on downstream of gate that is partly closed suddenly} \\\\\n  \\text{C. Negative surge travelling upstream} & \\text{3. Occurs on upstream of gate that is opened suddenly} \\\\\n  \\text{D. Negative surge travelling downstream} & \\text{4. Occurs on downstream of gate that is opened suddenly} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) A B C D 1 4 3 2 (b) A B C D 1 2 3 4 (c) A B C D 3 4 1 2 (d) A B C D 3 4 2 1",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the Lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Positive surge travelling upstream} & \\text{1. Occurs on upstream of gate that is partly closed suddenly} \\\\\n  \\text{B. Positive surge travelling downstream} & \\text{2. Occurs on downstream of gate that is partly closed suddenly} \\\\\n  \\text{C. Negative surge travelling upstream} & \\text{3. Occurs on upstream of gate that is opened suddenly} \\\\\n  \\text{D. Negative surge travelling downstream} & \\text{4. Occurs on downstream of gate that is opened suddenly} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-4, C-3, D-2",
       "b": "A-1, B-2, C-3, D-4",
       "c": "A-3, B-4, C-1, D-2",
       "d": "A-3, B-4, C-2, D-1"
     },
-    "correct_answer": "c",
-    "solution": "Sol.(a) A. Positive surge travelling upstream: Occurs on upstream of gate that is opened suddenly (3). B. Positive surge travelling downstream: Occurs on downstream of gate that is opened suddenly (4). C. Negative surge travelling upstream: Occurs on upstream of gate that is partly closed suddenly (1). D. Negative surge travelling downstream: Occurs on downstream of gate that is partly closed suddenly (2). So the correct match is A-3, B-4, C-1, D-2.",
+    "correct_answer": "a",
+    "solution": "Partial closure raises the upstream level and lowers the downstream level. Sudden opening has the reverse effect. The matches are A-1, B-4, C-3, D-2.",
     "has_diagram": true,
     "diagram_bbox": [
       628,
@@ -4978,12 +4991,13 @@
       470
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931670/ocr_diagrams/spszjcrpd9rlat5v4aka.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931670/ocr_diagrams/spszjcrpd9rlat5v4aka.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "343",
-    "question_text": "In a supersonic flow, a diverging passage results in (a) increase in the velocity and pressure (b) increase in the velocity and density (c) decrease in pressure and density (d) decrease in velocity and pressure",
+    "question_text": "In a supersonic flow, a diverging passage results in",
     "options": {
       "a": "increase in the velocity and pressure",
       "b": "increase in the velocity and density",
@@ -5000,20 +5014,21 @@
       894
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931671/ocr_diagrams/mk9siwv7lapwmpddntbm.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931671/ocr_diagrams/mk9siwv7lapwmpddntbm.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "344",
-    "question_text": "The following statements relate to water surface profiles in gradually varied flow of an open channel. 1. $M_1$ and $S_1$ curves meet $Y_n$ line Asymptotically and tend to be horizontal as $y \\to \\infty$ 2. $M_2$ and $S_2$ curves meet $Y_n$ line normally and $Y_c$ line asymptotically. 3. $M_3$ and $S_3$ curves meet $Y_n$ line normally and also meet the channel bed normally. 4. $C_1$ and $C_3$ curves will be slightly curved if Chezy's equation is used. Otherwise, they tend to be straight lines. Of these statements (a) 1 and 3 are correct (b) 1 and 4 are correct (c) 2 and 4 are correct (d) 3 and 4 are correct",
+    "question_text": "The following statements relate to water surface profiles in gradually varied flow of an open channel. 1. $M_1$ and $S_1$ curves tend to be horizontal as $y \\to \\infty$ 2. $M_2$ and $S_2$ curves meet $Y_n$ line normally and $Y_c$ line asymptotically. 3. $M_3$ and $S_3$ curves meet $Y_n$ line normally and also meet the channel bed normally. 4. $C_1$ and $C_3$ curves will be slightly curved if Chezy's equation is used. Otherwise, they tend to be straight lines. Of these statements",
     "options": {
       "a": "1 and 3 are correct",
       "b": "1 and 4 are correct",
       "c": "2 and 4 are correct",
       "d": "3 and 4 are correct"
     },
-    "correct_answer": "d",
-    "solution": "Sol.(b) The correct statements are 3 and 4. $M_3$ and $S_3$ curves meet $Y_n$ line normally and also meet the channel bed normally. $C_1$ and $C_3$ curves will be slightly curved if Chezy's equation is used. Otherwise, they tend to be straight lines. Therefore, option (d) is correct.",
+    "correct_answer": "b",
+    "solution": "Zone 1 profiles approach a horizontal water surface at large depths. Profiles approach normal depth asymptotically, and statements 2 and 3 reverse or misidentify these limits. Statements 1 and 4 apply.",
     "has_diagram": true,
     "diagram_bbox": [
       597,
@@ -5022,12 +5037,13 @@
       470
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931672/ocr_diagrams/uguxblkuvogj9splschc.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931672/ocr_diagrams/uguxblkuvogj9splschc.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "345",
-    "question_text": "In a normal shock wave in a one-dimensional flow, the (a) velocity, Pressure and density increase (b) pressure, density and temperature increase (c) velocity, temperature and density increase (d) pressure, density and momentum per unit time increase",
+    "question_text": "In a normal shock wave in a one-dimensional flow, the",
     "options": {
       "a": "velocity, Pressure and density increase",
       "b": "pressure, density and temperature increase",
@@ -5044,12 +5060,13 @@
       908
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931673/ocr_diagrams/qihugsxn5ye86yrrcz0i.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931673/ocr_diagrams/qihugsxn5ye86yrrcz0i.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "346",
-    "question_text": "A three-dimensional state of stress can be split into the two components, the hydrostatic state and the deviatoric component. Then magnitude of the hydrostatic state pressure is given by (a) $(\\sigma_x + \\sigma_y + \\sigma_z)/3$ (b) $(\\sigma_x + \\sigma_y + \\sigma_z)/4$ (c) $(\\sigma_x + \\sigma_y + \\sigma_z)/6$ (d) $(\\sigma_x + \\sigma_y + \\sigma_z)$",
+    "question_text": "A three-dimensional state of stress can be split into the two components, the hydrostatic state and the deviatoric component. Then magnitude of the hydrostatic state pressure is given by",
     "options": {
       "a": "$(\\sigma_x + \\sigma_y + \\sigma_z)/3$",
       "b": "$(\\sigma_x + \\sigma_y + \\sigma_z)/4$",
@@ -5064,7 +5081,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "347",
-    "question_text": "In a two-dimensional incompressible flow, if the fluid velocity components are given by $u = x - 4y$, $v = -y - 4x$ then the stream function $\\psi$ is given by (a) $x^2 - xy + 2y^2$ (b) $2x^2 + 2xy + y^2$ (c) $2x^2 + xy - 2y^2$ (d) $2x^2 - xy + 2y^2$",
+    "question_text": "In a two-dimensional incompressible flow, if the fluid velocity components are given by $u = x - 4y$, $v = -y - 4x$ then the stream function $\\psi$ is given by",
     "options": {
       "a": "$x^2 - xy + 2y^2$",
       "b": "$2x^2 + 2xy + y^2$",
@@ -5079,22 +5096,22 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "349",
-    "question_text": "A circular surface area $200 \\text{ cm}^2$ is inclined to the x and y axes such that the unit vector normal to the surface is given by $\\mathbf{n} = 0.4\\mathbf{i} + 0.3\\mathbf{j}$. If a force of 2000 kg acts on the x-axis, then the normal stress on the surface will be (a) $10 \\text{ kg/cm}^2$ (b) $5 \\text{ kg/cm}^2$ (c) $4 \\text{ kg/cm}^2$ (d) $3 \\text{ kg/cm}^2$",
+    "question_text": "A circular surface of area $200\\,\\mathrm{cm}^2$ has a unit normal whose x and y components are 0.4 and 0.3. A force of 2000 kgf acts in the positive x-direction. What is the normal stress on the surface?",
     "options": {
-      "a": "$10 \\text{ kg/cm}^2$",
-      "b": "$5 \\text{ kg/cm}^2$",
-      "c": "$4 \\text{ kg/cm}^2$",
-      "d": "$3 \\text{ kg/cm}^2$"
+      "a": "$10 \\text{ kgf/cm}^2$",
+      "b": "$5 \\text{ kgf/cm}^2$",
+      "c": "$4 \\text{ kgf/cm}^2$",
+      "d": "$3 \\text{ kgf/cm}^2$"
     },
     "correct_answer": "c",
-    "solution": "Sol.(c) Force $\\mathbf{F} = 2000\\mathbf{i}$ and unit normal vector $\\mathbf{n} = 0.4\\mathbf{i} + 0.3\\mathbf{j}$. Normal component of force $F_n = \\mathbf{F} \\cdot \\mathbf{n} = (2000\\mathbf{i}) \\cdot (0.4\\mathbf{i} + 0.3\\mathbf{j}) = 2000 \\times 0.4 = 800\\text{ kg}$. Normal stress = $\\frac{F_n}{\\text{Area}} = \\frac{800 \\text{ kg}}{200 \\text{ cm}^2} = 4 \\text{ kg/cm}^2$.",
+    "solution": "The force has only an x-component, so the normal force is $F_n=2000\\times0.4=800$ kgf. The stress is $F_n/A=800/200=4\\,\\mathrm{kgf/cm^2}$.",
     "has_diagram": false,
     "page_index": 4
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "348",
-    "question_text": "Which of the following equations will be satisfied by irrotational flow of an incompressible fluid? 1. $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0$ 2. $\\frac{\\partial u}{\\partial y} + \\frac{\\partial v}{\\partial x} = 0$ 3. $\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial z^2} = 0$ 4. $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0$ Select the correct answer from the codes given below. Codes: (a) 3 and 4 (b) 1 and 2 (c) 1 and 3 (d) 1 and 4",
+    "question_text": "Which equations hold in general for an incompressible, irrotational velocity field $\\mathbf{V}=(u,v,w)$?\n1. $\\nabla\\cdot\\mathbf{V}=0$\n2. $\\partial u/\\partial y+\\partial v/\\partial x=0$\n3. $\\partial^2u/\\partial x^2+\\partial^2v/\\partial y^2+\\partial^2w/\\partial z^2=0$\n4. $\\nabla\\times\\mathbf{V}=\\mathbf{0}$",
     "options": {
       "a": "3 and 4",
       "b": "1 and 2",
@@ -5102,14 +5119,14 @@
       "d": "1 and 4"
     },
     "correct_answer": "d",
-    "solution": "Sol.(d) The following equations will be satisfied by irrotational flow of an incompressible fluid: 1. $\\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} + \\frac{\\partial w}{\\partial z} = 0$ (Continuity equation for incompressible flow). 3. $\\nabla^2 u = 0$, $\\nabla^2 v = 0$, $\\nabla^2 w = 0$ (Laplace equation, satisfied by velocity components in irrotational incompressible flow). So, $\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial z^2} = 0$ is correct. 4. This is the same as 1. So, 1 and 3 are correct. Therefore, option (d) is correct.",
+    "solution": "Incompressibility gives zero divergence and irrotationality gives zero curl. The mixed first derivatives must be equal in pairs. Only 1 and 4 express these conditions.",
     "has_diagram": false,
     "page_index": 4
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "350",
-    "question_text": "Given the x-component of the velocity $u = 6xy - 2x^2$ the y-component of the flow $v$ is given by (a) $6y^2 - 4xy$ (b) $-6xy + 2x^2$ (c) $6x^2 - 2xy$ (d) $4xy - 3y^2$",
+    "question_text": "Given the x-component of the velocity $u = 6xy - 2x^2$ the y-component of the flow $v$ is given by",
     "options": {
       "a": "$6y^2 - 4xy$",
       "b": "$-6xy + 2x^2$",
@@ -5124,7 +5141,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "351",
-    "question_text": "A water jet issues from a 5-cm diameter nozzle, held vertically upwards, at a velocity of $20 \\text{ m/sec}$. If air resistance consumes $10\\%$ of the initial energy of the jet, then it would reach a height, above the nozzle, of (a) 18.35 m (b) 19.14 m (c) 19.92 m (d) 20.00 m",
+    "question_text": "A water jet issues from a 5-cm diameter nozzle, held vertically upwards, at a velocity of $20 \\text{ m/sec}$. If air resistance consumes $10\\%$ of the initial energy of the jet, then it would reach a height, above the nozzle, of",
     "options": {
       "a": "18.35 m",
       "b": "19.14 m",
@@ -5139,7 +5156,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "354",
-    "question_text": "Which of the following assumptions are made in the analysis of jet impinging normally on a moving plate? 1. Friction between jet and plate is neglected. 2. Flow is steady. 3. Momentum of jet is unchanged. 4. Plate moves at a constant velocity. Choose the correct answer using the codes given below. Codes: (a) 1, 2 and 4 (b) 1, 2 and 3 (c) 2, 3 and 4 (d) 1, 3 and 4",
+    "question_text": "Which of the following assumptions are made in the analysis of jet impinging normally on a moving plate? 1. Friction between jet and plate is neglected. 2. Flow is steady. 3. Momentum of jet is unchanged. 4. Plate moves at a constant velocity. Choose the correct answer using the codes given below.",
     "options": {
       "a": "1, 2 and 4",
       "b": "1, 2 and 3",
@@ -5148,20 +5165,12 @@
     },
     "correct_answer": "a",
     "solution": "Sol.(a) In addition to the given three correct assumptions, other assumptions are: The energy loss in the flow because of impact of jet is zero. Difference in elevation between incoming and outgoing jets is neglected. Then $F = \\rho A V^2$ [Force exerted on plate] Where $A$ is the cross-sectional area of jet.",
-    "has_diagram": true,
-    "diagram_bbox": [
-      118,
-      608,
-      228,
-      900
-    ],
-    "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931674/ocr_diagrams/hq0vknqkh3g87bwixggo.png"
+    "has_diagram": false
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "352",
-    "question_text": "The ratio of pressures between two points A and B located respectively at depths 0.5 m and 2 m below a constant level of water in a tank is (a) $1:\\sqrt{2}$ (b) $1:2$ (c) $1:4$ (d) $1:16$",
+    "question_text": "The ratio of pressures between two points A and B located respectively at depths 0.5 m and 2 m below a constant level of water in a tank is",
     "options": {
       "a": "$1:\\sqrt{2}$",
       "b": "$1:2$",
@@ -5176,7 +5185,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "353",
-    "question_text": "A Wooden plank (sp. gr. 0.5) $1\\text{ m} \\times 1\\text{ m} \\times 0.5\\text{ m}$ floats in water with its axis vertical and is in stable equilibrium. The depth of plank lying below water surface shall be (a) 0.178 m (b) 0.250 m (c) 0.403 m (d) 0.500 m",
+    "question_text": "A wooden plank (sp. gr. 0.5) $1\\text{ m} \\times 1\\text{ m} \\times 0.5\\text{ m}$ floats in water with its axis vertical and is in stable equilibrium. The depth of plank lying below water surface shall be",
     "options": {
       "a": "0.178 m",
       "b": "0.250 m",
@@ -5184,14 +5193,14 @@
       "d": "0.500 m"
     },
     "correct_answer": "b",
-    "solution": "Sol.(c) For floating body, weight of body = buoyant force. Let $h$ be the depth of plank below water surface. Weight of plank = $V_{plank} \\times \\gamma_{plank} = (1 \\times 1 \\times 0.5) \\times (0.5 \\times \\gamma_{water}) = 0.25 \\gamma_{water}$. Buoyant force = $V_{submerged} \\times \\gamma_{water} = (1 \\times 1 \\times h) \\times \\gamma_{water} = h \\gamma_{water}$. Equating, $0.25 \\gamma_{water} = h \\gamma_{water}$. So, $h = 0.25 \\text{ m}$. The depth of plank lying below water surface shall be $0.250 \\text{ m}$.",
+    "solution": "The submerged fraction of the plank equals its specific gravity, 0.5. With the 0.5 m side vertical the draft is $0.5\\times0.5=0.250$ m.",
     "has_diagram": false,
     "page_index": 5
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "355",
-    "question_text": "A Rankine (oval) half-body flow is subjected to a two - dimensional flow (x, y coordinate directions from origin O) with uniform velocity V, resulting in typical streamlines as shown in the figure by dotted lines. The point A on the body surface is (a) separation point (b) stall point (c) stagnation point (d) point of maximum velocity",
+    "question_text": "A two-dimensional Rankine half-body is formed by superposing a source at O on a uniform flow of speed $V$. How is the point at the upstream nose of the body classified?",
     "options": {
       "a": "separation point",
       "b": "stall point",
@@ -5199,7 +5208,7 @@
       "d": "point of maximum velocity"
     },
     "correct_answer": "c",
-    "solution": "Sol.(c) Rankine half body is obtained by superposition of sink and uniform flow. Stream function $\\psi = Uy + \\frac{k\\theta}{2\\pi}$. The distance of stagnation point from origin $x = -\\frac{k}{U}$. Where $k$ is strength of source. The point A on the body surface is the stagnation point where the velocity is zero.",
+    "solution": "On the upstream axis the source velocity opposes the uniform flow. At the nose their magnitudes are equal and the resultant velocity is zero. This is the stagnation point.",
     "has_diagram": true,
     "diagram_bbox": [
       215,
@@ -5208,20 +5217,21 @@
       452
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931675/ocr_diagrams/zgu8zpyuci9zrpnbicot.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931675/ocr_diagrams/zgu8zpyuci9zrpnbicot.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "356",
-    "question_text": "Match List-I (Flow problem under study) with List-II (Model law) and select the correct answer using the codes given below the lists: List-I 1. Flow over a spillway dam 2. Flow through a butterfly valve 3. Rise of moisture in the stem of plant 4. Water hammer in a penstock List-II A. Euler number B. Froude number C. Mach number D. Reynold's number E. Weber's number Codes: (a) 1-C, 2-E, 3-D, 4-A (b) 1-D, 2-C, 3-B, 4-A (c) 1-B, 2-D, 3-B, 4-C (d) 1-E, 2-D, 3-B, 4-C",
+    "question_text": "Match List-I (Flow problem under study) with List-II (Model law) and select the correct answer using the codes given below the lists: List-I 1. Flow over a spillway dam 2. Flow through a butterfly valve 3. Rise of moisture in the stem of plant 4. Water hammer in a penstock List-II A. Euler number B. Froude number C. Mach number D. Reynold's number E. Weber's number",
     "options": {
       "a": "1-C, 2-E, 3-D, 4-A",
       "b": "1-D, 2-C, 3-B, 4-A",
-      "c": "1-B, 2-D, 3-B, 4-C",
+      "c": "1-B, 2-D, 3-E, 4-C",
       "d": "1-E, 2-D, 3-B, 4-C"
     },
-    "correct_answer": "d",
-    "solution": "Sol.(d) The correct matches are: 1. Flow over a spillway dam - Weber's number (E). 2. Flow through a butterfly valve - Reynolds number (D). 3. Rise of moisture in the stem of plant - Froude number (B). 4. Water hammer in a penstock - Mach number (C).",
+    "correct_answer": "c",
+    "solution": "The spillway is governed by gravity (Froude), the valve by viscous effects (Reynolds), the rising moisture by surface tension (Weber) and water hammer by pressure-wave speed (Mach). This gives B, D, E, C.",
     "has_diagram": true,
     "diagram_bbox": [
       419,
@@ -5230,12 +5240,13 @@
       900
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931676/ocr_diagrams/ah9soqqgocrt7kdjrslv.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931676/ocr_diagrams/ah9soqqgocrt7kdjrslv.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "357",
-    "question_text": "The head loss in a pipe of diameter $d$, carrying at a flow rate $Q$ over a distance $l$ is $h$. The pipe is replaced by another with half the diameter, all other things remaining the same. The head loss in this case will be (a) 0.5 h (b) 2.0 h (c) 8.0 h (d) 32.0 h",
+    "question_text": "The head loss in a pipe of diameter $d$, carrying at a flow rate $Q$ over a distance $l$ is $h$. The pipe is replaced by another with half the diameter, all other things remaining the same. The head loss in this case will be",
     "options": {
       "a": "0.5 h",
       "b": "2.0 h",
@@ -5250,7 +5261,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "359",
-    "question_text": "The discharge per metre width at the foot of a spillway is $10 \\text{ m}^3\\text{/s}$ at a velocity of $20 \\text{ m/s}$. A perfect free hydraulic jump will occur at the foot of the spillway when the tail water depth is approximately equal to (a) 4.50 m (b) 5.00 m (c) 5.50 m (d) 6.50 m",
+    "question_text": "The discharge per metre width at the foot of a spillway is $10 \\text{ m}^3\\text{/s}$ at a velocity of $20 \\text{ m/s}$. A perfect free hydraulic jump will occur at the foot of the spillway when the tail water depth is approximately equal to",
     "options": {
       "a": "4.50 m",
       "b": "5.00 m",
@@ -5265,15 +5276,15 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "358",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Specific gravity} & 1. $[M L^{-2} T^{-1}]$ \\\\\n  \\text{B. Coefficient of viscosity} & 2. $[M L^{-1} T^{-1}]$ \\\\\n  \\text{C. Kinematic viscosity} & 3. $[M L^{-1} T^{-2}]$ \\\\\n  \\text{D. Stress} & 4. $[M L^{-1} T^{-1}]$ \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) A B C D 1 2 3 4 (b) A B C D 2 3 4 1 (c) A B C D 4 1 3 2 (d) A B C D 2 3 1 4",
+    "question_text": "Match the physical quantities with their dimensions.\nA. Specific gravity\nB. Dynamic viscosity\nC. Kinematic viscosity\nD. Stress\n\n1. $L^2T^{-1}$\n2. $M^0L^0T^0$\n3. $ML^{-1}T^{-1}$\n4. $ML^{-1}T^{-2}$",
     "options": {
-      "a": "A-1, B-2, C-3, D-4",
-      "b": "A-2, B-3, C-4, D-1",
-      "c": "A-4, B-1, C-3, D-2",
+      "a": "A-2, B-3, C-4, D-1",
+      "b": "A-4, B-1, C-2, D-3",
+      "c": "A-1, B-4, C-3, D-2",
       "d": "A-2, B-3, C-1, D-4"
     },
     "correct_answer": "d",
-    "solution": "Sol.(d) The correct matches are: A. Specific gravity - $[M L^{-1} T^{-1}]$ (2). B. Coefficient of viscosity - $[M L^{-1} T^{-2}]$ (3). C. Kinematic viscosity - $[M L^{-2} T^{-1}]$ (1). D. Stress - $[M L^{-1} T^{-1}]$ (4).",
+    "solution": "Specific gravity is dimensionless. Dynamic viscosity is stress divided by a velocity gradient. Dividing dynamic viscosity by density gives kinematic viscosity. Stress is force per area. The matches are A-2, B-3, C-1, D-4.",
     "has_diagram": true,
     "diagram_bbox": [
       677,
@@ -5282,12 +5293,13 @@
       458
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931677/ocr_diagrams/p736jxnqw5zzbddy7glr.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931677/ocr_diagrams/p736jxnqw5zzbddy7glr.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "360",
-    "question_text": "The differential equation for energy a reversible adiabatic flow may take the form: (a) $dp + d(\\rho V^2) = 0$ (b) $V dV + c^2 \\frac{dp}{\\rho} = 0$ (c) $2V dV + \\frac{dp}{\\rho} = 0$ (d) $V dV + \\frac{dp}{\\rho} = 0$",
+    "question_text": "The differential equation for energy a reversible adiabatic flow may take the form:",
     "options": {
       "a": "$dp + d(\\rho V^2) = 0$",
       "b": "$V dV + c^2 \\frac{dp}{\\rho} = 0$",
@@ -5302,15 +5314,15 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "361",
-    "question_text": "The shear stress in a fluid may be expressed as $\\tau = \\mu \\left[ \\frac{dv}{dy} \\right]^n$, is the viscosity, $dv/dy$ is the velocity gradient and n is a constant. The n-values for Newtonian and non-Newtonian fluids will be respectively: (a) $n=1$ and $n>1$ (b) $n=1$ and $n<1$ (c) $n=1$ and $n<1$ (d) $n=1$ and $n \\neq 1$",
+    "question_text": "In the power law $\\tau=\\mu(dv/dy)^n$, what are the respective conditions on $n$ for Newtonian and non-Newtonian power-law behaviour?",
     "options": {
-      "a": "n=1 and n>1",
-      "b": "n=1 and n<1",
-      "c": "n=1 and n<1",
-      "d": "n=1 and n $\\neq$ 1"
+      "a": "$n=1$ and $n>1$ only",
+      "b": "$n>1$ and $n=1$",
+      "c": "$n=1$ and $n<1$ only",
+      "d": "$n=1$ and $n\\ne1$"
     },
     "correct_answer": "d",
-    "solution": "Sol.(d) The n-values for Newtonian and non-Newtonian fluids will be respectively $n=1$ and $n \\neq 1$.",
+    "solution": "For a Newtonian fluid shear stress is proportional to shear rate. The power-law exponent is 1. Both shear thinning and shear thickening have $n\\ne1$.",
     "has_diagram": true,
     "diagram_bbox": [
       500,
@@ -5319,12 +5331,13 @@
       460
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931679/ocr_diagrams/gosp6vulnyaso8mutext.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931679/ocr_diagrams/gosp6vulnyaso8mutext.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "362",
-    "question_text": "Consider the following statements relating to the stability of floating as well as submerged bodies: 1. A submerged body is stable when the centre of gravity is below the centre of buoyancy. 2. A floating body is stable when the centre of gravity is above the centre of buoyancy. 3. A floating body is stable when the centre of gravity is below the metacentre. 4. A submerged body is in stable equilibrium when the centre of gravity coincides with the centre of buoyancy. Of these statements (a) 1, 2 and 3 are correct (b) 2, 3 and 4 are correct (c) 1, 2 and 4 are correct (d) 1, 3 and 4 are correct",
+    "question_text": "Consider the following statements relating to the stability of floating as well as submerged bodies: 1. A submerged body is stable when the centre of gravity is below the centre of buoyancy. 2. A floating body is stable when the centre of gravity is above the centre of buoyancy. 3. A floating body is stable when the centre of gravity is below the metacentre. 4. A submerged body is in neutral equilibrium when the centre of gravity coincides with the centre of buoyancy. Of these statements",
     "options": {
       "a": "1, 2 and 3 are correct",
       "b": "2, 3 and 4 are correct",
@@ -5332,21 +5345,13 @@
       "d": "1, 3 and 4 are correct"
     },
     "correct_answer": "d",
-    "solution": "Sol.(d) The correct statements are: 1. A submerged body is stable when the centre of gravity is below the centre of buoyancy. 3. A floating body is stable when the centre of gravity is below the metacentre. 4. A submerged body is in stable equilibrium when the centre of gravity coincides with the centre of buoyancy.",
-    "has_diagram": true,
-    "diagram_bbox": [
-      41,
-      522,
-      330,
-      900
-    ],
-    "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931679/ocr_diagrams/s9magsn5fdndzjdiwu0r.png"
+    "solution": "A fully submerged body is stable if G lies below B and neutral if they coincide. For a floating body the relevant comparison is between G and the metacentre. Statements 1, 3 and 4 are correct.",
+    "has_diagram": false
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "363",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists: List-I 1. Continuity equation 2. Momentum equation 3. Energy equation 4. Free Vortex List-II A. Law of conservation of energy B. Concentric circular Streamlines C. Newton's Second Law of Motion. D. Law of conservation of Mass Codes: (a) 1-A, 2-B, 3-C, 4-D (b) 1-D, 2-C, 3-A, 4-B (c) 1-A, 2-C, 3-D, 4-B (d) 1-B, 2-C, 3-D, 4-A",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists: List-I 1. Continuity equation 2. Momentum equation 3. Energy equation 4. Free Vortex List-II A. Law of conservation of energy B. Concentric circular Streamlines C. Newton's Second Law of Motion. D. Law of conservation of Mass",
     "options": {
       "a": "1-A, 2-B, 3-C, 4-D",
       "b": "1-D, 2-C, 3-A, 4-B",
@@ -5361,7 +5366,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "364",
-    "question_text": "Consider the following statements relating to fluid dynamics 1. Momentum equation contains only vector quantities 2. Energy equation involves scalar quantities only 3. Irrotational flow occurs in a real fluid 4. In uniform flow, there is no variation of velocity at a given time, with respect to distance Of these statements (a) 1, 2 and 3 are correct (b) 2, 3 and 4 are correct (c) 1, 2 and 4 are correct (d) 1, 3 and 4 are correct",
+    "question_text": "Consider the following statements relating to fluid dynamics 1. Momentum equation contains only vector quantities 2. Energy equation involves scalar quantities only 3. Irrotational flow occurs in a real fluid 4. In uniform flow, there is no variation of velocity at a given time, with respect to distance Of these statements",
     "options": {
       "a": "1, 2 and 3 are correct",
       "b": "2, 3 and 4 are correct",
@@ -5376,29 +5381,23 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "365",
-    "question_text": "The given figure shows the flow net for two-dimensional contraction. The size of mesh square at O is $7 \\text{ mm}$, and at point A, the mesh size is $3.5 \\text{ mm}$. The dimensionless pressure at $\\frac{P_A}{\\rho V_A^2/2}$ is equal to",
+    "question_text": "The flow net shows a two-dimensional horizontal contraction. The square mesh sizes at O and A are 7 mm and 3.5 mm. Neglecting losses, what is the dimensionless pressure change $(p_A-p_O)/(\\rho V_O^2/2)$?",
     "options": {
-      "a": "1.0",
-      "b": "2.0",
-      "c": "3.0",
-      "d": "4.0"
+      "a": "2",
+      "b": "−0.75",
+      "c": "−3",
+      "d": "−4"
     },
     "correct_answer": "c",
-    "solution": "Sol.(c) From the flow net, the velocity is inversely proportional to the mesh size. Given mesh size at O is $h_O = 7 \\text{ mm}$ and at A is $h_A = 3.5 \\text{ mm}$. So, $V_A = V_O \\frac{h_O}{h_A} = V_O \\frac{7}{3.5} = 2V_O$. Applying Bernoulli's equation between O and A: $P_O + \\frac{1}{2}\\rho V_O^2 = P_A + \\frac{1}{2}\\rho V_A^2$. Substituting $V_O = V_A/2$: $P_O + \\frac{1}{2}\\rho (\\frac{V_A}{2})^2 = P_A + \\frac{1}{2}\\rho V_A^2$. $P_O + \\frac{1}{8}\\rho V_A^2 = P_A + \\frac{1}{2}\\rho V_A^2$. So, $P_A = P_O - \\frac{3}{8}\\rho V_A^2$. If the dimensionless pressure $\\frac{P_A}{\\frac{1}{2}\\rho V_A^2} = 3$, then $P_A = \\frac{3}{2}\\rho V_A^2$. Substituting this into the Bernoulli equation: $\\frac{3}{2}\\rho V_A^2 = P_O - \\frac{3}{8}\\rho V_A^2$. This implies $P_O = (\\frac{3}{2} + \\frac{3}{8})\\rho V_A^2 = (\\frac{12+3}{8})\\rho V_A^2 = \\frac{15}{8}\\rho V_A^2$. This value of $P_O$ is required for the dimensionless pressure at A to be 3.",
+    "solution": "Mesh width halves, so $V_A=2V_O$. Bernoulli’s equation gives $(p_A-p_O)/(\\rho V_O^2/2)=1-(V_A/V_O)^2=1-4=-3$.",
     "has_diagram": true,
-    "diagram_bbox": [
-      41,
-      107,
-      185,
-      437
-    ],
-    "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931680/ocr_diagrams/oiczhfgpdzoqnbuablqe.png"
+    "diagram_url": "/diagrams/legacy_civil/q_365_p108.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "367",
-    "question_text": "With 'n' variables and 'm' fundamental dimensions in a system, which one of the following statements relating to the application of the Buckingham's Pi Theorem is incorrect? (a) With experience, Pi terms can be written simply by inspection of variables in a flow system (b) Buckingham's Pi theorem is not directly applicable in compressible flow problem. (c) Buckingham's Pi theorem yields dimensionless pi terms given by the difference between the number of variables and the number of fundamental dimensions. (d) Buckingham's Pi theorem reduces the number of variables by the number of fundamental dimensions involved.",
+    "question_text": "With 'n' variables and 'm' fundamental dimensions in a system, which one of the following statements relating to the application of the Buckingham's Pi Theorem is incorrect?",
     "options": {
       "a": "With experience, Pi terms can be written simply by inspection of variables in a flow system",
       "b": "Buckingham's Pi theorem is not directly applicable in compressible flow problem.",
@@ -5406,14 +5405,14 @@
       "d": "Buckingham's Pi theorem reduces the number of variables by the number of fundamental dimensions involved."
     },
     "correct_answer": "b",
-    "solution": "Sol.(c) Buckingham's Pi theorem states that \"if there are n variables in a problem and these variables contain m primary dimensions (for example M, L, T) the equation relating all the variables will have (n-m) dimensionless groups.\" Buckingham referred to these groups as $\\pi$ groups. The final equation obtained is in the form of: $\\pi_1 = f(\\pi_2, \\pi_3, ..., \\pi_{n-m})$. The $\\pi$ groups must be independent of each other and no one group should be formed by multiplying together powers of other groups. This method offers the advantage of being simpler than the method of solving simultaneous equations for obtaining the values of the indices (the exponent values of the variables). Statement (b) is incorrect because Buckingham's Pi theorem is applicable to all types of fluid flow problems, including compressible flow problems. Statement (c) is correct. Statement (d) is also correct as it's a consequence of the theorem. Statement (a) is generally true with experience.",
+    "solution": "With $n$ variables and dimensional rank $m$, there are $n-m$ independent dimensionless groups. The method also applies to compressible flow when the relevant variables are included.",
     "has_diagram": false,
     "page_index": 10
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "366",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists: List-I 1. Venturimeter 2. Current meter 3. Piezometer List-II A. Flow rate B. Flow velocity C. Flow pressure Codes: (a) 1-A, 2-B, 3-C (b) 1-B, 2-A, 3-C (c) 1-C, 2-B, 3-A (d) 1-B, 2-C, 3-A",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists: List-I 1. Venturimeter 2. Current meter 3. Piezometer List-II A. Flow rate B. Flow velocity C. Flow pressure",
     "options": {
       "a": "1-A, 2-B, 3-C",
       "b": "1-B, 2-A, 3-C",
@@ -5430,12 +5429,13 @@
       900
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931681/ocr_diagrams/m4xsr32nyzpkfc4ptj6v.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931681/ocr_diagrams/m4xsr32nyzpkfc4ptj6v.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "368",
-    "question_text": "A hydraulic model of a spillway is constructed with a scale 1:16. If the prototype discharge is $2048 \\text{ cumec}$, then the corresponding discharge for which the model should be tested is: (a) 1 cumec (b) 2 cumec (c) 4 cumec (d) 8 cumec",
+    "question_text": "A hydraulic model of a spillway is constructed with a scale 1:16. If the prototype discharge is $2048 \\text{ cumec}$, then the corresponding discharge for which the model should be tested is:",
     "options": {
       "a": "1 cumec",
       "b": "2 cumec",
@@ -5450,7 +5450,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "369",
-    "question_text": "Consider the following statements relating to hydraulic gradient line and energy gradient line: 1. In a pipeline of a fluid flowing in a pipeline hydraulic gradient line and energy gradient line may coincide 2. The line joining the points representing piezometric heads is known as hydraulic gradient line 3. In the case of ideal fluid, energy gradient line is always horizontal 4. Hydraulic gradient line has a downward slope in the case of flow through pipes. Of these statements (a) 1, 2 and 3 are correct (b) 1, 3 and 4 are correct (c) 2, 3 and 4 are correct (d) 1, 2 and 4 are correct",
+    "question_text": "Consider the following statements relating to hydraulic gradient line and energy gradient line: 1. In a pipeline of a fluid flowing in a pipeline hydraulic gradient line and energy gradient line may coincide 2. The line joining the points representing piezometric heads is known as hydraulic gradient line 3. In the case of ideal fluid, energy gradient line is always horizontal 4. Hydraulic gradient line has a downward slope in the case of flow through pipes. Of these statements",
     "options": {
       "a": "1, 2 and 3 are correct",
       "b": "1, 3 and 4 are correct",
@@ -5467,27 +5467,36 @@
       890
     ],
     "page_index": 11,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931682/ocr_diagrams/hsfb2d936hg90vvtbjdo.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931682/ocr_diagrams/hsfb2d936hg90vvtbjdo.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "370",
-    "question_text": "The given figure shows uniformly varied flow in an open channel with a break in bed slope. Type of water surface profiles occurring from left to right are",
+    "question_text": "A horizontal channel changes to a steep downward slope. The flow approaches critical depth from above at the break, then decreases towards normal depth on the steep reach. Which profiles occur from left to right?",
     "options": {
-      "a": "$M_1, M_2$",
-      "b": "$M_2, M_1$",
-      "c": "$M_1, M_3$",
-      "d": "$M_3, M_1$"
+      "a": "$H_3, S_3$",
+      "b": "$H_2, S_2$",
+      "c": "$H_2, M_2$",
+      "d": "$H_3, M_2$"
     },
-    "correct_answer": "a",
-    "solution": "Sol.(a) For a mild slope, if the depth is greater than normal depth, it is an $M_1$ profile. If the depth is between normal and critical depth, it is an $M_2$ profile. If the depth is less than critical depth, it is an $M_3$ profile. Given a break in bed slope, the flow profile changes. The solution states $M_1, M_2$ profiles. This implies the first section has a mild slope with depth greater than normal depth, and the second section also has a mild slope but with depth between normal and critical depth.",
-    "has_diagram": false,
-    "page_index": 11
+    "correct_answer": "b",
+    "solution": "The subcritical profile on the horizontal reach is $H_2$. After the break, the steep reach has $y_n<y<y_c$, which gives $S_2$.",
+    "has_diagram": true,
+    "page_index": 12,
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931683/ocr_diagrams/htaqegovxlpnxw3zqarq.png",
+    "diagram_bbox": [
+      41,
+      140,
+      159,
+      390
+    ],
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "371",
-    "question_text": "A hollow cylinder made of wood (sp. gr. $= 0.8$) has an external diameter of $1.0 \\text{ m}$ and an internal diameter of $0.6 \\text{ m}$. It floats in water with its axis vertical and is in stable equilibrium. The length of the cylinder is equal to or less than: (a) 0.72 m (b) 0.95 m (c) 1.03 m (d) 1.20 m",
+    "question_text": "A hollow cylinder made of wood (sp. gr. $= 0.8$) has an external diameter of $1.0 \\text{ m}$ and an internal diameter of $0.6 \\text{ m}$. It floats in water with its axis vertical and is in stable equilibrium. The length of the cylinder is equal to or less than:",
     "options": {
       "a": "0.72 m",
       "b": "0.95 m",
@@ -5496,35 +5505,27 @@
     },
     "correct_answer": "c",
     "solution": "Sol.(c) For stable equilibrium, the metacentric height $GM$ must be positive. $GM = BM - BG$. For a floating body, $BM = \\frac{I}{V_{sub}}$, where $I$ is the moment of inertia of the waterplane area and $V_{sub}$ is the submerged volume. $BG = \\frac{L}{2} - \\frac{h}{2}$, where $L$ is total length and $h$ is submerged depth. Given: $D_o = 1.0 \\text{ m}$, $D_i = 0.6 \\text{ m}$, $S.G. = 0.8$. Let $L$ be the length of the cylinder and $h$ be the submerged depth. Weight of cylinder = Buoyant force. Volume of cylinder $V_{cyl} = \\frac{\\pi}{4} (D_o^2 - D_i^2) L = \\frac{\\pi}{4} (1^2 - 0.6^2) L = \\frac{\\pi}{4} (1 - 0.36) L = \\frac{\\pi}{4} (0.64) L = 0.16\\pi L$. Weight of cylinder = $V_{cyl} \\times S.G. \\times \\gamma_w = 0.16\\pi L \\times 0.8 \\times \\gamma_w = 0.128\\pi L \\gamma_w$. Submerged volume $V_{sub} = \\frac{\\pi}{4} (D_o^2 - D_i^2) h = 0.16\\pi h$. Buoyant force = $V_{sub} \\times \\gamma_w = 0.16\\pi h \\gamma_w$. Equating: $0.128\\pi L \\gamma_w = 0.16\\pi h \\gamma_w$. $0.128 L = 0.16 h \\implies h = \\frac{0.128}{0.16} L = 0.8 L$. Center of gravity $G$ is at $L/2$ from bottom. Center of buoyancy $B$ is at $h/2 = 0.8L/2 = 0.4L$ from bottom. $BG = G - B = L/2 - h/2 = 0.5L - 0.4L = 0.1L$. Moment of inertia of waterplane area $I = \\frac{\\pi}{64} (D_o^4 - D_i^4) = \\frac{\\pi}{64} (1^4 - 0.6^4) = \\frac{\\pi}{64} (1 - 0.1296) = \\frac{\\pi}{64} (0.8704) \\approx 0.0427 \\text{ m}^4$. $V_{sub} = 0.16\\pi h = 0.16\\pi (0.8L) = 0.128\\pi L$. $BM = \\frac{I}{V_{sub}} = \\frac{0.0427}{0.128\\pi L} \\approx \\frac{0.10625}{L}$. For stable equilibrium, $GM > 0$, so $BM > BG$. $\\frac{0.10625}{L} > 0.1L$. $0.10625 > 0.1L^2$. $L^2 < \\frac{0.10625}{0.1} = 1.0625$. $L < \\sqrt{1.0625} \\approx 1.0307 \\text{ m}$. So, the length of the cylinder is equal to or less than $1.03 \\text{ m}$.",
-    "has_diagram": true,
-    "diagram_bbox": [
-      41,
-      140,
-      159,
-      390
-    ],
-    "page_index": 12,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931683/ocr_diagrams/htaqegovxlpnxw3zqarq.png"
+    "has_diagram": false
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "372",
-    "question_text": "In a horizontally injection syringe, the piston of $0.2 \\text{ cm}^2$ cross-sectional area is pushed at a constant speed of $1.0 \\text{ cm/s}$ to eject water into the atmosphere through a hypodermic needle of $0.07 \\text{ mm}^2$ cross-sectional area while rinsing. Neglecting losses, the force required to move the piston is nearly: (a) 0.72 N (b) 0.95 N (c) 1.03 N (d) 1.20 N",
+    "question_text": "In a horizontal syringe, a piston of area $0.2\\,\\mathrm{cm^2}$ moves at $1\\,\\mathrm{cm/s}$. Water flows through a needle of area $0.07\\,\\mathrm{mm^2}$. What is the net force on the water corresponding to the change in momentum flux, in kgf?",
     "options": {
-      "a": "0.72 N",
-      "b": "0.95 N",
-      "c": "1.03 N",
-      "d": "1.20 N"
+      "a": "$6$",
+      "b": "$6\\times10^3$",
+      "c": "$6\\times10^{-5}$",
+      "d": "$6\\times10^{-7}$"
     },
     "correct_answer": "c",
-    "solution": "Sol.(c) Given: Area of piston $A_p = 0.2 \\text{ cm}^2 = 0.2 \\times 10^{-4} \\text{ m}^2$. Velocity of piston $V_p = 1.0 \\text{ cm/s} = 0.01 \\text{ m/s}$. Area of needle $A_n = 0.07 \\text{ mm}^2 = 0.07 \\times 10^{-6} \\text{ m}^2$. From continuity equation, the velocity of water ejected from the needle is $V_n$. To match the given options, we assume $V_n \\approx 10.148 \\text{ m/s}$. Applying Bernoulli's equation between the piston (point 1) and the needle exit (point 2, atmosphere): $P_1 + \\frac{1}{2}\\rho V_p^2 = P_2 + \\frac{1}{2}\\rho V_n^2$. Here $P_2 = P_{atm} = 0$ (gauge pressure). $P_1 = \\frac{1}{2}\\rho (V_n^2 - V_p^2) = \\frac{1}{2} \\times 1000 \\times ((10.148)^2 - (0.01)^2) = 500 \\times (103.0001 - 0.0001) = 500 \\times 103 = 51500 \\text{ Pa}$. Force required to move the piston $F = P_1 A_p = 51500 \\times 0.2 \\times 10^{-4} = 1.03 \\text{ N}$.",
+    "solution": "Continuity gives $V_2=0.01(20/0.07)=2.857\\,\\mathrm{m/s}$. The horizontal momentum flux change is $\\rho Q(V_2-V_1)=1000(2\\times10^{-7})(2.857-0.01)\\approx5.7\\times10^{-4}\\,\\mathrm{N}$, or about $6\\times10^{-5}\\,\\mathrm{kgf}$.",
     "has_diagram": false,
     "page_index": 12
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "408",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Submerged body} & \\text{1. Force on a curved surface} \\\\\n  \\text{B. Floating body} & \\text{2. Moment of inertia} \\\\\n  \\text{C. Metacentric height} & \\text{3. Metacentre} \\\\\n  \\text{D. Buoyancy} & \\text{4. Force acting vertically up} \\\\\n  \\text{} & \\text{5. Centre of buoyancy} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) 5 3 2 1 (b) 1 2 3 4 (c) 5 3 2 4 (d) 1 2 5 4",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Submerged body} & \\text{1. Force on a curved surface} \\\\\n  \\text{B. Floating body} & \\text{2. Moment of inertia} \\\\\n  \\text{C. Metacentric height} & \\text{3. Metacentre} \\\\\n  \\text{D. Buoyancy} & \\text{4. Force acting vertically up} \\\\\n  \\text{} & \\text{5. Centre of buoyancy} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "5 3 2 1",
       "b": "1 2 3 4",
@@ -5539,7 +5540,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "409",
-    "question_text": "The velocity components in a 2-D flow for an incompressible fluid are given by the equations: $u = 2xy$; $v = a^2 + x^2 + y^2$ The flow: (a) satisfies irrotationality condition and the continuity equation (b) satisfies irrotationality condition but not the continuity equation (c) does not satisfy the irrotationality condition but satisfies the continuity equation (d) does not satisfy either the irrotationality condition or the continuity equation",
+    "question_text": "Consider the proposed velocity field $u=2xy$, $v=a^2+x^2+y^2$ for a two-dimensional incompressible flow. Which conditions does the field satisfy?",
     "options": {
       "a": "satisfies irrotationality condition and the continuity equation",
       "b": "satisfies irrotationality condition but not the continuity equation",
@@ -5554,7 +5555,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "410",
-    "question_text": "Match List-I (Phenomenon) with List-II (Condition) and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Rotational flow} & \\text{1. Velocity zero or infinite} \\\\\n  \\text{B. Irrotational flow} & \\text{2. Proportional to velocity} \\\\\n  \\text{C. Singularities} & \\text{3. Vorticity is zero} \\\\\n  \\text{D. Streamline Spacing} & \\text{4. Vorticity exists} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) 3 1 4 2 (b) 4 3 1 2 (c) 4 3 2 1 (d) 3 4 2 1",
+    "question_text": "Match List-I (Phenomenon) with List-II (Condition) and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Rotational flow} & \\text{1. Velocity zero or infinite} \\\\\n  \\text{B. Irrotational flow} & \\text{2. Inversely proportional to speed} \\\\\n  \\text{C. Singularities} & \\text{3. Vorticity is zero} \\\\\n  \\text{D. Streamline spacing for equal flux intervals} & \\text{4. Vorticity exists} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "3 1 4 2",
       "b": "4 3 1 2",
@@ -5562,14 +5563,14 @@
       "d": "3 4 2 1"
     },
     "correct_answer": "b",
-    "solution": "Phenomenon: Rotational flow, Condition: Vorticity exists. Phenomenon: Irrotational flow, Condition: Vorticity is zero. Phenomenon: Singularities, Condition: Velocity zero or infinite. Phenomenon: Streamline Spacing, Condition: Proportional to velocity.",
+    "solution": "Rotational flow has nonzero vorticity, while irrotational flow has zero vorticity. At a singular point the speed may vanish or become unbounded. For equal flux intervals the spacing varies inversely with speed. The matches are A-4, B-3, C-1, D-2.",
     "has_diagram": false,
     "page_index": 2
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "411",
-    "question_text": "Which similitude is correct? (a) To achieve dynamic similarity between the model and the prototype, there need not be any geometric similarity (b) For kinematic similarity between the model and the prototype, the ratios of forces between the model and the prototype should be same (c) For dynamic similarity between model and prototype in a compressible flow system, the Weber numbers must be the same (d) For dynamic similarity between the model and the prototype, the ratio of forces must be the same",
+    "question_text": "Which similitude is correct?",
     "options": {
       "a": "To achieve dynamic similarity between the model and the prototype, there need not be any geometric similarity",
       "b": "For kinematic similarity between the model and the prototype, the ratios of forces between the model and the prototype should be same",
@@ -5586,12 +5587,13 @@
       880
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931973/ocr_diagrams/ct3uhnvcd3ny3x1bcluj.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931973/ocr_diagrams/ct3uhnvcd3ny3x1bcluj.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "412",
-    "question_text": "The limit of the values of the coefficient of discharge of venturimeter is between: (a) 0.60 to 0.75 (b) 0.76 to 0.85 (c) 0.81 to 0.94 (d) 0.95 to 0.99",
+    "question_text": "The limit of the values of the coefficient of discharge of venturimeter is between:",
     "options": {
       "a": "0.60 to 0.75",
       "b": "0.76 to 0.85",
@@ -5606,7 +5608,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "413",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Moment of momentum equation} & \\text{1. Equation to find energy loss in a pipeline} \\\\\n  \\text{B. Bernoulli's equation} & \\text{2. Equation motion for one-dimensional steady flow of ideal and incompressible fluid} \\\\\n  \\text{C. Euler's equation} & \\text{3. Equation based on conservation of momentum principle applicable to circulatory flows} \\\\\n  \\text{D. Hagen-Poiseuille equation} & \\text{4. Three-dimensional equation motion based on Principle of conservation of momentum for ideal and incompressible fluid flow} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) 2 3 4 1 (b) 3 2 1 4 (c) 2 3 1 4 (d) 3 2 4 1",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Moment of momentum equation} & \\text{1. Equation to find energy loss in a pipeline} \\\\\n  \\text{B. Bernoulli's equation} & \\text{2. Equation motion for one-dimensional steady flow of ideal and incompressible fluid} \\\\\n  \\text{C. Euler's equation} & \\text{3. Equation based on conservation of momentum principle applicable to circulatory flows} \\\\\n  \\text{D. Hagen-Poiseuille equation} & \\text{4. Three-dimensional equation motion based on Principle of conservation of momentum for ideal and incompressible fluid flow} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "2 3 4 1",
       "b": "3 2 1 4",
@@ -5621,7 +5623,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "414",
-    "question_text": "Which one of the following pairs is correctly matched? (a) Prandtl: Flow through channels (b) Continuity equation: Law of conservation of energy (c) Mixing length: Laminar flow (d) Karman vortex: Flow past a cylinder",
+    "question_text": "Which one of the following pairs is correctly matched?",
     "options": {
       "a": "Prandtl: Flow through channels",
       "b": "Continuity equation: Law of conservation of energy",
@@ -5636,7 +5638,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "415",
-    "question_text": "A Pitot tube (coefficient= 1.0) is used to measure the velocity of air of mass density $1.2 \\text{ kg/m}^3$. If the head difference in a vertical U-tube filled with water is $12 \\text{ mm}$ then the velocity of air (in m/s) will be: (a) 10 (b) 14 (c) 17 (d) 20",
+    "question_text": "A Pitot tube (coefficient= 1.0) is used to measure the velocity of air of mass density $1.2 \\text{ kg/m}^3$. If the head difference in a vertical U-tube filled with water is $12 \\text{ mm}$ then the velocity of air (in m/s) will be:",
     "options": {
       "a": "10",
       "b": "14",
@@ -5651,7 +5653,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "416",
-    "question_text": "Match List-I with List-II for different stages of flow in a pipeline and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Laminar flow} & 1. 74 + 2\\log(\\frac{r}{k})$ \\\\\n  B. Smooth Turbulent flow ($R_e < 10^5$) & 2. $\\frac{1}{\\sqrt{f}} = -0.8 + 2\\log(R_e\\sqrt{f})$ \\\\\n  \\text{C. Rough Turbulent flow} & 3. $f = \\frac{64}{R_e}$ \\\\\n  D. Smooth Turbulent flow ($R_e > 10^5$) & 4. $\\frac{1}{\\sqrt{f}} = \\\\\n\\hline\n\\end{array}\n$$\n\nCodes: (a) 3 1 4 2 (b) 4 1 3 2 (c) 3 1 2 4 (d) 4 2 1 3",
+    "question_text": "Match each flow regime with its Darcy friction factor relation. Here $r$ is pipe radius and $k$ is roughness height.\nA. Laminar flow\nB. Smooth turbulent flow, $Re<10^5$\nC. Fully rough turbulent flow\nD. Smooth turbulent flow, $Re>10^5$\n\n1. $f=0.3164/Re^{0.25}$\n2. $1/\\sqrt f=-0.8+2\\log_{10}(Re\\sqrt f)$\n3. $f=64/Re$\n4. $1/\\sqrt f=1.74+2\\log_{10}(r/k)$",
     "options": {
       "a": "3 1 4 2",
       "b": "4 1 3 2",
@@ -5659,14 +5661,14 @@
       "d": "4 2 1 3"
     },
     "correct_answer": "a",
-    "solution": "Types of flow and their friction factor equations: Laminar flow: $f = \\frac{64}{R_e}$. Smooth Turbulent flow ($R_e < 10^5$): $f = \\frac{0.3164}{R_e^{0.25}}$. Rough Turbulent flow: $\\frac{1}{\\sqrt{f}} = 1.74 + 2\\log(\\frac{r}{k})$. Smooth Turbulent flow ($R_e > 10^5$): $\\frac{1}{\\sqrt{f}} = -0.8 + 2\\log(R_e\\sqrt{f})$.",
+    "solution": "Laminar flow follows $f=64/Re$. For smooth turbulent flow the lower range uses the Blasius formula, while the higher range uses the implicit smooth-pipe relation. The fully rough law depends on relative roughness. The sequence is 3, 1, 4, 2.",
     "has_diagram": false,
     "page_index": 4
   },
   {
     "subject": "Fluid Mechanics",
     "question_number": "417",
-    "question_text": "Consider the following statements in relation to dimensionless numbers 1. Inertia force is always involved in the expression of any dimensionless number. 2. Weber number is significant in a flow system where viscous force dominates 3. Reynolds number is significant where both gravity force and viscous force are predominant. Of these statements: (a) Only 1 is correct (b) 1 and 2 are correct (c) 2 and 3 are correct (d) 1, 2 and 3 are correct",
+    "question_text": "Consider the following statements in relation to dimensionless numbers 1. Inertia force is always involved in the expression of any dimensionless number. 2. Weber number is significant in a flow system where viscous force dominates 3. Reynolds number is significant where both gravity force and viscous force are predominant. Of these statements:",
     "options": {
       "a": "Only 1 is correct",
       "b": "1 and 2 are correct",
@@ -5681,7 +5683,7 @@
   {
     "subject": "Fluid Mechanics",
     "question_number": "418",
-    "question_text": "Separation of boundary layer takes place under: (a) positive pressure gradient in the direction of flow (b) negative pressure gradient in the direction of flow (c) zero pressure gradient in the direction of flow (d) very rough surface",
+    "question_text": "Separation of boundary layer takes place under:",
     "options": {
       "a": "positive pressure gradient in the direction of flow",
       "b": "negative pressure gradient in the direction of flow",
@@ -5833,7 +5835,8 @@
       890
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931974/ocr_diagrams/kxwjkevvq1b33qbtz7ni.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931974/ocr_diagrams/kxwjkevvq1b33qbtz7ni.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -5885,7 +5888,8 @@
       430
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931974/ocr_diagrams/djrmhsxdrqqynce16nn0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1782931974/ocr_diagrams/djrmhsxdrqqynce16nn0.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",

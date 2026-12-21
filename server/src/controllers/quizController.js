@@ -1,5 +1,6 @@
 const Question = require('../models/Question');
 const User = require('../models/User');
+const { journeyBatch } = require('../services/journeyBatch');
 const {
   VALID_CATEGORIES,
   buildQuestionFilter,
@@ -94,9 +95,8 @@ exports.getSoloPracticeQuestions = async (req, res) => {
 
     // ── Journey mode: deterministic batch by subject + nodeIndex ──
     if (subject && nodeIndex !== undefined) {
-      const batchSize = 10;
       const idx = parseInt(nodeIndex, 10);
-      const skip = idx * batchSize;
+      const { skip, size } = journeyBatch(subject, idx);
 
       const query = buildQuestionFilter({
         category,
@@ -108,10 +108,10 @@ exports.getSoloPracticeQuestions = async (req, res) => {
       }
 
       // Fetch a deterministic, ordered batch so each node always serves the same questions
-      const questions = await Question.find(query)
+      const questions = await Question.find({ ...query, duplicateOf: { $exists: false } })
         .sort({ _id: 1 })
         .skip(skip)
-        .limit(batchSize)
+        .limit(size)
         .lean();
 
       return res.status(200).json({

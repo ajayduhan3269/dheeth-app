@@ -94,7 +94,8 @@
       490
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161081/ocr_diagrams/nbxtrj34qok7jw1tkpei.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161081/ocr_diagrams/nbxtrj34qok7jw1tkpei.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -131,7 +132,8 @@
       450
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161082/ocr_diagrams/idkk3dda75bngk7m9cea.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161082/ocr_diagrams/idkk3dda75bngk7m9cea.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -211,7 +213,7 @@
   {
     "subject": "Surveying",
     "question_number": "14",
-    "question_text": "Figure in shows one of the brass tallies of a $30\\text{m}$ chain. Distance of this tally from the nearest end of the chain is",
+    "question_text": "The figure shows one of the brass tallies of a $30\\text{m}$ chain. Distance of this tally from the nearest end of the chain is",
     "options": {
       "a": "5m",
       "b": "10m",
@@ -228,7 +230,8 @@
       340
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161083/ocr_diagrams/yrcdpqxy8hkfpzav3gnl.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161083/ocr_diagrams/yrcdpqxy8hkfpzav3gnl.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -250,7 +253,8 @@
       920
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161083/ocr_diagrams/a6hvule1qngtbwrwxii4.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161083/ocr_diagrams/a6hvule1qngtbwrwxii4.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -285,7 +289,7 @@
   {
     "subject": "Surveying",
     "question_number": "18",
-    "question_text": "Figure in shows the entries in a field book for a chain line AB. What is the angle between chain line and railway line?",
+    "question_text": "The figure shows the entries in a field book for a chain line AB. What is the angle between chain line and railway line?",
     "options": {
       "a": "$26^\\circ34'$",
       "b": "$30^\\circ$",
@@ -302,7 +306,8 @@
       430
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161084/ocr_diagrams/xlsgvdorhjprwenmvguk.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161084/ocr_diagrams/xlsgvdorhjprwenmvguk.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -324,7 +329,8 @@
       865
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161085/ocr_diagrams/gkkc1lh9e79lfjkfrqt2.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161085/ocr_diagrams/gkkc1lh9e79lfjkfrqt2.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -346,7 +352,8 @@
       840
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161086/ocr_diagrams/bcoig8vdmmphglumi9gm.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161086/ocr_diagrams/bcoig8vdmmphglumi9gm.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -413,7 +420,8 @@
       840
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161086/ocr_diagrams/fz9nvdg1jdhi9yakxvz9.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161086/ocr_diagrams/fz9nvdg1jdhi9yakxvz9.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -465,7 +473,8 @@
       895
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161087/ocr_diagrams/mupbr4i8kzwid3ycmbbk.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161087/ocr_diagrams/mupbr4i8kzwid3ycmbbk.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -532,7 +541,8 @@
       460
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161088/ocr_diagrams/p8pspytcxftgupita3gs.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161088/ocr_diagrams/p8pspytcxftgupita3gs.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -719,7 +729,8 @@
       845
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161089/ocr_diagrams/utp21xolhqqsvyntz1aq.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161089/ocr_diagrams/utp21xolhqqsvyntz1aq.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -741,7 +752,8 @@
       855
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161090/ocr_diagrams/cetdx3ngntllejodfkob.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161090/ocr_diagrams/cetdx3ngntllejodfkob.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -763,14 +775,15 @@
       440
     ],
     "page_index": 11,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161090/ocr_diagrams/g4y62vaqdgiatnyixivi.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161090/ocr_diagrams/g4y62vaqdgiatnyixivi.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
     "question_number": "46",
     "question_text": "The prismatic compass and surveyor's compass",
     "options": {
-      "a": "give whole circle bearing (WC(B) of a line and quadrantal bearing(Q(B) of a line respectively",
+      "a": "give whole circle bearing (WCB) of a line and quadrantal bearing (QB) of a line respectively",
       "b": "both give QB of a line and WCB of a line",
       "c": "both give QB of a line",
       "d": "both give WCB of a line"
@@ -845,7 +858,8 @@
       840
     ],
     "page_index": 12,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161091/ocr_diagrams/m2awtiwapeckuhaonmpi.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161091/ocr_diagrams/m2awtiwapeckuhaonmpi.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -865,15 +879,15 @@
   {
     "subject": "Surveying",
     "question_number": "52",
-    "question_text": "The following bearing were observed while traversing with a compass:\n\n$$\\begin{array}{|c|c|c|}\n\\hline\n\\text{Line} & \\text{F.B.} & \\text{B.B.} \\\\\n\\hline\n\\text{AB} & 104^\\circ30' & 284^\\circ30' \\\\\n\\text{BC} & 48^\\circ15' & 226^\\circ0' \\\\\n\\text{CD} & 290^\\circ30' & 115^\\circ15' \\\\\n\\text{DA} & 180^\\circ15' & 357^\\circ15' \\\\\n\\hline\n\\end{array}$$\n\nWhich stations were affected by local attraction?",
+    "question_text": "The following bearings were observed while traversing with a compass:\n\n$$\\begin{array}{|c|c|c|}\n\\hline\n\\text{Line} & \\text{F.B.} & \\text{B.B.} \\\\\n\\hline\n\\text{AB} & 104°30' & 284°30' \\\\\n\\text{BC} & 48°15' & 226°0' \\\\\n\\text{CD} & 290°30' & 115°15' \\\\\n\\text{DA} & 180°15' & 357°15' \\\\\n\\hline\n\\end{array}$$\n\nWhich stations were affected by local attraction?",
     "options": {
-      "a": "",
-      "b": "",
-      "c": "",
-      "d": ""
+      "a": "A and B",
+      "b": "B and C",
+      "c": "C and D",
+      "d": "A and D"
     },
-    "correct_answer": "",
-    "solution": "",
+    "correct_answer": "c",
+    "solution": "The fore and back bearings of AB differ by exactly $180°$, so A and B are taken as unaffected. The discrepancies on BC and DA then identify C and D as the affected stations.",
     "has_diagram": false,
     "page_index": 12
   },
@@ -883,9 +897,9 @@
     "question_text": "The temporary adjustment of a prismatic compass is\n(i) Centering\n(ii) Levelling\n(iii) Focusing the prism\nThe correct order is",
     "options": {
       "a": "(i), (iii), (ii)",
-      "b": "(b) (i), (ii), (iii)",
-      "c": "(c) (ii), (iii), (i)",
-      "d": "(d) (iii), (i), (ii)"
+      "b": "(i), (ii), (iii)",
+      "c": "(ii), (iii), (i)",
+      "d": "(iii), (i), (ii)"
     },
     "correct_answer": "b",
     "solution": "The temporary adjustment of a prismatic compass is\nI. Centering\nII. Levelling\nIII. Focusing the prism",
@@ -912,7 +926,8 @@
       390
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161174/ocr_diagrams/znz601mkfpqidm7gvrlp.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161174/ocr_diagrams/znz601mkfpqidm7gvrlp.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -1174,7 +1189,8 @@
       920
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161175/ocr_diagrams/ygnvz7ydid7ybyawvqjb.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161175/ocr_diagrams/ygnvz7ydid7ybyawvqjb.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -1226,7 +1242,8 @@
       400
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161176/ocr_diagrams/ri1lwhqzgudputpqppff.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161176/ocr_diagrams/ri1lwhqzgudputpqppff.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -1323,7 +1340,8 @@
       390
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161177/ocr_diagrams/bajpmr3qwz71hprwpgzo.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161177/ocr_diagrams/bajpmr3qwz71hprwpgzo.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -1345,7 +1363,8 @@
       920
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161178/ocr_diagrams/alss43xzs2d4qxeuxlna.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161178/ocr_diagrams/alss43xzs2d4qxeuxlna.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -1412,7 +1431,8 @@
       400
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161179/ocr_diagrams/kklntfeb5hke6sgafqml.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161179/ocr_diagrams/kklntfeb5hke6sgafqml.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -1464,7 +1484,8 @@
       930
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161180/ocr_diagrams/puqeh7ucdtwuef33gna1.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161180/ocr_diagrams/puqeh7ucdtwuef33gna1.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -1531,7 +1552,8 @@
       500
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161181/ocr_diagrams/qtvvkvdksrpuddrc8hcl.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161181/ocr_diagrams/qtvvkvdksrpuddrc8hcl.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -1581,7 +1603,7 @@
   {
     "subject": "Surveying",
     "question_number": "96",
-    "question_text": "In levelling between two points A and B on opposite banks of a rivers, the following readings were taken\nIf R.L. of A is 100.00m, the R.L. of B",
+    "question_text": "In reciprocal levelling across a river, the staff readings are shown in the table. The RL of A is 100.00 m. How does the RL of B compare?",
     "options": {
       "a": "Is less than 100.00m",
       "b": "Is more than 100.00m",
@@ -1589,7 +1611,7 @@
       "d": "Cannot be determined from given data"
     },
     "correct_answer": "b",
-    "solution": "Given: R.L. of A is 100.00m\nR.L of B = R.L of A + Difference in elevation\n$$= 100 + \\frac{(1.5 - 1.0) + (1.35 - 0.85)}{2}$$\n$$= 100.5\\text{ m}$$\nHence, Is more than 100.00m",
+    "solution": "The two observed differences are $1.500-1.000=0.500$ m and $1.350-0.850=0.500$ m. The mean difference is +0.500 m, giving an RL of 100.500 m for B.",
     "has_diagram": true,
     "diagram_bbox": [
       100,
@@ -1598,7 +1620,8 @@
       460
     ],
     "page_index": 11,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161182/ocr_diagrams/lynblfdjbcgeovs2ufrq.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161182/ocr_diagrams/lynblfdjbcgeovs2ufrq.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -1785,7 +1808,8 @@
       895
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161457/ocr_diagrams/xsuiycdvx0kf0bzupqq4.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161457/ocr_diagrams/xsuiycdvx0kf0bzupqq4.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -1897,7 +1921,8 @@
       910
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161472/ocr_diagrams/ysdjhpgjod0h1uyahigv.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161472/ocr_diagrams/ysdjhpgjod0h1uyahigv.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -1919,7 +1944,8 @@
       905
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161473/ocr_diagrams/ab8ah3sygtnyyk0q8cxn.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161473/ocr_diagrams/ab8ah3sygtnyyk0q8cxn.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2061,7 +2087,8 @@
       435
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161473/ocr_diagrams/d82m35t6p4cib5n2w3yc.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161473/ocr_diagrams/d82m35t6p4cib5n2w3yc.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2158,7 +2185,8 @@
       840
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161474/ocr_diagrams/jfxb47bmrlelvcndxk6x.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161474/ocr_diagrams/jfxb47bmrlelvcndxk6x.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2180,7 +2208,8 @@
       400
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161475/ocr_diagrams/khgrrbhxh5csbytt516a.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161475/ocr_diagrams/khgrrbhxh5csbytt516a.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2202,7 +2231,8 @@
       400
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161476/ocr_diagrams/ojuhmhp55mdrodvblevd.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161476/ocr_diagrams/ojuhmhp55mdrodvblevd.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2314,7 +2344,8 @@
       885
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161477/ocr_diagrams/ngbcxowb1mrq7fksjzpa.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161477/ocr_diagrams/ngbcxowb1mrq7fksjzpa.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2441,7 +2472,8 @@
       940
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161478/ocr_diagrams/k9oepth7nlxxqyn4lht3.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161478/ocr_diagrams/k9oepth7nlxxqyn4lht3.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2478,7 +2510,8 @@
       380
     ],
     "page_index": 11,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161479/ocr_diagrams/qaihnxqcvthtimf5ynii.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161479/ocr_diagrams/qaihnxqcvthtimf5ynii.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2500,7 +2533,8 @@
       905
     ],
     "page_index": 11,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161480/ocr_diagrams/f4olerjnceds65vjdzlh.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161480/ocr_diagrams/f4olerjnceds65vjdzlh.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2642,7 +2676,8 @@
       930
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161595/ocr_diagrams/iz6b7jjipzcsxdrcjyae.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161595/ocr_diagrams/iz6b7jjipzcsxdrcjyae.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2664,7 +2699,8 @@
       480
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161595/ocr_diagrams/wt4fhdh1otj2nxjxgd2k.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161595/ocr_diagrams/wt4fhdh1otj2nxjxgd2k.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2821,7 +2857,8 @@
       940
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161596/ocr_diagrams/jwpsk4ovdvgiwb8wbi6y.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161596/ocr_diagrams/jwpsk4ovdvgiwb8wbi6y.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2843,7 +2880,8 @@
       475
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161597/ocr_diagrams/ub9mrzjrnvxyuyg9nwun.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161597/ocr_diagrams/ub9mrzjrnvxyuyg9nwun.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2925,7 +2963,8 @@
       910
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161599/ocr_diagrams/ql1ymp0sdv0rielpi2n3.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161599/ocr_diagrams/ql1ymp0sdv0rielpi2n3.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -2962,7 +3001,8 @@
       905
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161600/ocr_diagrams/olz5sri4hdy76txqbnvq.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161600/ocr_diagrams/olz5sri4hdy76txqbnvq.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3014,7 +3054,8 @@
       940
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161601/ocr_diagrams/do77pg0fuvkptsafy1qx.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161601/ocr_diagrams/do77pg0fuvkptsafy1qx.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3036,7 +3077,8 @@
       455
     ],
     "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161602/ocr_diagrams/fhgecsrr7z9wfxapoxhx.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161602/ocr_diagrams/fhgecsrr7z9wfxapoxhx.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3223,7 +3265,8 @@
       485
     ],
     "page_index": 12,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161602/ocr_diagrams/j87oshzgd3nblx9c1kzi.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161602/ocr_diagrams/j87oshzgd3nblx9c1kzi.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3288,7 +3331,7 @@
   {
     "subject": "Surveying",
     "question_number": "206",
-    "question_text": "Match List $1^{\\text{st}}$ with List $2^{\\text{nd}}$ and select the correct answer using the codes given below the lists (adopting standard notations):\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Cubic parabola equation} & 1. $NS^2/4$ \\\\\n  \\text{B. Shift transition curve} & 2. $L^2/24R$ \\\\\n  \\text{C. Valley curve} & 3. $NS^2/(1.50 + \\\\\n  \\text{D. Summit curve} & 0. 035\\text{ S})$ \\\\\n  \\text{} & 4. $X^3/6RL$ \\\\\n  \\text{} & 5. $V^3/gR$ \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match each curve element in List I with its formula in List II.\n\nList I\nA. Cubic parabola ordinate\nB. Shift of a transition curve\nC. Valley curve length\nD. Summit curve length\n\nList II\n1. $NS^2/4$\n2. $L^2/(24R)$\n3. $NS^2/(1.50+0.035S)$\n4. $X^3/(6RL)$\n5. $V^3/(gR)$",
     "options": {
       "a": "A-1, B-2, C-3, D-4",
       "b": "A-3, B-4, C-1, D-2",
@@ -3365,7 +3408,8 @@
       417
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161728/ocr_diagrams/qhugvlzmqspdpsitr8zt.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161728/ocr_diagrams/qhugvlzmqspdpsitr8zt.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3400,7 +3444,7 @@
   {
     "subject": "Surveying",
     "question_number": "213",
-    "question_text": "Match List $1^{\\text{st}}$ with List $2^{\\text{nd}}$ and select the correct answer using the codes given below the List:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Sextant} & \\text{1. Measurement of the depth below the water surface} \\\\\n  \\text{B. Sounding} & \\text{2. The line on which soundings are taken} \\\\\n  \\text{C. Fathometer} & 3. The lines which are usually used for depths above about $6\\text{ m}$ \\\\\n  \\text{D. Range} & \\text{4. Instrument used for measuring angles from a boat} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List $1^{\\text{st}}$ with List $2^{\\text{nd}}$ and select the correct answer using the codes given below the List:\n\nList I\nA. Sextant\nB. Sounding\nC. Fathometer\nD. Range\n\nList II\n1. Measurement of the depth below the water surface\n2. The line on which soundings are taken\n3. The lines which are usually used for depths above about $6 m$\n4. Instrument used for measuring angles from a boat",
     "options": {
       "a": "A-5, B-1, C-4, D-2",
       "b": "A-4, B-2, C-5, D-3",
@@ -3462,7 +3506,8 @@
       352
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161729/ocr_diagrams/xqjp5ababmk1odqwebt2.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161729/ocr_diagrams/xqjp5ababmk1odqwebt2.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3514,7 +3559,8 @@
       458
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161729/ocr_diagrams/yk7stihslsnaljxhsrc5.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161729/ocr_diagrams/yk7stihslsnaljxhsrc5.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3626,7 +3672,8 @@
       404
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161730/ocr_diagrams/j6xepyk1ohmoxqzqdxsi.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161730/ocr_diagrams/j6xepyk1ohmoxqzqdxsi.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3678,7 +3725,8 @@
       407
     ],
     "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161732/ocr_diagrams/ldy0ufywxyi4m9beatti.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161732/ocr_diagrams/ldy0ufywxyi4m9beatti.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3745,7 +3793,8 @@
       926
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161732/ocr_diagrams/dzvzpsrjrjnbsjntseqg.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161732/ocr_diagrams/dzvzpsrjrjnbsjntseqg.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -3840,7 +3889,7 @@
   {
     "subject": "Surveying",
     "question_number": "240",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Founde's transition} & \\text{1. Length of curve measured on the tangent but y-coordinate calculated with two term from equation for ideal transition} \\\\\n  \\text{B. Cubic spiral} & \\text{2. The path actually traced by an automobile turning freely} \\\\\n  \\text{C. True or clothoid} & \\text{3. Length of curve spiralassured on the tangent with the first term only taken into account for both X & Y coordinates from equation for ideal transition curve} \\\\\n  \\text{D. Lemniscate\n\n**} & \\text{4. Length of curve measured on the curve itself with first term from equation for ideal transition curve taken for y-coordinate} \\\\\n  \\text{} & \\text{5. Length of curve measured on the curve with at least two terms adopted for x & y coordinates from equation for ideal transition curve} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n\n\nList I\nA. Founde's transition\nB. Cubic spiral\nC. True or clothoid\nD. Lemniscate\n\nList II\n1. Length of curve measured on the tangent but y-coordinate calculated with two term from equation for ideal transition\n2. The path actually traced by an automobile turning freely\n3. Length of curve measured on the tangent with the first term only taken into account for both X and Y coordinates from equation for ideal transition curve\n4. Length of curve measured on the curve itself with first term from equation for ideal transition curve taken for y-coordinate\n5. Length of curve measured on the curve with at least two terms adopted for x and y coordinates from equation for ideal transition curve",
     "options": {
       "a": "A-2, B-3, C-4, D-1",
       "b": "A-2, B-4, C-5, D-2",
@@ -3848,7 +3897,7 @@
       "d": "A-5, B-1, C-2, D-3"
     },
     "correct_answer": "b",
-    "solution": "Founde's transition: The path actually traced by an automobile turning freely.\nCubic spiral: Length of curve measured on the curve itself with first term from equation for ideal transition curve taken for y-coordinate.\nTrue or clothoid: Length of curve measured on the curve with at least two terms adopted for x & y coordinates from equation for ideal transition curve.\nLemniscate: The path actually traced by an automobile turning freely.",
+    "solution": "Founde's transition: The path actually traced by an automobile turning freely.\nCubic spiral: Length of curve measured on the curve itself with first term from equation for ideal transition curve taken for y-coordinate.\nTrue or clothoid: Length of curve measured on the curve with at least two terms adopted for x and y coordinates from equation for ideal transition curve.\nLemniscate: The path actually traced by an automobile turning freely.",
     "has_diagram": false,
     "page_index": 1
   },
@@ -3885,7 +3934,7 @@
   {
     "subject": "Surveying",
     "question_number": "243",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Apparent displacement} & \\text{1. Sun illuminating of signal in azimuth only a portion of the signal} \\\\\n  \\text{B. Error due to phase of the signal} & \\text{2. Due to dislevelment of trunnion axis} \\\\\n  \\text{C. Error due to eccentric} & \\text{3. Light rays travelling from a rarer to a denser medium} \\\\\n  \\text{D. Error due to refraction\n\n**} & \\text{4. Improper design of signal} \\\\\n  \\text{} & \\text{5. Location of signal displaced from the actual site due to difference in erection} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Apparent displacement} & \\text{1. Sun illuminating of signal in azimuth only a portion of the signal} \\\\\n  \\text{B. Error due to phase of the signal} & \\text{2. Due to dislevelment of trunnion axis} \\\\\n  \\text{C. Error due to eccentric} & \\text{3. Light rays travelling from a rarer to a denser medium} \\\\\n  \\text{D. Error due to refraction\n\n} & \\text{4. Improper design of signal} \\\\\n  \\text{} & \\text{5. Location of signal displaced from the actual site due to difference in erection} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-2, B-1, C-5, D-3",
       "b": "A-3, B-3, C-2, D-1",
@@ -3960,7 +4009,7 @@
   {
     "subject": "Surveying",
     "question_number": "248",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. reciprocal levelling} & \\text{1. Points above the line of collimation} \\\\\n  \\text{B. Balancing fore sight} & \\text{2. Eliminates the collimation error and back sight distances} \\\\\n  \\text{C. Inverted staff reading} & \\text{3. The vertical axis is not perpendicular of the line of collimation} \\\\\n  \\text{D. Tilting level\n\n**} & \\text{4. Eliminates error due to inclined line of collimation also} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. reciprocal levelling} & \\text{1. Points above the line of collimation} \\\\\n  \\text{B. Balancing fore sight} & \\text{2. Eliminates the collimation error and back sight distances} \\\\\n  \\text{C. Inverted staff reading} & \\text{3. The vertical axis is not perpendicular of the line of collimation} \\\\\n  \\text{D. Tilting level\n\n} & \\text{4. Eliminates error due to inclined line of collimation also} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-2, C-4, D-3",
       "b": "A-4, B-2, C-1, D-3",
@@ -4022,7 +4071,8 @@
       890
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161829/ocr_diagrams/pj7tlhkjws6u3n7xffb1.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161829/ocr_diagrams/pj7tlhkjws6u3n7xffb1.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -4074,7 +4124,8 @@
       890
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161830/ocr_diagrams/yika5trwqly89inahwly.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161830/ocr_diagrams/yika5trwqly89inahwly.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -4109,7 +4160,7 @@
   {
     "subject": "Surveying",
     "question_number": "257",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Equally spaced contour} & \\text{1. Steepest slope Lines} \\\\\n  \\text{B. Contours are always perpendicular to} & \\text{2. A hill Perpendicular to} \\\\\n  \\text{C. Contours increase in elevation from inside to outside\n\n**} & \\text{3. A saddle elevation from inside to outside} \\\\\n  \\text{} & \\text{4. A depression} \\\\\n  \\text{} & \\text{5. Uniform slope} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Equally spaced contour} & \\text{1. Steepest slope Lines} \\\\\n  \\text{B. Contours are always perpendicular to} & \\text{2. A hill Perpendicular to} \\\\\n  \\text{C. Contours increase in elevation from inside to outside\n\n} & \\text{3. A saddle elevation from inside to outside} \\\\\n  \\text{} & \\text{4. A depression} \\\\\n  \\text{} & \\text{5. Uniform slope} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-2, C-4",
       "b": "A-1, B-3, C-4",
@@ -4118,15 +4169,7 @@
     },
     "correct_answer": "d",
     "solution": "Equally spaced contour indicates a Uniform slope.\nContours are always perpendicular to Steepest slope Lines.\nContours increase in elevation from inside to outside represents a depression.",
-    "has_diagram": true,
-    "diagram_bbox": [
-      150,
-      150,
-      355,
-      430
-    ],
-    "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161830/ocr_diagrams/bts1xlzi1etczp8i4lj7.png"
+    "has_diagram": false
   },
   {
     "subject": "Surveying",
@@ -4163,7 +4206,8 @@
       765
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161831/ocr_diagrams/pdq4v0jzsw4noct7kjga.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161831/ocr_diagrams/pdq4v0jzsw4noct7kjga.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -4185,7 +4229,8 @@
       400
     ],
     "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161832/ocr_diagrams/l2fdrubjl2nbl0gm7e3o.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161832/ocr_diagrams/l2fdrubjl2nbl0gm7e3o.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -4235,7 +4280,7 @@
   {
     "subject": "Surveying",
     "question_number": "264",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. The normal longitudinal overlap along the flight line} & \\text{1. At least 20%} \\\\\n  \\text{B. The normal overlap between the adjacent strips} & \\text{2. Upto 15%} \\\\\n  \\text{C. Eye base(average) assumed} & \\text{3. 60% or more} \\\\\n  \\text{D. Tolerable difference is Scale of adjoining photographs\n\n**} & \\text{4. 64 mm} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n\n\nList I\nA. The normal longitudinal overlap along the flight line\nB. The normal overlap between the adjacent strips\nC. Eye base(average) assumed\nD. Tolerable difference in scale of adjoining photographs\n\nList II\n1. At least 20%\n2. Upto 15%\n3. 60% or more\n4. 64 mm",
     "options": {
       "a": "A-1, B-3, C-2, D-4",
       "b": "A-3, B-1, C-2, D-4",
@@ -4243,7 +4288,7 @@
       "d": "A-3, B-1, C-4, D-2"
     },
     "correct_answer": "d",
-    "solution": "The normal longitudinal overlap along the flight line: 60% or more\nThe normal overlap between the adjacent strips: At least 20%\nEye base (average) assumed: 64 mm\nTolerable difference is Scale of adjoining photographs: Upto 15%.",
+    "solution": "The normal longitudinal overlap along the flight line: 60% or more\nThe normal overlap between the adjacent strips: At least 20%\nEye base (average) assumed: 64 mm\nTolerable difference in scale of adjoining photographs: Upto 15%.",
     "has_diagram": false,
     "page_index": 10
   },
@@ -4265,7 +4310,7 @@
   {
     "subject": "Surveying",
     "question_number": "266",
-    "question_text": "Match List -I with List-II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Stream gauging} & \\text{1. Solving three point problem} \\\\\n  \\text{B. Station pointer} & \\text{2. To determine water level and its variation} \\\\\n  \\text{C. Tide gauge} & \\text{3. The process of determining the bed depth} \\\\\n  \\text{D. Sounding\n\n**} & \\text{4. To measure turbidity} \\\\\n  \\text{} & \\text{5. Measuring the discharge of a stream} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List -I with List-II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Stream gauging} & \\text{1. Solving three point problem} \\\\\n  \\text{B. Station pointer} & \\text{2. To determine water level and its variation} \\\\\n  \\text{C. Tide gauge} & \\text{3. The process of determining the bed depth} \\\\\n  \\text{D. Sounding\n\n} & \\text{4. To measure turbidity} \\\\\n  \\text{} & \\text{5. Measuring the discharge of a stream} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-3, B-4, C-2, D-1",
       "b": "A-2, B-3, C-1, D-4",
@@ -4280,7 +4325,7 @@
   {
     "subject": "Surveying",
     "question_number": "267",
-    "question_text": "Match List -I with List-II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Topographical surveys} & \\text{1. To obtain data for carrying our any type of project such as roads, railways, water supply etc} \\\\\n  \\text{B. Geodetic surveys} & \\text{2. To show boundaries of field, buildings, etc} \\\\\n  \\text{C. Engineering surveys} & \\text{3. To furnish data for size and Shape of the Earth} \\\\\n  \\text{D. Cadastral surveys\n\n**} & \\text{4. To show natural features of the country such as rivers, hills, Streams, lakes, roads, bridge, town etc} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List -I with List-II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Topographical surveys} & \\text{1. To obtain data for carrying our any type of project such as roads, railways, water supply etc} \\\\\n  \\text{B. Geodetic surveys} & \\text{2. To show boundaries of field, buildings, etc} \\\\\n  \\text{C. Engineering surveys} & \\text{3. To furnish data for size and Shape of the Earth} \\\\\n  \\text{D. Cadastral surveys\n\n} & \\text{4. To show natural features of the country such as rivers, hills, Streams, lakes, roads, bridge, town etc} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-2, C-3, D-4",
       "b": "A-2, B-1, C-4, D-3",
@@ -4417,7 +4462,8 @@
       950
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161946/ocr_diagrams/dur8yke50vwwzqaefik6.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161946/ocr_diagrams/dur8yke50vwwzqaefik6.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -4529,7 +4575,8 @@
       425
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161946/ocr_diagrams/rsvkes503x1a9ti2r32x.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161946/ocr_diagrams/rsvkes503x1a9ti2r32x.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Surveying",
@@ -4564,7 +4611,7 @@
   {
     "subject": "Surveying",
     "question_number": "285",
-    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. perspective} & \\text{1. The point where the perpendicular from the Optical centre of the Lens meets the photograph} \\\\\n  \\text{B. plumb Point} & \\text{2. The point where the rays from the objects converge} \\\\\n  \\text{C. Principal Point} & \\text{3. The point where the vertical through the optical centre meets the photograph} \\\\\n  \\text{D. Isocentre} & \\text{4. The point where the horizontal through optical centre meets the photograph} \\\\\n  \\text{} & \\text{5. The point where the bisector of the angle between vertical & perpendicular from optical centre meet the photograph} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List-I with List-II and select the correct answer using the codes given below the lists:\n\nList I\nA. perspective\nB. plumb Point\nC. Principal Point\nD. Isocentre\n\nList II\n1. The point where the perpendicular from the Optical centre of the Lens meets the photograph\n2. The point where the rays from the objects converge\n3. The point where the vertical through the optical centre meets the photograph\n4. The point where the horizontal through optical centre meets the photograph\n5. The point where the bisector of the angle between vertical and perpendicular from optical centre meet the photograph",
     "options": {
       "a": "A-2, B-4, C-1, D-5",
       "b": "A-2, B-1, C-3, D-5",
@@ -4572,7 +4619,7 @@
       "d": "A-4, B-3, C-1, D-2"
     },
     "correct_answer": "c",
-    "solution": "Perspective: The point where the rays from the objects converge.\nplumb Point: The point where the vertical through the optical centre meets the photograph\nPrincipal Point: The point where the perpendicular from the Optical centre of the Lens meets the photograph\nIsocentre: The point where the bisector of the angle between vertical & perpendicular from optical centre meet the photograph",
+    "solution": "Perspective: The point where the rays from the objects converge.\nplumb Point: The point where the vertical through the optical centre meets the photograph\nPrincipal Point: The point where the perpendicular from the Optical centre of the Lens meets the photograph\nIsocentre: The point where the bisector of the angle between vertical and perpendicular from optical centre meet the photograph",
     "has_diagram": false,
     "page_index": 5
   },
@@ -4641,7 +4688,8 @@
       415
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161947/ocr_diagrams/opctb4bzs5m7ewtkwv4q.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783161947/ocr_diagrams/opctb4bzs5m7ewtkwv4q.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -5008,7 +5056,8 @@
       895
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162062/ocr_diagrams/sqs8zfxladqv7mh11p6l.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162062/ocr_diagrams/sqs8zfxladqv7mh11p6l.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -5058,12 +5107,12 @@
   {
     "subject": "Surveying",
     "question_number": "317",
-    "question_text": "In the tangential method of tacheometry, the following notations have been used:\n$\\alpha_1$ = angle of elevation corresponding to upper vane\n$\\alpha_2$ = angle of elevation corresponding to lower vane\nS = distance between the vanes - staff intercept\nD = horizontal distance\nV = vertical distance\nIn this context, match List 1st (Quantity to be computed under the given conditions) with List 2nd (Equation to be used) and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. 'D' when both the angles of elevation} & 1. $\\frac{S\\tan\\alpha_2}{\\tan\\alpha_2 - \\tan\\alpha_1}$ \\\\\n  \\text{B. 'V' when both the angles of elevation} & 2. $\\frac{S}{\\tan\\alpha_2 + \\tan\\alpha_1}$ \\\\\n  \\text{C. 'D' when one angle is angle of elevation and the other that of depression} & 3. $\\frac{S\\tan\\alpha_2}{\\tan\\alpha_1 - \\tan\\alpha_2}$ \\\\\n  \\text{D. 'V' When both angles are angles of depression} & 4. $\\frac{S}{\\tan\\alpha_1 - \\tan\\alpha_2}$ \\\\\n\\hline\n\\end{array}\n$$\n\nCodes:\n\tA\tB\tC\tD",
+    "question_text": "In the tangential method of tacheometry, the following notations have been used:\n$\\alpha_1$ = angle of elevation corresponding to upper vane\n$\\alpha_2$ = angle of elevation corresponding to lower vane\nS = distance between the vanes - staff intercept\nD = horizontal distance\nV = vertical distance\nIn this context, match List 1st (Quantity to be computed under the given conditions) with List 2nd (Equation to be used) and select the correct answer using the codes given below the lists:\n\nList I\nA. 'D' when both the angles of elevation\nB. 'V' when both the angles of elevation\nC. 'D' when one angle is angle of elevation and the other that of depression\nD. 'V' When both angles are angles of depression\n\nList II\n1. $\\frac{S\\tan\\alpha_2}{\\tan\\alpha_2 - \\tan\\alpha_1}$\n2. $\\frac{S}{\\tan\\alpha_2 + \\tan\\alpha_1}$\n3. $\\frac{S\\tan\\alpha_2}{\\tan\\alpha_1 - \\tan\\alpha_2}$\n4. $\\frac{S}{\\tan\\alpha_1 - \\tan\\alpha_2}$\n\nCodes:\n A B C D",
     "options": {
-      "a": "3\t4\t1\t2",
-      "b": "4\t3\t1\t2",
-      "c": "3\t4\t2\t1",
-      "d": "4\t3\t2\t1"
+      "a": "3 4 1 2",
+      "b": "4 3 1 2",
+      "c": "3 4 2 1",
+      "d": "4 3 2 1"
     },
     "correct_answer": "d",
     "solution": "'D' when both the angles of elevation = $\\frac{S}{\\tan\\alpha_1 - \\tan\\alpha_2}$\n'V' when both the angles of elevation = $\\frac{S\\tan\\alpha_2}{\\tan\\alpha_1 - \\tan\\alpha_2}$\n'D' when one angle is angle of elevation and the other that of depression = $\\frac{S}{\\tan\\alpha_2 + \\tan\\alpha_1}$\n'V' When both angles are angles of depression = $\\frac{S\\tan\\alpha_2}{\\tan\\alpha_2 - \\tan\\alpha_1}$",
@@ -5105,7 +5154,8 @@
       405
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162062/ocr_diagrams/gm9t3qyabqblrgbyx8w0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162062/ocr_diagrams/gm9t3qyabqblrgbyx8w0.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -5127,17 +5177,18 @@
       930
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162063/ocr_diagrams/vxelvzfygoz9u5agphd3.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162063/ocr_diagrams/vxelvzfygoz9u5agphd3.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
     "question_number": "321",
-    "question_text": "Match List 1st with List 2nd and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Geographical map} & \\text{1. 1 cm =} \\\\\n  \\text{B. Topographical map} & \\text{2. 1 cm = 0.25 km} \\\\\n  \\text{C. Location map} & \\text{3. 1 cm = 160 km} \\\\\n  \\text{D. Forest map} & \\text{4. 1 cm = 5 m to 25m} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes:\n\tA\tB\tC\tD",
+    "question_text": "Match List 1st with List 2nd and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Geographical map} & \\text{1. 1 cm =} \\\\\n  \\text{B. Topographical map} & \\text{2. 1 cm = 0.25 km} \\\\\n  \\text{C. Location map} & \\text{3. 1 cm = 160 km} \\\\\n  \\text{D. Forest map} & \\text{4. 1 cm = 5 m to 25m} \\\\\n\\hline\n\\end{array}\n$$\n\nCodes:\n A B C D",
     "options": {
-      "a": "1\t3\t4\t2",
-      "b": "3\t1\t4\t2",
-      "c": "1\t3\t2\t4",
-      "d": "3\t1\t2\t4"
+      "a": "1 3 4 2",
+      "b": "3 1 4 2",
+      "c": "1 3 2 4",
+      "d": "3 1 2 4"
     },
     "correct_answer": "b",
     "solution": "Geographical map: 1 cm = 160 km\nTopographical map: 1 cm = 2.5 km\nLocation map: 1 cm = 5 m to 25m\nForest map: 1 cm = 0.25 km",
@@ -5164,7 +5215,8 @@
       423
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162064/ocr_diagrams/yyunsbam2xwcie5l2d6f.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162064/ocr_diagrams/yyunsbam2xwcie5l2d6f.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -5246,7 +5298,8 @@
       832
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162065/ocr_diagrams/kw3oq9jekxzdxaepviqd.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162065/ocr_diagrams/kw3oq9jekxzdxaepviqd.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -5268,7 +5321,8 @@
       481
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162065/ocr_diagrams/laafb1ob0ju7eveatbzr.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162065/ocr_diagrams/laafb1ob0ju7eveatbzr.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Surveying",
@@ -5312,15 +5366,7 @@
     },
     "correct_answer": "d",
     "solution": "1. Tangent length = R tan $\\Delta/2$\n2. Mid – ordinate = Mid ordinate of the curve is also versine of the curve.\n3. Mid – ordinate = R (1 - cos$\\Delta/2$) = R versine $\\Delta/2$\n4. Length of long chord = 2 X R sin ($\\Delta/2$)",
-    "has_diagram": true,
-    "diagram_bbox": [
-      481,
-      199,
-      655,
-      372
-    ],
-    "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162066/ocr_diagrams/chhp0tsx7aojqrioh9ax.png"
+    "has_diagram": false
   },
   {
     "subject": "Surveying",
@@ -5385,15 +5431,15 @@
   {
     "subject": "Surveying",
     "question_number": "336",
-    "question_text": "Match List 1st with List 2nd and select the correct answer using the codes given below the lists:\nList 1st (Declination of the sun is):\n(A) Zero and tends to change from -ve to +ve\n(B) Zero and tends to change from +ve to -ve\n(C) +23° 27'\n(D) -23° 27'\nList 2nd:\n1. At the first point of libra\n2. At the first of point of aries\n3. At winter solstice\n4. At summer solstice\nCodes:\n\tA\tB\tC\tD",
+    "question_text": "Match each solar declination with the corresponding event in the northern hemisphere.\nA. Zero, changing from negative to positive\nB. Zero, changing from positive to negative\nC. +23°27′\nD. −23°27′\n\n1. First point of Libra\n2. First point of Aries\n3. Winter solstice\n4. Summer solstice",
     "options": {
-      "a": "2\t1\t3\t4",
-      "b": "2\t1\t4\t3",
-      "c": "1\t2\t3\t4",
-      "d": "1\t2\t4\t3"
+      "a": "2 1 3 4",
+      "b": "2 1 4 3",
+      "c": "1 2 3 4",
+      "d": "1 2 4 3"
     },
-    "correct_answer": "d",
-    "solution": "At the first point of libra zero and tends to change from -ve to +ve\nAt the first of point of aries zero end tends to change from +ve to -ve\nAt summer solstice: +23°27'\nAt winter solstice: -23°27'",
+    "correct_answer": "b",
+    "solution": "At the first point of Aries the solar declination changes from negative to positive, and at the first point of Libra it changes from positive to negative. The northern summer and winter solstices correspond to +23°27′ and −23°27′. The sequence is 2, 1, 4, 3.",
     "has_diagram": false,
     "page_index": 10
   },
@@ -5552,12 +5598,13 @@
       500
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162203/ocr_diagrams/yt6n0oxamlrx3ocwe4g0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162203/ocr_diagrams/yt6n0oxamlrx3ocwe4g0.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "348",
-    "question_text": "Given that for a planimeter\\nL = length of the tracing arm\\nR = radius of the anchor arm\\na = distance between the roller and hinge\\nIf the wheel is beyond the hinge, then the area of zero circle will be",
+    "question_text": "Given that for a planimeter\nL = length of the tracing arm\nR = radius of the anchor arm\na = distance between the roller and hinge\nIf the wheel is beyond the hinge, then the area of zero circle will be",
     "options": {
       "a": "$\\pi(L^2 - 2 a L + R^2)$",
       "b": "$\\pi(L^2 + 2 a L + R^2)$",
@@ -5565,7 +5612,7 @@
       "d": "$\\pi(L^2 - a L + R^2)$"
     },
     "correct_answer": "b",
-    "solution": "The zero circle and circle of correction are defined as the circle round the circumference of which if the tracing point is moved, the wheel will simply side on the paper without any change in reading. This is possible when tracing arm is held in such a position relative to the anchor arm that the plane of the roller passes through the anchor point i.e. the line joining the anchor point and the wheel is at right angles to line joining the tracing point and wheel.",
+    "solution": "The zero circle and circle of correction are defined as the circle round the circumference of which if the tracing point is moved, the wheel will simply slide on the paper without any change in reading. This is possible when tracing arm is held in such a position relative to the anchor arm that the plane of the roller passes through the anchor point i.e. the line joining the anchor point and the wheel is at right angles to line joining the tracing point and wheel.",
     "has_diagram": true,
     "diagram_bbox": [
       70,
@@ -5574,12 +5621,13 @@
       900
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162204/ocr_diagrams/nxrtktmk5ohhgkglsmfu.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162204/ocr_diagrams/nxrtktmk5ohhgkglsmfu.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "349",
-    "question_text": "For a sight inclined at $\\theta^\\circ$ with the horizontal and the staff held normal to the line of sight, the staff intercept is S. the horizontal distance D between the tachometer attached with an analytic lens and the staff station will be equal to (other symbols have the usual meanings)",
+    "question_text": "A staff held normal to a line of sight inclined at $\\theta$ gives staff intercept $S$ and central reading $r$. For a tacheometer with multiplying constant $k$ and additive constant $c$, which expression gives the horizontal distance to the staff station?",
     "options": {
       "a": "$kS \\cos \\theta + r \\sin \\theta$",
       "b": "$kS \\sin \\theta + r \\cos \\theta$",
@@ -5587,7 +5635,7 @@
       "d": "$(kS + c) \\sin \\theta + r \\cos \\theta$"
     },
     "correct_answer": "c",
-    "solution": "D = (ks+c)cos\\theta + r sin\\theta",
+    "solution": "Project the sight distance $kS+c$ onto the horizontal, then add the horizontal component of the staff reading. Thus $D=(kS+c)\\cos\\theta+r\\sin\\theta$.",
     "has_diagram": true,
     "diagram_bbox": [
       30,
@@ -5596,20 +5644,21 @@
       440
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162205/ocr_diagrams/r9h5vivkrmeumqax4aaz.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162205/ocr_diagrams/r9h5vivkrmeumqax4aaz.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "350",
-    "question_text": "Match List $1^{\\text{st}}$ with List $2^{\\text{nd}}$ and select the correct answer using the codes given below the lists:\\nList $1^{\\text{st}}$ (Names):\\nA. Boning rod\\nB. Travelling rod\\nC. Sight rails\\nD. Batter boards\\nList $2^{\\text{nd}}$ (Figures):\\n1. Figure 1\\n2. Figure 2\\n3. Figure 3\\n4. Figure 4\\n5. Figure 5",
+    "question_text": "Match the equipment with the descriptions.\nA. Boning rod\nB. Travelling rod\nC. Sight rails\nD. Batter boards\n\n1. Horizontal rails fixed across posts\n2. T-shaped rod with a fixed crosspiece\n3. Inclined boards indicating a side slope\n4. Graduated rod with an adjustable sighting piece",
     "options": {
-      "a": "A-3, B-2, C-5, D-4",
-      "b": "A-5, B-4, C-1, D-3",
+      "a": "A-3, B-2, C-1, D-4",
+      "b": "A-1, B-4, C-2, D-3",
       "c": "A-2, B-4, C-1, D-3",
       "d": "A-2, B-3, C-1, D-4"
     },
     "correct_answer": "c",
-    "solution": "Boning rod - Figure 2, Travelling rod - Figure 4, Sight rails - Figure 1, Batter boards - Figure 3",
+    "solution": "A boning rod is T-shaped. The travelling rod has an adjustable sighting piece. The fixed sight rail spans supports, while the batter board is set to the required slope. The order is 2, 4, 1, 3.",
     "has_diagram": true,
     "diagram_bbox": [
       230,
@@ -5618,12 +5667,13 @@
       910
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162205/ocr_diagrams/qek8xiza537vtvmcoifk.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162205/ocr_diagrams/qek8xiza537vtvmcoifk.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "351",
-    "question_text": "Given that for a triangulation surveying\\nD = distance in km\\nh = the visible horizontal from a station of known elevation above the datum (in metres)\\nIf there is no obstruction due to intervening ground, then h is equal to",
+    "question_text": "For a surveying station at height $h$ metres above the datum, the visible horizon is $D$ km away. Allowing for curvature and refraction and assuming unobstructed sight, what is $h$?",
     "options": {
       "a": "$0.6735\\text{ D}^2$",
       "b": "$6.735\\text{ D}^2$",
@@ -5631,14 +5681,14 @@
       "d": "$0.006735\\text{ D}^2$"
     },
     "correct_answer": "c",
-    "solution": "Combined Correction $C_c = 0.06735\\text{ D}^2$; d in km. If there is no obstruction due to intervening ground, then Correction is equal to the visible horizontal from a station of known elevation above the datum. Hence, $h = -0.06735\\text{ D}^2$",
+    "solution": "The combined curvature and refraction correction is negative. Its magnitude gives the required height above the datum, $h=0.06735D^2$ metres for $D$ in kilometres.",
     "has_diagram": false,
     "page_index": 4
   },
   {
     "subject": "Civil Engineering",
     "question_number": "352",
-    "question_text": "For solving a right-angled astronomical triangle ZPS, right-angled at S. the parts of the Napier circle are to be filled up by the following elements:\\n1. Complement of the angle SZP.\\n2. Complement of the side ZP.\\n3. The side PS and ZS\\n4. Complement of the angle ZPS\\nThe correct sequence of filling up these elements is",
+    "question_text": "For solving a right-angled astronomical triangle ZPS, right-angled at S. the parts of the Napier circle are to be filled up by the following elements:\n1. Complement of the angle SZP.\n2. Complement of the side ZP.\n3. The side PS and ZS\n4. Complement of the angle ZPS\nThe correct sequence of filling up these elements is",
     "options": {
       "a": "3, 1, 4, 2",
       "b": "3, 1, 2, 4",
@@ -5653,7 +5703,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "353",
-    "question_text": "Match List $1^{\\text{st}}$ with List $2^{\\text{nd}}$ and select the correct answer using the codes given below the lists:\\nList $1^{\\text{st}}$:\\nA. star at elongation\\nB. star at prime vertical\\nC. star at horizon\\nD. star at culmination\\nList $2^{\\text{nd}}$:\\n1. the astronomical triangle is evidently right-angled at zenith\\n2. its altitude will be zero and zenith distance will be equal to $90^\\circ$\\n3. When it crosses the observer's meridian\\n4. when it is at its greatest distance east or west of meridian",
+    "question_text": "Match List $1^{\\text{st}}$ with List $2^{\\text{nd}}$ and select the correct answer using the codes given below the lists:\nList $1^{\\text{st}}$:\nA. star at elongation\nB. star at prime vertical\nC. star at horizon\nD. star at culmination\nList $2^{\\text{nd}}$:\n1. the astronomical triangle is evidently right-angled at zenith\n2. its altitude will be zero and zenith distance will be equal to $90^\\circ$\n3. When it crosses the observer's meridian\n4. when it is at its greatest distance east or west of meridian",
     "options": {
       "a": "A-4, B-1, C-2, D-3",
       "b": "A-1, B-4, C-2, D-3",
@@ -5683,7 +5733,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "355",
-    "question_text": "Match List $1^{\\text{st}}$ with List $2^{\\text{nd}}$ with respect to aerial photogrammetry and select the correct answer using the codes given below the Lists:\\nList $1^{\\text{st}}$ (Name):\\nA. principal point\\nB. Isocentre\\nC. crab\\nD. Drift\\nList $2^{\\text{nd}}$ (Explanation):\\n1. The angle formed between the flight line and the edges of photograph in the direction of flight\\n2. Failure of the aeroplane to stay on the predetermined flight line\\n3. The point where a perpendicular dropped from the front nodal point strikes the photograph\\n4. The point at which the bisector of the angle of tilt meets the photographer",
+    "question_text": "Match List $1^{\\text{st}}$ with List $2^{\\text{nd}}$ with respect to aerial photogrammetry and select the correct answer using the codes given below the Lists:\nList $1^{\\text{st}}$ (Name):\nA. principal point\nB. Isocentre\nC. crab\nD. Drift\nList $2^{\\text{nd}}$ (Explanation):\n1. The angle formed between the flight line and the edges of photograph in the direction of flight\n2. Failure of the aeroplane to stay on the predetermined flight line\n3. The point where a perpendicular dropped from the front nodal point strikes the photograph\n4. The point at which the bisector of the angle of tilt meets the photographer",
     "options": {
       "a": "A-4, B-3, C-2, D-1",
       "b": "A-4, B-3, C-1, D-2",
@@ -5698,7 +5748,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "356",
-    "question_text": "Given that:\\nScale of the photograph, 50m = 1 cm\\nSize of photograph = 18 cm X 18 cm\\nPercentage longitudinal overlap = 60\\nPercentage side overlap = 33 1/3\\nCovered area = 108 sq km\\nThe required number of photographs will be",
+    "question_text": "Given that:\nScale of the photograph, 50m = 1 cm\nSize of photograph = 18 cm X 18 cm\nPercentage longitudinal overlap = 60\nPercentage side overlap = 33 1/3\nCovered area = 108 sq km\nThe required number of photographs will be",
     "options": {
       "a": "200",
       "b": "400",
@@ -5728,7 +5778,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "358",
-    "question_text": "The given table shows the bearings observed while traversing with a compass:\\n\\n\\begin{tabular}{|c|c|c|}\\n\\hline\\nLine & FB & BB \\\\\\\\n\\hline\\nAB & $45^\\circ 45'$ & $226^\\circ 10'$ \\\\\\\\nBC & $96^\\circ 55'$ & $277^\\circ 5'$ \\\\\\\\nCD & $29^\\circ 45'$ & $209^\\circ 10'$ \\\\\\\\nDA & $324^\\circ 48'$ & $44^\\circ 48'$ \\\\\\\\n\\hline\\n\\end{tabular}\\n\\nWhich one of the following pairs of stations is affected by local attraction?",
+    "question_text": "The observed compass bearings are listed as fore bearing and back bearing.\nAB — 45°45′ and 226°10′\nBC — 96°55′ and 277°05′\nCD — 29°45′ and 209°10′\nDA — 324°48′ and 144°48′\n\nWhich pair of stations is affected by local attraction?",
     "options": {
       "a": "A and B",
       "b": "B and C",
@@ -5736,14 +5786,14 @@
       "d": "D and A"
     },
     "correct_answer": "b",
-    "solution": "The occurrence of local attraction can be detected by observing the difference between the fore and back bearings. If there is no influence of local attraction and other error, this difference will be 180. Here, the difference between the fore and back bearings of line DA is $180^\\circ$. Hence, both stations are free from local attraction. Thus, B and C are affected.",
+    "solution": "The fore and back bearings of DA differ by exactly 180°, so D and A are taken as unaffected. The discrepancies on AB and CD then identify B and C.",
     "has_diagram": false,
     "page_index": 7
   },
   {
     "subject": "Civil Engineering",
     "question_number": "359",
-    "question_text": "Assertion A : Nautical sextant is used in hydrographic surveying\\nReason R : This instrument helps in determining the depth of water.",
+    "question_text": "Assertion A : Nautical sextant is used in hydrographic surveying\nReason R : This instrument helps in determining the depth of water.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5758,7 +5808,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "360",
-    "question_text": "Assertion A : Rise and fall method is preferred for reduction of levels in important works.\\nReason R: It provides a complete check on reduction of level of all points.",
+    "question_text": "Assertion A : Rise and fall method is preferred for reduction of levels in important works.\nReason R: It provides a complete check on reduction of level of all points.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5773,7 +5823,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "361",
-    "question_text": "Assertion A : The vertical angles cannot be measured by the method of repetition.\\nReason R: There is only one rotation that is possible in the vertical plane.",
+    "question_text": "Assertion A : The vertical angles cannot be measured by the method of repetition.\nReason R: There is only one rotation that is possible in the vertical plane.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5788,7 +5838,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "362",
-    "question_text": "Assertion A: If a place is in the western hemisphere, the magnetic needle will be to the west of the geographical meridian. If the place is in the eastern hemisphere, the needle will be to the east of the geographical meridian.\\nReason R: The magnetic needle does not remain on one side of the geographical meridian. It varies from place to place.",
+    "question_text": "Assertion A: If a place is in the western hemisphere, the magnetic needle will be to the west of the geographical meridian. If the place is in the eastern hemisphere, the needle will be to the east of the geographical meridian.\nReason R: The magnetic needle does not remain on one side of the geographical meridian. It varies from place to place.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5803,7 +5853,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "363",
-    "question_text": "Assertion A : The position of a boat in sea can be fixed by looking at the light house, a church tower and a chimney on the coast.\\nReason R: The principle of three – point problem can be used.",
+    "question_text": "Assertion A : The position of a boat in sea can be fixed by looking at the light house, a church tower and a chimney on the coast.\nReason R: The principle of three – point problem can be used.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5818,7 +5868,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "364",
-    "question_text": "Assertion A: Combined correction due to the curvature and refraction to the staff reading on distance object is negative.\\nReason R: Due to curvature effect, the actual reading should be smaller than what is observed. However, due to horizontal line of sight, the observed reading will be higher.",
+    "question_text": "Assertion A: Combined correction due to the curvature and refraction to the staff reading on a distant object is negative.\nReason R: Due to curvature effect, the actual reading should be smaller than what is observed. However, due to horizontal line of sight, the observed reading will be higher.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5826,7 +5876,7 @@
       "d": "A is false but R is true"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "Curvature gives a negative correction to the observed reading. Refraction partly offsets it, leaving a negative combined correction. The reason describes curvature alone, so it does not fully explain the combined effect.",
     "has_diagram": true,
     "diagram_bbox": [
       470,
@@ -5835,12 +5885,13 @@
       960
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162206/ocr_diagrams/gz5thzpyw2glbmkjcrra.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162206/ocr_diagrams/gz5thzpyw2glbmkjcrra.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "365",
-    "question_text": "Assertion A : In a rise and fall method of booking observations and reducing elevations of points, a complete check on the reduction of R.L.s. of intermediate stations is there.\\nReason R: Intermediate sights are included for the calculation of rise and fall.",
+    "question_text": "Assertion A : In a rise and fall method of booking observations and reducing elevations of points, a complete check on the reduction of R.L.s. of intermediate stations is there.\nReason R: Intermediate sights are included for the calculation of rise and fall.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5855,7 +5906,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "366",
-    "question_text": "Assertion A: The super-elevation increase along the length of transition curve.\\nReason R: The radius of transition curve decreases along the length of the curve.",
+    "question_text": "Assertion A: The super-elevation increase along the length of transition curve.\nReason R: The radius of transition curve decreases along the length of the curve.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5872,12 +5923,13 @@
       460
     ],
     "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162207/ocr_diagrams/saokrbcftdhpgjbevthf.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162207/ocr_diagrams/saokrbcftdhpgjbevthf.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "367",
-    "question_text": "Assertion A : The object of providing an additional concave lens in the telescope, in a tacheometer is to eliminate the additive constant.\\nReason R: The anallactic lens absorbs some of the incident light and to compensate this and to increase the illumination, a larger object glass is required.",
+    "question_text": "Assertion A : The object of providing an additional concave lens in the telescope, in a tacheometer is to eliminate the additive constant.\nReason R: The anallactic lens absorbs some of the incident light and to compensate this and to increase the illumination, a larger object glass is required.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5892,7 +5944,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "368",
-    "question_text": "Assertion A: The magnetic bearing of different lines cannot be regarded as fixed.\\nReason R: The magnetic meridian change its direction due to variation from time to time, the magnetic bearings of survey line also change.",
+    "question_text": "Assertion A: The magnetic bearing of different lines cannot be regarded as fixed.\nReason R: The magnetic meridian change its direction due to variation from time to time, the magnetic bearings of survey line also change.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5907,7 +5959,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "369",
-    "question_text": "Assertion A : Every point on the aerial photograph, which is displaced from its true orthographic position, is called relief displacement.\\nReason R: Relief displacement increases as the distance from the principal point decrease.",
+    "question_text": "Assertion A: The shift of an image point from its true orthographic position due to relief is called relief displacement.\nReason R: For a given elevation difference, relief displacement increases as the distance from the principal point decreases.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5915,7 +5967,7 @@
       "d": "A is false but R is true"
     },
     "correct_answer": "c",
-    "solution": "",
+    "solution": "Relief displacement is the radial shift caused by elevation. For a fixed elevation difference and flying height, its magnitude increases with distance from the principal point. The reason reverses this relationship.",
     "has_diagram": true,
     "diagram_bbox": [
       110,
@@ -5924,12 +5976,13 @@
       520
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162208/ocr_diagrams/ov5grw55nhh4kgetzkyc.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162208/ocr_diagrams/ov5grw55nhh4kgetzkyc.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "370",
-    "question_text": "Assertion A: The meridian distance of any line is equal to the meridian distance of its midpoint.\\nReason R: The meridian distance of any line is equal to the meridian distance of the preceding line plus half the departure of the line itself.",
+    "question_text": "Assertion A: The meridian distance of any line is equal to the meridian distance of its midpoint.\nReason R: The meridian distance of any line is equal to the meridian distance of the preceding line plus half the departure of the line itself.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5944,7 +5997,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "371",
-    "question_text": "Assertion A: The rate of increase of curvature along the transition curve should be equal to the rate of increase of super elevation.\\nReason R: The length of the transition curve should be fixed should be fixed in such a manner that full super elevation is achieved at the junction with the circular curve.",
+    "question_text": "Assertion A: The rate of increase of curvature along the transition curve should be equal to the rate of increase of super elevation.\nReason R: The length of the transition curve should be fixed should be fixed in such a manner that full super elevation is achieved at the junction with the circular curve.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5961,12 +6014,13 @@
       980
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162208/ocr_diagrams/xat4hlocmotogj0cpwe3.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162208/ocr_diagrams/xat4hlocmotogj0cpwe3.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "372",
-    "question_text": "Assertion A : Except in case of an overhanging cliff, two contour lines cannot merge or intersect at a point on the map.\\nReason R: Intersection of two contour lines means one point on the surface of the earth will have two different elevations. This is not possible",
+    "question_text": "Assertion A : Except in case of an overhanging cliff, two contour lines cannot merge or intersect at a point on the map.\nReason R: Intersection of two contour lines means one point on the surface of the earth will have two different elevations. This is not possible",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",
@@ -5983,12 +6037,13 @@
       450
     ],
     "page_index": 11,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162209/ocr_diagrams/yzve3cgp2ecvscquwidn.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783162209/ocr_diagrams/yzve3cgp2ecvscquwidn.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
     "question_number": "373",
-    "question_text": "Assertion A: The degree of curve is directly proportional to the radius of the curve.\\nReason R: A sharp curve has a large degree of curve and a flat curve has a small degree of curve.",
+    "question_text": "Assertion A: The degree of curve is directly proportional to the radius of the curve.\nReason R: A sharp curve has a large degree of curve and a flat curve has a small degree of curve.",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not a correct explanation of A",

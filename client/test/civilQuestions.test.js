@@ -8,7 +8,7 @@ import { createServer } from 'vite';
 import { getSubjectsForMode, getSavedCategoryLabel } from '../src/config/examsConfig.js';
 
 const require = createRequire(import.meta.url);
-const { civilFiles, readCivilFile } = require('../../server/scripts/civilSeeds');
+const { civilFiles, legacyCivilFiles, readCivilFile } = require('../../server/scripts/civilSeeds');
 
 test('Civil cards are distinct and categorized for duels and Notebook', () => {
   const tech = getSubjectsForMode('tech');
@@ -32,13 +32,13 @@ test('Civil math renders in prompts, options and solutions, with figures on the 
   const { default: LatexRenderer } = await vite.ssrLoadModule('/src/components/LatexRenderer.jsx');
   const { default: Figures } = await vite.ssrLoadModule('/src/components/QuestionFigures.jsx');
   let formulas = 0;
-  for (const file of civilFiles.keys()) {
+  for (const file of [...civilFiles.keys(), ...legacyCivilFiles.keys()]) {
     for (const question of readCivilFile(file, require('../../server/data/seeds/' + file))) {
       for (const text of [question.questionText, ...Object.values(question.options), question.explanation]) {
         if (!text.includes('$')) continue;
         const html = renderToStaticMarkup(createElement(LatexRenderer, { text }));
         assert.doesNotMatch(html, /katex-error|latex-renderer__error|class="latex-renderer__text">[^<]*\$/);
-        assert.match(html, /class="katex"/);
+        assert.match(html, /class="katex"|<table /);
         formulas += (html.match(/class="katex"/g) || []).length;
       }
       if (question.solutionDiagramUrls) {
@@ -51,5 +51,5 @@ test('Civil math renders in prompts, options and solutions, with figures on the 
       }
     }
   }
-  assert.ok(formulas > 3900);
+  assert.ok(formulas > 7000);
 });

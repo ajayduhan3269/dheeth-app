@@ -20,8 +20,19 @@ const civilFiles = new Map([
   subject.toLowerCase().replaceAll(' ', '_') + '_questions.json', { subject, count },
 ]));
 
+// The original Survey file drives two existing cards with separate progress.
+const legacyCivilFiles = new Map([
+  ['building_materials_questions.json', { subject: 'Building Materials', count: 228 }],
+  ['environmental_engineering_questions.json', { subject: 'Environmental Engineering', count: 330 }],
+  ['fluid_mechanics_questions.json', { subject: 'Fluid Mechanics', count: 368 }],
+  ['highway_engineering_questions.json', { subject: 'Highway Engineering', count: 166 }],
+  ['irrigation_engineering_questions.json', { subject: 'Irrigation Engineering', count: 193 }],
+  ['survey_questions.json', { subject: 'Surveying', count: 366 }],
+]);
+
 function readCivilFile(file, rows) {
-  const { subject, count } = civilFiles.get(file);
+  const legacy = legacyCivilFiles.get(file);
+  const { subject, count } = legacy || civilFiles.get(file);
   if (SUBJECT_META[subject]?.category !== 'tech' || rows.length !== count) {
     throw new Error('Expected ' + count + ' technical questions in ' + file);
   }
@@ -45,11 +56,15 @@ function readCivilFile(file, rows) {
         throw new Error('Invalid diagram URL at ' + location);
       }
     }
+    const card = file === 'survey_questions.json' && q.subject === 'Civil Engineering'
+      ? q.subject : subject;
+    const legacyTopic = q.subject && q.subject !== card
+      ? q.subject : q.topic || q.chapter_name || 'General';
     return {
       category: 'tech',
       examTags: getDefaultExamTags('tech'),
-      subject,
-      topic: q.chapter_name || subject,
+      subject: card,
+      topic: legacy ? legacyTopic : q.chapter_name || subject,
       questionNumber: String(q.question_number),
       questionText: q.question_text,
       options: q.options,
@@ -60,4 +75,4 @@ function readCivilFile(file, rows) {
   });
 }
 
-module.exports = { civilFiles, readCivilFile };
+module.exports = { civilFiles, legacyCivilFiles, readCivilFile };

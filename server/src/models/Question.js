@@ -20,7 +20,15 @@ const questionSchema = new mongoose.Schema({
   hasDiagram: { type: Boolean, default: false },
   diagramUrl: { type: String, default: null },
   solutionDiagramUrls: { type: [String], default: undefined },
-  seedKey: { type: String, select: false }
+  seedKey: { type: String, select: false },
+  duplicateOf: { type: mongoose.Schema.Types.ObjectId, ref: 'Question', select: false }
+});
+
+// Keep old IDs resolvable by history and drills, but never sample their copies.
+questionSchema.pre('aggregate', function () {
+  const stages = this.pipeline();
+  const sample = stages.findIndex(stage => stage.$sample);
+  if (sample >= 0) stages.splice(sample, 0, { $match: { duplicateOf: { $exists: false } } });
 });
 
 questionSchema.pre('save', function () {

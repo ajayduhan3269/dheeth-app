@@ -154,7 +154,8 @@
       450
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104387/ocr_diagrams/pvt96poxibur6omwxdnx.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104387/ocr_diagrams/pvt96poxibur6omwxdnx.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -176,7 +177,8 @@
       920
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104389/ocr_diagrams/g6wkxoea9xbb6kzo1s1o.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104389/ocr_diagrams/g6wkxoea9xbb6kzo1s1o.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -421,7 +423,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "28",
-    "question_text": "On standard silica scale, the turbidity in drinking water should be limited to",
+    "question_text": "On the historical standard silica scale, which value was used in this exercise as the turbidity limit for drinking water?",
     "options": {
       "a": "10 ppm",
       "b": "20 ppm",
@@ -429,7 +431,7 @@
       "d": "50 ppm"
     },
     "correct_answer": "a",
-    "solution": "",
+    "solution": "The historical silica scale expressed turbidity as the concentration of a reference silica suspension giving the same cloudiness. The value used in this exercise is 10 ppm.",
     "has_diagram": false,
     "page_index": 7
   },
@@ -588,7 +590,8 @@
       935
     ],
     "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104389/ocr_diagrams/aykpmxtgjepckblujne0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104389/ocr_diagrams/aykpmxtgjepckblujne0.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -841,7 +844,7 @@
       "d": "Equal to that of slow sand filters"
     },
     "correct_answer": "c",
-    "solution": "",
+    "solution": "A pressure filter uses applied pressure to drive water through the bed. The greater available head permits a higher filtration rate than in a rapid gravity sand filter.",
     "has_diagram": false,
     "page_index": 12
   },
@@ -925,7 +928,8 @@
       470
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104580/ocr_diagrams/avsd4lqpntcaypohwizv.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104580/ocr_diagrams/avsd4lqpntcaypohwizv.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -1133,7 +1137,7 @@
       "d": "Ring system"
     },
     "correct_answer": "a",
-    "solution": "Sol(a).",
+    "solution": "A dead-end system can be extended one branch at a time along irregular streets without requiring a continuous grid or ring.",
     "has_diagram": false,
     "page_index": 4
   },
@@ -1157,7 +1161,8 @@
       785
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104581/ocr_diagrams/ppmj5cqif7zfoswlaqk1.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104581/ocr_diagrams/ppmj5cqif7zfoswlaqk1.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -1179,7 +1184,8 @@
       335
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104582/ocr_diagrams/q5ms0vpxpjh06c0hmubm.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104582/ocr_diagrams/q5ms0vpxpjh06c0hmubm.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -1261,7 +1267,8 @@
       485
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104584/ocr_diagrams/exx1coyslkqzyyie5zgo.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104584/ocr_diagrams/exx1coyslkqzyyie5zgo.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -1298,7 +1305,8 @@
       910
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104585/ocr_diagrams/ikxt60wxk4x78nfgmqr9.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104585/ocr_diagrams/ikxt60wxk4x78nfgmqr9.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -1320,7 +1328,8 @@
       910
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104586/ocr_diagrams/ctxn6hylrmiyrdwpfgvk.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104586/ocr_diagrams/ctxn6hylrmiyrdwpfgvk.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -1402,7 +1411,8 @@
       895
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104587/ocr_diagrams/ylmukwow2fra8jpng9va.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783104587/ocr_diagrams/ylmukwow2fra8jpng9va.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -1889,7 +1899,8 @@
       935
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106607/ocr_diagrams/ejzhqjiwn2jokxepo56y.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106607/ocr_diagrams/ejzhqjiwn2jokxepo56y.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2001,7 +2012,8 @@
       935
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106608/ocr_diagrams/jlwmccw3h9korgalfio5.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106608/ocr_diagrams/jlwmccw3h9korgalfio5.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2053,7 +2065,8 @@
       515
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106609/ocr_diagrams/r0tkiaqvbiqnaiwkxjal.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106609/ocr_diagrams/r0tkiaqvbiqnaiwkxjal.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2090,7 +2103,8 @@
       935
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106610/ocr_diagrams/eirpgws0xyzgoepz3ywf.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106610/ocr_diagrams/eirpgws0xyzgoepz3ywf.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2247,7 +2261,8 @@
       475
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106611/ocr_diagrams/dlhejbhjb2buebbzvm51.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106611/ocr_diagrams/dlhejbhjb2buebbzvm51.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2269,7 +2284,8 @@
       920
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106611/ocr_diagrams/xxneavhct0voi13ww3vp.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106611/ocr_diagrams/xxneavhct0voi13ww3vp.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2366,7 +2382,8 @@
       905
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106612/ocr_diagrams/vlsxqmry4id3l35a8bmt.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106612/ocr_diagrams/vlsxqmry4id3l35a8bmt.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2478,7 +2495,8 @@
       475
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106613/ocr_diagrams/trrmmojpgqfm7q5rin76.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106613/ocr_diagrams/trrmmojpgqfm7q5rin76.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2545,7 +2563,8 @@
       510
     ],
     "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106614/ocr_diagrams/dzvvcvhlutpwmb3iu31r.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106614/ocr_diagrams/dzvvcvhlutpwmb3iu31r.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -2769,15 +2788,7 @@
     },
     "correct_answer": "b",
     "solution": "If ELR > ALR than it is known as super adiabatic lapse rate and the environment is said to be highly unstable.",
-    "has_diagram": true,
-    "diagram_bbox": [
-      45,
-      65,
-      665,
-      455
-    ],
-    "page_index": 12,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783106615/ocr_diagrams/odhijdygscyo75wmy1tn.png"
+    "has_diagram": false
   },
   {
     "subject": "Environmental Engineering",
@@ -2844,7 +2855,8 @@
       910
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154805/ocr_diagrams/qfjzxcvlsg7ifthjslj9.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154805/ocr_diagrams/qfjzxcvlsg7ifthjslj9.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Environmental Engineering",
@@ -2924,7 +2936,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "188",
-    "question_text": "The distribution system configuration shown in Fig. is called",
+    "question_text": "Which distribution system has interconnected mains and branches forming a rectangular network with no dead ends?",
     "options": {
       "a": "dead end system",
       "b": "grid iron system",
@@ -2932,7 +2944,7 @@
       "d": "ring system"
     },
     "correct_answer": "b",
-    "solution": "The distribution system configuration shown in Fig. is called grid iron system.",
+    "solution": "Interconnecting mains and branches form a grid-iron system. A junction can be supplied along more than one route.",
     "has_diagram": false,
     "page_index": 2
   },
@@ -3136,7 +3148,8 @@
       485
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154806/ocr_diagrams/jghaipnr3tpxfirgaw9j.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154806/ocr_diagrams/jghaipnr3tpxfirgaw9j.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -3248,7 +3261,8 @@
       485
     ],
     "page_index": 10,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154807/ocr_diagrams/xxrvb4bcavcdbdeyjkr0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154807/ocr_diagrams/xxrvb4bcavcdbdeyjkr0.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -3360,7 +3374,8 @@
       470
     ],
     "page_index": 12,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154808/ocr_diagrams/feexrjoag2jmp92eyrhr.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154808/ocr_diagrams/feexrjoag2jmp92eyrhr.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -3395,7 +3410,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "218",
-    "question_text": "Match List I with List II and select the correct answer using the Codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Surface water (river of canal)} & \\text{1. Aeration, coagulation, sedimentation and disinfection} \\\\\n  \\text{B. Water from infiltration gallery} & \\text{2. Disinfection} \\\\\n  \\text{C. Lake/pond water} & 3. $CuSO_4$ treatment, coagulation, sedimentation, filtration and disinfection \\\\\n  \\text{D. Tube well water\n\n**} & \\text{4. Coagulation, flocculation, sedimentation, filtration and disinfection} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the Codes given below the lists:\n\n\n\nList I\nA. Surface water (river or canal)\nB. Water from infiltration gallery\nC. Lake/pond water\nD. Tube well water\n\nList II\n1. Aeration, coagulation, sedimentation and disinfection\n2. Disinfection\n3. $CuSO_4$ treatment, coagulation, sedimentation, filtration and disinfection\n4. Coagulation, flocculation, sedimentation, filtration and disinfection",
     "options": {
       "a": "A-4, B-1, C-3, D-2",
       "b": "A-1, B-4, C-3, D-2",
@@ -3403,7 +3418,7 @@
       "d": "A-4, B-1, C-2, D-3"
     },
     "correct_answer": "a",
-    "solution": "Surface water (river of canal) require coagulation, flocculation, sedimentation, filtration and disinfection. Water from infiltration gallery require aeration, coagulation, sedimentation and disinfection. Lake/pond water require $CuSO_4$ treatment, coagulation, sedimentation, filtration and disinfection. Tube well water require Disinfection only.",
+    "solution": "Surface water (river or canal) require coagulation, flocculation, sedimentation, filtration and disinfection. Water from infiltration gallery require aeration, coagulation, sedimentation and disinfection. Lake/pond water require $CuSO_4$ treatment, coagulation, sedimentation, filtration and disinfection. Tube well water require Disinfection only.",
     "has_diagram": false,
     "page_index": 1
   },
@@ -3427,7 +3442,8 @@
       950
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154904/ocr_diagrams/vavcakt6crznigc9yfhi.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154904/ocr_diagrams/vavcakt6crznigc9yfhi.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3479,7 +3495,8 @@
       915
     ],
     "page_index": 2,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154905/ocr_diagrams/hpo4reeevjrbwgbnw0op.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154905/ocr_diagrams/hpo4reeevjrbwgbnw0op.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Fluid Mechanics",
@@ -3516,7 +3533,8 @@
       505
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154906/ocr_diagrams/wjreujvmlnukprd4lpdb.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154906/ocr_diagrams/wjreujvmlnukprd4lpdb.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -3536,7 +3554,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "226",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Oxidation ditch} & \\text{1. Facultative bacteria} \\\\\n  \\text{B. Waste stabilization pond} & \\text{2. Anaerobic bacteria} \\\\\n  \\text{C. Imhoff tank} & \\text{3. Aerobic bacteria (suspended culture)} \\\\\n  \\text{D. Rotating Contactor (RBC)\n\n**} & \\text{4. Aerobic bacteria Biological (attached culture)} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Oxidation ditch} & \\text{1. Facultative bacteria} \\\\\n  \\text{B. Waste stabilization pond} & \\text{2. Anaerobic bacteria} \\\\\n  \\text{C. Imhoff tank} & \\text{3. Aerobic bacteria (suspended culture)} \\\\\n  \\text{D. Rotating Contactor (RBC)\n\n} & \\text{4. Aerobic bacteria Biological (attached culture)} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-4, B-1, C-2, D-3",
       "b": "A-3, B-1, C-2, D-4",
@@ -3583,7 +3601,8 @@
       910
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154907/ocr_diagrams/nztvkjsmkawqikp2l3fa.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154907/ocr_diagrams/nztvkjsmkawqikp2l3fa.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -3603,7 +3622,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "230",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Soil pipe} & \\text{1. Ventilating pipe} \\\\\n  \\text{B. Intercepting trap} & \\text{2. Wash basin} \\\\\n  \\text{C. p-trap} & \\text{3. Water closet waste} \\\\\n  \\text{D. Cowl\n\n**} & \\text{4. House drainage} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Soil pipe} & \\text{1. Ventilating pipe} \\\\\n  \\text{B. Intercepting trap} & \\text{2. Wash basin} \\\\\n  \\text{C. p-trap} & \\text{3. Water closet waste} \\\\\n  \\text{D. Cowl\n\n} & \\text{4. House drainage} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-3, B-4, C-1, D-2",
       "b": "A-3, B-4, C-2, D-1",
@@ -3618,7 +3637,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "231",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. CO} & \\text{1. Greenhouse effect} \\\\\n  B. $CO_2$ & \\text{2. Acid rains} \\\\\n  C. $SO_2$ & \\text{3. Acute toxicity} \\\\\n  D. $NO_x$\n\n** & \\text{4. Ozone liberation at ground level} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n\n\nList I\nA. CO\nB. $CO_2$\nC. $SO_2$\nD. $NO_x$\n\nList II\n1. Greenhouse effect\n2. Acid rains\n3. Acute toxicity\n4. Ozone liberation at ground level",
     "options": {
       "a": "A-3, B-2, C-1, D-4",
       "b": "A-2, B-3, C-4, D-1",
@@ -3650,7 +3669,8 @@
       390
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154907/ocr_diagrams/lq4byaptgpucb9rlespg.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783154907/ocr_diagrams/lq4byaptgpucb9rlespg.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",
@@ -3730,7 +3750,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "238",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Fluorides} & \\text{1. Activated carbon} \\\\\n  \\text{B. Manganese} & \\text{2. Activated alumina} \\\\\n  \\text{C. Taste and odour\n\n**} & \\text{3. Manganese zeolite} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Fluorides} & \\text{1. Activated carbon} \\\\\n  \\text{B. Manganese} & \\text{2. Activated alumina} \\\\\n  \\text{C. Taste and odour\n\n} & \\text{3. Manganese zeolite} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-2, C-3",
       "b": "A-2, B-3, C-1",
@@ -3910,7 +3930,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "250",
-    "question_text": "Match List I (Soil classification of an aquifer) with List II (Values of the range of hydraulic conductivities in metre per day) and select the correct answer using the codes given below the Lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Fine gravel} & \\text{1. 1 to 10} \\\\\n  \\text{B. Very fine sand} & \\text{2. 0.1 to 0.01} \\\\\n  \\text{C. Silt} & \\text{3. 100 to 1000} \\\\\n  \\text{D. Pure clay\n\n**} & 4. $10^{-5}$ to $10^{-6}$ \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I (Soil classification of an aquifer) with List II (Values of the range of hydraulic conductivities in metre per day) and select the correct answer using the codes given below the Lists:\n\n\n\nList I\nA. Fine gravel\nB. Very fine sand\nC. Silt\nD. Pure clay\n\nList II\n1. 1 to 10\n2. 0.1 to 0.01\n3. 100 to 1000\n4. $10^{-5}$ to $10^{-6}$",
     "options": {
       "a": "A-1, B-3, C-4, D-2",
       "b": "A-1, B-3, C-2, D-4",
@@ -4000,7 +4020,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "256",
-    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n**\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Dead-end system} & \\text{1. Equal pressures multiple flow paths} \\\\\n  \\text{B. Grid-iron system} & \\text{2. Both economy and reasonably equal pressure} \\\\\n  \\text{C. Ring system} & \\text{3. Economy and simplicity} \\\\\n  \\text{D. Radial system\n\n**} & \\text{4. Zonal distribution} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I with List II and select the correct answer using the codes given below the lists:\n\n\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Dead-end system} & \\text{1. Equal pressures multiple flow paths} \\\\\n  \\text{B. Grid-iron system} & \\text{2. Both economy and reasonably equal pressure} \\\\\n  \\text{C. Ring system} & \\text{3. Economy and simplicity} \\\\\n  \\text{D. Radial system\n\n} & \\text{4. Zonal distribution} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-3, B-2, C-1, D-4",
       "b": "A-2, B-4, C-1, D-3",
@@ -4015,7 +4035,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "257",
-    "question_text": "Match List I (Parameters) with List II (Permissible concentration in drinking water) and select the correct answer using the codes given below the Lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Hardness} & 1. $0.1\\text{ mg/l}$ \\\\\n  \\text{B. Nitrate concentration} & 2. $1\\text{ mg/l}$ \\\\\n  \\text{C. Iron concentration} & 3. $200\\text{ mg/l}$ \\\\\n  \\text{D. Fluoride concentration} & 4. $45\\text{ mg/l}$ \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I (Parameters) with List II (Permissible concentration in drinking water) and select the correct answer using the codes given below the Lists:\n\nList I\nA. Hardness\nB. Nitrate concentration\nC. Iron concentration\nD. Fluoride concentration\n\nList II\n1. $0.1 mg/l$\n2. $1 mg/l$\n3. $200 mg/l$\n4. $45 mg/l$",
     "options": {
       "a": "A-3, B-4, C-2, D-1",
       "b": "A-3, B-4, C-1, D-2",
@@ -4407,7 +4427,8 @@
       480
     ],
     "page_index": 9,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783155003/ocr_diagrams/qzxjut3vada6i9ccppz0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783155003/ocr_diagrams/qzxjut3vada6i9ccppz0.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Environmental Engineering",
@@ -4607,7 +4628,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "296",
-    "question_text": "Match List I (Pollutants) with List II (Sources) and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Acid water} & \\text{1. Volcanoes} \\\\\n  B. $SO_2$ & \\text{2. Automobiles} \\\\\n  \\text{C. CO} & \\text{3. Thermal power station} \\\\\n  \\text{D. Fly Ash} & \\text{4. Mining} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I (Pollutants) with List II (Sources) and select the correct answer using the codes given below the lists:\n\nList I\nA. Acid water\nB. $SO_2$\nC. CO\nD. Fly Ash\n\nList II\n1. Volcanoes\n2. Automobiles\n3. Thermal power station\n4. Mining",
     "options": {
       "a": "A-4, B-1, C-2, D-3",
       "b": "A-4, B-1, C-3, D-2",
@@ -4667,7 +4688,7 @@
   {
     "subject": "Environmental Engineering",
     "question_number": "300",
-    "question_text": "Match List I (Operational problems in rapid gravity filter) with List II (Methods to overcome the problems) and select the correct answer using the codes given below the Lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Incrustation of filter sand media} & \\text{1. Compressed air scouring for about 4 minutes at the time of backwashing and manual surface raking} \\\\\n  \\text{B. Air binding & negative head} & \\text{2. Washing the filter with development of sodium hydroxide or bleaching powder occasionally} \\\\\n  \\text{C. Mud ball formation} & \\text{3. Through backwashing salt solution after soaking the filter in it} \\\\\n  \\text{D. Slime growth on filter} & \\text{4. Increasing the depth of water during filter operation by about 15-20 cm as compared to the normal depth maintained during daily operation and more frequent backwashing} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match List I (Operational problems in rapid gravity filter) with List II (Methods to overcome the problems) and select the correct answer using the codes given below the Lists:\n\nList I\nA. Incrustation of filter sand media\nB. Air binding and negative head\nC. Mud ball formation\nD. Slime growth on filter\n\nList II\n1. Compressed air scouring for about 4 minutes at the time of backwashing and manual surface raking\n2. Washing the filter with development of sodium hydroxide or bleaching powder occasionally\n3. Through backwashing salt solution after soaking the filter in it\n4. Increasing the depth of water during filter operation by about 15-20 cm as compared to the normal depth maintained during daily operation and more frequent backwashing",
     "options": {
       "a": "A-2, B-4, C-3, D-1",
       "b": "A-4, B-2, C-1, D-3",
@@ -4699,7 +4720,8 @@
       925
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783155094/ocr_diagrams/h2vyd9psiefgqag8w2ig.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783155094/ocr_diagrams/h2vyd9psiefgqag8w2ig.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Environmental Engineering",
@@ -4856,7 +4878,8 @@
       895
     ],
     "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783155095/ocr_diagrams/d8fjjwvmciq94addixmb.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783155095/ocr_diagrams/d8fjjwvmciq94addixmb.png",
+    "diagram_location": "question"
   },
   {
     "subject": "Environmental Engineering",
@@ -5163,7 +5186,8 @@
       455
     ],
     "page_index": 12,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783155095/ocr_diagrams/weri90hgb0usezqkpekc.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783155095/ocr_diagrams/weri90hgb0usezqkpekc.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Environmental Engineering",

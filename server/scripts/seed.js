@@ -6,7 +6,7 @@ if (require.main === module) require('dotenv').config({ path: path.join(__dirnam
 
 const Question = require('../src/models/Question');
 const { getDefaultExamTags } = require('../src/config/examsConfig');
-const { civilFiles, readCivilFile } = require('./civilSeeds');
+const { civilFiles, legacyCivilFiles, readCivilFile } = require('./civilSeeds');
 
 // Different questions may share a prompt such as "Select the correct statement".
 // Compare the full choice set, independent of its order and whitespace.
@@ -83,7 +83,7 @@ const seedDatabase = async () => {
     for (const file of files) {
       const filePath = path.join(seedsDir, file);
       const fileData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      if (civilFiles.has(file)) {
+      if (civilFiles.has(file) || legacyCivilFiles.has(file)) {
         allQuestions.push(...readCivilFile(file, fileData));
         console.log('Loaded', fileData.length, 'questions from', file);
         continue;

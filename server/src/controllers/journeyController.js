@@ -8,7 +8,7 @@ const {
   normalizeExamTrack,
 } = require('../config/examsConfig');
 
-const BATCH_SIZE = 10; // questions per journey node
+const { BATCH_SIZE, journeyBatch } = require('../services/journeyBatch');
 
 function buildNodeId({ category, subject, chapterName, index }) {
   const subjectSlug = subject.toLowerCase().replace(/\s+/g, '_');
@@ -70,13 +70,15 @@ async function buildSubjectJourneyData(subject, category, baseFilter) {
     };
   }
 
-  const totalQuestions = await Question.countDocuments({ ...baseFilter, subject });
-  const nodeCount = Math.ceil(totalQuestions / BATCH_SIZE);
+  const totalQuestions = await Question.countDocuments({
+    ...baseFilter, subject, duplicateOf: { $exists: false },
+  });
 
   const nodes = [];
-  for (let i = 0; i < nodeCount; i++) {
-    const isLast = i === nodeCount - 1;
-    const questionsInNode = isLast ? totalQuestions - i * BATCH_SIZE : BATCH_SIZE;
+  for (let i = 0; ; i++) {
+    const { skip, size } = journeyBatch(subject, i);
+    if (skip >= totalQuestions) break;
+    const questionsInNode = Math.min(size, totalQuestions - skip);
     const isMilestone = (i + 1) % 5 === 0;
     nodes.push({
       nodeId: buildNodeId({ category, subject, index: i }),

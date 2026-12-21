@@ -206,7 +206,7 @@ router.post('/siege/start', verifyToken, async (req, res) => {
     // Fix 3: Fee removed from here — deducted in /siege/complete instead
     
     // Fix 4: Check question pool size before fetching
-    const questionCount = await Question.countDocuments({ subject: state.subject });
+    const questionCount = await Question.countDocuments({ subject: state.subject, duplicateOf: { $exists: false } });
     if (questionCount < 5) {
       return res.status(400).json({ message: 'Not enough questions for this subject.' });
     }
@@ -302,7 +302,7 @@ router.post('/raid/start', verifyToken, async (req, res) => {
     if (isShielded(ownerConquest)) return res.status(400).json({ message: 'State is protected.' });
     
     // Fix 4: Check question pool size before fetching
-    const questionCount = await Question.countDocuments({ subject: state.subject });
+    const questionCount = await Question.countDocuments({ subject: state.subject, duplicateOf: { $exists: false } });
     if (questionCount < 15) {
       return res.status(400).json({ message: 'Not enough questions for this subject.' });
     }
@@ -385,7 +385,7 @@ router.post('/maintain', verifyToken, async (req, res) => {
     if (!state) return res.status(404).json({ message: 'State not found' });
     if (action === 'start') {
       // Fix 4: Check question pool size before fetching
-      const questionCount = await Question.countDocuments({ subject: state.subject });
+      const questionCount = await Question.countDocuments({ subject: state.subject, duplicateOf: { $exists: false } });
       if (questionCount < 3) {
         return res.status(400).json({ message: 'Not enough questions for this subject.' });
       }

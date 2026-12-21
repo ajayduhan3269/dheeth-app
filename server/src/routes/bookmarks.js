@@ -41,8 +41,20 @@ router.post('/', verifyToken, async (req, res) => {
 
 router.get('/', verifyToken, async (req, res) => {
   try {
-    const bookmarks = await SavedQuestion.find({ userId: req.user.id }).sort({ savedAt: -1 });
-    res.json(bookmarks);
+    const bookmarks = await SavedQuestion.find({ userId: req.user.id }).sort({ savedAt: -1 }).lean();
+    // Older saves contain snapshots. Resolve corrections in one read without
+    // overwriting saved IDs, timestamps or snapshots for unavailable questions.
+    const ids = bookmarks.map(bookmark => bookmark.questionId).filter(isObjectIdOrHexString);
+    if (!ids.length) return res.json(bookmarks);
+    const questions = await Question.find({ category: 'tech', _id: { $in: ids } })
+      .select('questionText options correctOption explanation diagramUrl solutionDiagramUrls').lean();
+    const latest = new Map(questions.map(({ _id, ...content }) => [String(_id), content]));
+    res.json(bookmarks.map(bookmark => {
+      const current = latest.get(bookmark.questionId);
+      return current
+        ? { ...bookmark, diagramUrl: null, solutionDiagramUrls: [], ...current }
+        : bookmark;
+    }));
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
   }

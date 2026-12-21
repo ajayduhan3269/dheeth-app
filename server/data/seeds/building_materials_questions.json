@@ -229,7 +229,8 @@
       910
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097230/ocr_diagrams/ecsnz6zars7blxyy426p.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097230/ocr_diagrams/ecsnz6zars7blxyy426p.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Building Materials",
@@ -356,7 +357,8 @@
       468
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097231/ocr_diagrams/em4anmu54kaqoxpmufim.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097231/ocr_diagrams/em4anmu54kaqoxpmufim.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Building Materials",
@@ -393,7 +395,8 @@
       910
     ],
     "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097232/ocr_diagrams/s8yebius29ifobjcsxl0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097232/ocr_diagrams/s8yebius29ifobjcsxl0.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Building Materials",
@@ -458,7 +461,7 @@
   {
     "subject": "Building Materials",
     "question_number": "30",
-    "question_text": "Assertion A: Sheeshum is used for decorative woodwork.\nReason R: Sheeshum can be polished to an excellent finish.\n\nSelect your answer according to the coding system given below:",
+    "question_text": "Assertion A: Sheesham is used for decorative woodwork.\nReason R: Sheesham can be polished to an excellent finish.\n\nSelect your answer according to the coding system given below:",
     "options": {
       "a": "Both A and R are true and R is the correct explanation of A",
       "b": "Both A and R are true but R is not the correct explanation of A",
@@ -466,7 +469,7 @@
       "d": "A is false but R is true"
     },
     "correct_answer": "a",
-    "solution": "",
+    "solution": "Sheesham takes a fine polish that brings out its grain. This makes it suitable for decorative woodwork and explains the assertion.",
     "has_diagram": false,
     "page_index": 11
   },
@@ -505,7 +508,8 @@
       905
     ],
     "page_index": 11,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097233/ocr_diagrams/khx9du5ffhosppkjnrox.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097233/ocr_diagrams/khx9du5ffhosppkjnrox.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Building Materials",
@@ -588,12 +592,12 @@
     "question_text": "The plywood",
     "options": {
       "a": "has good strength along the panel only",
-      "b": "can be spilt in the plane of the panel",
+      "b": "can be split in the plane of the panel",
       "c": "has greater impact resistance to blows than ordinary wood",
       "d": "cannot be bent more easily than ordinary wood of same thickness"
     },
     "correct_answer": "c",
-    "solution": "",
+    "solution": "The grain of successive veneers runs in different directions. These layers distribute the impact of a blow and resist splitting.",
     "has_diagram": false,
     "page_index": 12
   },
@@ -983,7 +987,7 @@
       "d": "(iii) and (iv)"
     },
     "correct_answer": "b",
-    "solution": "Sol.(b)",
+    "solution": "Fat lime produces a smooth white finish for whitewashing. Hydraulic lime sets in damp conditions and is used in mortar. Statements (ii) and (iii) are correct.",
     "has_diagram": false,
     "page_index": 3
   },
@@ -1037,7 +1041,8 @@
       900
     ],
     "page_index": 5,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097363/ocr_diagrams/rbasgdmoutzurs4ptko0.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097363/ocr_diagrams/rbasgdmoutzurs4ptko0.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
@@ -1239,7 +1244,8 @@
       970
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097363/ocr_diagrams/webgjmjvjrlvb50jwmm7.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097363/ocr_diagrams/webgjmjvjrlvb50jwmm7.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
@@ -1441,7 +1447,8 @@
       908
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097443/ocr_diagrams/limxa2ant1qejagmccjz.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097443/ocr_diagrams/limxa2ant1qejagmccjz.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
@@ -1628,7 +1635,8 @@
       838
     ],
     "page_index": 3,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097443/ocr_diagrams/mgbr30lemeeaatlqvpwg.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097443/ocr_diagrams/mgbr30lemeeaatlqvpwg.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
@@ -1650,7 +1658,8 @@
       968
     ],
     "page_index": 4,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097444/ocr_diagrams/c4asgwllb9n6vb0svail.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097444/ocr_diagrams/c4asgwllb9n6vb0svail.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
@@ -1852,7 +1861,8 @@
       914
     ],
     "page_index": 8,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097445/ocr_diagrams/vqiyyf4iwqlkmhaaz7hl.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097445/ocr_diagrams/vqiyyf4iwqlkmhaaz7hl.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
@@ -2180,7 +2190,7 @@
       "d": "there are two horizontal ties, one at the feet and other at the middle of the rafters"
     },
     "correct_answer": "c",
-    "solution": "",
+    "solution": "A collar beam connects the opposing rafters partway up their length, typically near the middle in this roof type.",
     "has_diagram": false,
     "page_index": 6
   },
@@ -2235,12 +2245,12 @@
     "question_text": "The vertical posts placed at the top and bottom ends of a flight supporting the hand rail are known as",
     "options": {
       "a": "balusters",
-      "b": "newal posts",
+      "b": "newel posts",
       "c": "balustrades",
       "d": "railings"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "The posts that anchor the handrail at the ends and turns of a stair flight are called newel posts. The smaller intermediate supports are balusters.",
     "has_diagram": false,
     "page_index": 7
   },
@@ -2255,7 +2265,7 @@
       "d": "no limit"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "The conventional range assumed in this question is 3 to 12 steps per flight. Its upper limit is 12.",
     "has_diagram": false,
     "page_index": 10
   },
@@ -2270,7 +2280,7 @@
       "d": "no limit"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "The conventional range assumed in this question is 3 to 12 steps per flight. Its lower limit is 3.",
     "has_diagram": false,
     "page_index": 10
   },
@@ -2345,7 +2355,7 @@
       "d": "$360^\\circ$"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "After a half turn the next flight runs in the opposite direction. The change in direction is $360^\\circ/2=180^\\circ$.",
     "has_diagram": false,
     "page_index": 10
   },
@@ -2369,7 +2379,8 @@
       850
     ],
     "page_index": 1,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097587/ocr_diagrams/nirlzm3mtm8y8siypydq.png"
+    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097587/ocr_diagrams/nirlzm3mtm8y8siypydq.png",
+    "diagram_location": "solution"
   },
   {
     "subject": "Civil Engineering",
@@ -2442,7 +2453,7 @@
       "d": "(iii), (i), (ii)"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "The frame designation gives the width first, followed by the type and then the height. The sequence is (i), (iii), (ii).",
     "has_diagram": false,
     "page_index": 4
   },
@@ -2457,7 +2468,7 @@
       "d": "2 and 3"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "The conventional detail in this question uses three holdfasts per jamb for the taller door frame and two per jamb for the window frame.",
     "has_diagram": false,
     "page_index": 4
   },
@@ -2547,7 +2558,7 @@
       "d": "23% and 23%"
     },
     "correct_answer": "c",
-    "solution": "",
+    "solution": "The specified minimum elongations in this comparison are 23% for Fe250 and 14.5% for Fe415, in that order.",
     "has_diagram": false,
     "page_index": 5
   },
@@ -2562,7 +2573,7 @@
       "d": "A-2, B-1, C-3"
     },
     "correct_answer": "d",
-    "solution": "",
+    "solution": "Wired glass retains broken pieces in fire-resistant windows. Fibreglass provides thermal insulation, and ground glass diffuses light for privacy. This gives A-2, B-1, C-3.",
     "has_diagram": false,
     "page_index": 5
   },
@@ -2704,7 +2715,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "176",
-    "question_text": "Match list-I with List -II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Agricultural} & \\text{1. Jack implements} \\\\\n  \\text{B. Boat} & \\text{2. Deodar construction} \\\\\n  \\text{C. Railway} & \\text{3. Babul Sleepers} \\\\\n  \\text{D. Musical Instruments} & \\text{4. Benteak} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match list-I with List -II and select the correct answer using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Agricultural implements} & \\text{1. Jack} \\\\\n  \\text{B. Boat construction} & \\text{2. Deodar} \\\\\n  \\text{C. Railway sleepers} & \\text{3. Babul} \\\\\n  \\text{D. Musical Instruments} & \\text{4. Benteak} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-2, C-3, D-4",
       "b": "A-3, B-4, C-2, D-1",
@@ -2712,7 +2723,7 @@
       "d": "A-2, B-1, C-4, D-3"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "Babul is used for agricultural implements, benteak for boats, deodar for sleepers and jack for musical instruments. The sequence is 3, 4, 2, 1.",
     "has_diagram": false,
     "page_index": 8
   },
@@ -2734,7 +2745,7 @@
   {
     "subject": "Civil Engineering",
     "question_number": "178",
-    "question_text": "Which of the following pairs regarding explanations and the terminologies pertaining to masonry are correctly matched?\n1. Reveal .................... Projecting stone to serve as support for joist\n2. Throating.................... Groove provided on the underside of projecting elements like sills\n3. Gable ...........................Triangle shaped masonry work provided at the ends of sloped roof\n4. Freeze ...........................Vertical sides of finished openings for doors and windows\nSelect the correct answer using the codes given below.",
+    "question_text": "Which of the following pairs regarding explanations and the terminologies pertaining to masonry are correctly matched?\n1. Reveal .................... Projecting stone to serve as support for joist\n2. Throating.................... Groove provided on the underside of projecting elements like sills\n3. Gable ...........................Triangle shaped masonry work provided at the ends of sloped roof\n4. Frieze ...........................Vertical sides of finished openings for doors and windows\nSelect the correct answer using the codes given below.",
     "options": {
       "a": "1 and 2",
       "b": "2 and 3",
@@ -2742,7 +2753,7 @@
       "d": "1 and 4"
     },
     "correct_answer": "b",
-    "solution": "",
+    "solution": "Throating is the drip groove beneath a projection. A gable is the triangular portion of wall at the end of a pitched roof. A reveal is the side of an opening. Only pairs 2 and 3 are correct.",
     "has_diagram": false,
     "page_index": 10
   },
@@ -2914,7 +2925,7 @@
   {
     "subject": "Building Materials",
     "question_number": "190",
-    "question_text": "Match list I with List II and select the correct answers using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Sap wood} & \\text{1. Separation between adjacent layers of tissues} \\\\\n  \\text{B. Knot} & \\text{2. Disintegration caused by fungi} \\\\\n  \\text{C. Shake} & \\text{3. A branch base embedded in timber by natural growth} \\\\\n  \\text{D. Rot} & \\text{4. Outer layers of along of wood} \\\\\n\\hline\n\\end{array}\n$$",
+    "question_text": "Match list I with List II and select the correct answers using the codes given below the lists:\n\n$$\n\\begin{array}{|l|l|}\n\\hline\n\\textbf{List I} & \\textbf{List II} \\\\\n\\hline\n  \\text{A. Sap wood} & \\text{1. Separation between adjacent layers of tissues} \\\\\n  \\text{B. Knot} & \\text{2. Disintegration caused by fungi} \\\\\n  \\text{C. Shake} & \\text{3. A branch base embedded in timber by natural growth} \\\\\n  \\text{D. Rot} & \\text{4. Outer layers of a log of wood} \\\\\n\\hline\n\\end{array}\n$$",
     "options": {
       "a": "A-1, B-2, C-3, D-4",
       "b": "A-3, B-4, C-2, D-1",
@@ -2922,7 +2933,7 @@
       "d": "A-4, B-3, C-1, D-2"
     },
     "correct_answer": "d",
-    "solution": "",
+    "solution": "Sapwood forms the outer wood layers. A knot is an embedded branch base, a shake is a separation in the wood and rot is fungal decay. The sequence is 4, 3, 1, 2.",
     "has_diagram": false,
     "page_index": 3
   },
@@ -2967,7 +2978,7 @@
       "d": "2 and 3 are correct"
     },
     "correct_answer": "a",
-    "solution": "",
+    "solution": "In this comparison sal is the strongest, mango is the least durable and deodar is the lightest. All three statements apply.",
     "has_diagram": false,
     "page_index": 4
   },
@@ -3012,7 +3023,7 @@
       "d": "1 and 4 are correct"
     },
     "correct_answer": "c",
-    "solution": "",
+    "solution": "Salt attack can damage hardened concrete over time, reducing its strength and durability. Statements 2 and 4 describe these effects.",
     "has_diagram": false,
     "page_index": 4
   },
@@ -3103,15 +3114,7 @@
     },
     "correct_answer": "d",
     "solution": "Workability of concrete can be determined by the following tests:\n(i) Compaction Factor Test\n(ii) Slump Test\n(iii) Vee-Bee Consistometer Test\n(iv) Kelly Ball Test",
-    "has_diagram": true,
-    "diagram_bbox": [
-      180,
-      90,
-      800,
-      930
-    ],
-    "page_index": 6,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097707/ocr_diagrams/g5ouhzlrce5vstt0ucrz.png"
+    "has_diagram": false
   },
   {
     "subject": "Building Materials",
@@ -3125,15 +3128,7 @@
     },
     "correct_answer": "a",
     "solution": "The split tensile strength of M15 grade concrete when expressed as a percentage of its compressive strength is 10 to 15%.",
-    "has_diagram": true,
-    "diagram_bbox": [
-      680,
-      510,
-      870,
-      880
-    ],
-    "page_index": 7,
-    "diagram_url": "https://res.cloudinary.com/lq7h3skc/image/upload/v1783097708/ocr_diagrams/n4zd9unchmlcaabfpjun.png"
+    "has_diagram": false
   },
   {
     "subject": "Building Materials",
@@ -3176,7 +3171,7 @@
       "d": "A-1, B-4, C-2, D-3"
     },
     "correct_answer": "c",
-    "solution": "",
+    "solution": "Granite is used for ballast, marble for ornamental work, chalk in cement manufacture and laterite for rough stonework. This gives A-2, B-1, C-4, D-3.",
     "has_diagram": false,
     "page_index": 8
   },
@@ -3221,7 +3216,7 @@
       "d": "A-3, B-4, C-2, D-1"
     },
     "correct_answer": "d",
-    "solution": "",
+    "solution": "Steel bars reinforce concrete, zinc is associated with corrugated roofing, aluminium with door frames and cast brass with taps. This gives A-3, B-4, C-2, D-1.",
     "has_diagram": false,
     "page_index": 9
   },
@@ -3416,7 +3411,7 @@
       "d": "A-4, B-3, C-2, D-1"
     },
     "correct_answer": "c",
-    "solution": "",
+    "solution": "The cement-to-sand ratios in this exercise are 1:6 for brickwork, 1:4 for plaster, 1:1.5 for rock grouting and 1:3 for guniting. This gives A-3, B-1, C-4, D-2.",
     "has_diagram": false,
     "page_index": 11
   },
