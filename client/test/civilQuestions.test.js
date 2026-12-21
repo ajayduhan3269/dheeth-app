@@ -39,6 +39,7 @@ test('Civil math renders in prompts, options and solutions, with figures on the 
         const html = renderToStaticMarkup(createElement(LatexRenderer, { text }));
         assert.doesNotMatch(html, /katex-error|latex-renderer__error|class="latex-renderer__text">[^<]*\$/);
         assert.match(html, /class="katex"|<table /);
+        if (html.includes('<table ')) assert.doesNotMatch(html, /\\(?:textbf|text|mathrm)\{\}/);
         formulas += (html.match(/class="katex"/g) || []).length;
       }
       if (question.solutionDiagramUrls) {

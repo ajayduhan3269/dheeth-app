@@ -44,11 +44,8 @@ const MATH_PATTERN = new RegExp(
 );
 
 function cleanTableCell(cell) {
-  let c = cell.trim();
-  c = c.replace(/\\textbf\{([^}]+)\}/g, '$1');
-  c = c.replace(/\\text\{([^}]+)\}/g, '$1');
-  c = c.replace(/\\mathrm\{([^}]+)\}/g, '$1');
-  return c.trim();
+  // Matching lists can have a fifth choice opposite an empty \text{} cell.
+  return cell.replace(/\\(?:textbf|text|mathrm)\{([^}]*)\}/g, '$1').trim();
 }
 
 function parseTableEnvironment(mathStr) {
