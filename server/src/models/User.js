@@ -77,6 +77,11 @@ const UserSchema = new mongoose.Schema({
     default: {}
   },
   coins: { type: Number, default: 0 },
+  // These fields are written independently. Defaults on legacy documents can
+  // overwrite a concurrent favourite edit or bonus when the document is saved.
+  civilFavourites: { type: [String], default: undefined, validate: names => Array.isArray(names) && names.length <= 5 },
+  civilDailyClaimed: String,
+  civilHourClaimed: String,
   dailyQuestionsAnswered: { type: Number, default: 0 },
   dailyWins: { type: Number, default: 0 },
   dailyGoal: { type: Number, default: 50 },

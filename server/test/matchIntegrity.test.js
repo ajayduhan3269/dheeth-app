@@ -136,6 +136,138 @@ async function reachMatchResults(t, roomId, isBot = false) {
   return { first, second, connect, startMatch };
 }
 
+// The arena's only published subject is Surveying, so it is always featured.
+async function civilBattle(t, name, { time = '21:15:00', friend = false, bot = false } = {}) {
+  const { connect } = createArena(t);
+  t.mock.timers.setTime(Date.parse('2026-12-22T' + time + '+05:30'));
+  const first = connect(name + '-first');
+  const second = connect(name + '-second');
+  const users = new Map([first, second].map(socket => [socket.user.id, {
+    _id: socket.user.id, examTrack: 'civil_eng', coins: 0,
+    $inc(path, amount) { this[path] += amount; },
+    async save() {},
+  }]));
+  User.findById.mock.mockImplementation(async id => users.get(id));
+  t.mock.method(User, 'updateOne', async (filter, update) => {
+    const user = users.get(filter._id);
+    const [marker] = Object.keys(update.$set);
+    if (user[marker] === update.$set[marker]) return { modifiedCount: 0 };
+    Object.assign(user, update.$set);
+    user.coins += update.$inc.coins;
+    return { modifiedCount: 1 };
+  });
+
+  if (friend) {
+    const previous = global.connectedUsers;
+    global.connectedUsers = new Map([[first.user.id, first.id]]);
+    t.after(() => { global.connectedUsers = previous; });
+    await second.send('accept_match_request', { senderId: first.user.id, mode: 'tech', subject: SUBJECT });
+  } else {
+    await first.send('quick_match', { mode: 'tech', requestId: 'quick' });
+    await nextTurn();
+    if (bot) {
+      t.mock.method(botEngine, 'determineBotAction', () => ({
+        selectedOption: 'a', isCorrect: false, thinkingTime: 150, emote: null,
+      }));
+      t.mock.timers.tick(5000);
+    } else {
+      await second.send('join_queue', { mode: 'tech', requestId: 'exact', subject: SUBJECT });
+    }
+  }
+  await nextTurn();
+  const entry = first.latest('match_found');
+  if (!bot) assert.equal(entry.roomId, second.latest('match_found').roomId);
+  assert.equal(entry.subject, SUBJECT);
+  assert.equal(entry.isBotMatch, bot);
+  assert.equal(entry.questions.length, 5);
+  return { first, second, users, roomId: entry.roomId };
+}
+
+async function playCivilRounds(t, roomId, first, second, count = 5) {
+  t.mock.timers.tick(3500);
+  for (let i = 0; i < count; i++) {
+    assert.equal((await submit(first, roomId, i, 'b')).ok, true);
+    if (second) assert.equal((await submit(second, roomId, i, i < 3 ? 'b' : 'a')).ok, true);
+    else t.mock.timers.tick(150);
+    t.mock.timers.tick(3000);
+  }
+  await nextTurn();
+}
+
+test('a featured match starting at 21:59:59 IST pays the hour winner and shows only personal bonuses', async t => {
+  const { first, second, users, roomId } = await civilBattle(t, 'civil-end', { time: '21:59:59' });
+  assert.equal(User.updateOne.mock.callCount(), 0);
+  await playCivilRounds(t, roomId, first, second);
+  assert.ok(Date.now() > Date.parse('2026-12-22T22:00:00+05:30'));
+  const winner = first.latest('match_over');
+  const loser = second.latest('match_over');
+  assert.equal(winner.winner, 'user');
+  assert.equal(loser.userStats.correctAnswers, 3);
+  assert.deepEqual(winner.userStats.civilBonus, { daily: 25, hour: 40 });
+  assert.deepEqual(loser.userStats.civilBonus, { daily: 25, hour: 0 });
+  assert.equal(winner.botStats.civilBonus, undefined);
+  assert.equal(loser.botStats.civilBonus, undefined);
+  assert.equal(users.get(first.user.id).coins, 40 + 25 + 40);
+  assert.equal(users.get(second.user.id).coins, 10 + 25);
+  assert.equal(User.updateOne.mock.callCount(), 3);
+});
+
+test('a summary includes only the Civil coins newly credited to that player', async t => {
+  const { first, second, users, roomId } = await civilBattle(t, 'civil-repeat');
+  for (const user of users.values()) user.civilDailyClaimed = '2026-12-22';
+  await playCivilRounds(t, roomId, first, second);
+  assert.deepEqual(first.latest('match_over').userStats.civilBonus, { daily: 0, hour: 40 });
+  assert.equal(second.latest('match_over').userStats.civilBonus, undefined);
+  assert.equal(users.get(first.user.id).coins, 40 + 40);
+  assert.equal(users.get(second.user.id).coins, 10);
+});
+
+test('a featured Quick Match bot win earns the daily bonus only', async t => {
+  const { first, roomId } = await civilBattle(t, 'civil-bot', { bot: true });
+  await playCivilRounds(t, roomId, first, null);
+  assert.equal(first.latest('match_over').winner, 'user');
+  assert.deepEqual(first.latest('match_over').userStats.civilBonus, { daily: 25, hour: 0 });
+  assert.equal(User.updateOne.mock.callCount(), 1);
+});
+
+test('a featured-subject rematch cannot earn a new hour bonus even when the winner changes', async t => {
+  const { first, second, roomId } = await civilBattle(t, 'civil-rematch');
+  await playCivilRounds(t, roomId, first, second);
+  const claims = User.updateOne.mock.callCount();
+  assert.equal(claims, 3);
+  await first.send('request_rematch', { roomId });
+  await second.send('request_rematch', { roomId });
+  const rematchId = first.latest('rematch_accepted').roomId;
+  await playCivilRounds(t, rematchId, second, first);
+  assert.equal(second.latest('match_over').winner, 'user');
+  for (const player of [first, second]) {
+    assert.equal(player.latest('match_over').roundNumber, 2);
+    assert.equal(player.latest('match_over').userStats.civilBonus, undefined);
+  }
+  assert.equal(User.updateOne.mock.callCount(), claims);
+});
+
+test('a private friend challenge on the featured subject cannot claim Civil rewards', async t => {
+  const { first, second, roomId } = await civilBattle(t, 'civil-private', { friend: true });
+  await playCivilRounds(t, roomId, first, second);
+  for (const player of [first, second]) {
+    assert.equal(player.latest('match_over').userStats.civilBonus, undefined);
+  }
+  assert.equal(User.updateOne.mock.callCount(), 0);
+});
+
+test('a forfeit after three correct answers cannot claim either Civil reward', async t => {
+  const { first, second, roomId } = await civilBattle(t, 'civil-forfeit');
+  await playCivilRounds(t, roomId, first, second, 3);
+  assert.equal(activeMatches[roomId].players[first.user.id].correctAnswers, 3);
+  await second.disconnect();
+  t.mock.timers.tick(30_001);
+  await nextTurn();
+  assert.match(first.latest('opponent_disconnected').message, /forfeit/i);
+  assert.equal(first.latest('match_over'), undefined);
+  assert.equal(User.updateOne.mock.callCount(), 0);
+});
+
 test('Quick Match and sync keep the other player’s answer hidden until reveal', async t => {
   const { connect } = createArena(t);
   const first = connect('queue-first');

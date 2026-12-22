@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
+const Question = require('../models/Question');
 const jwt = require('jsonwebtoken');
 const {
   normalizeExamTrack,
@@ -27,6 +28,36 @@ router.get('/me', verifyToken, async (req, res) => {
     res.json(user);
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
+  }
+});
+
+router.put('/civil-favourites', verifyToken, async (req, res) => {
+  try {
+    const subjects = req.body?.subjects;
+    if (!Array.isArray(subjects) || subjects.length > 5 ||
+        subjects.some(subject => typeof subject !== 'string' || !subject.trim()) ||
+        new Set(subjects).size !== subjects.length) {
+      return res.status(400).json({ success: false, message: 'Choose up to five distinct Civil subjects.' });
+    }
+
+    if (subjects.length) {
+      const available = await Question.distinct('subject', { category: 'tech' });
+      if (subjects.some(subject => !available.includes(subject))) {
+        return res.status(400).json({ success: false, message: 'A selected Civil subject is unavailable.' });
+      }
+    }
+
+    const result = await User.updateOne(
+      { _id: req.user.id, examTrack: 'civil_eng' },
+      { $set: { civilFavourites: subjects } },
+      { runValidators: true }
+    );
+    if (!result.matchedCount) {
+      return res.status(403).json({ success: false, message: 'Civil favourites require the Civil Engineering track.' });
+    }
+    res.json({ success: true, civilFavourites: subjects });
+  } catch (err) {
+    res.status(500).json({ success: false, message: 'Failed to save Civil favourites.' });
   }
 });
 

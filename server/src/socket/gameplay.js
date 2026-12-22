@@ -7,6 +7,7 @@ const MistakeNotebook = require('../models/MistakeNotebook');
 const QuestionAttempt = require('../models/QuestionAttempt');
 const { evaluatePowerupGrants, applyEmp } = require('../services/powerupEngine');
 const { botEngine } = require('../services/botEngine');
+const { claimCivilBonuses } = require('../services/civilEvent');
 const { botEmoteEngine } = require('../services/botEmoteEngine');
 const { emoteRateLimiter } = require('../services/emoteRateLimiter');
 const { publicQuestions, publicPlayers, publicMatchState, captureRoundScores, revealedRound } = require('../services/matchPayload');
@@ -204,7 +205,10 @@ const calculateEloDelta = (ratingA = 1200, ratingB = 1200, scoreA = 1, matchesA 
  * Unified atomic post-match user update
  * Eliminates Mongoose VersionError and duplicate document saves
  */
-const updateUserMatchCompletion = async (userId, { isWinner = false, isDraw = false, subject = 'General', correctAnswers = 0, opponentRating = 1200, questions = null, playerAnswers = null, questionCount = 5 }) => {
+const updateUserMatchCompletion = async (userId, {
+  isWinner = false, isDraw = false, subject = 'General', correctAnswers = 0, opponentRating = 1200,
+  questions = null, playerAnswers = null, questionCount = 5, civilEvent, isBotMatch,
+}) => {
   if (!userId || userId === 'bot' || userId === 'bot_user_id' || String(userId).startsWith('guest_')) {
     return { xpGained: 0, newLevel: 0, eloChange: 0 };
   }
@@ -221,7 +225,6 @@ const updateUserMatchCompletion = async (userId, { isWinner = false, isDraw = fa
 
     const eloChange = calculateEloDelta(user.eloRating || 1200, opponentRating || 1200, scoreResult, user.matches || 0);
     user.eloRating = Math.max(100, (user.eloRating || 1200) + eloChange);
-    user.coins = (user.coins || 0) + coinsGained;
 
     if (!user.subjectXP) user.subjectXP = new Map();
     const currentXP = user.subjectXP.get(subject) || 0;
@@ -335,12 +338,16 @@ const updateUserMatchCompletion = async (userId, { isWinner = false, isDraw = fa
     }
 
     user.dailyTiersClaimed = Array.from(tiersClaimed);
-    user.coins = (user.coins || 0) + bonusCoins;
-
-    // Single atomic save for the entire match outcome
+    // Increment the balance so a concurrent event credit isn't overwritten.
+    user.$inc('coins', coinsGained + bonusCoins);
     await user.save();
 
-    return { xpGained, newTitle, newLevel: calculateLevel(newXP), eloChange };
+    const stats = { xpGained, newTitle, newLevel: calculateLevel(newXP), eloChange };
+    if (civilEvent) {
+      const bonus = await claimCivilBonuses(userId, civilEvent, { correctAnswers, isWinner, isBotMatch, questionCount });
+      if (bonus.daily || bonus.hour) stats.civilBonus = bonus;
+    }
+    return stats;
   } catch (err) {
     console.error(`[Match] Error in updateUserMatchCompletion for user ${userId}:`, err.message || err);
     return { xpGained: 0, newLevel: 0, eloChange: 0 };
@@ -384,6 +391,8 @@ const initializeMatch = (roomId, subject, questions, p1, p2, isBotMatch, config 
         title: p1.title || 'Novice',
         archetype: p1.archetype || null,
         targetState: p1.targetState,
+        originalSubject: p1.originalSubject,
+        civilEvent: p1.civilEvent,
         eloRating: p1.eloRating || 1200,
         score: 0,
         grossBaseScore: 0,
@@ -411,6 +420,8 @@ const initializeMatch = (roomId, subject, questions, p1, p2, isBotMatch, config 
         title: p2.title || 'Novice',
         archetype: p2.archetype || null,
         targetState: p2.targetState,
+        originalSubject: p2.originalSubject,
+        civilEvent: p2.civilEvent,
         eloRating: p2.eloRating || 1200,
         score: 0,
         grossBaseScore: 0,
@@ -733,6 +744,8 @@ const moveToNextQuestion = (io, roomId) => {
         questions: match.questions,
         playerAnswers: p1?.answers,
         questionCount: match.questions.length,
+        civilEvent: p1?.civilEvent,
+        isBotMatch: match.isBotMatch,
       }),
       updateUserMatchCompletion(p2Id, {
         isWinner: p2Wins,
@@ -743,6 +756,8 @@ const moveToNextQuestion = (io, roomId) => {
         questions: match.questions,
         playerAnswers: p2?.answers,
         questionCount: match.questions.length,
+        civilEvent: p2?.civilEvent,
+        isBotMatch: match.isBotMatch,
       }),
     ]).then(async ([p1Stats, p2Stats]) => {
       console.log(`Stats updated for room. Match Over.`);
@@ -816,6 +831,7 @@ const moveToNextQuestion = (io, roomId) => {
             correctAnswers: me.correctAnswers || 0,
             eloChange: meEloChange,
             xpGained: myStats.xpGained || 0,
+            ...(myStats.civilBonus && { civilBonus: myStats.civilBonus }),
             isPerfectRecall: isPerfect
           },
           conquest,
@@ -876,8 +892,8 @@ const moveToNextQuestion = (io, roomId) => {
       openRematch(io, {
         roomId,
         subject: match.subject || 'General',
-        p1: p1 ? { socketId: p1.socketId || '', username: p1.username || '', userId: p1.userId || '', avatarSeed: p1.avatarSeed || '', targetState: p1.targetState || null } : null,
-        p2: p2 ? { socketId: p2.socketId || '', username: p2.username || '', userId: p2.userId || '', avatarSeed: p2.avatarSeed || '', targetState: p2.targetState || null, title: p2.title, eloRating: p2.eloRating, archetype: p2.archetype } : null,
+        p1: p1 ? { socketId: p1.socketId || '', username: p1.username || '', userId: p1.userId || '', avatarSeed: p1.avatarSeed || '', targetState: p1.targetState || null, originalSubject: p1.originalSubject } : null,
+        p2: p2 ? { socketId: p2.socketId || '', username: p2.username || '', userId: p2.userId || '', avatarSeed: p2.avatarSeed || '', targetState: p2.targetState || null, originalSubject: p2.originalSubject, title: p2.title, eloRating: p2.eloRating, archetype: p2.archetype } : null,
         isBotMatch: Boolean(match.isBotMatch),
         mode: match.mode,
         duelCode: match.duelCode,

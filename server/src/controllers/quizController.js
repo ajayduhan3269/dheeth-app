@@ -1,6 +1,8 @@
 const Question = require('../models/Question');
 const User = require('../models/User');
 const { journeyBatch } = require('../services/journeyBatch');
+const { getCivilGroups } = require('../config/civilGroups');
+const { getCivilEvent } = require('../services/civilEvent');
 const {
   VALID_CATEGORIES,
   buildQuestionFilter,
@@ -63,7 +65,8 @@ exports.getSubjects = async (req, res) => {
     const subjects = await Question.distinct('subject', filter);
     res.status(200).json({
       success: true,
-      data: subjects
+      data: subjects,
+      ...(category === 'tech' ? { groups: getCivilGroups(subjects), civilEvent: getCivilEvent(subjects) } : {}),
     });
   } catch (error) {
     console.error('Error fetching subjects:', error);

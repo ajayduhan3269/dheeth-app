@@ -52,6 +52,7 @@ function publicMatchState(match, viewerUserId) {
   return {
     roomId: match.roomId,
     subject: match.subject,
+    ...(viewer?.originalSubject && { originalSubject: viewer.originalSubject }),
     questions: publicQuestions(match.questions),
     players: publicPlayers(match, viewerUserId),
     currentQuestionIndex: match.currentQuestionIndex,
