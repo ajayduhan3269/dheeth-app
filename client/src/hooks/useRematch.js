@@ -5,7 +5,8 @@ import { sounds } from '../utils/sound';
 
 const idle = { phase: 'idle', acceptedCount: 0, opponentRequested: false, message: '' };
 
-export default function useRematch(roomId, opponentId) {
+export default function useRematch({ roomId, opponent, originalSubject }) {
+  const opponentId = opponent?.id;
   const navigate = useNavigate();
   const [state, setState] = useState(idle);
   const pending = useRef(null);
@@ -32,7 +33,9 @@ export default function useRematch(roomId, opponentId) {
       function enterMatch() {
         left.current = true;
         pending.current = null;
-        navigate('/match', { state: { matchData: data, remountKey: data.roomId }, replace: true });
+        // Keep the original queue choice local to the player who switched subjects.
+        const matchData = originalSubject ? { ...data, originalSubject } : data;
+        navigate('/match', { state: { matchData, remountKey: data.roomId }, replace: true });
       }
       if (data.introEndsAt) return enterMatch();
       // Older servers do not provide a shared intro deadline.
@@ -68,7 +71,7 @@ export default function useRematch(roomId, opponentId) {
       window.removeEventListener('popstate', leaveResults);
       if (pending.current) leaveResults();
     };
-  }, [navigate, roomId, opponentId]);
+  }, [navigate, roomId, opponentId, originalSubject]);
 
   function request() {
     if (pending.current || left.current || state.phase === 'closed') return;
@@ -91,12 +94,12 @@ export default function useRematch(roomId, opponentId) {
     if (socket.connected) socket.emit('cancel_rematch', { roomId, requestId });
   }
 
-  function backToDashboard() {
+  function leaveFor(path) {
     left.current = true;
     if (socket.connected) socket.emit('leave_rematch', { roomId, requestId: pending.current });
     pending.current = null;
-    navigate('/dashboard');
+    navigate(path);
   }
 
-  return { ...state, request, cancel, backToDashboard };
+  return { ...state, request, cancel, leaveFor };
 }

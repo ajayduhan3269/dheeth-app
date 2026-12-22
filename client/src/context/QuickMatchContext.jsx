@@ -1,11 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { socket } from '../socket';
 import { sounds } from '../utils/sound';
-
-const QuickMatchContext = createContext(null);
-
-export const useQuickMatch = () => useContext(QuickMatchContext);
+import { QuickMatchContext } from '../hooks/useQuickMatch';
 
 export function QuickMatchProvider({ children }) {
   const [search, setSearch] = useState(null);
@@ -38,7 +35,9 @@ export function QuickMatchProvider({ children }) {
     }
 
     updateSearch(pending);
-    const event = intent.subject ? 'join_queue' : 'quick_match';
+    // A pre-Arena server would ignore subject restrictions on the legacy events.
+    const scopedCivil = intent.groupId || intent.favourites || intent.featuredDay || intent.waitingId;
+    const event = scopedCivil ? 'civil:search' : intent.subject ? 'join_queue' : 'quick_match';
     socket.timeout(7000).emit(event, { ...intent, requestId }, (error, reply) => {
       const active = current.current;
       if (active?.requestId !== requestId || active.phase !== 'preparing') return;
@@ -49,11 +48,32 @@ export function QuickMatchProvider({ children }) {
     });
   }, [updateSearch]);
 
+  const respondToOffer = useCallback((offerId, action) => {
+    const active = current.current;
+    if (active?.phase !== 'searching' || !active.offer || active.offer.id !== offerId ||
+        active.responding || !socket.connected || Date.now() >= active.offer.expiresAt) return;
+    updateSearch({ ...active, responding: true });
+    const requestId = active.requestId;
+    socket.timeout(3000).emit('civil:respond', { requestId, offerId, action }, (error, reply) => {
+      const pending = current.current;
+      if (pending?.requestId !== requestId || pending.offer?.id !== offerId) return;
+      if (error || !reply?.ok) {
+        updateSearch({ ...pending, responding: false, offer: null, message: 'Offer unavailable. Your original search is still active.' });
+      }
+    });
+  }, [updateSearch]);
+
   useEffect(() => {
     function handleStatus(status) {
       const active = current.current;
       if (!active || active.phase === 'failed' || status.requestId !== active.requestId) return;
-      updateSearch({ ...active, phase: status.phase, subject: status.subject || active.subject, message: status.message });
+      const now = Date.now();
+      updateSearch({
+        ...active, phase: status.phase, subject: status.subject || active.intent.subject, message: status.message,
+        deadline: status.remainingMs == null ? null : now + status.remainingMs,
+        offer: status.offer ? { ...status.offer, expiresAt: now + status.offer.remainingMs } : null,
+        responding: false,
+      });
     }
     function handleDisconnect() {
       const active = current.current;
@@ -80,5 +100,5 @@ export function QuickMatchProvider({ children }) {
     if (pathname !== '/dashboard') cancelSearch();
   }, [pathname, cancelSearch]);
 
-  return <QuickMatchContext.Provider value={{ search, startSearch, cancelSearch }}>{children}</QuickMatchContext.Provider>;
+  return <QuickMatchContext.Provider value={{ search, startSearch, cancelSearch, respondToOffer }}>{children}</QuickMatchContext.Provider>;
 }

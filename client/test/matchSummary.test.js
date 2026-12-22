@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { resultMargin, resultScore, reviewItem, swingTitle } from '../src/utils/matchSummary.js';
+import { originalSubjectAction, resultMargin, resultScore, reviewItem, swingTitle } from '../src/utils/matchSummary.js';
+
+test('only a player who switched subjects can start a new search for the original Civil subject', () => {
+  const match = { subject: 'Surveying' };
+  assert.equal(originalSubjectAction(match), null);
+  assert.equal(originalSubjectAction({ ...match, originalSubject: match.subject }), null);
+  assert.equal(originalSubjectAction({ ...match, originalSubject: ' ' }), null);
+  for (const originalSubject of ['Fluid Mechanics', 'Water & Soil', 'Civil Engineering']) {
+    const action = originalSubjectAction({ ...match, originalSubject });
+    const url = new URL(action.path, 'https://example.test');
+    assert.equal(url.pathname, '/dashboard');
+    assert.deepEqual(Object.fromEntries(url.searchParams), { quickMatch: originalSubject, mode: 'tech' });
+    assert.equal(action.label, originalSubject === 'Civil Engineering' ? 'Surveying · Extra set' : originalSubject);
+  }
+});
 
 test('review keeps the original question, diagram and solution with mixed-case answer keys', () => {
   const question = {

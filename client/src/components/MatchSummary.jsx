@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import useRematch from '../hooks/useRematch';
 import api, { getAvatarUrl } from '../api';
-import { reviewItem, swingTitle } from '../utils/matchSummary';
+import { originalSubjectAction, reviewItem, swingTitle } from '../utils/matchSummary';
+import { civilSubjectLabel } from '../config/examsConfig';
 import MatchResult from './MatchResult';
 import MatchReview from './MatchReview';
 
@@ -50,6 +51,7 @@ function MatchActions({ rematch, summary, subject, matchPayload, opponentName })
   const [message, setMessage] = useState('');
   const { userStats, questionsReview = [] } = summary;
   const isDecider = summary.rivalry?.isDecider;
+  const original = originalSubjectAction(matchPayload);
   const waiting = rematch.phase === 'waiting';
   const closed = rematch.phase === 'closed';
   const requested = rematch.opponentRequested && rematch.phase === 'idle';
@@ -102,9 +104,15 @@ function MatchActions({ rematch, summary, subject, matchPayload, opponentName })
       </button>
       {waiting && <button type="button" onClick={rematch.cancel} className="mt-2 block min-h-11 w-full text-sm font-bold text-rose-300">Cancel rematch</button>}
       {rematch.message && <p role="status" className="mt-3 text-sm text-slate-300">{rematch.message}</p>}
+      {original && (
+        <button type="button" onClick={() => rematch.leaveFor(original.path)}
+          className="mt-3 min-h-11 w-full wrap-anywhere rounded-xl border border-emerald-400/40 px-3 py-2 text-sm font-bold text-emerald-300 hover:bg-emerald-400/10">
+          Play {original.label}
+        </button>
+      )}
 
       <div className="mt-2 flex flex-wrap items-center justify-evenly gap-x-1 text-sm font-semibold text-slate-300 [&>button]:min-h-11 [&>button]:px-2 [&>button]:hover:text-white">
-        <button type="button" onClick={rematch.backToDashboard}>Dashboard</button>
+        <button type="button" onClick={() => rematch.leaveFor('/dashboard')}>Dashboard</button>
         <button type="button" onClick={share} aria-label="Share battle report">Share</button>
         {matchPayload.opponent?.username && !matchPayload.isBotMatch && matchPayload.opponent.id !== 'bot' && (
           <button type="button" onClick={addFriend} disabled={friendStatus !== 'none'} aria-label={`Add ${opponentName} as friend`} className="text-emerald-300">
@@ -118,7 +126,8 @@ function MatchActions({ rematch, summary, subject, matchPayload, opponentName })
 }
 
 export default function MatchSummary({ summaryData, subject, matchPayload, savedQuestions = new Set(), onSaveQuestion }) {
-  const rematch = useRematch(matchPayload.roomId, matchPayload.opponent?.id);
+  const rematch = useRematch(matchPayload);
+  const displaySubject = civilSubjectLabel(subject);
   const [mistakesOnly, setMistakesOnly] = useState(false);
   const swingRef = useRef(null);
   const opponentName = matchPayload.opponent?.username || 'Opponent';
@@ -190,10 +199,10 @@ export default function MatchSummary({ summaryData, subject, matchPayload, saved
 
   return (
     <main className="min-h-dvh bg-dh-black text-dh-text">
-      <MatchResult summary={summaryData} match={matchPayload} subject={subject} />
+      <MatchResult summary={summaryData} match={matchPayload} subject={displaySubject} />
       <div className="result-body mx-auto max-w-2xl px-4 pb-[calc(2rem+env(safe-area-inset-bottom))]">
         <MatchInsight summary={summaryData} swing={swing} opponentName={opponentName} onOpen={openSwing} />
-        <MatchActions rematch={rematch} summary={summaryData} subject={subject} matchPayload={matchPayload} opponentName={opponentName} />
+        <MatchActions rematch={rematch} summary={summaryData} subject={displaySubject} matchPayload={matchPayload} opponentName={opponentName} />
         <MatchReview items={items} opponentName={opponentName} savedQuestions={savedQuestions} onSaveQuestion={onSaveQuestion}
           mistakesOnly={mistakesOnly} setMistakesOnly={setMistakesOnly} swingRef={swingRef} />
       </div>

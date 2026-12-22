@@ -305,6 +305,10 @@ export function getCategoryBadge(category) {
   return MODE_CONFIG[category]?.badge || '🏗️ Civil Eng';
 }
 
+export function civilSubjectLabel(subject) {
+  return subject === 'Civil Engineering' ? 'Surveying · Extra set' : subject;
+}
+
 export function getSubjectMeta(subject) {
   const meta = SUBJECT_META[subject];
   if (meta) return meta;

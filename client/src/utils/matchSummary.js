@@ -1,6 +1,17 @@
+import { civilSubjectLabel } from '../config/examsConfig.js';
+
 function optionLetter(value) {
   const option = typeof value === 'object' ? value?.selectedOption : value;
   return typeof option === 'string' ? option.trim().toUpperCase() : '';
+}
+
+export function originalSubjectAction({ originalSubject, subject }) {
+  if (typeof originalSubject !== 'string' || !originalSubject.trim() || originalSubject === subject) return null;
+  const params = new URLSearchParams({ quickMatch: originalSubject, mode: 'tech' });
+  return {
+    label: civilSubjectLabel(originalSubject),
+    path: `/dashboard?${params}`,
+  };
 }
 
 // Keep the original question numbers and the full question (including its solution)

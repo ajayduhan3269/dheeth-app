@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppMode } from '../context/AppModeContext';
-import { useQuickMatch } from '../context/QuickMatchContext';
+import { useQuickMatch } from '../hooks/useQuickMatch';
 import { sounds } from '../utils/sound';
 
 const navItems = [

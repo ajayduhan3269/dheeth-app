@@ -110,6 +110,10 @@ export default function MatchResult({ summary, match, subject }) {
           {userStats.eloChange > 0 ? '+' : ''}{userStats.eloChange || 0} ELO
         </span>
         <span className="text-sky-300">+{userStats.xpGained || 0} XP</span>
+        {userStats.civilBonus?.daily > 0 &&
+          <span className="text-amber-300">Daily Civil +{userStats.civilBonus.daily} coins</span>}
+        {userStats.civilBonus?.hour > 0 &&
+          <span className="text-amber-300">Battle Hour +{userStats.civilBonus.hour} coins</span>}
         {rivalry && (
           <span title="Session wins reset on return to the dashboard">
             Series <b className="text-emerald-300">{rivalry.myWins}</b> – <b className="text-rose-300">{rivalry.opponentWins}</b>

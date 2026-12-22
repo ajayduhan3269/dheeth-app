@@ -4,16 +4,18 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { socket } from '../socket';
 import Leaderboard from './Leaderboard';
+import CivilBattles from './CivilBattles';
+import MatchSearchCard from './MatchSearchCard';
 import ModeToggle from './ModeToggle';
 import AnimatedNumber from './AnimatedNumber';
 import Confetti from './Confetti';
 import CreateDuelModal from './CreateDuelModal';
 import JoinDuelModal from './JoinDuelModal';
 import { useAppMode } from '../context/AppModeContext';
-import { useQuickMatch } from '../context/QuickMatchContext';
+import { useCivilWaiting, useQuickMatch } from '../hooks/useQuickMatch';
 import { sounds } from '../utils/sound';
 import { getNextJourneyLevel, journeyPath } from '../utils/journey';
-import { getCategoryBadge, getSubjectMeta, getSubjectsForMode } from '../config/examsConfig';
+import { getCategoryBadge, getSubjectMeta, getSubjectsForMode, isValidModeForTrack } from '../config/examsConfig';
 
 /* ─── Compact Top-Bar Target Mini-Ring ────────────────────── */
 const TargetMiniRing = ({ current = 0, goal = 50, size = 34, strokeWidth = 3.5, onClick }) => {
@@ -292,55 +294,21 @@ const SubjectCard = ({ subject, index, onClick, disabled, comingSoon = false }) 
   );
 };
 
-const SEARCH_LABELS = {
-  preparing: 'Starting search…',
-  searching: 'Looking for an opponent…',
-  starting_match: 'Opponent found. Starting match…',
-  starting_bot: 'Starting a bot match…',
-  failed: 'Could not start the match',
-};
-
-const SearchingCard = ({ search, onCancel, onRetry }) => {
-  const failed = search.phase === 'failed';
-  return (
-    <section aria-label="Matchmaking" className="fixed inset-x-4 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-[45] mx-auto max-w-md rounded-2xl border border-dh-border bg-dh-card px-4 py-3.5 shadow-xl">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="status" aria-atomic="true" className="min-w-0 flex-1">
-          <p className={`font-heading font-bold ${failed ? 'text-dh-red' : 'text-dh-accent-light'}`}>
-            {SEARCH_LABELS[search.phase]}
-          </p>
-          {search.subject && <p className="text-sm text-dh-text">{search.subject}</p>}
-          {search.phase === 'searching' && <p className="mt-0.5 text-xs text-dh-text-muted">A bot joins if nobody matches within 5 seconds.</p>}
-          {failed && <p className="mt-0.5 text-xs text-dh-text-muted">{search.message}</p>}
-        </div>
-        <div className="flex gap-2">
-          <button type="button" onClick={onCancel} className="min-h-11 rounded-lg border border-dh-border px-3 text-sm font-bold text-dh-text hover:border-dh-accent">
-            {failed ? 'Dismiss' : 'Cancel'}
-          </button>
-          {failed && (
-            <button type="button" onClick={onRetry} className="min-h-11 rounded-lg bg-dh-accent px-3 text-sm font-bold text-dh-black">
-              Retry
-            </button>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-};
-
 /* ═══════════════════════════════════════════════════════════ */
 /*  Main Dashboard                                             */
 /* ═══════════════════════════════════════════════════════════ */
 export default function Dashboard() {
   const { currentUser, logout } = useContext(AuthContext);
   const { mode, toggleMode, examTrack } = useAppMode();
-  const { search, startSearch, cancelSearch } = useQuickMatch();
+  const { search, startSearch, cancelSearch, respondToOffer } = useQuickMatch();
+  const waiting = useCivilWaiting(mode === 'tech');
   const isSearching = Boolean(search && search.phase !== 'failed');
   const navigate = useNavigate();
   const location = useLocation();
 
   const [stats, setStats] = useState(null);
-  const [subjects, setSubjects] = useState([]);
+  const [catalogue, setCatalogue] = useState(null);
+  const { subjects = [], groups = [], civilEvent } = catalogue?.mode === mode ? catalogue : {};
   const [journeyNext, setJourneyNext] = useState(null);
   const [daily, setDaily] = useState(null);
   const [coins, setCoins] = useState(0);
@@ -353,15 +321,24 @@ export default function Dashboard() {
 
   const popoverRef = useRef(null);
   const fetchVersion = useRef(0);
+  const favouritesVersion = useRef(0);
+
+  const saveFavourites = async subjects => {
+    const { data } = await api.put('/api/user/civil-favourites', { subjects });
+    favouritesVersion.current++;
+    setStats(previous => ({ ...previous, civilFavourites: data.civilFavourites }));
+  };
 
   /* ── Data fetching ─────────────────────────────────────── */
   const fetchAll = useCallback(async () => {
     const version = ++fetchVersion.current;
+    const savedVersion = favouritesVersion.current;
     try {
       const [userRes, dailyRes, subjectsRes, journeySubjectsRes, journeyProgressRes, duelRes] = await Promise.allSettled([
         api.get('/api/user/me'),
         api.get('/api/daily'),
-        api.get('/api/questions/subjects', { params: { category: mode, examTrack } }),
+        api.get('/api/questions/subjects', { params: { category: mode, examTrack } })
+          .then(({ data }) => ({ ...data, receivedAt: Date.now() })),
         api.get('/api/journey/subjects', { params: { category: mode, examTrack } }),
         api.get('/api/journey/progress'),
         api.get('/api/duel/active/mine'),
@@ -369,13 +346,17 @@ export default function Dashboard() {
 
       if (version !== fetchVersion.current) return;
 
-      if (userRes.status === 'fulfilled') {
-        setStats(userRes.value.data);
-        setCoins(userRes.value.data.coins ?? 0);
+      if (userRes.status === 'fulfilled' && userRes.value.data) {
+        const profile = userRes.value.data;
+        // A focus refresh started before a successful edit may still have the old list.
+        setStats(previous => savedVersion === favouritesVersion.current
+          ? profile : { ...profile, civilFavourites: previous?.civilFavourites });
+        setCoins(profile.coins ?? 0);
       }
       if (dailyRes.status === 'fulfilled') setDaily(dailyRes.value.data.data);
-      if (subjectsRes.status === 'fulfilled' && subjectsRes.value.data.success) {
-        setSubjects(subjectsRes.value.data.data);
+      if (subjectsRes.status === 'fulfilled' && subjectsRes.value.success) {
+        const { data, groups, civilEvent, receivedAt } = subjectsRes.value;
+        setCatalogue({ mode, subjects: data, groups, civilEvent: civilEvent && { ...civilEvent, receivedAt } });
       }
 
       if (duelRes.status === 'fulfilled' && duelRes.value.data?.ok) {
@@ -459,9 +440,12 @@ export default function Dashboard() {
     }
     if (autoQueuedRef.current) return;
     autoQueuedRef.current = true;
-    startSearch({ subject: quickMatch, mode });
+    const requested = params.get('mode');
+    const searchMode = isValidModeForTrack(requested, examTrack) ? requested : mode;
+    if (searchMode !== mode) toggleMode(searchMode);
+    startSearch({ subject: quickMatch, mode: searchMode, targetState: params.get('targetState') || undefined });
     navigate('/dashboard', { replace: true });
-  }, [location.search, mode, navigate, startSearch]);
+  }, [location.search, mode, examTrack, toggleMode, navigate, startSearch]);
 
   /* ── Streak milestone confetti ─────────────────────────── */
   useEffect(() => {
@@ -721,76 +705,82 @@ export default function Dashboard() {
           </div>
 
           {/* ═════════════════════════════════════════════════════ */}
-          {/* 4. ARENA BATTLES (Subject Matchmaking Grid)          */}
+          {/* 4. ARENA BATTLES                                    */}
           {/* ═════════════════════════════════════════════════════ */}
-          <div className="pt-2">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <span className="text-base">⚡</span>
-                <h3 className="text-sm font-heading font-black text-white uppercase tracking-wider">
-                  Start a Battle
-                </h3>
+          {mode === 'tech' && groups.length > 0 ? (
+            <CivilBattles groups={groups} waiting={waiting} onSearch={startSearch} disabled={isSearching}
+              profile={stats} civilEvent={civilEvent} onReset={fetchAll}
+              onSaveFavourites={stats?.examTrack === 'civil_eng' ? saveFavourites : undefined} />
+          ) : (
+            <div className="pt-2">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-base">⚡</span>
+                  <h3 className="text-sm font-heading font-black text-white uppercase tracking-wider">
+                    Start a Battle
+                  </h3>
+                </div>
+                <span className="text-dh-text-muted text-[11px] font-heading font-bold uppercase tracking-widest bg-dh-surface px-2.5 py-0.5 rounded-full border border-dh-border/60">
+                  {mode === 'aptitude_core' ? `${subjects.length} Ready` : `${subjects.length} Subjects`}
+                </span>
               </div>
-              <span className="text-dh-text-muted text-[11px] font-heading font-bold uppercase tracking-widest bg-dh-surface px-2.5 py-0.5 rounded-full border border-dh-border/60">
-                {mode === 'aptitude_core' ? `${subjects.length} Ready` : `${subjects.length} Subjects`}
-              </span>
-            </div>
 
-            {/* Subject Grid */}
-            {(() => {
-              const plannedCore = mode === 'aptitude_core'
-                ? getSubjectsForMode('aptitude_core')
-                    .map((s) => s.name)
-                    .filter((name) => !subjects.includes(name))
-                : [];
-              const totalCount = subjects.length + plannedCore.length;
+              {/* Subject Grid */}
+              {(() => {
+                const plannedCore = mode === 'aptitude_core'
+                  ? getSubjectsForMode('aptitude_core')
+                      .map((s) => s.name)
+                      .filter((name) => !subjects.includes(name))
+                  : [];
+                const totalCount = subjects.length + plannedCore.length;
 
-              return (
-                <>
-                  {mode === 'aptitude_core' && subjects.length === 0 && (
-                    <div className="mb-3 p-3.5 rounded-2xl bg-dh-blue/10 border border-dh-blue/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                      <p className="text-dh-text font-medium">
-                        Quant, Reasoning & English banks are launching soon. Practice <strong className="text-dh-orange">GS / GA</strong> live right now!
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => { sounds.click(); toggleMode('gs'); }}
-                        className="px-3 py-1.5 rounded-xl bg-dh-orange text-dh-bg font-heading font-black text-[11px] uppercase tracking-wide shrink-0 hover:brightness-110 transition-all"
-                      >
-                        Explore GS / GA →
-                      </button>
+                return (
+                  <>
+                    {mode === 'aptitude_core' && subjects.length === 0 && (
+                      <div className="mb-3 p-3.5 rounded-2xl bg-dh-blue/10 border border-dh-blue/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <p className="text-dh-text font-medium">
+                          Quant, Reasoning & English banks are launching soon. Practice <strong className="text-dh-orange">GS / GA</strong> live right now!
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => { sounds.click(); toggleMode('gs'); }}
+                          className="px-3 py-1.5 rounded-xl bg-dh-orange text-dh-bg font-heading font-black text-[11px] uppercase tracking-wide shrink-0 hover:brightness-110 transition-all"
+                        >
+                          Explore GS / GA →
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {subjects.map((subj, i) => (
+                        <SubjectCard
+                          key={subj}
+                          subject={subj}
+                          index={i}
+                          onClick={subject => startSearch({ subject, mode })}
+                          disabled={isSearching}
+                        />
+                      ))}
+                      {plannedCore.map((subj, i) => (
+                        <SubjectCard
+                          key={subj}
+                          subject={subj}
+                          index={subjects.length + i}
+                          comingSoon
+                          disabled
+                        />
+                      ))}
                     </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {subjects.map((subj, i) => (
-                      <SubjectCard
-                        key={subj}
-                        subject={subj}
-                        index={i}
-                        onClick={subject => startSearch({ subject, mode })}
-                        disabled={isSearching}
-                      />
-                    ))}
-                    {plannedCore.map((subj, i) => (
-                      <SubjectCard
-                        key={subj}
-                        subject={subj}
-                        index={subjects.length + i}
-                        comingSoon
-                        disabled
-                      />
-                    ))}
-                  </div>
-                  {totalCount === 0 && (
-                    <p className="text-xs text-dh-text-muted text-center py-6">
-                      No subjects available in this category yet.
-                    </p>
-                  )}
-                </>
-              );
-            })()}
-          </div>
+                    {totalCount === 0 && (
+                      <p className="text-xs text-dh-text-muted text-center py-6">
+                        No subjects available in this category yet.
+                      </p>
+                    )}
+                  </>
+                );
+              })()}
+            </div>
+          )}
         </div>
 
         <section id="leaderboard" aria-label="Leaderboard" className="min-w-0 pt-10 lg:pt-0">
@@ -798,7 +788,12 @@ export default function Dashboard() {
         </section>
       </div>
 
-      {search && <SearchingCard search={search} onCancel={cancelSearch} onRetry={() => startSearch(search.intent)} />}
+      {search && <MatchSearchCard key={search.requestId} search={search} onCancel={cancelSearch}
+        onRespond={respondToOffer} onRetry={() => {
+          if (!search.intent.featuredDay) return startSearch(search.intent);
+          cancelSearch();
+          fetchAll();
+        }} />}
 
       {/* ── Modals ────────────────────────────────────────── */}
       <CreateDuelModal 
